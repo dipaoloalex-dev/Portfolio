@@ -813,3 +813,422 @@ html {
 .athena-qr {
     min-height: 44px;
 }
+
+/* ============================================================
+   12. NAVBAR (compact pill) + LIGHT THEME
+   Compact centred pill in the site's monochrome palette:
+   section links + flag language switch + theme toggle.
+   ============================================================ */
+
+/* Shell: compact centred pill in the site's monochrome palette. */
+.nav-shell {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    padding: 0.3rem 0.45rem;
+    border: 1px solid var(--border-strong);
+    background: rgba(9, 9, 12, 0.6);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.nav-shell::-webkit-scrollbar {
+    display: none;
+}
+
+/* Thin separator between links and icon buttons. */
+.nav-divider {
+    width: 1px;
+    height: 20px;
+    flex-shrink: 0;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Links: always visible, compact. */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.nav-link {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--fg-sec);
+    padding: 0 0.7rem;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: color var(--dur) ease, background-color var(--dur) ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.nav-link:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.nav-link.is-active {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+@media (min-width: 768px) {
+    .nav-link {
+        font-size: 13.5px;
+        padding: 0 0.95rem;
+    }
+}
+
+/* Controls: flag switch + theme toggle. */
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+/* Round icon buttons (language switch, theme toggle). */
+.nav-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--fg-sec);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color var(--dur) ease, background-color var(--dur) ease, border-color var(--dur) ease, transform var(--dur-fast) ease;
+}
+
+.nav-icon-btn:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.nav-icon-btn:active {
+    transform: scale(0.92);
+}
+
+.nav-icon-btn:focus-visible {
+    outline: 2px solid rgba(74, 222, 128, 0.7);
+    outline-offset: 2px;
+}
+
+#langFlag {
+    font-size: 17px;
+    line-height: 1;
+}
+
+/* Theme button shows moon in light mode, sun in dark mode. */
+#themeBtn .icon-moon {
+    display: none;
+}
+
+#themeBtn .icon-sun {
+    display: block;
+}
+
+html[data-theme="light"] #themeBtn .icon-moon {
+    display: block;
+}
+
+html[data-theme="light"] #themeBtn .icon-sun {
+    display: none;
+}
+
+/* Smaller hit areas on very narrow screens so the pill stays on one row. */
+@media (max-width: 420px) {
+    .nav-link {
+        font-size: 11px;
+        padding: 0 0.55rem;
+        min-height: 38px;
+    }
+    .nav-icon-btn {
+        width: 36px;
+        height: 38px;
+    }
+}
+
+/* ------------------------------------------
+   LIGHT THEME
+   Scoped overrides: the markup keeps its dark
+   Tailwind utilities; these rules win by higher
+   specificity (html[data-theme] + class).
+   ------------------------------------------ */
+
+html[data-theme="light"] {
+    --fg-primary: #0f172a;
+    --fg-sec: #475569;
+    --fg-muted: #64748b;
+    --bg-base: #eef2f7;
+    --bg-elevated: #ffffff;
+    --bg-overlay: #f1f5f9;
+    --bg-hover: #f8fafc;
+    --border-subtle: rgba(15, 23, 42, 0.07);
+    --border-strong: rgba(15, 23, 42, 0.1);
+    --border-active: rgba(15, 23, 42, 0.16);
+}
+
+html[data-theme="light"] body {
+    background-color: #eef2f7;
+    color: #0f172a;
+}
+
+/* Navbar shell in light mode: white pill in the site's monochrome palette. */
+html[data-theme="light"] .nav-shell {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(15, 23, 42, 0.1);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .nav-divider {
+    background-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .nav-link {
+    color: #475569;
+}
+
+html[data-theme="light"] .nav-link:hover {
+    color: #0f172a;
+    background-color: #f1f5f9;
+}
+
+html[data-theme="light"] .nav-link.is-active {
+    color: #0f172a;
+    background-color: #e2e8f0;
+}
+
+html[data-theme="light"] .nav-icon-btn {
+    color: #475569;
+}
+
+html[data-theme="light"] .nav-icon-btn:hover {
+    color: #0f172a;
+    background-color: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+/* Hero copy in light mode. */
+html[data-theme="light"] main .type-h1 {
+    color: #0f172a;
+}
+
+html[data-theme="light"] main .type-h1-sub {
+    color: #64748b;
+}
+
+html[data-theme="light"] main .type-body-lg {
+    color: #475569;
+}
+
+html[data-theme="light"] main .text-zinc-200 {
+    color: #0f172a;
+}
+
+html[data-theme="light"] main .text-zinc-300 {
+    color: #334155;
+}
+
+html[data-theme="light"] main .text-zinc-400 {
+    color: #475569;
+}
+
+html[data-theme="light"] main .text-zinc-500 {
+    color: #64748b;
+}
+
+html[data-theme="light"] main .text-zinc-600 {
+    color: #94a3b8;
+}
+
+/* Section eyebrows: light pill. */
+html[data-theme="light"] .eyebrow-caps.border-white\/10 {
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] section .eyebrow-caps,
+html[data-theme="light"] footer .eyebrow-caps {
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+/* Project cards: white surface in light mode. */
+html[data-theme="light"] .project-card {
+    background-color: #ffffff;
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow: 0 24px 50px -20px rgba(15, 23, 42, 0.22);
+}
+
+html[data-theme="light"] .project-card .project-media {
+    background-color: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.07);
+}
+
+html[data-theme="light"] .project-card .project-body > a,
+html[data-theme="light"] .project-card .project-body > h3 {
+    color: #0f172a;
+}
+
+html[data-theme="light"] .project-card .project-body > p {
+    color: #475569;
+}
+
+/* Inner demo mock-ups: keep them readable on white. */
+html[data-theme="light"] .project-media .bg-\[\#09090b\] {
+    background-color: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .project-media .text-zinc-200 {
+    color: #0f172a;
+}
+
+html[data-theme="light"] .project-media .text-zinc-300 {
+    color: #334155;
+}
+
+html[data-theme="light"] .project-media .text-zinc-400 {
+    color: #475569;
+}
+
+html[data-theme="light"] .project-media .text-zinc-500 {
+    color: #64748b;
+}
+
+html[data-theme="light"] .project-media .text-zinc-600 {
+    color: #94a3b8;
+}
+
+html[data-theme="light"] .project-media .bg-white\/\[0\.02\] {
+    background-color: rgba(15, 23, 42, 0.03);
+}
+
+html[data-theme="light"] .project-media .border-white\/5 {
+    border-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .project-media .border-white\/10 {
+    border-color: rgba(15, 23, 42, 0.13);
+}
+
+/* Process section copy + cards in light mode. */
+html[data-theme="light"] #process h2 .text-white {
+    color: #0f172a;
+}
+
+html[data-theme="light"] #process h2 .text-zinc-500 {
+    color: #64748b;
+}
+
+html[data-theme="light"] #process .type-body-lg {
+    color: #475569;
+}
+
+html[data-theme="light"] #process .bg-\[\#18181b\],
+html[data-theme="light"] #process .bg-\[\#1f1f22\] {
+    background-color: #ffffff;
+    border-color: rgba(15, 23, 42, 0.1);
+    box-shadow: 0 24px 50px -20px rgba(15, 23, 42, 0.22);
+}
+
+html[data-theme="light"] #process .group-hover\:bg-\[\#1a1a1e\],
+html[data-theme="light"] #process .group-hover\:bg-\[\#222226\] {
+    background-color: #ffffff;
+}
+
+html[data-theme="light"] #process .text-white {
+    color: #0f172a;
+}
+
+html[data-theme="light"] #process .text-zinc-300 {
+    color: #334155;
+}
+
+html[data-theme="light"] #process .text-zinc-500 {
+    color: #64748b;
+}
+
+html[data-theme="light"] #process .bg-white\/5 {
+    background-color: rgba(15, 23, 42, 0.04);
+}
+
+html[data-theme="light"] #process .border-white\/10 {
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] #process .from-\[\#1f1f22\] {
+    --tw-gradient-from: #ffffff;
+}
+
+/* Contact footer in light mode. */
+html[data-theme="light"] #contact .bg-\[\#0e0e11\] {
+    background-color: #ffffff;
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow: 0 30px 60px -25px rgba(15, 23, 42, 0.25);
+}
+
+html[data-theme="light"] #contact h2 {
+    color: #0f172a;
+}
+
+html[data-theme="light"] #contact .type-body-lg {
+    color: #475569;
+}
+
+html[data-theme="light"] #contact a.group .text-zinc-200 {
+    color: #0f172a;
+}
+
+html[data-theme="light"] #contact .bg-white\/\[0\.02\] {
+    background-color: rgba(15, 23, 42, 0.03);
+}
+
+html[data-theme="light"] #contact .border-white\/5 {
+    border-color: rgba(15, 23, 42, 0.09);
+}
+
+/* GitHub icon disc: white-on-white would disappear, so give it a slate tint. */
+html[data-theme="light"] #contact a.group span.bg-white\/10 {
+    background-color: rgba(15, 23, 42, 0.07);
+    border-color: rgba(15, 23, 42, 0.14);
+}
+
+/* Visible hover feedback on the contact cards in light mode. */
+html[data-theme="light"] #contact a.group:hover {
+    background-color: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.18);
+}
+
+/* Animated background layers: soften for light mode. */
+html[data-theme="light"] .aura-background-component {
+    opacity: 0.35;
+    filter: saturate(0.7) brightness(1.4);
+}
+
+html[data-theme="light"] .fixed.inset-0.z-0 .border-zinc-500\/10,
+html[data-theme="light"] .fixed.inset-0.z-0 .border-zinc-600\/5 {
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+/* Reduced motion: no transitions on the navbar controls. */
+@media (prefers-reduced-motion: reduce) {
+    .nav-link,
+    .nav-icon-btn {
+        transition: none;
+    }
+}

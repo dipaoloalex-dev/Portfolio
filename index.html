@@ -9,8 +9,8 @@
                 fonts/inter.css (Inter font), vendor/lucide.min.js (Lucide icons)
 -->
 
-<!-- Root element: the page is in English and uses Tailwind's antialiased text rendering. -->
-<html lang="en" class="antialiased">
+<!-- Root element: default language Italian, default theme dark (toggled via JS). -->
+<html lang="it" data-theme="dark" class="antialiased">
 
 <!-- ===== Head: SEO/social metadata, third-party libraries, fonts and stylesheets ===== -->
 <head>
@@ -26,7 +26,7 @@
     <title>Alex Di Paolo — Software Developer & IT System Designer</title>
     <!-- SEO description and theme colour (dark browser UI on mobile). -->
     <meta name="description"
-        content="Alex Di Paolo — Software Developer and IT System Designer. Full-stack development, software architecture (SDLC) and scalable management platforms: projects, process and contacts.">
+        content="Alex Di Paolo — Sviluppatore Software e Progettista di Sistemi IT. Sviluppo full-stack, architettura software (SDLC) e piattaforme gestionali scalabili: progetti, processo e contatti.">
     <meta name="theme-color" content="#09090b">
     <!-- Canonical URL: tells search engines the preferred address of this page. -->
     <link rel="canonical" href="https://dipaoloalex-dev.github.io/Portfolio/">
@@ -41,14 +41,15 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Alex Di Paolo — Software Developer & IT System Designer">
     <meta property="og:description"
-        content="Full-stack development, software architecture and scalable platforms: explore projects, process and contacts.">
+        content="Sviluppo full-stack, architettura software e piattaforme scalabili: scopri progetti, processo e contatti.">
     <meta property="og:url" content="https://dipaoloalex-dev.github.io/Portfolio/">
     <meta property="og:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/hero-neon-ring.png">
-    <meta property="og:locale" content="en_US">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Alex Di Paolo — Software Developer & IT System Designer">
     <meta name="twitter:description"
-        content="Full-stack development, software architecture and scalable platforms: explore projects, process and contacts.">
+        content="Sviluppo full-stack, architettura software e piattaforme scalabili: scopri progetti, processo e contatti.">
     <meta name="twitter:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/hero-neon-ring.png">
     <!-- Tailwind CSS (CDN): provides the utility classes used throughout the markup. -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -78,11 +79,11 @@
     <link rel="stylesheet" href="fonts/inter.css">
     <!-- Custom design system/animations and cookie banner styles. The ?v= values
          are cache-busting version numbers. -->
-    <link rel="stylesheet" href="style.css?v=19">
+    <link rel="stylesheet" href="style.css?v=21">
     <link rel="stylesheet" href="banner/cookie_banner.css?v=5">
     <!-- Main script (deferred): scroll animations, Lucide icons, card micro-interactions
          and the fixed navigation behaviour. -->
-    <script src="script.js?v=10" defer></script>
+    <script src="script.js?v=12" defer></script></script>
 </head>
 
 <!-- ===== Body: dark full-height page, white text and Inter as the base font ===== -->
@@ -91,22 +92,38 @@
     style="font-family: 'Inter', sans-serif;">
 
     <!-- ===== Fixed Navigation Bar (#siteNav) ===== -->
-    <!-- Centered at the top and kept above the content with z-50. script.js -> update()
-         adds .nav-hidden when scrolling down; style.css animates top/opacity. -->
-    <header id="siteNav" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+    <!-- Compact centred pill: section links + language switch + theme toggle.
+         script.js -> update() adds .nav-hidden when scrolling down;
+         style.css animates top/opacity. -->
+    <header id="siteNav"
+        class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-max max-w-[calc(100vw-1.5rem)] [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
         <!-- aria-label gives the navigation a name for screen readers. -->
-        <nav aria-label="Sezioni del portfolio"
-            class="flex items-center gap-1 rounded-full border border-white/10 bg-black/50 backdrop-blur-md px-2 py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
-            <!-- Each link jumps to a section id. data-nav is read by script.js -> setActive()
+        <nav aria-label="Navigazione del portfolio" class="nav-shell">
+            <!-- Section links. data-nav is read by script.js -> setActive()
                  to highlight the link of the section currently in view. -->
-            <a href="#home" data-nav="home"
-                class="site-nav-link rounded-full px-3 tablet:px-4 min-h-[44px] flex items-center text-xs tablet:text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/10 transition-colors">Home</a>
-            <a href="#projects" data-nav="projects"
-                class="site-nav-link rounded-full px-3 tablet:px-4 min-h-[44px] flex items-center text-xs tablet:text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/10 transition-colors">Projects</a>
-            <a href="#process" data-nav="process"
-                class="site-nav-link rounded-full px-3 tablet:px-4 min-h-[44px] flex items-center text-xs tablet:text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/10 transition-colors">Process</a>
-            <a href="#contact" data-nav="contact"
-                class="site-nav-link rounded-full px-3 tablet:px-4 min-h-[44px] flex items-center text-xs tablet:text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/10 transition-colors">Contact</a>
+            <div class="nav-links">
+                <a href="#home" data-nav="home" class="site-nav-link nav-link" data-i18n="nav.home">Home</a>
+                <a href="#projects" data-nav="projects" class="site-nav-link nav-link"
+                    data-i18n="nav.projects">Progetti</a>
+                <a href="#process" data-nav="process" class="site-nav-link nav-link"
+                    data-i18n="nav.process">Processo</a>
+                <a href="#contact" data-nav="contact" class="site-nav-link nav-link"
+                    data-i18n="nav.contact">Contatti</a>
+            </div>
+
+            <span class="nav-divider" aria-hidden="true"></span>
+
+            <!-- Language switch (flag only, toggles IT <-> EN) + theme toggle. -->
+            <div class="nav-controls">
+                <button type="button" id="langBtn" class="nav-icon-btn" aria-label="Passa all'inglese">
+                    <span id="langFlag" aria-hidden="true">🇮🇹</span>
+                </button>
+                <button type="button" id="themeBtn" class="nav-icon-btn" aria-label="Passa al tema chiaro"
+                    aria-pressed="false">
+                    <i data-lucide="moon" class="icon-moon w-5 h-5" stroke-width="1.8"></i>
+                    <i data-lucide="sun" class="icon-sun w-5 h-5" stroke-width="1.8"></i>
+                </button>
+            </div>
         </nav>
     </header>
 
@@ -165,8 +182,8 @@
                 <h1
                     class="type-h1 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll animate font-semibold text-white/95 tracking-tight">
                     Alex Di Paolo <br>
-                    <span class="type-h1-sub block text-zinc-500">Software Developer
-                        - IT System Designer</span>
+                    <span class="type-h1-sub block text-zinc-500" data-i18n="hero.role">Sviluppatore Software
+                        - Progettista di Sistemi IT</span>
                 </h1>
 
                 <!-- Value propositions: Iconify icons; group-hover lightens each icon. -->
@@ -175,28 +192,28 @@
                         <iconify-icon icon="solar:check-circle-linear"
                             class="w-6 h-6 flex items-center justify-center text-zinc-500 mt-0.5 group-hover:text-zinc-300 transition-colors flex-shrink-0"
                             style="stroke-width: 1.5;"></iconify-icon>
-                        <span><span class="text-zinc-200 font-medium">Full-Stack Development</span><span
-                                class="text-zinc-600 mx-2.5">|</span>Software Developer and IT System Designer with
-                            experience in designing and developing complex web ecosystems within engineering
-                            environments.</span>
+                        <span><span class="text-zinc-200 font-medium" data-i18n="hero.f1t">Sviluppo Full-Stack</span><span
+                                class="text-zinc-600 mx-2.5">|</span><span data-i18n="hero.f1d">Sviluppatore Software e Progettista di Sistemi IT con
+                            esperienza nella progettazione e nello sviluppo di ecosistemi web complessi in contesti
+                            ingegneristici.</span></span>
                     </div>
                     <div class="flex items-start gap-4 type-body-lg font-normal text-zinc-400 group">
                         <iconify-icon icon="solar:check-circle-linear"
                             class="w-6 h-6 flex items-center justify-center text-zinc-500 mt-0.5 group-hover:text-zinc-300 transition-colors flex-shrink-0"
                             style="stroke-width: 1.5;"></iconify-icon>
-                        <span class=""><span class="text-zinc-200 font-medium">Software Architecture &amp;
-                                SDLC</span><span class="text-zinc-600 mx-2.5">|</span>Backed by a strong academic and
-                            professional background, I manage the entire software development life cycle (SDLC), from
-                            architecture to production deployment.</span>
+                        <span class=""><span class="text-zinc-200 font-medium" data-i18n="hero.f2t">Architettura Software &amp;
+                                SDLC</span><span class="text-zinc-600 mx-2.5">|</span><span data-i18n="hero.f2d">Grazie a una solida formazione accademica e
+                            professionale, gestisco l'intero ciclo di vita dello sviluppo software (SDLC),
+                            dall'architettura al rilascio in produzione.</span></span>
                     </div>
                     <div class="flex items-start gap-4 type-body-lg font-normal text-zinc-400 group">
                         <iconify-icon icon="solar:check-circle-linear"
                             class="w-6 h-6 flex items-center justify-center text-zinc-500 mt-0.5 group-hover:text-zinc-300 transition-colors flex-shrink-0"
                             style="stroke-width: 1.5;"></iconify-icon>
-                        <span class=""><span class="text-zinc-200 font-medium">Scalable Platform Engineering</span><span
-                                class="text-zinc-600 mx-2.5">|</span>I build custom management platforms that combine
-                            structural robustness, scalability, and interoperability with an excellent end-user
-                            experience.</span>
+                        <span class=""><span class="text-zinc-200 font-medium" data-i18n="hero.f3t">Piattaforme Scalabili</span><span
+                                class="text-zinc-600 mx-2.5">|</span><span data-i18n="hero.f3d">Realizzo piattaforme gestionali su misura che uniscono
+                            robustezza strutturale, scalabilità e interoperabilità a un'eccellente esperienza
+                            utente.</span></span>
                     </div>
                 </div>
 
@@ -209,8 +226,8 @@
                         <i data-lucide="award" class="w-5 h-5 text-yellow-950" stroke-width="1.8"></i>
                     </div>
                     <div class="relative z-[2] flex flex-col leading-tight min-w-0">
-                        <span class="eyebrow-caps text-[11px] font-semibold uppercase text-yellow-950/70">Specialization</span>
-                        <span class="text-base tablet:text-lg font-semibold text-yellow-950 tracking-tight truncate">Enterprise Platforms • SDLC • Scalable</span>
+                        <span class="eyebrow-caps text-[11px] font-semibold uppercase text-yellow-950/70" data-i18n="hero.badgeKicker">Specializzazione</span>
+                        <span class="text-base tablet:text-lg font-semibold text-yellow-950 tracking-tight truncate" data-i18n="hero.badgeTitle">Piattaforme Enterprise • SDLC • Scalabili</span>
                     </div>
                 </div>
             </div>
@@ -300,8 +317,8 @@
         <!-- Small uppercase section label. -->
         <div class="flex justify-center mb-10 [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
             <div
-                class="eyebrow-caps inline-flex items-center px-4 py-1.5 rounded-full border border-white/10 bg-black/40 backdrop-blur-sm text-sm font-medium text-white">
-                MY PROJECTS
+                class="eyebrow-caps inline-flex items-center px-4 py-1.5 rounded-full border border-white/10 bg-black/40 backdrop-blur-sm text-sm font-medium text-white" data-i18n="projects.eyebrow">
+                I MIEI PROGETTI
             </div>
         </div>
 
@@ -396,8 +413,8 @@
                             class="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
                             style="stroke-width: 1.5;"></iconify-icon>
                     </a>
-                    <p class="type-body-lg font-normal text-zinc-400">Intelligent system for ticket
-                        classification and prioritization for enterprise support.</p>
+                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p1.desc">Sistema intelligente per la
+                        classificazione e la prioritizzazione dei ticket per il supporto enterprise.</p>
                 </div>
             </div>
 
@@ -442,8 +459,8 @@
                 </div>
                 <div class="project-body px-5 py-6 flex flex-col gap-2">
                     <h3 class="text-xl font-medium text-white tracking-tight">Athena</h3>
-                    <p class="type-body-lg font-normal text-zinc-400">Multi-level platform centralizing
-                        sales, management, and access control for museum services.</p>
+                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p2.desc">Piattaforma multilivello che centralizza
+                        vendite, gestione e controllo accessi per i servizi museali.</p>
                 </div>
             </div>
 
@@ -503,8 +520,8 @@
                 </div>
                 <div class="project-body px-5 py-6 flex flex-col gap-2">
                     <h3 class="text-xl font-medium text-white tracking-tight">Easy Work</h3>
-                    <p class="type-body-lg font-normal text-zinc-400">All-in-one cloud platform for
-                        business process digitization, with web and native mobile apps.</p>
+                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p3.desc">Piattaforma cloud all-in-one per la
+                        digitalizzazione dei processi aziendali, con app web e mobile native.</p>
                 </div>
             </div>
 
@@ -551,8 +568,8 @@
                 </div>
                 <div class="project-body px-5 py-6 flex flex-col gap-2">
                     <h3 class="text-xl font-medium text-white tracking-tight">Akerus</h3>
-                    <p class="type-body-lg font-normal text-zinc-400">Software modules for digitizing
-                        operational logs and service requests in wastewater treatment.</p>
+                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p4.desc">Moduli software per la digitalizzazione di
+                        registri operativi e richieste di intervento nella depurazione delle acque.</p>
                 </div>
             </div>
 
@@ -631,8 +648,8 @@
                 </div>
                 <div class="project-body px-5 py-6 flex flex-col gap-2">
                     <h3 class="text-xl font-medium text-white tracking-tight">Sky Fly</h3>
-                    <p class="type-body-lg font-normal text-zinc-400">End-to-end management system for the
-                        international trading of aeronautical spare parts.</p>
+                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p5.desc">Sistema gestionale end-to-end per il
+                        commercio internazionale di ricambi aeronautici.</p>
                 </div>
             </div>
 
@@ -667,15 +684,15 @@
                             <a href="#contact"
                                 class="h-8 rounded-lg bg-[#4ade80]/20 border border-[#4ade80]/20 mt-1 flex items-center justify-center hover:bg-[#4ade80]/30 hover:border-[#4ade80]/40 transition-colors duration-300 cursor-pointer"
                                 aria-label="Vai alla sezione contatti">
-                                <span class="text-[10px] font-medium text-[#4ade80]">Contact</span>
+                                <span class="text-[10px] font-medium text-[#4ade80]" data-i18n="p6.btn">Contatti</span>
                             </a>
                         </div>
                     </div>
                 </div>
                 <div class="project-body px-5 py-6 flex flex-col gap-2">
                     <h3 class="text-xl font-medium text-white tracking-tight">Kairos Tech Lab</h3>
-                    <p class="type-body-lg font-normal text-zinc-400">Corporate WordPress website with
-                        single-page navigation and a fully custom contact form.</p>
+                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p6.desc">Sito corporate WordPress con navigazione
+                        single-page e modulo di contatto completamente personalizzato.</p>
                 </div>
             </div>
 
@@ -727,8 +744,8 @@
                 </div>
                 <div class="project-body px-5 py-6 flex flex-col gap-2">
                     <h3 class="text-xl font-medium text-white tracking-tight">ESGATE</h3>
-                    <p class="type-body-lg font-normal text-zinc-400">Platform for collecting, assessing,
-                        and tracing ESG parameters with deterministic reproducibility.</p>
+                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p7.desc">Piattaforma per raccogliere, valutare e
+                        tracciare i parametri ESG con riproducibilità deterministica.</p>
                 </div>
             </div>
 
@@ -813,8 +830,8 @@
                 </div>
                 <div class="project-body px-5 py-6 flex flex-col gap-2">
                     <h3 class="text-xl font-medium text-white tracking-tight">MAGIS</h3>
-                    <p class="type-body-lg font-normal text-zinc-400">Multi-tenant IoT platform for devices,
-                        telemetry, alarms and live geographic maps.</p>
+                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p8.desc">Piattaforma IoT multi-tenant per dispositivi,
+                        telemetria, allarmi e mappe geografiche in tempo reale.</p>
                 </div>
             </div>
 
@@ -832,17 +849,17 @@
             class="flex flex-col items-center text-center max-w-3xl mx-auto mb-20 tablet:mb-28 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
 
             <div
-                class="eyebrow-caps inline-flex items-center px-4 py-1.5 rounded-full border border-white/10 bg-black/40 backdrop-blur-sm text-sm font-medium text-white mb-8">
-                FROM OFFLINE TO ONLINE
+                class="eyebrow-caps inline-flex items-center px-4 py-1.5 rounded-full border border-white/10 bg-black/40 backdrop-blur-sm text-sm font-medium text-white mb-8" data-i18n="process.eyebrow">
+                DALL'OFFLINE ALL'ONLINE
             </div>
 
             <h2 class="type-h2 font-semibold tracking-tight mb-6">
-                <span class="text-white">A website is essential</span> <span class="text-zinc-500">for your
-                    business</span>
+                <span class="text-white" data-i18n="process.titleA">Un sito web è essenziale</span> <span class="text-zinc-500" data-i18n="process.titleB">per la tua
+                    attività</span>
             </h2>
 
-            <p class="type-body-lg font-normal text-zinc-400 leading-relaxed">
-                It increases your chances of selling your products and services. Here are the main advantages of going
+            <p class="type-body-lg font-normal text-zinc-400 leading-relaxed" data-i18n="process.intro">
+                Aumenta le possibilità di vendere i tuoi prodotti e servizi. Ecco i principali vantaggi dell'essere
                 online.
             </p>
         </div>
@@ -894,7 +911,7 @@
                             <div
                                 class="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center text-white text-sm font-medium">
                                 1</div>
-                            <span class="text-white font-medium text-base">Why you need a website?</span>
+                            <span class="text-white font-medium text-base" data-i18n="process.s1tag">Perché ti serve un sito web?</span>
                         </div>
 
                         <div
@@ -902,7 +919,7 @@
                             <div class="flex items-center gap-3">
                                 <iconify-icon icon="solar:monitor-bold-duotone"
                                     class="text-red-500 w-6 h-6 text-2xl flex items-center justify-center"></iconify-icon>
-                                <span class="type-h3 text-white font-semibold tracking-tight">Benefits of going
+                                <span class="type-h3 text-white font-semibold tracking-tight" data-i18n="process.s1title">Vantaggi dell'essere
                                     online</span>
                             </div>
 
@@ -910,39 +927,39 @@
                                 <div class="flex items-center gap-3">
                                     <iconify-icon icon="solar:chart-2-bold-duotone"
                                         class="text-blue-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm">Track your statistics</span>
+                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i1">Monitora le tue statistiche</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <iconify-icon icon="solar:eye-bold-duotone"
                                         class="text-purple-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm">Understand your website's
-                                        impact</span>
+                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i2">Comprendi l'impatto del tuo
+                                        sito</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <iconify-icon icon="solar:verified-check-bold-duotone"
                                         class="text-green-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm">Give your business
-                                        credibility</span>
+                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i3">Dai credibilità alla tua
+                                        attività</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <iconify-icon icon="solar:cloud-upload-bold-duotone"
                                         class="text-cyan-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm">Digitize your business</span>
+                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i4">Digitalizza la tua attività</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <iconify-icon icon="solar:wallet-money-bold-duotone"
                                         class="text-emerald-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm">Monetize your website</span>
+                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i5">Monetizza il tuo sito</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <iconify-icon icon="solar:magnifer-bold-duotone"
                                         class="text-orange-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm">Rank on Google</span>
+                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i6">Posizionati su Google</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <iconify-icon icon="solar:rocket-bold-duotone"
                                         class="text-red-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm">Support your project online</span>
+                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i7">Supporta il tuo progetto online</span>
                                 </div>
                             </div>
                         </div>
@@ -960,7 +977,7 @@
                             <div
                                 class="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center text-white text-sm font-medium">
                                 2</div>
-                            <span class="text-white font-medium text-base">Managing a service business?</span>
+                            <span class="text-white font-medium text-base" data-i18n="process.s2tag">Gestisci un'attività di servizi?</span>
                         </div>
 
                         <div
@@ -968,37 +985,37 @@
                             <div class="flex items-center gap-3">
                                 <iconify-icon icon="solar:user-speak-bold-duotone"
                                     class="text-red-500 w-6 h-6 text-2xl flex items-center justify-center"></iconify-icon>
-                                <span class="type-h3 text-white font-semibold tracking-tight">Common
-                                    problems</span>
+                                <span class="type-h3 text-white font-semibold tracking-tight" data-i18n="process.s2title">Problemi
+                                    comuni</span>
                             </div>
 
                             <div class="flex flex-col gap-3 mt-1">
                                 <div class="flex items-center gap-3">
                                     <iconify-icon icon="solar:danger-circle-bold-duotone"
                                         class="text-orange-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm">Late product purchases</span>
+                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s2i1">Acquisti di prodotti in ritardo</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <iconify-icon icon="solar:danger-circle-bold-duotone"
                                         class="text-orange-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm">Last-minute cancellations</span>
+                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s2i2">Cancellazioni dell'ultimo minuto</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <iconify-icon icon="solar:danger-circle-bold-duotone"
                                         class="text-orange-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm">Overlapping staff
-                                        availability</span>
+                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s2i3">Disponibilità del personale
+                                        sovrapposte</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <iconify-icon icon="solar:danger-circle-bold-duotone"
                                         class="text-orange-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm">Unknown appointment calendar</span>
+                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s2i4">Calendario appuntamenti dispersivo</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <iconify-icon icon="solar:danger-circle-bold-duotone"
                                         class="text-orange-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm">Bookings scattered across social
-                                        media</span>
+                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s2i5">Prenotazioni sparse tra i
+                                        social</span>
                                 </div>
                             </div>
                         </div>
@@ -1015,14 +1032,14 @@
                             <div
                                 class="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center text-white text-sm font-medium">
                                 3</div>
-                            <span class="text-white font-medium text-base">Ready to automate?</span>
+                            <span class="text-white font-medium text-base" data-i18n="process.s3tag">Pronto ad automatizzare?</span>
                         </div>
 
                         <div
                             class="bg-[#1f1f22] border border-white/10 rounded-2xl p-6 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] flex flex-col gap-6 backdrop-blur-2xl relative overflow-hidden transition-colors group-hover:bg-[#222226]">
 
                             <h3 class="type-h3 font-semibold text-white flex items-center gap-2">
-                                <span class="text-red-500">All</span> automated
+                                <span class="text-red-500" data-i18n="process.s3titleA">Tutto</span> <span data-i18n="process.s3titleB">automatizzato</span>
                             </h3>
 
                             <div class="flex flex-col gap-3 relative z-10">
@@ -1035,8 +1052,8 @@
                                     </div>
                                     <div class="flex flex-col flex-1 min-w-0">
                                         <span class="text-white font-medium text-sm truncate">Web App</span>
-                                        <span class="text-zinc-500 font-normal text-xs truncate">Appointments &amp;
-                                            purchases</span>
+                                        <span class="text-zinc-500 font-normal text-xs truncate" data-i18n="process.s3webSub">Appuntamenti e
+                                            acquisti</span>
                                     </div>
                                     <div
                                         class="bg-green-500/20 text-green-400 px-2 py-0.5 rounded text-xs font-medium flex items-center gap-0.5 shrink-0">
@@ -1053,9 +1070,9 @@
                                             class="text-white text-base flex items-center justify-center"></iconify-icon>
                                     </div>
                                     <div class="flex flex-col flex-1 min-w-0">
-                                        <span class="text-white font-medium text-sm truncate">Website</span>
-                                        <span class="text-zinc-500 font-normal text-xs truncate">Customers from social,
-                                            phone &amp; web</span>
+                                        <span class="text-white font-medium text-sm truncate" data-i18n="process.s3site">Sito web</span>
+                                        <span class="text-zinc-500 font-normal text-xs truncate" data-i18n="process.s3siteSub">Clienti da social,
+                                            telefono e web</span>
                                     </div>
                                     <div
                                         class="bg-green-500/20 text-green-400 px-2 py-0.5 rounded text-xs font-medium flex items-center gap-0.5 shrink-0">
@@ -1072,9 +1089,9 @@
                                             class="text-white text-base flex items-center justify-center"></iconify-icon>
                                     </div>
                                     <div class="flex flex-col flex-1 min-w-0">
-                                        <span class="text-white font-medium text-sm truncate">Manual booking</span>
-                                        <span class="text-zinc-500 font-normal text-xs truncate">No more last-minute
-                                            chaos</span>
+                                        <span class="text-white font-medium text-sm truncate" data-i18n="process.s3manual">Prenotazione manuale</span>
+                                        <span class="text-zinc-500 font-normal text-xs truncate" data-i18n="process.s3manualSub">Niente più caos
+                                            dell'ultimo minuto</span>
                                     </div>
                                     <div
                                         class="bg-white/5 text-zinc-400 px-2 py-0.5 rounded text-xs font-medium flex items-center gap-0.5 shrink-0">
@@ -1102,20 +1119,20 @@
             class="bg-[#0e0e11] border border-white/5 rounded-3xl p-5 tablet:p-14 desktop:p-[80px] flex flex-col items-center text-center gap-10 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
             <div class="flex flex-col items-center gap-4">
                 <div
-                    class="eyebrow-caps inline-flex items-center px-4 py-1.5 rounded-full border border-white/10 bg-black/40 backdrop-blur-sm text-sm font-medium text-white">
-                    CONTACT
+                    class="eyebrow-caps inline-flex items-center px-4 py-1.5 rounded-full border border-white/10 bg-black/40 backdrop-blur-sm text-sm font-medium text-white" data-i18n="contact.eyebrow">
+                    CONTATTI
                 </div>
-                <h2 class="type-h2 font-semibold tracking-tight text-white">Let's build something together
+                <h2 class="type-h2 font-semibold tracking-tight text-white" data-i18n="contact.title">Costruiamo qualcosa insieme
                 </h2>
-                <p class="type-body-lg font-normal text-zinc-400 leading-relaxed">Whether it's a project, a
-                    collaboration, or just a hello, I'd love to hear from you.</p>
+                <p class="type-body-lg font-normal text-zinc-400 leading-relaxed" data-i18n="contact.sub">Che si tratti di un progetto,
+                    una collaborazione o un semplice saluto, mi farebbe piacere sentirti.</p>
             </div>
 
             <!-- Contact methods: 1 column on mobile, 2 on tablet, 4 on desktop. -->
             <div class="grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-4 gap-4 w-full max-w-3xl">
                 
                 <!-- WhatsApp: opens a chat with a prefilled message in a new tab. -->
-                <a href="https://wa.me/393314643804?text=Hi%20Alex!%20I%20visited%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you."
+                <a href="https://wa.me/393314643804?text=Ciao%20Alex!%20Ho%20visitato%20il%20tuo%20portfolio%20e%20mi%20piacerebbe%20lavorare%20con%20te."
                     target="_blank" rel="noopener noreferrer"
                     class="group flex flex-col items-center gap-3 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
                     <span
@@ -1127,7 +1144,7 @@
                 </a>
 
                 <!-- Email: Gmail compose with prefilled recipient and subject. -->
-                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together"
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Lavoriamo%20insieme"
                     target="_blank" rel="noopener noreferrer"
                     class="group flex flex-col items-center gap-3 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
                     <span
@@ -1165,8 +1182,8 @@
             <div class="flex flex-col items-center gap-2">
                 <button type="button"
                     class="text-xs text-zinc-500 hover:text-zinc-300 underline underline-offset-2 transition-colors"
-                    onclick="window.CookieConsent && window.CookieConsent.openPreferences()">Cookie preferences</button>
-                <p class="text-xs text-zinc-600 font-light">© 2026 Alex Di Paolo. All rights reserved.</p>
+                    onclick="window.CookieConsent && window.CookieConsent.openPreferences()" data-i18n="footer.cookies">Preferenze cookie</button>
+                <p class="text-xs text-zinc-600 font-light" data-i18n="footer.rights">© 2026 Alex Di Paolo. Tutti i diritti riservati.</p>
             </div>
         </div>
     </footer>
@@ -1175,19 +1192,21 @@
     <!-- Hidden by CSS until cookie_banner.js -> showBanner() adds .is-visible.
          role/aria-live make the banner announce itself to assistive technology. -->
     <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
-        <h3 class="cookie-banner__title">Cookies &amp; Privacy</h3>
-        <p class="cookie-banner__text">
-            This portfolio uses anonymous analytics cookies (Google Analytics) to understand how visitors use the
-            site. No personal data is stored or sold. When you choose to get in touch — with your phone number on
-            <a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer">WhatsApp</a> or your email
-            address — your details are used only to reply to you.
+        <h3 class="cookie-banner__title" data-i18n="cookie.title">Cookie e Privacy</h3>
+        <p class="cookie-banner__text" data-i18n="cookie.text">
+            Questo portfolio utilizza cookie analitici anonimi (Google Analytics) per capire come i visitatori usano il
+            sito. Nessun dato personale viene archiviato o venduto. Quando decidi di contattarmi — con il tuo numero di
+            telefono su
+            <a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer">WhatsApp</a> o il tuo
+            indirizzo
+            email — i tuoi dati sono usati solo per risponderti.
         </p>
         <!-- IDs read by cookie_banner.js -> wireEvents(): accept all, necessary only,
              open preferences. -->
         <div class="cookie-banner__actions">
-            <button class="cookie-btn cookie-btn--primary" id="cookieBannerAcceptAll">Accept all</button>
-            <button class="cookie-btn cookie-btn--ghost" id="cookieBannerNecessary">Only necessary</button>
-            <button class="cookie-btn cookie-btn--link" id="cookieBannerManage">Manage preferences</button>
+            <button class="cookie-btn cookie-btn--primary" id="cookieBannerAcceptAll" data-i18n="cookie.accept">Accetta tutto</button>
+            <button class="cookie-btn cookie-btn--ghost" id="cookieBannerNecessary" data-i18n="cookie.necessary">Solo necessari</button>
+            <button class="cookie-btn cookie-btn--link" id="cookieBannerManage" data-i18n="cookie.manage">Gestisci preferenze</button>
         </div>
     </div>
 
@@ -1197,31 +1216,31 @@
     <div class="cookie-prefs" id="cookiePreferences" role="dialog" aria-modal="true" aria-label="Cookie preferences">
         <div class="cookie-prefs__modal">
             <div class="cookie-prefs__header">
-                <h3 class="cookie-prefs__title">Cookie Preferences</h3>
+                <h3 class="cookie-prefs__title" data-i18n="cookie.prefsTitle">Preferenze cookie</h3>
                 <!-- #cookiePrefsClose: wired by cookie_banner.js -> closePrefs(). -->
                 <button class="cookie-prefs__close" id="cookiePrefsClose" aria-label="Close">&times;</button>
             </div>
-            <p class="cookie-prefs__intro">
-                Choose which cookies you allow. Necessary cookies are always active because the site cannot work
-                without them.
+            <p class="cookie-prefs__intro" data-i18n="cookie.prefsIntro">
+                Scegli quali cookie consentire. I cookie necessari sono sempre attivi perché il sito non può funzionare
+                senza di essi.
             </p>
 
             <div class="cookie-prefs__item">
                 <div>
-                    <p class="cookie-prefs__item-name">Necessary</p>
-                    <p class="cookie-prefs__item-desc">Required for the site to function and to remember your consent
-                        choice.</p>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.reqName">Necessari</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.reqDesc">Necessari per il funzionamento del sito e per ricordare la tua
+                        scelta.</p>
                 </div>
-                <span class="cookie-prefs__badge">Always active</span>
+                <span class="cookie-prefs__badge" data-i18n="cookie.always">Sempre attivi</span>
             </div>
 
             <!-- Analytics category: a native checkbox rendered as a toggle by .cookie-switch
                  in banner/cookie_banner.css. -->
             <div class="cookie-prefs__item">
                 <div>
-                    <p class="cookie-prefs__item-name">Analytics</p>
-                    <p class="cookie-prefs__item-desc">Anonymous statistics (Google Analytics 4) about how visitors use
-                        the portfolio. No personal data is collected.</p>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.anaName">Analitici</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.anaDesc">Statistiche anonime (Google Analytics 4) su come i visitatori usano
+                        il portfolio. Nessun dato personale viene raccolto.</p>
                 </div>
                 <label class="cookie-switch">
                     <input type="checkbox" id="cookiePrefsAnalytics">
@@ -1231,8 +1250,8 @@
 
             <!-- #cookiePrefsSave saves the switch state; #cookiePrefsAcceptAll grants everything. -->
             <div class="cookie-prefs__footer">
-                <button class="cookie-btn cookie-btn--primary" id="cookiePrefsSave">Save preferences</button>
-                <button class="cookie-btn cookie-btn--ghost" id="cookiePrefsAcceptAll">Accept all</button>
+                <button class="cookie-btn cookie-btn--primary" id="cookiePrefsSave" data-i18n="cookie.save">Salva preferenze</button>
+                <button class="cookie-btn cookie-btn--ghost" id="cookiePrefsAcceptAll" data-i18n="cookie.accept">Accetta tutto</button>
             </div>
         </div>
     </div>

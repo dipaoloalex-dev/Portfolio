@@ -277,10 +277,10 @@ lucide.createIcons();
         links.forEach((a) => {
             // on is true only for the link whose data-nav matches the section.
             const on = a.getAttribute("data-nav") === id;
-            // Active link: white text + subtle pill; inactive: muted grey.
-            a.classList.toggle("bg-white/10", on);
-            a.classList.toggle("text-white", on);
-            a.classList.toggle("text-zinc-400", !on);
+            // .is-active is styled in style.css for both dark and light themes;
+            a.classList.toggle("is-active", on);
+            // Keep the legacy Tailwind helpers out: theme-aware CSS owns the look.
+            a.classList.remove("bg-white/10", "text-white", "text-zinc-400");
             // aria-current tells screen readers which section is current.
             if (on) a.setAttribute("aria-current", "true");
             else a.removeAttribute("aria-current");
@@ -357,4 +357,261 @@ lucide.createIcons();
         // which keeps scrolling smooth.
         { passive: true }
     );
+})();
+
+/* ============================================================
+   6. THEME TOGGLE (dark / light)
+   The theme lives on <html data-theme="..."> and is styled in
+   style.css (section 12). The choice is persisted in localStorage;
+   default is dark, like the original design.
+   ============================================================ */
+(function () {
+    // localStorage key for the visitor's theme choice.
+    var STORAGE_KEY = "portfolio-theme";
+    // <html> carries data-theme so CSS can switch palettes.
+    var root = document.documentElement;
+    // Button + its accessible label/pressed state.
+    var btn = document.getElementById("themeBtn");
+    if (!btn) return;
+
+    /**
+     * @description Reads the saved theme, falling back to "dark".
+     * @returns {string} "dark" or "light".
+     */
+    function readTheme() {
+        try {
+            var saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === "light" || saved === "dark") return saved;
+        } catch (e) {
+            // Storage unavailable (private mode): fall through to default.
+        }
+        return "dark";
+    }
+
+    /**
+     * @description Applies a theme: sets data-theme, the meta theme-color,
+     *   and keeps the toggle button accessible state in sync.
+     * @param {string} theme - "dark" or "light".
+     * @returns {void} Nothing.
+     */
+    function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        // Keep the mobile browser UI in sync with the page background.
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#eef2f7" : "#09090b");
+        // aria-pressed = true means "light mode is on".
+        var isLight = theme === "light";
+        btn.setAttribute("aria-pressed", String(isLight));
+        // Label always describes the action (the theme you switch TO).
+        var label = isLight
+            ? (window.__i18n && window.__i18n.t("theme.toDark")) || "Passa al tema scuro"
+            : (window.__i18n && window.__i18n.t("theme.toLight")) || "Passa al tema chiaro";
+        btn.setAttribute("aria-label", label);
+        try {
+            localStorage.setItem(STORAGE_KEY, theme);
+        } catch (e) {
+            // Ignore storage errors: the theme still applies to this session.
+        }
+    }
+
+    // Toggle on click.
+    btn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        applyTheme(next);
+    });
+
+    // Apply the saved (or default) theme as early as possible.
+    applyTheme(readTheme());
+    // Expose for the i18n module, which refreshes the aria-label on language change.
+    window.__applyTheme = applyTheme;
+})();
+
+/* ============================================================
+   7. INTERNATIONALIZATION (IT default / EN)
+   Every translatable element carries data-i18n="key". The Italian
+   copy lives directly in index.html (default); this module holds
+   the English strings, swaps text on demand and persists the
+   choice in localStorage ("portfolio-lang", default "it").
+   Demo mock-up internals (ticket rows, maps, KPIs) intentionally
+   stay in English: they depict product UIs, as in the reference.
+   ============================================================ */
+(function () {
+    // localStorage key for the visitor's language choice.
+    var STORAGE_KEY = "portfolio-lang";
+
+    /**
+     * English strings keyed by the data-i18n attributes in index.html.
+     * Italian is the HTML default, so only English needs a dictionary.
+     */
+    var EN = {
+        "nav.home": "Home",
+        "nav.projects": "Projects",
+        "nav.process": "Process",
+        "nav.contact": "Contact",
+        "hero.role": "Software Developer - IT System Designer",
+        "hero.f1t": "Full-Stack Development",
+        "hero.f1d": "Software Developer and IT System Designer with experience in designing and developing complex web ecosystems within engineering environments.",
+        "hero.f2t": "Software Architecture &amp; SDLC",
+        "hero.f2d": "Backed by a strong academic and professional background, I manage the entire software development life cycle (SDLC), from architecture to production deployment.",
+        "hero.f3t": "Scalable Platform Engineering",
+        "hero.f3d": "I build custom management platforms that combine structural robustness, scalability, and interoperability with an excellent end-user experience.",
+        "hero.badgeKicker": "Specialization",
+        "hero.badgeTitle": "Enterprise Platforms \u2022 SDLC \u2022 Scalable",
+        "projects.eyebrow": "MY PROJECTS",
+        "p1.desc": "Intelligent system for ticket classification and prioritization for enterprise support.",
+        "p2.desc": "Multi-level platform centralizing sales, management, and access control for museum services.",
+        "p3.desc": "All-in-one cloud platform for business process digitization, with web and native mobile apps.",
+        "p4.desc": "Software modules for digitizing operational logs and service requests in wastewater treatment.",
+        "p5.desc": "End-to-end management system for the international trading of aeronautical spare parts.",
+        "p6.btn": "Contact",
+        "p6.desc": "Corporate WordPress website with single-page navigation and a fully custom contact form.",
+        "p7.desc": "Platform for collecting, assessing, and tracing ESG parameters with deterministic reproducibility.",
+        "p8.desc": "Multi-tenant IoT platform for devices, telemetry, alarms and live geographic maps.",
+        "process.eyebrow": "FROM OFFLINE TO ONLINE",
+        "process.titleA": "A website is essential",
+        "process.titleB": "for your business",
+        "process.intro": "It increases your chances of selling your products and services. Here are the main advantages of going online.",
+        "process.s1tag": "Why do you need a website?",
+        "process.s1title": "Benefits of going online",
+        "process.s1i1": "Track your statistics",
+        "process.s1i2": "Understand your website's impact",
+        "process.s1i3": "Give your business credibility",
+        "process.s1i4": "Digitize your business",
+        "process.s1i5": "Monetize your website",
+        "process.s1i6": "Rank on Google",
+        "process.s1i7": "Support your project online",
+        "process.s2tag": "Managing a service business?",
+        "process.s2title": "Common problems",
+        "process.s2i1": "Late product purchases",
+        "process.s2i2": "Last-minute cancellations",
+        "process.s2i3": "Overlapping staff availability",
+        "process.s2i4": "Messy appointment calendar",
+        "process.s2i5": "Bookings scattered across social media",
+        "process.s3tag": "Ready to automate?",
+        "process.s3titleA": "All",
+        "process.s3titleB": "automated",
+        "process.s3webSub": "Appointments &amp; purchases",
+        "process.s3site": "Website",
+        "process.s3siteSub": "Customers from social, phone &amp; web",
+        "process.s3manual": "Manual booking",
+        "process.s3manualSub": "No more last-minute chaos",
+        "contact.eyebrow": "CONTACT",
+        "contact.title": "Let's build something together",
+        "contact.sub": "Whether it's a project, a collaboration, or just a hello, I'd love to hear from you.",
+        "footer.cookies": "Cookie preferences",
+        "footer.rights": "\u00A9 2026 Alex Di Paolo. All rights reserved.",
+        "cookie.title": "Cookies &amp; Privacy",
+        "cookie.text": "This portfolio uses anonymous analytics cookies (Google Analytics) to understand how visitors use the site. No personal data is stored or sold. When you decide to get in touch \u2014 with your phone number on <a href=\"https://wa.me/393314643804\" target=\"_blank\" rel=\"noopener noreferrer\">WhatsApp</a> or your email address \u2014 your details are used only to reply to you.",
+        "cookie.accept": "Accept all",
+        "cookie.necessary": "Only necessary",
+        "cookie.manage": "Manage preferences",
+        "cookie.prefsTitle": "Cookie Preferences",
+        "cookie.prefsIntro": "Choose which cookies you allow. Necessary cookies are always active because the site cannot work without them.",
+        "cookie.reqName": "Necessary",
+        "cookie.reqDesc": "Required for the site to function and to remember your consent choice.",
+        "cookie.always": "Always active",
+        "cookie.anaName": "Analytics",
+        "cookie.anaDesc": "Anonymous statistics (Google Analytics 4) about how visitors use the portfolio. No personal data is collected.",
+        "cookie.save": "Save preferences",
+        "theme.toLight": "Switch to light theme",
+        "theme.toDark": "Switch to dark theme",
+        "lang.action": "Switch to Italian"
+    };
+
+    // Italian labels used for theme/menu buttons (HTML default is Italian,
+    // but the label must be restored when switching back from English).
+    var IT_EXTRA = {
+        "theme.toLight": "Passa al tema chiaro",
+        "theme.toDark": "Passa al tema scuro",
+        "lang.action": "Passa all'inglese"
+    };
+
+    // All elements with data-i18n, captured once (the DOM is static).
+    var els = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
+    // Remember each element's original (Italian) HTML on first run so we can
+    // restore it exactly, including nested markup like the "&" in titles.
+    els.forEach(function (el) {
+        if (el.dataset.i18nIt === undefined) el.dataset.i18nIt = el.innerHTML;
+    });
+
+    var langBtn = document.getElementById("langBtn");
+    var langFlag = document.getElementById("langFlag");
+
+    /**
+     * @description Looks up a UI string for the language switcher itself.
+     * @param {string} key - Dictionary key (e.g. "theme.toDark").
+     * @returns {string} The translated string.
+     */
+    function t(key) {
+        var lang = currentLang();
+        if (lang === "en") return EN[key] || key;
+        return IT_EXTRA[key] || key;
+    }
+
+    /**
+     * @description Returns the active language ("it" default).
+     * @returns {string} "it" or "en".
+     */
+    function currentLang() {
+        return document.documentElement.getAttribute("lang") === "en" ? "en" : "it";
+    }
+
+    /**
+     * @description Applies a language: swaps every [data-i18n] element,
+     *   updates <html lang>, the flag (which always shows the CURRENT
+     *   language) and the accessible labels. Persists the choice.
+     * @param {string} lang - "it" or "en".
+     * @returns {void} Nothing.
+     */
+    function applyLang(lang) {
+        if (lang !== "en") lang = "it";
+        document.documentElement.setAttribute("lang", lang);
+        els.forEach(function (el) {
+            var key = el.getAttribute("data-i18n");
+            if (lang === "en" && EN[key] !== undefined) {
+                // innerHTML (not textContent) because cookie.text contains a link
+                // and several strings contain "&amp;". All strings are authored
+                // in this file, so no untrusted content is injected.
+                el.innerHTML = EN[key];
+            } else {
+                el.innerHTML = el.dataset.i18nIt;
+            }
+        });
+        // The flag always shows the CURRENT language; the button label names
+        // the action (the language you switch TO).
+        if (langFlag) langFlag.textContent = lang === "en" ? "🇬🇧" : "🇮🇹";
+        if (langBtn) langBtn.setAttribute("aria-label", t("lang.action"));
+        // Refresh the theme toggle label in the new language.
+        if (window.__applyTheme) window.__applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+        try {
+            localStorage.setItem(STORAGE_KEY, lang);
+        } catch (e) {
+            // Ignore storage errors: the language still applies to this session.
+        }
+    }
+
+    /**
+     * @description Reads the saved language, defaulting to Italian.
+     * @returns {string} "it" or "en".
+     */
+    function readLang() {
+        try {
+            return localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "it";
+        } catch (e) {
+            return "it";
+        }
+    }
+
+    // Expose a tiny API for debugging and for the theme module above.
+    window.__i18n = { t: t, apply: applyLang, current: currentLang };
+
+    // Direct switch: every click toggles to the other language.
+    if (langBtn) {
+        langBtn.addEventListener("click", function () {
+            applyLang(currentLang() === "en" ? "it" : "en");
+        });
+    }
+
+    // Apply the saved (or default Italian) language on boot.
+    applyLang(readLang());
 })();
