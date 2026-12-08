@@ -13,7 +13,7 @@
  *
  *          Note: the site itself does not collect personal data. The only data
  *          possibly shared is the phone number the user sends via WhatsApp.
- * @author [Your Name]
+ * @author Alex Di Paolo
  * @date 2026-11-26
  */
 
