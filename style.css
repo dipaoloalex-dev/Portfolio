@@ -1091,6 +1091,10 @@ html[data-theme="light"] .project-card .project-body > h3 {
     color: #0f172a;
 }
 
+html[data-theme="light"] .project-card .project-body > a:hover {
+    color: #334155;
+}
+
 html[data-theme="light"] .project-card .project-body > p {
     color: #475569;
 }
@@ -1131,6 +1135,77 @@ html[data-theme="light"] .project-media .border-white\/5 {
 
 html[data-theme="light"] .project-media .border-white\/10 {
     border-color: rgba(15, 23, 42, 0.13);
+}
+
+/* Plain white text and pale skeleton surfaces would disappear on the white
+   cards: darken them. (Card titles live in .project-body and are covered by
+   the rules above, so this scope only touches the demo mock-ups.) */
+html[data-theme="light"] .project-media .text-white {
+    color: #0f172a;
+}
+
+/* Bright icon/accent colours that are too pale on white. */
+html[data-theme="light"] .project-media .text-sky-400 {
+    color: #0369a1;
+}
+
+html[data-theme="light"] .project-media .text-blue-400 {
+    color: #1d4ed8;
+}
+
+html[data-theme="light"] .project-media .text-purple-400 {
+    color: #7e22ce;
+}
+
+html[data-theme="light"] .project-media .text-red-400 {
+    color: #dc2626;
+}
+
+html[data-theme="light"] .project-media .text-yellow-400 {
+    color: #a16207;
+}
+
+html[data-theme="light"] .project-media .text-green-400 {
+    color: #15803d;
+}
+
+html[data-theme="light"] .project-media .text-\[\#4ade80\] {
+    color: #15803d;
+}
+
+/* White skeleton bars, tracks and hairlines inside the mock-ups. */
+html[data-theme="light"] .project-media .bg-white\/5 {
+    background-color: rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme="light"] .project-media .bg-white\/10 {
+    background-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .project-media .bg-white\/\[0\.04\] {
+    background-color: rgba(15, 23, 42, 0.05);
+}
+
+/* Exception: the MAGIS mini-map stays a dark inset by design, so its road
+   lines keep their original white tint instead of the slate above. */
+html[data-theme="light"] .project-media .bg-\[\#0c0e12\] .bg-white\/10 {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+/* QR/PDF zoom buttons: white hover/zoom feedback would vanish on white. */
+html[data-theme="light"] .athena-qr:hover {
+    border-color: rgba(15, 23, 42, 0.2);
+}
+
+html[data-theme="light"] .athena-qr.qr-zoomed {
+    background-color: rgba(15, 23, 42, 0.06);
+    border-color: rgba(15, 23, 42, 0.2);
+}
+
+/* ESG rows: the hover wash is white-based, tint it slate for light mode. */
+html[data-theme="light"] .esg-row:hover,
+html[data-theme="light"] .esg-row:focus-visible {
+    background-color: rgba(15, 23, 42, 0.05);
 }
 
 /* Process section copy + cards in light mode. */
