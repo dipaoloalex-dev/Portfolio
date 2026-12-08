@@ -7,7 +7,7 @@
  *          placeholder in the document and replaces it with the matching inline
  *          SVG icon. A global stroke width is applied so all icons share the same
  *          visual weight. This is the only local JavaScript file used by the CV pages.
- * @author [Your Name]
+ * @author Alex Di Paolo
  * @date 2026-11-26
  */
 

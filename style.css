@@ -2,10 +2,12 @@
  * File: style.css
  * Description: Custom visual system for the portfolio: design tokens, entrance
  *              animations, glassmorphism, project-card hover effects, interactive
- *              mock-ups, responsive typography and the fixed navigation states.
+ *              mock-ups, responsive typography, the fixed navigation states
+ *              and the light theme.
  * Sections: 1. Design tokens  2. Animations  3. Glass effects  4. Scrollbar
  *           5. Project cards  6. Gold badge  7. Triage tickets  8. QR/approval
  *           9. Sky/ESG  10. Typography  11. Layout/responsive
+ *           12. Navbar (compact pill) + light theme
  */
 
 /* ============================================================

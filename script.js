@@ -1,17 +1,19 @@
 /**
  * @file script.js
  * @brief Interactive behaviour for the Alex Di Paolo portfolio.
- * @details Handles five independent concerns:
+ * @details Handles seven independent concerns:
  *          1. Reveal-on-scroll animations (.animate-on-scroll).
  *          2. Lucide icon initialisation.
  *          3. Project-card micro-interactions (Athena QR, Easy Work approval,
  *             Sky Fly counters).
  *          4. Highlighting the navigation link of the section in view.
  *          5. Hiding the fixed navbar while scrolling down.
+ *          6. Dark/light theme toggle persisted in localStorage.
+ *          7. English/Italian internationalization persisted in localStorage.
  *          The file is loaded with defer from index.html, so the HTML is already
  *          parsed when it runs. It reads IDs/classes from index.html and relies on
  *          transitions defined in style.css; cookie logic lives in cookie_banner.js.
- * @author [Your Name]
+ * @author Alex Di Paolo
  * @date 2026-11-26
  */
 
@@ -437,7 +439,7 @@ lucide.createIcons();
    the Italian strings, swaps text on demand and persists the
    choice in localStorage ("portfolio-lang", default "en").
    Demo mock-up internals (ticket rows, maps, KPIs) intentionally
-   stay in English: they depict product UIs, as in the reference.
+   stay in English: they depict product UIs, not page copy.
    ============================================================ */
 (function () {
     // localStorage key for the visitor's language choice.
@@ -522,8 +524,8 @@ lucide.createIcons();
         "lang.action": "Passa all'inglese"
     };
 
-    // Italian labels used for theme/menu buttons (HTML default is Italian,
-    // but the label must be restored when switching back from English).
+    // English labels for the programmatic buttons (HTML default is English,
+    // but the label must be restored when switching back from Italian).
     var EN_EXTRA = {
         "theme.toLight": "Switch to light theme",
         "theme.toDark": "Switch to dark theme",
@@ -553,7 +555,7 @@ lucide.createIcons();
     }
 
     /**
-     * @description Returns the active language ("it" default).
+     * @description Returns the active language ("en" default).
      * @returns {string} "it" or "en".
      */
     function currentLang() {
@@ -595,7 +597,7 @@ lucide.createIcons();
     }
 
     /**
-     * @description Reads the saved language, defaulting to Italian.
+     * @description Reads the saved language, defaulting to English.
      * @returns {string} "it" or "en".
      */
     function readLang() {

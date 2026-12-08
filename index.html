@@ -1,10 +1,12 @@
 <!--
   File: index.html
   Description: Single-page portfolio for Alex Di Paolo, presenting his profile,
-               selected projects, process and contact links on a dark animated layout.
+               selected projects, process and contact links (English default,
+               dark/light themes, English/Italian switch).
   Structure: Head / Fixed nav / Hero (#home) / Projects (#projects) / Process (#process) /
              Contact footer (#contact) / Cookie consent banner + preferences modal
-  Linked files: style.css (custom visuals and animations), script.js (scroll, nav and card interactions),
+  Linked files: style.css (visual system, navbar and light theme), script.js (scroll, nav,
+                theme, language and card interactions),
                 banner/cookie_banner.css + banner/cookie_banner.js (GDPR consent),
                 fonts/inter.css (Inter font), vendor/lucide.min.js (Lucide icons)
 -->
@@ -28,9 +30,9 @@
     <meta name="description"
         content="Alex Di Paolo — Software Developer and IT System Designer. Full-stack development, software architecture (SDLC) and scalable management platforms: projects, process and contacts.">
     <meta name="theme-color" content="#09090b">
-    <!-- Early theme: reads the saved theme before first paint so the correct
-         palette (and background behaviour) applies with no flash. The deferred
-         script.js keeps using window.__portfolioTheme from here. -->
+    <!-- Early theme + language: reads the saved choices before first paint so the correct
+         palette, language and background behaviour apply with no flash. The deferred
+         script.js keeps using window.__portfolioTheme / window.__portfolioLang from here. -->
     <script>
         try { window.__portfolioTheme = localStorage.getItem("portfolio-theme") || "dark"; }
         catch (e) { window.__portfolioTheme = "dark"; }
@@ -94,7 +96,7 @@
     <link rel="stylesheet" href="banner/cookie_banner.css?v=5">
     <!-- Main script (deferred): scroll animations, Lucide icons, card micro-interactions
          and the fixed navigation behaviour. -->
-    <script src="script.js?v=16" defer></script></script>
+    <script src="script.js?v=18" defer></script></script>
 </head>
 
 <!-- ===== Body: dark full-height page, white text and Inter as the base font ===== -->
@@ -109,7 +111,7 @@
     <header id="siteNav"
         class="fixed top-4 z-50 w-max max-w-[calc(100vw-1.5rem)] [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
         <!-- aria-label gives the navigation a name for screen readers. -->
-        <nav aria-label="Navigazione del portfolio" class="nav-shell">
+        <nav aria-label="Portfolio navigation" class="nav-shell">
             <!-- Section links. data-nav is read by script.js -> setActive()
                  to highlight the link of the section currently in view. -->
             <div class="nav-links">
