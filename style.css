@@ -782,9 +782,14 @@ html {
     justify-content: center;
 }
 
-/* Navbar transition used by script.js when .nav-hidden is toggled. Only top
-   and opacity change, so the centring transform stays intact. */
+/* Navbar centering uses the `translate` property (not `transform`), so the
+   entrance keyframes animating `transform` can no longer push it sideways
+   on reload: it is centred from the very first frame.
+   Transition used by script.js when .nav-hidden is toggled. Only top
+   and opacity change. */
 #siteNav {
+    left: 50%;
+    translate: -50% 0;
     transition: top var(--dur-med) var(--ease-out), opacity var(--dur) ease;
 }
 
@@ -1218,6 +1223,12 @@ html[data-theme="light"] #contact a.group:hover {
 html[data-theme="light"] .aura-background-component {
     opacity: 0.35;
     filter: saturate(0.7) brightness(1.4);
+}
+
+/* Dark mode: no moving lights. The animated WebGL scene is hidden, leaving
+   the flat black base with the static ring/glow layers only. */
+html[data-theme="dark"] .aura-background-component {
+    display: none;
 }
 
 html[data-theme="light"] .fixed.inset-0.z-0 .border-zinc-500\/10,

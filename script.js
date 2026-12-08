@@ -396,6 +396,10 @@ lucide.createIcons();
      */
     function applyTheme(theme) {
         root.setAttribute("data-theme", theme);
+        try { window.__portfolioTheme = theme; } catch (e) { /* ignore */ }
+        // Dark mode has no animated scene: load the WebGL waves on demand
+        // only when switching to light mode (guarded, runs once).
+        if (theme === "light" && window.__loadAura) window.__loadAura();
         // Keep the mobile browser UI in sync with the page background.
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute("content", theme === "light" ? "#eef2f7" : "#09090b");
@@ -404,8 +408,8 @@ lucide.createIcons();
         btn.setAttribute("aria-pressed", String(isLight));
         // Label always describes the action (the theme you switch TO).
         var label = isLight
-            ? (window.__i18n && window.__i18n.t("theme.toDark")) || "Passa al tema scuro"
-            : (window.__i18n && window.__i18n.t("theme.toLight")) || "Passa al tema chiaro";
+            ? (window.__i18n && window.__i18n.t("theme.toDark")) || "Switch to dark theme"
+            : (window.__i18n && window.__i18n.t("theme.toLight")) || "Switch to light theme";
         btn.setAttribute("aria-label", label);
         try {
             localStorage.setItem(STORAGE_KEY, theme);
@@ -427,11 +431,11 @@ lucide.createIcons();
 })();
 
 /* ============================================================
-   7. INTERNATIONALIZATION (IT default / EN)
-   Every translatable element carries data-i18n="key". The Italian
+   7. INTERNATIONALIZATION (EN default / IT)
+   Every translatable element carries data-i18n="key". The English
    copy lives directly in index.html (default); this module holds
-   the English strings, swaps text on demand and persists the
-   choice in localStorage ("portfolio-lang", default "it").
+   the Italian strings, swaps text on demand and persists the
+   choice in localStorage ("portfolio-lang", default "en").
    Demo mock-up internals (ticket rows, maps, KPIs) intentionally
    stay in English: they depict product UIs, as in the reference.
    ============================================================ */
@@ -440,98 +444,98 @@ lucide.createIcons();
     var STORAGE_KEY = "portfolio-lang";
 
     /**
-     * English strings keyed by the data-i18n attributes in index.html.
-     * Italian is the HTML default, so only English needs a dictionary.
+     * Italian strings keyed by the data-i18n attributes in index.html.
+     * English is the HTML default, so only Italian needs a dictionary.
      */
-    var EN = {
+    var IT = {
         "nav.home": "Home",
-        "nav.projects": "Projects",
-        "nav.process": "Process",
-        "nav.contact": "Contact",
-        "hero.role": "Software Developer - IT System Designer",
-        "hero.f1t": "Full-Stack Development",
-        "hero.f1d": "Software Developer and IT System Designer with experience in designing and developing complex web ecosystems within engineering environments.",
-        "hero.f2t": "Software Architecture &amp; SDLC",
-        "hero.f2d": "Backed by a strong academic and professional background, I manage the entire software development life cycle (SDLC), from architecture to production deployment.",
-        "hero.f3t": "Scalable Platform Engineering",
-        "hero.f3d": "I build custom management platforms that combine structural robustness, scalability, and interoperability with an excellent end-user experience.",
-        "hero.badgeKicker": "Specialization",
-        "hero.badgeTitle": "Enterprise Platforms \u2022 SDLC \u2022 Scalable",
-        "projects.eyebrow": "MY PROJECTS",
-        "p1.desc": "Intelligent system for ticket classification and prioritization for enterprise support.",
-        "p2.desc": "Multi-level platform centralizing sales, management, and access control for museum services.",
-        "p3.desc": "All-in-one cloud platform for business process digitization, with web and native mobile apps.",
-        "p4.desc": "Software modules for digitizing operational logs and service requests in wastewater treatment.",
-        "p5.desc": "End-to-end management system for the international trading of aeronautical spare parts.",
-        "p6.btn": "Contact",
-        "p6.desc": "Corporate WordPress website with single-page navigation and a fully custom contact form.",
-        "p7.desc": "Platform for collecting, assessing, and tracing ESG parameters with deterministic reproducibility.",
-        "p8.desc": "Multi-tenant IoT platform for devices, telemetry, alarms and live geographic maps.",
-        "process.eyebrow": "FROM OFFLINE TO ONLINE",
-        "process.titleA": "A website is essential",
-        "process.titleB": "for your business",
-        "process.intro": "It increases your chances of selling your products and services. Here are the main advantages of going online.",
-        "process.s1tag": "Why do you need a website?",
-        "process.s1title": "Benefits of going online",
-        "process.s1i1": "Track your statistics",
-        "process.s1i2": "Understand your website's impact",
-        "process.s1i3": "Give your business credibility",
-        "process.s1i4": "Digitize your business",
-        "process.s1i5": "Monetize your website",
-        "process.s1i6": "Rank on Google",
-        "process.s1i7": "Support your project online",
-        "process.s2tag": "Managing a service business?",
-        "process.s2title": "Common problems",
-        "process.s2i1": "Late product purchases",
-        "process.s2i2": "Last-minute cancellations",
-        "process.s2i3": "Overlapping staff availability",
-        "process.s2i4": "Messy appointment calendar",
-        "process.s2i5": "Bookings scattered across social media",
-        "process.s3tag": "Ready to automate?",
-        "process.s3titleA": "All",
-        "process.s3titleB": "automated",
-        "process.s3webSub": "Appointments &amp; purchases",
-        "process.s3site": "Website",
-        "process.s3siteSub": "Customers from social, phone &amp; web",
-        "process.s3manual": "Manual booking",
-        "process.s3manualSub": "No more last-minute chaos",
-        "contact.eyebrow": "CONTACT",
-        "contact.title": "Let's build something together",
-        "contact.sub": "Whether it's a project, a collaboration, or just a hello, I'd love to hear from you.",
-        "footer.cookies": "Cookie preferences",
-        "footer.rights": "\u00A9 2026 Alex Di Paolo. All rights reserved.",
-        "cookie.title": "Cookies &amp; Privacy",
-        "cookie.text": "This portfolio uses anonymous analytics cookies (Google Analytics) to understand how visitors use the site. No personal data is stored or sold. When you decide to get in touch \u2014 with your phone number on <a href=\"https://wa.me/393314643804\" target=\"_blank\" rel=\"noopener noreferrer\">WhatsApp</a> or your email address \u2014 your details are used only to reply to you.",
-        "cookie.accept": "Accept all",
-        "cookie.necessary": "Only necessary",
-        "cookie.manage": "Manage preferences",
-        "cookie.prefsTitle": "Cookie Preferences",
-        "cookie.prefsIntro": "Choose which cookies you allow. Necessary cookies are always active because the site cannot work without them.",
-        "cookie.reqName": "Necessary",
-        "cookie.reqDesc": "Required for the site to function and to remember your consent choice.",
-        "cookie.always": "Always active",
-        "cookie.anaName": "Analytics",
-        "cookie.anaDesc": "Anonymous statistics (Google Analytics 4) about how visitors use the portfolio. No personal data is collected.",
-        "cookie.save": "Save preferences",
-        "theme.toLight": "Switch to light theme",
-        "theme.toDark": "Switch to dark theme",
-        "lang.action": "Switch to Italian"
-    };
-
-    // Italian labels used for theme/menu buttons (HTML default is Italian,
-    // but the label must be restored when switching back from English).
-    var IT_EXTRA = {
+        "nav.projects": "Progetti",
+        "nav.process": "Processo",
+        "nav.contact": "Contatti",
+        "hero.role": "Sviluppatore Software\n                        - Progettista di Sistemi IT",
+        "hero.f1t": "Sviluppo Full-Stack",
+        "hero.f1d": "Sviluppatore Software e Progettista di Sistemi IT con\n                            esperienza nella progettazione e nello sviluppo di ecosistemi web complessi in contesti\n                            ingegneristici.",
+        "hero.f2t": "Architettura Software &amp;\n                                SDLC",
+        "hero.f2d": "Grazie a una solida formazione accademica e\n                            professionale, gestisco l'intero ciclo di vita dello sviluppo software (SDLC),\n                            dall'architettura al rilascio in produzione.",
+        "hero.f3t": "Piattaforme Scalabili",
+        "hero.f3d": "Realizzo piattaforme gestionali su misura che uniscono\n                            robustezza strutturale, scalabilità e interoperabilità a un'eccellente esperienza\n                            utente.",
+        "hero.badgeKicker": "Specializzazione",
+        "hero.badgeTitle": "Piattaforme Enterprise • SDLC • Scalabili",
+        "projects.eyebrow": "\n                I MIEI PROGETTI\n            ",
+        "p1.desc": "Sistema intelligente per la\n                        classificazione e la prioritizzazione dei ticket per il supporto enterprise.",
+        "p2.desc": "Piattaforma multilivello che centralizza\n                        vendite, gestione e controllo accessi per i servizi museali.",
+        "p3.desc": "Piattaforma cloud all-in-one per la\n                        digitalizzazione dei processi aziendali, con app web e mobile native.",
+        "p4.desc": "Moduli software per la digitalizzazione di\n                        registri operativi e richieste di intervento nella depurazione delle acque.",
+        "p5.desc": "Sistema gestionale end-to-end per il\n                        commercio internazionale di ricambi aeronautici.",
+        "p6.btn": "Contatti",
+        "p6.desc": "Sito corporate WordPress con navigazione\n                        single-page e modulo di contatto completamente personalizzato.",
+        "p7.desc": "Piattaforma per raccogliere, valutare e\n                        tracciare i parametri ESG con riproducibilità deterministica.",
+        "p8.desc": "Piattaforma IoT multi-tenant per dispositivi,\n                        telemetria, allarmi e mappe geografiche in tempo reale.",
+        "process.eyebrow": "\n                DALL'OFFLINE ALL'ONLINE\n            ",
+        "process.titleA": "Un sito web è essenziale",
+        "process.titleB": "per la tua\n                    attività",
+        "process.intro": "\n                Aumenta le possibilità di vendere i tuoi prodotti e servizi. Ecco i principali vantaggi dell'essere\n                online.\n            ",
+        "process.s1tag": "Perché ti serve un sito web?",
+        "process.s1title": "Vantaggi dell'essere\n                                    online",
+        "process.s1i1": "Monitora le tue statistiche",
+        "process.s1i2": "Comprendi l'impatto del tuo\n                                        sito",
+        "process.s1i3": "Dai credibilità alla tua\n                                        attività",
+        "process.s1i4": "Digitalizza la tua attività",
+        "process.s1i5": "Monetizza il tuo sito",
+        "process.s1i6": "Posizionati su Google",
+        "process.s1i7": "Supporta il tuo progetto online",
+        "process.s2tag": "Gestisci un'attività di servizi?",
+        "process.s2title": "Problemi\n                                    comuni",
+        "process.s2i1": "Acquisti di prodotti in ritardo",
+        "process.s2i2": "Cancellazioni dell'ultimo minuto",
+        "process.s2i3": "Disponibilità del personale\n                                        sovrapposte",
+        "process.s2i4": "Calendario appuntamenti dispersivo",
+        "process.s2i5": "Prenotazioni sparse tra i\n                                        social",
+        "process.s3tag": "Pronto ad automatizzare?",
+        "process.s3titleA": "Tutto",
+        "process.s3titleB": "automatizzato",
+        "process.s3webSub": "Appuntamenti e\n                                            acquisti",
+        "process.s3site": "Sito web",
+        "process.s3siteSub": "Clienti da social,\n                                            telefono e web",
+        "process.s3manual": "Prenotazione manuale",
+        "process.s3manualSub": "Niente più caos\n                                            dell'ultimo minuto",
+        "contact.eyebrow": "\n                    CONTATTI\n                ",
+        "contact.title": "Costruiamo qualcosa insieme\n                ",
+        "contact.sub": "Che si tratti di un progetto,\n                    una collaborazione o un semplice saluto, mi farebbe piacere sentirti.",
+        "footer.cookies": "Preferenze cookie",
+        "footer.rights": "© 2026 Alex Di Paolo. Tutti i diritti riservati.",
+        "cookie.title": "Cookie e Privacy",
+        "cookie.text": "\n            Questo portfolio utilizza cookie analitici anonimi (Google Analytics) per capire come i visitatori usano il\n            sito. Nessun dato personale viene archiviato o venduto. Quando decidi di contattarmi — con il tuo numero di\n            telefono su\n            <a href=\"https://wa.me/393314643804\" target=\"_blank\" rel=\"noopener noreferrer\">WhatsApp</a> o il tuo\n            indirizzo\n            email — i tuoi dati sono usati solo per risponderti.\n        ",
+        "cookie.accept": "Accetta tutto",
+        "cookie.necessary": "Solo necessari",
+        "cookie.manage": "Gestisci preferenze",
+        "cookie.prefsTitle": "Preferenze cookie",
+        "cookie.prefsIntro": "\n                Scegli quali cookie consentire. I cookie necessari sono sempre attivi perché il sito non può funzionare\n                senza di essi.\n            ",
+        "cookie.reqName": "Necessari",
+        "cookie.reqDesc": "Necessari per il funzionamento del sito e per ricordare la tua\n                        scelta.",
+        "cookie.always": "Sempre attivi",
+        "cookie.anaName": "Analitici",
+        "cookie.anaDesc": "Statistiche anonime (Google Analytics 4) su come i visitatori usano\n                        il portfolio. Nessun dato personale viene raccolto.",
+        "cookie.save": "Salva preferenze",
         "theme.toLight": "Passa al tema chiaro",
         "theme.toDark": "Passa al tema scuro",
         "lang.action": "Passa all'inglese"
     };
 
+    // Italian labels used for theme/menu buttons (HTML default is Italian,
+    // but the label must be restored when switching back from English).
+    var EN_EXTRA = {
+        "theme.toLight": "Switch to light theme",
+        "theme.toDark": "Switch to dark theme",
+        "lang.action": "Switch to Italian"
+    };
+
     // All elements with data-i18n, captured once (the DOM is static).
     var els = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
-    // Remember each element's original (Italian) HTML on first run so we can
+    // Remember each element's original (English) HTML on first run so we can
     // restore it exactly, including nested markup like the "&" in titles.
     els.forEach(function (el) {
-        if (el.dataset.i18nIt === undefined) el.dataset.i18nIt = el.innerHTML;
+        if (el.dataset.i18nEn === undefined) el.dataset.i18nEn = el.innerHTML;
     });
 
     var langBtn = document.getElementById("langBtn");
@@ -544,8 +548,8 @@ lucide.createIcons();
      */
     function t(key) {
         var lang = currentLang();
-        if (lang === "en") return EN[key] || key;
-        return IT_EXTRA[key] || key;
+        if (lang === "it") return IT[key] || key;
+        return EN_EXTRA[key] || key;
     }
 
     /**
@@ -553,7 +557,7 @@ lucide.createIcons();
      * @returns {string} "it" or "en".
      */
     function currentLang() {
-        return document.documentElement.getAttribute("lang") === "en" ? "en" : "it";
+        return document.documentElement.getAttribute("lang") === "it" ? "it" : "en";
     }
 
     /**
@@ -564,22 +568,22 @@ lucide.createIcons();
      * @returns {void} Nothing.
      */
     function applyLang(lang) {
-        if (lang !== "en") lang = "it";
+        if (lang !== "it") lang = "en";
         document.documentElement.setAttribute("lang", lang);
         els.forEach(function (el) {
             var key = el.getAttribute("data-i18n");
-            if (lang === "en" && EN[key] !== undefined) {
+            if (lang === "it" && IT[key] !== undefined) {
                 // innerHTML (not textContent) because cookie.text contains a link
                 // and several strings contain "&amp;". All strings are authored
                 // in this file, so no untrusted content is injected.
-                el.innerHTML = EN[key];
+                el.innerHTML = IT[key];
             } else {
-                el.innerHTML = el.dataset.i18nIt;
+                el.innerHTML = el.dataset.i18nEn;
             }
         });
         // The flag always shows the CURRENT language; the button label names
         // the action (the language you switch TO).
-        if (langFlag) langFlag.textContent = lang === "en" ? "🇬🇧" : "🇮🇹";
+        if (langFlag) langFlag.textContent = lang === "it" ? "🇮🇹" : "🇬🇧";
         if (langBtn) langBtn.setAttribute("aria-label", t("lang.action"));
         // Refresh the theme toggle label in the new language.
         if (window.__applyTheme) window.__applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
@@ -596,9 +600,9 @@ lucide.createIcons();
      */
     function readLang() {
         try {
-            return localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "it";
+            return localStorage.getItem(STORAGE_KEY) === "it" ? "it" : "en";
         } catch (e) {
-            return "it";
+            return "en";
         }
     }
 
@@ -612,6 +616,6 @@ lucide.createIcons();
         });
     }
 
-    // Apply the saved (or default Italian) language on boot.
+    // Apply the saved (or default English) language on boot.
     applyLang(readLang());
 })();
