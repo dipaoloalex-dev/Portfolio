@@ -41,29 +41,28 @@
      blue text selection, vertical padding, and mobile side padding (removed on md+). -->
 <body class="bg-slate-100 text-slate-600 antialiased selection:bg-blue-100 selection:text-blue-700 py-10 px-4 md:px-0">
 
-    <!-- ===== Fixed Toolbar: language switch and print button ===== -->
-    <!-- fixed + top/right keep it in the viewport while scrolling; z-50 puts it
-         above the CV sheet; .print-hidden is hidden by style.css when printing. -->
-    <div class="fixed top-6 right-6 z-50 flex gap-3 print-hidden">
+    <!-- ===== Fixed Toolbar: flag language switch + print button (pill like portfolio) ===== -->
+    <!-- #cvNav hides on scroll down and reappears on scroll up via script.js;
+         .print-hidden is hidden by style.css when printing. -->
+    <header id="cvNav" class="fixed top-4 z-50 print-hidden">
+        <nav class="cv-nav-shell" aria-label="CV toolbar">
+            <!-- Language switch: flag of the CURRENT language (like the portfolio);
+                 click to open the Italian version of this CV. -->
+            <a href="index_it.html" class="cv-nav-flag" aria-label="Switch to Italian">
+                <span class="cv-flag" aria-hidden="true">🇬🇧</span>
+            </a>
 
-        <!-- Language switch: leads to index_it.html, the Italian version of this CV. -->
-        <a href="index_it.html"
-            class="flex items-center gap-2 px-3 py-2 bg-white text-slate-900 rounded-lg shadow-lg hover:bg-slate-50 transition-all font-medium text-sm ring-1 ring-slate-200">
-            <!-- Icon placeholder handled by script.js -> lucide.createIcons(). -->
-            <i data-lucide="globe" class="w-4 h-4"></i>
-            <span>IT</span>
-        </a>
+            <span class="cv-nav-divider" aria-hidden="true"></span>
 
-        <!-- Print button: window.print() opens the browser print dialog. The print
-             stylesheet then hides this toolbar and removes the sheet shadow/margins. -->
-        <button onclick="window.print()"
-            class="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg shadow-lg hover:bg-slate-800 transition-all font-medium text-sm ring-1 ring-white/20">
-            <!-- Icon placeholder handled by script.js -> lucide.createIcons(). -->
-            <i data-lucide="arrow-down-to-line" class="w-4 h-4"></i>
-            <span>Print</span>
-        </button>
-
-    </div>
+            <!-- Print button: window.print() opens the browser print dialog. The print
+                 stylesheet then hides this toolbar and removes sheet shadow/margins. -->
+            <button type="button" onclick="window.print()" class="cv-nav-print">
+                <!-- Icon placeholder handled by script.js -> lucide.createIcons(). -->
+                <i data-lucide="arrow-down-to-line" class="w-4 h-4"></i>
+                <span>Print</span>
+            </button>
+        </nav>
+    </header>
 
     <!-- ===== CV Sheet: white "paper" container ===== -->
     <!-- .resume-sheet is targeted by style.css -> @media print to remove the
@@ -186,7 +185,7 @@
                              period right) from the sm breakpoint upwards. -->
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-1">
                             <h4 class="text-lg font-semibold text-slate-800">NETCaring s.r.l.</h4>
-                            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                            <span class="self-start sm:self-auto text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
                                 09/2025 - Present
                             </span>
                         </div>
@@ -360,7 +359,7 @@
                         <!-- University name and study period (stacked on mobile, row on sm+). -->
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-1">
                             <h4 class="text-lg font-semibold text-slate-800">Pegaso Telematic University</h4>
-                            <span class="text-xs font-medium text-slate-400">09/2023 - 04/2026</span>
+                            <span class="self-start sm:self-auto text-xs font-medium text-slate-400">09/2023 - 04/2026</span>
                         </div>
 
                         <!-- Degree name and final grade. -->
@@ -370,11 +369,12 @@
                             honors
                         </div>
 
-                        <!-- Thesis project link: opens the public GitHub repository. No target
-                             attribute is set, so the page loads in the same browser tab. -->
+                        <!-- Thesis project link: opens the public GitHub repository in a new
+                             tab. The arrow icon mirrors the portfolio project card. -->
                         <div class="text-sm font-medium text-slate-700 mb-2">
-                            <a href="https://github.com/dipaoloalex-dev/AutoTriageNLP"
-                                class="hover:text-blue-600 transition-colors">Project - AutoTriage NLP</a>
+                            <a href="https://github.com/dipaoloalex-dev/AutoTriageNLP" target="_blank" rel="noopener noreferrer"
+                                class="group/link inline-flex items-center gap-1 hover:text-blue-600 transition-colors">Project - AutoTriage NLP
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i></a>
                         </div>
                         <!-- Thesis details, written as ATS-friendly bullet points. -->
                         <ul
@@ -403,7 +403,7 @@
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-1">
                             <h4 class="text-lg font-semibold text-slate-800">Technical Commercial Institute - Enrico
                                 Caruso</h4>
-                            <span class="text-xs font-medium text-slate-400">09/2013 - 07/2018</span>
+                            <span class="self-start sm:self-auto text-xs font-medium text-slate-400">09/2013 - 07/2018</span>
                         </div>
 
                         <!-- Diploma title. -->
@@ -416,13 +416,10 @@
             </div>
 
             <!-- ===== Licenses & Certifications Section: Claude Academy badges ===== -->
-            <!-- Rows keep the same card width (one fifth of the content area) so every
-                 thumbnail is exactly the same size. Row layout: Start Your Journey (5),
-                 Learn the Products (4), Become AI Fluent (3), AI Fluency for Your World
-                 (2 rows of 4, one future slot) and Build with the API (2 badges + 3
-                 future slots). Empty .badge-slot divs reserve the future spaces on
-                 desktop and disappear on mobile. Each card links to its verification
-                 page on Claude Academy and avoids breaking across printed pages. -->
+            <!-- Single compact grid: all 21 badges live in one .badge-row,
+                 7 per row on desktop (4 per row on mobile). Each card links
+                 to its verification page on Claude Academy and avoids
+                 breaking across printed pages. -->
             <div class="mb-12">
 
                 <!-- Section header: dark icon box + title; icon handled by script.js. -->
@@ -438,7 +435,6 @@
                      Course names stay in English: they are the official titles. -->
                 <div class="max-w-4xl mx-auto">
 
-                    <!-- Start Your Journey: one row of five. -->
                     <div class="badge-row">
                         <!-- Claude 101. -->
                         <a href="https://academy.claude.com/verify/209958066115889149c8ee74c128492c" target="_blank" rel="noopener noreferrer"
@@ -505,10 +501,6 @@
                             </div>
                         </a>
 
-                    </div>
-
-                    <!-- Learn the Products: one row of four. -->
-                    <div class="badge-row mt-6">
                         <!-- Claude Code in Action. -->
                         <a href="https://academy.claude.com/verify/8b5a08574629bf9d19ba335ad6d1b1eb" target="_blank" rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -561,10 +553,6 @@
                             </div>
                         </a>
 
-                    </div>
-
-                    <!-- Become AI Fluent: one row of three. -->
-                    <div class="badge-row mt-6">
                         <!-- AI Capabilities and Limitations. -->
                         <a href="https://academy.claude.com/verify/981ce918a9ebbd85bc7c95cca8c53f18" target="_blank" rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -604,10 +592,6 @@
                             </div>
                         </a>
 
-                    </div>
-
-                    <!-- AI Fluency for Your World: two rows of four, with one future slot. -->
-                    <div class="badge-row mt-6">
                         <!-- AI Fluency for Builders. -->
                         <a href="https://academy.claude.com/verify/d87958c007a0c9cc4843cb23d72a506e" target="_blank" rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -660,8 +644,6 @@
                             </div>
                         </a>
 
-                    </div>
-                    <div class="badge-row mt-4">
                         <!-- AI Fluency for Nonprofits. -->
                         <a href="https://academy.claude.com/verify/44a151ea0201f508f148593249aeac15" target="_blank" rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -701,12 +683,6 @@
                             </div>
                         </a>
 
-                        <!-- Future slot: keeps room for one more badge. -->
-                        <div class="badge-slot" aria-hidden="true"></div>
-                    </div>
-
-                    <!-- Build with the API: one row of five, with three future slots. -->
-                    <div class="badge-row mt-6">
                         <!-- Building with the Claude API. -->
                         <a href="https://academy.claude.com/verify/5078aaa507143e99f43960f3a918f7d7" target="_blank" rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -733,10 +709,6 @@
                             </div>
                         </a>
 
-                        <!-- Future slots: keep room for three more badges. -->
-                        <div class="badge-slot" aria-hidden="true"></div>
-                        <div class="badge-slot" aria-hidden="true"></div>
-                        <div class="badge-slot" aria-hidden="true"></div>
                     </div>
                 </div>
             </div>
@@ -752,44 +724,44 @@
                     <h3 class="text-lg font-bold text-slate-900 tracking-tight">Languages</h3>
                 </div>
 
-                <!-- Language list: flex-wrap keeps the three languages on one line on desktop
-                     and lets them stack on narrow screens. Each language has five dots;
-                     dark dots (bg-slate-800) = level reached, light dots (bg-slate-200) = missing. -->
-                <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+                <!-- Language list: single row on every screen (compact on mobile).
+                     Each language has five dots; dark dots (bg-slate-800) = level
+                     reached, light dots (bg-slate-200) = missing. -->
+                <div class="flex flex-nowrap items-center justify-between gap-x-2 text-xs sm:flex-wrap sm:gap-x-6 sm:gap-y-3 sm:text-sm">
 
                     <!-- Italian: 5 filled dots out of 5 (native level). -->
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1 sm:gap-2">
                         <span class="font-medium text-slate-700">Italian</span>
                         <div class="flex gap-0.5">
-                            <div class="w-2 h-2 rounded-full bg-slate-800"></div>
-                            <div class="w-2 h-2 rounded-full bg-slate-800"></div>
-                            <div class="w-2 h-2 rounded-full bg-slate-800"></div>
-                            <div class="w-2 h-2 rounded-full bg-slate-800"></div>
-                            <div class="w-2 h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
                         </div>
                     </div>
 
                     <!-- Spanish: 4 filled dots out of 5. -->
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1 sm:gap-2">
                         <span class="font-medium text-slate-700">Spanish</span>
                         <div class="flex gap-0.5">
-                            <div class="w-2 h-2 rounded-full bg-slate-800"></div>
-                            <div class="w-2 h-2 rounded-full bg-slate-800"></div>
-                            <div class="w-2 h-2 rounded-full bg-slate-800"></div>
-                            <div class="w-2 h-2 rounded-full bg-slate-800"></div>
-                            <div class="w-2 h-2 rounded-full bg-slate-200"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-200"></div>
                         </div>
                     </div>
 
                     <!-- English: 3 filled dots out of 5. -->
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1 sm:gap-2">
                         <span class="font-medium text-slate-700">English</span>
                         <div class="flex gap-0.5">
-                            <div class="w-2 h-2 rounded-full bg-slate-800"></div>
-                            <div class="w-2 h-2 rounded-full bg-slate-800"></div>
-                            <div class="w-2 h-2 rounded-full bg-slate-800"></div>
-                            <div class="w-2 h-2 rounded-full bg-slate-200"></div>
-                            <div class="w-2 h-2 rounded-full bg-slate-200"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-200"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-200"></div>
                         </div>
                     </div>
 

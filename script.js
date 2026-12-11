@@ -450,7 +450,7 @@ lucide.createIcons();
     var IT = {
         "nav.home": "Home",
         "nav.projects": "Progetti",
-        "nav.process": "Processo",
+        "nav.process": "Metodo",
         "nav.contact": "Contatti",
         "hero.role": "Sviluppatore Software\n                        - Progettista di Sistemi IT",
         "hero.f1t": "Sviluppo Full-Stack",

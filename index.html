@@ -119,7 +119,7 @@
                 <a href="#projects" data-nav="projects" class="site-nav-link nav-link"
                     data-i18n="nav.projects">Projects</a>
                 <a href="#process" data-nav="process" class="site-nav-link nav-link"
-                    data-i18n="nav.process">Process</a>
+                    data-i18n="nav.process">Method</a>
                 <a href="#contact" data-nav="contact" class="site-nav-link nav-link"
                     data-i18n="nav.contact">Contact</a>
             </div>
@@ -1105,7 +1105,7 @@
     <!-- Also the contact section linked from the nav; scroll-mt-24 offsets the fixed navbar. -->
     <footer id="contact" class="relative z-20 container mx-auto px-5 tablet:px-16 desktop:px-[120px] pt-5 tablet:pt-14 desktop:pt-20 pb-5 tablet:pb-14 desktop:pb-20 pointer-events-auto scroll-mt-24">
         <div
-            class="bg-[#0e0e11] border border-white/5 rounded-3xl p-5 tablet:p-14 desktop:p-[80px] flex flex-col items-center text-center gap-10 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+            class="bg-[#0e0e11] border border-white/5 rounded-3xl p-3 tablet:p-14 desktop:p-[80px] flex flex-col items-center text-center gap-6 tablet:gap-10 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
             <div class="flex flex-col items-center gap-4">
                 <div
                     class="eyebrow-caps inline-flex items-center px-4 py-1.5 rounded-full border border-white/10 bg-black/40 backdrop-blur-sm text-sm font-medium text-white" data-i18n="contact.eyebrow">CONTACT</div>
@@ -1113,15 +1113,15 @@
                 <p class="type-body-lg font-normal text-zinc-400 leading-relaxed" data-i18n="contact.sub">Whether it's a project, a collaboration, or just a hello, I'd love to hear from you.</p>
             </div>
 
-            <!-- Contact methods: 1 column on mobile, 2 on tablet, 4 on desktop. -->
-            <div class="grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-4 gap-4 w-full max-w-3xl">
+            <!-- Contact methods: 2 columns on mobile (WhatsApp+Email / LinkedIn+GitHub), 4 on desktop. -->
+            <div class="grid grid-cols-2 desktop:grid-cols-4 gap-3 tablet:gap-4 w-full max-w-3xl">
                 
                 <!-- WhatsApp: opens a chat with a prefilled message in a new tab. -->
                 <a href="https://wa.me/393314643804?text=Hi%20Alex!%20I%20visited%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you."
                     target="_blank" rel="noopener noreferrer"
-                    class="group flex flex-col items-center gap-3 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
+                    class="group flex flex-col items-center gap-2 tablet:gap-3 p-3 tablet:p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
                     <span
-                        class="w-12 h-12 rounded-full bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center text-[#25D366] group-hover:scale-110 transition-transform duration-300">
+                        class="w-10 h-10 tablet:w-12 tablet:h-12 rounded-full bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center text-[#25D366] group-hover:scale-110 transition-transform duration-300">
                         <iconify-icon icon="simple-icons:whatsapp"
                             class="w-6 h-6 flex items-center justify-center"></iconify-icon>
                     </span>
@@ -1131,9 +1131,9 @@
                 <!-- Email: Gmail compose with prefilled recipient and subject. -->
                 <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together"
                     target="_blank" rel="noopener noreferrer"
-                    class="group flex flex-col items-center gap-3 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
+                    class="group flex flex-col items-center gap-2 tablet:gap-3 p-3 tablet:p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
                     <span
-                        class="w-12 h-12 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform duration-300">
+                        class="w-10 h-10 tablet:w-12 tablet:h-12 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform duration-300">
                         <i data-lucide="mail" class="w-6 h-6" stroke-width="1.5"></i>
                     </span>
                     <span class="text-sm font-medium text-zinc-200">Email</span>
@@ -1141,9 +1141,9 @@
 
                 <!-- LinkedIn profile (external, new tab). -->
                 <a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer"
-                    class="group flex flex-col items-center gap-3 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
+                    class="group flex flex-col items-center gap-2 tablet:gap-3 p-3 tablet:p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
                     <span
-                        class="w-12 h-12 rounded-full bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform duration-300">
+                        class="w-10 h-10 tablet:w-12 tablet:h-12 rounded-full bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform duration-300">
                         <iconify-icon icon="simple-icons:linkedin"
                             class="w-5 h-5 flex items-center justify-center"></iconify-icon>
                     </span>
@@ -1152,9 +1152,9 @@
 
                 <!-- GitHub profile (external, new tab). -->
                 <a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer"
-                    class="group flex flex-col items-center gap-3 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
+                    class="group flex flex-col items-center gap-2 tablet:gap-3 p-3 tablet:p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
                     <span
-                        class="w-12 h-12 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-zinc-200 group-hover:scale-110 transition-transform duration-300">
+                        class="w-10 h-10 tablet:w-12 tablet:h-12 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-zinc-200 group-hover:scale-110 transition-transform duration-300">
                         <iconify-icon icon="simple-icons:github"
                             class="w-5 h-5 flex items-center justify-center"></iconify-icon>
                     </span>

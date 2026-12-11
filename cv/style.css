@@ -1,10 +1,12 @@
 /**
  * File: style.css
  * Description: Global styles shared by the English and Italian CV pages
- *              (index.html and index_it.html). It sets the Inter typeface and
- *              defines the print rules that turn the on-screen CV sheet into a
+ *              (index.html and index_it.html). It sets the Inter typeface,
+ *              the compact badge grid, the centred pill toolbar and
+ *              the print rules that turn the on-screen CV sheet into a
  *              clean paper/PDF document without shadows or screen-only controls.
- * Sections: 1. Base typography  2. Badge rows  3. Print layout  4. Utilities
+ * Sections: 1. Base typography  2. Badge rows  3. Print layout
+ *           5. CV toolbar  6. Utilities (timeline dot)
  */
 
 /* ============================================================
@@ -20,43 +22,68 @@ body {
 
 /* ============================================================
    2. BADGE ROWS
-   Every Claude Academy card keeps the same width: two per row on
-   small screens, exactly one fifth of the content width from md
-   upwards. Rows are centred, so a row of four or three badges is
-   narrower but the thumbnails stay identical in size. .badge-slot
-   reserves empty cells for future badges without drawing a card.
+   Single compact grid: all Claude Academy cards live in one
+   .badge-row, 7 per row on desktop (4 per row on small screens).
+   Every card keeps the same width so thumbnails stay identical.
    ============================================================ */
 
 .badge-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1rem;
+    gap: 0.5rem;
 }
 
 .badge-card,
 .badge-slot {
-    width: calc((100% - 1rem) / 2);
+    width: calc((100% - 1.5rem) / 4);
 }
 
-/* Reserve three lines for the title so every card has the same height,
+/* Compact caption: smaller padding + smaller title so the whole card
+   stays much smaller than before. */
+.badge-card > div:last-child {
+    padding: 0.45rem 0.5rem;
+}
+
+.badge-card .text-xs {
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+/* Reserve two lines for the title so every card has the same height,
    even when a long course name wraps on several lines. */
 .badge-card__title {
-    min-height: 3.75rem;
+    min-height: 2.5rem;
+    font-size: 11px;
+    line-height: 1.25;
 }
 
 .badge-slot {
     display: none;
 }
 
+/* On very narrow screens keep titles tiny so 4 cards always fit per row. */
+@media (max-width: 480px) {
+    .badge-card > div:last-child {
+        padding: 0.35rem 0.4rem;
+    }
+    .badge-card__title {
+        min-height: 2.2rem;
+        font-size: 10px;
+    }
+    .badge-card .text-xs {
+        font-size: 9px;
+    }
+}
+
 @media (min-width: 768px) {
 
     .badge-card,
     .badge-slot {
-        width: calc((100% - 4rem) / 5);
+        width: calc((100% - 3.6rem) / 7);
     }
 
-    /* Empty slots only make sense in the desktop five-column layout. */
+    /* Empty slots only make sense in the desktop seven-column layout. */
     .badge-slot {
         display: block;
     }
@@ -97,18 +124,17 @@ body {
         display: none !important;
     }
 
-    /* Purpose: keep the Claude Academy badges compact on paper. The screen
-       layout switches to five columns at the md breakpoint, but the print
-       viewport is narrower than that, so these overrides make each row five
-       cards wide too. Captions are slightly smaller and rows stay together. */
+    /* Purpose: keep the Claude Academy badges compact on paper. These
+       overrides make each row seven cards wide too. Captions are
+       slightly smaller and rows stay together. */
     .badge-row {
-        gap: 0.5rem;
+        gap: 0.4rem;
         break-inside: avoid;
     }
 
     .badge-card,
     .badge-slot {
-        width: calc((100% - 2rem) / 5);
+        width: calc((100% - 2.4rem) / 7);
     }
 
     .badge-slot {
@@ -116,17 +142,17 @@ body {
     }
 
     .badge-card .badge-card__title {
-        min-height: 3.25rem;
-        font-size: 10px;
-        line-height: 1.3;
+        min-height: 2.4rem;
+        font-size: 8px;
+        line-height: 1.25;
     }
 
     .badge-card > .p-3 {
-        padding: 0.5rem;
+        padding: 0.35rem 0.4rem;
     }
 
     .badge-card .text-xs {
-        font-size: 9px;
+        font-size: 7px;
     }
 
     /* Purpose: avoid leaving the "Licenses & Certifications" heading alone at
@@ -153,7 +179,129 @@ body {
 }
 
 /* ============================================================
-   4. UTILITIES
+   5. CV TOOLBAR (pill like the portfolio navbar, right-aligned)
+   Right-side pill with flag language switch + print button.
+   #cvNav hides on scroll down and reappears on scroll up
+   via .nav-hidden toggled by script.js (same as portfolio).
+   ============================================================ */
+
+/* Right-aligned: stays at top-right like the old toolbar.
+   Only top/opacity animate when .nav-hidden is toggled. */
+#cvNav {
+    right: 1.5rem;
+    transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+/* Hidden state: moved above the viewport, transparent, non-interactive. */
+#cvNav.nav-hidden {
+    top: -90px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Pill shell: white like the portfolio light theme. */
+.cv-nav-shell {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    padding: 0.3rem 0.45rem;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    max-width: calc(100vw - 3rem);
+}
+
+/* Thin separator between flag and print button. */
+.cv-nav-divider {
+    width: 1px;
+    height: 20px;
+    flex-shrink: 0;
+    background-color: rgba(15, 23, 42, 0.12);
+}
+
+/* Round flag button (language switch). */
+.cv-nav-flag {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+.cv-nav-flag:hover {
+    background-color: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+.cv-nav-flag:active {
+    transform: scale(0.92);
+}
+
+.cv-nav-flag:focus-visible {
+    outline: 2px solid rgba(37, 99, 235, 0.6);
+    outline-offset: 2px;
+}
+
+.cv-flag {
+    font-size: 17px;
+    line-height: 1;
+}
+
+/* Print button: dark pill with icon + label. */
+.cv-nav-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0 1rem;
+    border-radius: 999px;
+    background: #0f172a;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.cv-nav-print:hover {
+    background: #1e293b;
+}
+
+.cv-nav-print:active {
+    transform: scale(0.96);
+}
+
+.cv-nav-print:focus-visible {
+    outline: 2px solid rgba(37, 99, 235, 0.6);
+    outline-offset: 2px;
+}
+
+/* Smaller hit areas on very narrow screens so the pill stays on one row. */
+@media (max-width: 420px) {
+    .cv-nav-flag {
+        width: 36px;
+        height: 38px;
+    }
+    .cv-nav-print {
+        min-height: 38px;
+        font-size: 12px;
+        padding: 0 0.8rem;
+    }
+}
+
+/* ============================================================
+   6. UTILITIES
    ============================================================ */
 
 /* Purpose: reusable helper for a timeline dot.
