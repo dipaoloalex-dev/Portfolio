@@ -20,29 +20,40 @@ body {
 
 /* ============================================================
    2. BADGE ROWS
-   Every Claude Academy card keeps the same width: two per row on
-   small screens, exactly one fifth of the content width from md
-   upwards. Rows are centred, so a row of four or three badges is
-   narrower but the thumbnails stay identical in size. .badge-slot
-   reserves empty cells for future badges without drawing a card.
+   Single compact grid: all Claude Academy cards live in one
+   .badge-row, 7 per row on desktop (4 per row on small screens).
+   Every card keeps the same width so thumbnails stay identical.
    ============================================================ */
 
 .badge-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1rem;
+    gap: 0.6rem;
 }
 
 .badge-card,
 .badge-slot {
-    width: calc((100% - 1rem) / 2);
+    width: calc((100% - 1.8rem) / 4);
 }
 
-/* Reserve three lines for the title so every card has the same height,
+/* Compact caption: smaller padding + smaller title so the whole card
+   stays much smaller than before. */
+.badge-card > div:last-child {
+    padding: 0.45rem 0.5rem;
+}
+
+.badge-card .text-xs {
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+/* Reserve two lines for the title so every card has the same height,
    even when a long course name wraps on several lines. */
 .badge-card__title {
-    min-height: 3.75rem;
+    min-height: 2.5rem;
+    font-size: 11px;
+    line-height: 1.25;
 }
 
 .badge-slot {
@@ -53,10 +64,10 @@ body {
 
     .badge-card,
     .badge-slot {
-        width: calc((100% - 4rem) / 5);
+        width: calc((100% - 3.6rem) / 7);
     }
 
-    /* Empty slots only make sense in the desktop five-column layout. */
+    /* Empty slots only make sense in the desktop seven-column layout. */
     .badge-slot {
         display: block;
     }
@@ -97,18 +108,17 @@ body {
         display: none !important;
     }
 
-    /* Purpose: keep the Claude Academy badges compact on paper. The screen
-       layout switches to five columns at the md breakpoint, but the print
-       viewport is narrower than that, so these overrides make each row five
-       cards wide too. Captions are slightly smaller and rows stay together. */
+    /* Purpose: keep the Claude Academy badges compact on paper. These
+       overrides make each row seven cards wide too. Captions are
+       slightly smaller and rows stay together. */
     .badge-row {
-        gap: 0.5rem;
+        gap: 0.4rem;
         break-inside: avoid;
     }
 
     .badge-card,
     .badge-slot {
-        width: calc((100% - 2rem) / 5);
+        width: calc((100% - 2.4rem) / 7);
     }
 
     .badge-slot {
@@ -116,17 +126,17 @@ body {
     }
 
     .badge-card .badge-card__title {
-        min-height: 3.25rem;
-        font-size: 10px;
-        line-height: 1.3;
+        min-height: 2.4rem;
+        font-size: 8px;
+        line-height: 1.25;
     }
 
     .badge-card > .p-3 {
-        padding: 0.5rem;
+        padding: 0.35rem 0.4rem;
     }
 
     .badge-card .text-xs {
-        font-size: 9px;
+        font-size: 7px;
     }
 
     /* Purpose: avoid leaving the "Licenses & Certifications" heading alone at

@@ -416,13 +416,10 @@
             </div>
 
             <!-- ===== Licenses & Certifications Section: Claude Academy badges ===== -->
-            <!-- Rows keep the same card width (one fifth of the content area) so every
-                 thumbnail is exactly the same size. Row layout: Start Your Journey (5),
-                 Learn the Products (4), Become AI Fluent (3), AI Fluency for Your World
-                 (2 rows of 4, one future slot) and Build with the API (2 badges + 3
-                 future slots). Empty .badge-slot divs reserve the future spaces on
-                 desktop and disappear on mobile. Each card links to its verification
-                 page on Claude Academy and avoids breaking across printed pages. -->
+            <!-- Single compact grid: all 21 badges live in one .badge-row,
+                 7 per row on desktop (4 per row on mobile). Each card links
+                 to its verification page on Claude Academy and avoids
+                 breaking across printed pages. -->
             <div class="mb-12">
 
                 <!-- Section header: dark icon box + title; icon handled by script.js. -->
@@ -438,7 +435,6 @@
                      Course names stay in English: they are the official titles. -->
                 <div class="max-w-4xl mx-auto">
 
-                    <!-- Start Your Journey: one row of five. -->
                     <div class="badge-row">
                         <!-- Claude 101. -->
                         <a href="https://academy.claude.com/verify/209958066115889149c8ee74c128492c" target="_blank" rel="noopener noreferrer"
@@ -505,10 +501,6 @@
                             </div>
                         </a>
 
-                    </div>
-
-                    <!-- Learn the Products: one row of four. -->
-                    <div class="badge-row mt-6">
                         <!-- Claude Code in Action. -->
                         <a href="https://academy.claude.com/verify/8b5a08574629bf9d19ba335ad6d1b1eb" target="_blank" rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -561,10 +553,6 @@
                             </div>
                         </a>
 
-                    </div>
-
-                    <!-- Become AI Fluent: one row of three. -->
-                    <div class="badge-row mt-6">
                         <!-- AI Capabilities and Limitations. -->
                         <a href="https://academy.claude.com/verify/981ce918a9ebbd85bc7c95cca8c53f18" target="_blank" rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -604,10 +592,6 @@
                             </div>
                         </a>
 
-                    </div>
-
-                    <!-- AI Fluency for Your World: two rows of four, with one future slot. -->
-                    <div class="badge-row mt-6">
                         <!-- AI Fluency for Builders. -->
                         <a href="https://academy.claude.com/verify/d87958c007a0c9cc4843cb23d72a506e" target="_blank" rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -660,8 +644,6 @@
                             </div>
                         </a>
 
-                    </div>
-                    <div class="badge-row mt-4">
                         <!-- AI Fluency for Nonprofits. -->
                         <a href="https://academy.claude.com/verify/44a151ea0201f508f148593249aeac15" target="_blank" rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -701,12 +683,6 @@
                             </div>
                         </a>
 
-                        <!-- Future slot: keeps room for one more badge. -->
-                        <div class="badge-slot" aria-hidden="true"></div>
-                    </div>
-
-                    <!-- Build with the API: one row of five, with three future slots. -->
-                    <div class="badge-row mt-6">
                         <!-- Building with the Claude API. -->
                         <a href="https://academy.claude.com/verify/5078aaa507143e99f43960f3a918f7d7" target="_blank" rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -733,10 +709,6 @@
                             </div>
                         </a>
 
-                        <!-- Future slots: keep room for three more badges. -->
-                        <div class="badge-slot" aria-hidden="true"></div>
-                        <div class="badge-slot" aria-hidden="true"></div>
-                        <div class="badge-slot" aria-hidden="true"></div>
                     </div>
                 </div>
             </div>
