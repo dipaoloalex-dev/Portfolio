@@ -210,6 +210,14 @@ body {
     }
 }
 
+/* On very narrow screens the phone+date row shrinks a touch more
+   so it always stays on a single line without overflowing. */
+@media (max-width: 400px) {
+    .resume-sheet .contact-row {
+        font-size: 11px;
+    }
+}
+
 /* ============================================================
    5. CV TOOLBAR (pill like the portfolio navbar, right-aligned)
    Right-side pill with flag language switch + print button.

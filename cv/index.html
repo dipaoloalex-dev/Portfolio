@@ -80,33 +80,40 @@
                 </h1>
 
                 <!-- Primary contacts: 4 rows on mobile (email / phone+date),
-                     one wrapped row from sm upwards. -->
-                <div class="mt-3 text-sm text-slate-600 flex flex-col items-center justify-center gap-y-1 sm:flex-row sm:flex-wrap sm:gap-x-3">
-                    <a href="mailto:dipaoloalex.dev@gmail.com" class="hover:text-blue-600 transition-colors">
-                        dipaoloalex.dev@gmail.com
-                    </a>
+                     one wrapped row from sm upwards. Each row is an explicit
+                     block div so separators can never end up on their own line. -->
+                <div class="mt-3 text-sm text-slate-600 text-center sm:flex sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-3">
+                    <div>
+                        <a href="mailto:dipaoloalex.dev@gmail.com" class="hover:text-blue-600 transition-colors">
+                            dipaoloalex.dev@gmail.com
+                        </a>
+                    </div>
                     <!-- Visual separator between contact items (desktop only). -->
                     <span class="hidden sm:inline text-slate-300">|</span>
-                    <span class="flex items-center gap-x-3">
+                    <div class="contact-row flex items-center justify-center gap-x-2 whitespace-nowrap">
                         <a href="tel:+393314643804" class="hover:text-blue-600 transition-colors">
                             (+39) 331 464 3804
                         </a>
                         <!-- Another decorative separator. -->
                         <span class="text-slate-300">|</span>
                         <span>03/11/1999 - Naples, Italy</span>
-                    </span>
+                    </div>
                 </div>
 
                 <!-- Social profiles: one per row on mobile, one row from sm upwards. -->
-                <div class="mt-3 text-sm text-slate-600 flex flex-col items-center justify-center gap-y-1 sm:flex-row sm:gap-x-3">
-                    <a href="https://www.linkedin.com/in/alex-di-paolo" class="hover:text-blue-600 transition-colors">
-                        linkedin.com/in/alex-di-paolo
-                    </a>
+                <div class="mt-3 text-sm text-slate-600 text-center sm:flex sm:flex-row sm:items-center sm:justify-center sm:gap-x-3">
+                    <div>
+                        <a href="https://www.linkedin.com/in/alex-di-paolo" class="hover:text-blue-600 transition-colors">
+                            linkedin.com/in/alex-di-paolo
+                        </a>
+                    </div>
                     <!-- Decorative separator (desktop only). -->
                     <span class="hidden sm:inline text-slate-300">|</span>
-                    <a href="https://github.com/dipaoloalex-dev" class="hover:text-blue-600 transition-colors">
-                        github.com/dipaoloalex-dev
-                    </a>
+                    <div>
+                        <a href="https://github.com/dipaoloalex-dev" class="hover:text-blue-600 transition-colors">
+                            github.com/dipaoloalex-dev
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Professional summary: a short paragraph recruiters can scan quickly.
@@ -183,11 +190,10 @@
                         <span
                             class="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-blue-600 shadow-sm group-hover:scale-125 transition-transform"></span>
 
-                        <!-- Company and period: stacked on mobile, on one row (company left,
-                             period right) from the sm breakpoint upwards. -->
-                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-1">
+                        <!-- Company and period: company left, period right on every screen. -->
+                        <div class="flex flex-row justify-between items-baseline gap-3 mb-1">
                             <h4 class="text-lg font-semibold text-slate-800">NETCaring s.r.l.</h4>
-                            <span class="self-start sm:self-auto text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                            <span class="shrink-0 text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
                                 09/2025 - Present
                             </span>
                         </div>
@@ -358,10 +364,10 @@
                         <span
                             class="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-slate-300 shadow-sm group-hover:bg-slate-400 transition-colors"></span>
 
-                        <!-- University name and study period (stacked on mobile, row on sm+). -->
-                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-1">
+                        <!-- University name and study period: name left, period right on every screen. -->
+                        <div class="flex flex-row justify-between items-baseline gap-3 mb-1">
                             <h4 class="text-lg font-semibold text-slate-800">Pegaso Telematic University</h4>
-                            <span class="self-start sm:self-auto text-xs font-medium text-slate-400">09/2023 - 04/2026</span>
+                            <span class="shrink-0 text-xs font-medium text-slate-400">09/2023 - 04/2026</span>
                         </div>
 
                         <!-- Degree name and final grade. -->
@@ -401,11 +407,11 @@
                         <span
                             class="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-slate-300 shadow-sm group-hover:bg-slate-400 transition-colors"></span>
 
-                        <!-- School name and attendance period. -->
-                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-1">
+                        <!-- School name and attendance period: name left, period right on every screen. -->
+                        <div class="flex flex-row justify-between items-baseline gap-3 mb-1">
                             <h4 class="text-lg font-semibold text-slate-800">Technical Commercial Institute - Enrico
                                 Caruso</h4>
-                            <span class="self-start sm:self-auto text-xs font-medium text-slate-400">09/2013 - 07/2018</span>
+                            <span class="shrink-0 text-xs font-medium text-slate-400">09/2013 - 07/2018</span>
                         </div>
 
                         <!-- Diploma title. -->
