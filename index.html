@@ -559,18 +559,17 @@
                             <span>Operator · M. Rossi</span>
                             <span class="font-mono">09 Jun 14:22</span>
                         </div>
-                        <!-- #akerusPdfBtn: uses the same bindZoom() helper as Athena; toggles
-                             .qr-zoomed and the aria state. -->
-                        <button type="button" id="akerusPdfBtn"
-                            class="athena-qr flex items-center gap-2 text-[11px] text-zinc-400 bg-white/[0.02] border border-white/5 rounded-lg px-2.5 py-1.5 text-left w-full cursor-zoom-in"
-                            aria-pressed="false" aria-label="Ingrandisci anteprima PDF report">
+                        <!-- #akerusPdfBtn: the "PDF report generated" row links to the full CV. -->
+                        <a href="cv/index.html" id="akerusPdfBtn"
+                            class="athena-qr flex items-center gap-2 text-[11px] text-zinc-400 bg-white/[0.02] border border-white/5 rounded-lg px-2.5 py-1.5 text-left w-full cursor-pointer"
+                            aria-label="Ingrandisci anteprima PDF report">
                             <i data-lucide="file-text" class="w-3.5 h-3.5 text-zinc-500 shrink-0 pointer-events-none"
                                 stroke-width="1.5"></i>
                             <span class="pointer-events-none">PDF report generated</span>
                             <i data-lucide="maximize-2"
                                 class="w-3 h-3 ml-auto text-zinc-600 shrink-0 pointer-events-none"
                                 stroke-width="2"></i>
-                        </button>
+                        </a>
                     </div>
                 </div>
                 <div class="project-body px-5 py-6 flex flex-col gap-2">
