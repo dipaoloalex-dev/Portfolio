@@ -47,7 +47,10 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 | **Sky Fly** | Gestionale verticale per il trading internazionale di ricambi aeronautici | Tracciabilità LLP (Time/Cycles Remaining), conformità EAR/ITAR, moduli ATA 106, fatture USD, invio SMTP automatizzato |
 | **Kairos Tech Lab** | Sito aziendale WordPress con navigazione single-page | Template personalizzato, form di contatto, pagine Privacy e Termini |
 | **ESGATE** | Piattaforma di raccolta, valutazione e tracciabilità dei parametri ESG | Librerie KPI versionate, Applicabilità Dinamica, RBAC, registro immutabile, dossier CSRD/ESRS/VSME |
+
+<!-- Progetto MAGIS temporaneamente commentato (da riattivare a breve).
 | **MAGIS** | Piattaforma IoT multi-tenant geografica per dispositivi, telemetria, allarmi e mappe live | Go (BFF/API Gateway), React + TS + Vite + MapLibre, Magistrala, Keycloak OIDC, SpiceDB, TimescaleDB, PostgreSQL, Redis, FluxMQ MQTT, GeoServer, SeaweedFS S3, collector OPC-UA/Modbus/S7, ingress MQTT/SenML/LoRaWAN |
+-->
 
 ---
 
