@@ -6,7 +6,7 @@
  *              the print rules that turn the on-screen CV sheet into a
  *              clean paper/PDF document without shadows or screen-only controls.
  * Sections: 1. Base typography  2. Badge rows  3. Print layout
- *           5. CV toolbar  6. Utilities (timeline dot)
+ *           4. Mobile typography  5. CV toolbar  6. Utilities (timeline dot)
  */
 
 /* ============================================================
@@ -175,6 +175,38 @@ body {
         width: 100% !important;
         max-width: 100% !important;
         border-radius: 0 !important;
+    }
+}
+
+/* ============================================================
+   4. MOBILE TYPOGRAPHY
+   Slightly smaller text under 768px so the CV reads less like
+   a wall of text. Desktop sizes are untouched. Higher
+   specificity (.resume-sheet ...) wins over Tailwind utilities.
+   ============================================================ */
+
+@media (max-width: 767px) {
+    /* Body copy: bullets + summary go from 16px to 14px. */
+    .resume-sheet .text-base {
+        font-size: 0.875rem;
+        line-height: 1.65;
+    }
+    /* Company / school names: 18px to 16px. */
+    .resume-sheet h4.text-lg {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+    /* Section titles (Work Experience, Education, ...): 18px to 16px. */
+    .resume-sheet h3.text-lg {
+        font-size: 1rem;
+    }
+    /* Candidate name: 36px to 30px. */
+    .resume-sheet h1 {
+        font-size: 1.875rem;
+    }
+    /* Small labels (Project - ..., degree info, contacts): 14px to 13px. */
+    .resume-sheet .text-sm {
+        font-size: 0.8125rem;
     }
 }
 
