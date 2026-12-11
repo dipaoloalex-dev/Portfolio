@@ -79,29 +79,31 @@
                     Alex Di Paolo
                 </h1>
 
-                <!-- Primary contacts: mailto opens the email client, tel opens the phone dialer.
-                     flex-wrap keeps the line readable on narrow screens. -->
-                <div class="mt-3 text-sm text-slate-600 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                <!-- Primary contacts: 4 rows on mobile (email / phone+date),
+                     one wrapped row from sm upwards. -->
+                <div class="mt-3 text-sm text-slate-600 flex flex-col items-center justify-center gap-y-1 sm:flex-row sm:flex-wrap sm:gap-x-3">
                     <a href="mailto:dipaoloalex.dev@gmail.com" class="hover:text-blue-600 transition-colors">
                         dipaoloalex.dev@gmail.com
                     </a>
-                    <!-- Visual separator between contact items (decorative only). -->
-                    <span class="text-slate-300">|</span>
-                    <a href="tel:+393314643804" class="hover:text-blue-600 transition-colors">
-                        (+39) 331 464 3804
-                    </a>
-                    <!-- Another decorative separator. -->
-                    <span class="text-slate-300">|</span>
-                    <span>03/11/1999 - Naples, Italy</span>
+                    <!-- Visual separator between contact items (desktop only). -->
+                    <span class="hidden sm:inline text-slate-300">|</span>
+                    <span class="flex items-center gap-x-3">
+                        <a href="tel:+393314643804" class="hover:text-blue-600 transition-colors">
+                            (+39) 331 464 3804
+                        </a>
+                        <!-- Another decorative separator. -->
+                        <span class="text-slate-300">|</span>
+                        <span>03/11/1999 - Naples, Italy</span>
+                    </span>
                 </div>
 
-                <!-- Social profiles: absolute URLs, so they open the external sites. -->
-                <div class="mt-3 text-sm text-slate-600 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                <!-- Social profiles: one per row on mobile, one row from sm upwards. -->
+                <div class="mt-3 text-sm text-slate-600 flex flex-col items-center justify-center gap-y-1 sm:flex-row sm:gap-x-3">
                     <a href="https://www.linkedin.com/in/alex-di-paolo" class="hover:text-blue-600 transition-colors">
                         linkedin.com/in/alex-di-paolo
                     </a>
-                    <!-- Decorative separator. -->
-                    <span class="text-slate-300">|</span>
+                    <!-- Decorative separator (desktop only). -->
+                    <span class="hidden sm:inline text-slate-300">|</span>
                     <a href="https://github.com/dipaoloalex-dev" class="hover:text-blue-600 transition-colors">
                         github.com/dipaoloalex-dev
                     </a>
@@ -417,7 +419,7 @@
 
             <!-- ===== Licenses & Certifications Section: Claude Academy badges ===== -->
             <!-- Single compact grid: all 21 badges live in one .badge-row,
-                 7 per row on desktop (4 per row on mobile). Each card links
+                 7 per row on desktop (3 per row on mobile). Each card links
                  to its verification page on Claude Academy and avoids
                  breaking across printed pages. -->
             <div class="mb-12">
