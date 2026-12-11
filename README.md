@@ -32,7 +32,7 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 * **I Miei Progetti** — Otto card interattive, ognuna una miniatura viva del sistema reale: triage ticket, validazione pass museali, approvazioni ferie, firme dei registri di impianto, tracciabilità LLP, mockup one-page, KPI ESG e mappa IoT live.
 * **Da Offline a Online** — Un percorso in 3 passi che spiega perché un'azienda ha bisogno di un sito (benefici → problemi comuni → automazione).
 * **Contatti** — Canali diretti: **WhatsApp**, **Email**, **LinkedIn** e **GitHub**.
-* **CV** — Pagine `cv/` in inglese e italiano con sezione Licenze e Certificazioni: 9 badge Claude Academy con anteprime e link alle pagine ufficiali di verifica.
+* **CV** — Pagine `cv/` in inglese e italiano con sezione Licenze e Certificazioni: 21 badge Claude Academy con anteprime e link alle pagine ufficiali di verifica.
 
 ---
 
@@ -64,7 +64,7 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 | **Tipografia** | Inter self-hosted (latin 400/500/600) |
 | **Icone** | Lucide self-hosted (pinnato) + Iconify |
 | **Sfondo** | Aura UnicornStudio (solo tema chiaro) + anelli e glow statici in CSS |
-| **CV** | Pagine `cv/` EN/IT con 9 badge Claude Academy (`images/badges/`) e link di verifica, stampa ottimizzata |
+| **CV** | Pagine `cv/` EN/IT con 21 badge Claude Academy (`images/badges/`) e link di verifica, stampa ottimizzata |
 | **Analytics** | Google Analytics 4, caricato solo dopo consenso GDPR esplicito |
 | **Hosting** | GitHub Pages (statico, senza build) |
 
@@ -93,7 +93,7 @@ Portfolio/
 ├── index.html              # sezioni + nav compatta + meta SEO/OG + favicon
 ├── style.css               # token, animazioni, glass, navbar, light theme, tipografia responsive
 ├── script.js               # animazioni scroll, QR/approval/stepper, tema dark-light, i18n IT/EN
-├── images/                 # hero_* + favicons/ + badges/ (9 badge Claude Academy)
+├── images/                 # hero_* + favicons/ + badges/ (21 badge Claude Academy)
 ├── fonts/                  # Inter latin self-hosted
 ├── vendor/                 # Lucide self-hosted e pinnato
 ├── banner/                 # banner cookie GDPR + loader GA4
