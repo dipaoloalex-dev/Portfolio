@@ -682,47 +682,47 @@ html {
    Mobile-first sizes; 830px and 1440px are the custom breakpoints.
    ============================================================ */
 
-/* H1: 38px on mobile, 64px on tablet, 80px on desktop. */
+/* H1: 44px on mobile, 64px on tablet, 80px on desktop. */
 .type-h1 {
-    font-size: 38px;
-    line-height: 1.1;
+    font-size: 44px;
+    line-height: 1.08;
     letter-spacing: -0.06em;
 }
 
 /* Subtitle under the H1: smaller, looser line-height, slight top gap. */
 .type-h1-sub {
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1.4;
     letter-spacing: -0.02em;
-    margin-top: 8px;
+    margin-top: 10px;
 }
 
-/* H2 section title: 28px -> 56px. */
+/* H2 section title: 32px -> 56px. */
 .type-h2 {
-    font-size: 28px;
-    line-height: 1.14;
+    font-size: 32px;
+    line-height: 1.12;
     letter-spacing: -0.06em;
 }
 
-/* H3 card title: 24px -> 32px. */
+/* H3 card title: 28px -> 32px. */
 .type-h3 {
-    font-size: 24px;
-    line-height: 1.18;
+    font-size: 28px;
+    line-height: 1.15;
     letter-spacing: -0.06em;
 }
 
-/* Body copy: 15px -> 18px; max-width 60ch keeps lines readable (about 50-60 chars). */
+/* Body copy: 16px -> 18px; max-width 60ch keeps lines readable (about 50-60 chars). */
 .type-body-lg {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.6;
     letter-spacing: -0.02em;
     max-width: 60ch;
 }
 
-/* Project card titles (H4 level): 17px -> 20px. */
+/* Project card titles (H4 level): 18px -> 20px. */
 .project-body > a,
 .project-body > h3 {
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1.4;
     letter-spacing: -0.02em;
 }
