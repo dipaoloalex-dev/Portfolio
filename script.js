@@ -156,8 +156,6 @@ lucide.createIcons();
 
     // Athena Museum Pass QR code.
     bindZoom("athenaQrBtn", "Ingrandisci QR Museum Pass", "Rimpicciolisci QR Museum Pass");
-    // Akerus PDF report preview (same visual behaviour as the QR).
-    bindZoom("akerusPdfBtn", "Ingrandisci anteprima PDF report", "Rimpicciolisci anteprima PDF report");
 
     // Easy Work approval demo: button + status pill in the card.
     const approvalBtn = document.getElementById("managerApprovalBtn");
