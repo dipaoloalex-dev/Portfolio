@@ -27,11 +27,12 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 
 ## ✨ Cosa Trovi sul Sito
 
-* **Hero** — Chi sono, cosa faccio e le mie competenze principali (Full-Stack, architettura software, piattaforme scalabili), con cluster visivo fluttuante interattivo e badge di specializzazione.
-* **Navbar** — Pill compatta con link alle sezioni, switch lingua IT/EN (bandierina) e toggle tema chiaro/scuro, entrambi persistenti.
-* **I Miei Progetti** — Otto card interattive, ognuna una miniatura viva del sistema reale: triage ticket, validazione pass museali, approvazioni ferie, firme dei registri di impianto, tracciabilità LLP, mockup one-page, KPI ESG e mappa IoT live.
-* **Da Offline a Online** — Un percorso in 3 passi che spiega perché un'azienda ha bisogno di un sito (benefici → problemi comuni → automazione).
-* **Contatti** — Canali diretti: **WhatsApp**, **Email**, **LinkedIn** e **GitHub**.
+* **Hero** — Eyebrow, titolo editoriale, paragrafo introduttivo e due CTA (Full-Stack, architettura software, piattaforme scalabili).
+* **Navbar** — Header fisso con blur, link alle sezioni, link CV, switch lingua IT/EN (bandierina), toggle tema chiaro/scuro (sole/luna), CTA pillola e menu mobile.
+* **Progetti** — 7 card showcase (AutoTriage NLP, Athena, Easy Work, Akerus, Sky Fly, Kairos Tech Lab, ESGATE), ognuna con una miniatura viva del sistema reale.
+* **Showcase gestionale** — Sezione con tab (Anagrafiche & CRM, Vendite & Acquisti, Magazzino & Asset, Interventi & Commesse, Report & Compliance) e pannello dati interattivo.
+* **Metodo** — 3 card (benefici, problemi comuni, tutto automatizzato) che spiegano perché un'azienda ha bisogno di un sito.
+* **Contatti** — Pannello CTA con composer in stile chat e canali diretti: **WhatsApp**, **Email**, **LinkedIn** e **GitHub**.
 * **CV** — Pagine `cv/` in inglese e italiano con sezione Licenze e Certificazioni: 21 badge Claude Academy con anteprime e link alle pagine ufficiali di verifica.
 
 ---
@@ -59,11 +60,10 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 | Ambito | Tecnologie |
 |---|---|
 | **Markup** | HTML5 semantico |
-| **Stile** | TailwindCSS (CDN) + `style.css` personalizzato (design token, animazioni, glassmorphism, navbar, light theme) |
-| **Interattività** | JavaScript vanilla (`script.js`: animazioni allo scroll, micro-interazioni delle card, toggle tema dark/light, switch lingua IT/EN con persistenza) |
-| **Tipografia** | Inter self-hosted (latin 400/500/600) |
+| **Stile** | TailwindCSS (CDN) + `style.css` personalizzato (palette Grok chiara e scura, token, animazioni, tab, pannelli demo, gallery) |
+| **Interattività** | JavaScript vanilla (`script.js`: animazioni allo scroll, tab, gallery swap, micro-interazioni, menu mobile, toggle tema chiaro/scuro e switch lingua IT/EN con persistenza) |
+| **Tipografia** | Inter (corpo), Inter Tight (display) e Geist Mono (etichette) self-hosted |
 | **Icone** | Lucide self-hosted (pinnato) + Iconify |
-| **Sfondo** | Aura UnicornStudio (solo tema chiaro) + anelli e glow statici in CSS |
 | **CV** | Pagine `cv/` EN/IT con 21 badge Claude Academy (`images/badges/`) e link di verifica, stampa ottimizzata |
 | **Analytics** | Google Analytics 4, caricato solo dopo consenso GDPR esplicito |
 | **Hosting** | GitHub Pages (statico, senza build) |
@@ -90,11 +90,11 @@ npx serve .
 
 ```
 Portfolio/
-├── index.html              # sezioni + nav compatta + meta SEO/OG + favicon
-├── style.css               # token, animazioni, glass, navbar, light theme, tipografia responsive
-├── script.js               # animazioni scroll, QR/approval/stepper, tema dark-light, i18n IT/EN
+├── index.html              # hero, progetti, portfolio app, metodo, sezioni progetto, gallery, contatti
+├── style.css               # design system chiaro, header, bottoni, tab, mockup, gallery, responsive
+├── script.js               # animazioni scroll, tab, gallery, QR/approval/stepper, i18n IT/EN
 ├── images/                 # hero_* + favicons/ + badges/ (21 badge Claude Academy)
-├── fonts/                  # Inter latin self-hosted
+├── fonts/                  # Inter, Inter Tight e Geist Mono self-hosted
 ├── vendor/                 # Lucide self-hosted e pinnato
 ├── banner/                 # banner cookie GDPR + loader GA4
 └── cv/                     # CV inglese/italiano + sezione Licenze e Certificazioni
@@ -107,7 +107,7 @@ Portfolio/
 * Il sito **non raccoglie dati personali propri** e non usa cookie di profilazione.
 * Le statistiche Google Analytics 4 (ID `G-2M6V79H761`) sono anonime e partono **solo dopo il consenso esplicito** dell'utente, tramite il banner personalizzato in `banner/`.
 * Il consenso è revocabile in qualsiasi momento dal link "Cookie preferences" nel footer del sito.
-* Font (Inter) e icone (Lucide) della pagina principale sono self-hosted: nessuna chiamata esterna a Google Fonts o CDN di icone. Le pagine in `cv/` usano invece Tailwind, Lucide e Google Fonts da CDN.
+* Font (Inter, Inter Tight, Geist Mono) e icone (Lucide) della pagina principale sono self-hosted: nessuna chiamata esterna a Google Fonts o CDN di icone. Le pagine in `cv/` usano invece Tailwind, Lucide e Google Fonts da CDN.
 
 **Licenza:** vedi [LICENSE](LICENSE) per i dettagli.
 

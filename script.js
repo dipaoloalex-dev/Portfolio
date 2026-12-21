@@ -4,23 +4,22 @@
  * @details Handles seven independent concerns:
  *          1. Reveal-on-scroll animations (.animate-on-scroll).
  *          2. Lucide icon initialisation.
- *          3. Project-card micro-interactions (Athena QR, Easy Work approval,
+ *          3. Project micro-interactions (Athena QR, Easy Work approval,
  *             Sky Fly counters).
- *          4. Highlighting the navigation link of the section in view.
- *          5. Hiding the fixed navbar while scrolling down.
- *          6. Dark/light theme toggle persisted in localStorage.
- *          7. English/Italian internationalization persisted in localStorage.
+ *          4. Active navigation link for the section in view.
+ *          5. Fixed header border on scroll + mobile menu toggle.
+ *          6. Tabs inside showcase/demo sections.
+ *          7. Athena feature rows, "More work" gallery swap and the
+ *             English/Italian internationalization persisted in localStorage.
  *          The file is loaded with defer from index.html, so the HTML is already
  *          parsed when it runs. It reads IDs/classes from index.html and relies on
  *          transitions defined in style.css; cookie logic lives in cookie_banner.js.
  * @author Alex Di Paolo
- * @date 2026-11-26
  */
 
 /*
  * Central configuration object exposed on window so other scripts can read or
- * override values. The defaults are merged with any existing window.__CONFIG,
- * which lets a page customise the behaviour without editing this file.
+ * override values. The defaults are merged with any existing window.__CONFIG.
  */
 window.__CONFIG = Object.assign(
     {
@@ -35,7 +34,6 @@ window.__CONFIG = Object.assign(
         skyDefaultMin: 0,
         skyDefaultMax: 9999,
     },
-    // Any pre-existing configuration overrides the defaults above.
     window.__CONFIG || {}
 );
 
@@ -45,7 +43,6 @@ window.__CONFIG = Object.assign(
    IntersectionObserver adds .animate when they enter the viewport.
    ============================================================ */
 (function () {
-    // Create an inline <style> element that controls animation play/pause.
     const style = document.createElement("style");
     style.textContent = `
 /* Default state: the animation stays paused until the element is visible. */
@@ -54,45 +51,29 @@ window.__CONFIG = Object.assign(
 /* When JS adds .animate, the animation starts running. */
 .animate-on-scroll.animate { animation-play-state: running !important; }
 `;
-    // Attach the rules to <head> so they apply immediately.
     document.head.appendChild(style);
 
-    // true = animate each element only once, then stop observing it.
     const once = true;
 
-    // Create a single shared observer and reuse it for every card/section.
     if (!window.__inViewIO) {
         window.__inViewIO = new IntersectionObserver((entries) => {
-            // entries contains every observed element whose visibility changed.
             entries.forEach((entry) => {
-                // Only act when at least part of the element is on screen.
                 if (entry.isIntersecting) {
-                    // The actual DOM element that triggered the observer.
                     const el = entry.target;
-
-                    // Switch the CSS animation from paused to running.
                     el.classList.add("animate");
 
-                    // complete() adds .anim-complete, which resets filter/animation
-                    // in style.css so mobile text does not stay blurred.
+                    // complete() adds .anim-complete so the element keeps its final state.
                     const complete = () => el.classList.add("anim-complete");
-                    // Prefer the real animationend event.
                     el.addEventListener("animationend", complete, { once: true });
 
-                    // Read the computed animation timing to build a fallback timer.
                     const cs = getComputedStyle(el);
-                    // animationDelay/animationDuration are strings like "0.3s".
                     const delay = parseFloat(cs.animationDelay) || 0;
                     const duration = parseFloat(cs.animationDuration) || 0;
-                    // Safety net: if animationend never fires (e.g. tab is backgrounded),
-                    // apply the final state after delay + duration + 100ms.
                     window.setTimeout(complete, (delay + duration) * 1000 + 100);
 
-                    // One-shot behaviour: stop observing after the first trigger.
                     if (once) window.__inViewIO.unobserve(el);
                 }
             });
-        // Observe when 20% is visible and use the configured margin from CONFIG.
         }, { threshold: window.__CONFIG.inViewThreshold, rootMargin: window.__CONFIG.inViewRootMargin });
     }
 
@@ -101,97 +82,88 @@ window.__CONFIG = Object.assign(
      *   its entrance animation runs when it enters the viewport.
      * @param {string} [selector=".animate-on-scroll"] - CSS selector of the elements to observe.
      * @returns {void} Nothing.
-     * @example
-     * window.initInViewAnimations();
-     * window.initInViewAnimations(".fade-in");
      */
     window.initInViewAnimations = function (selector = ".animate-on-scroll") {
-        // observe() is idempotent: observing the same element twice is harmless.
         document.querySelectorAll(selector).forEach((el) => {
             window.__inViewIO.observe(el);
         });
     };
 
-    // Start once the DOM is ready, so every .animate-on-scroll element exists.
     document.addEventListener("DOMContentLoaded", () => initInViewAnimations());
 })();
 
 /* ============================================================
    2. LUCIDE ICONS
    ============================================================ */
-
-// Replace every <i data-lucide="..."> placeholder in the document with its SVG.
 lucide.createIcons();
 
 /* ============================================================
-   3. PROJECT-CARD MICRO-INTERACTIONS
+   3. PROJECT MICRO-INTERACTIONS
    Athena QR zoom, Easy Work approval toggle and Sky Fly counters.
    ============================================================ */
 (function () {
-    /**
-     * @description Wires a click toggle on a zoomable card preview. The click
-     *   switches the .qr-zoomed class and keeps ARIA state in sync.
-     * @param {string} id - ID of the button element in index.html.
-     * @param {string} labelZoom - Accessible label used while zoomed out.
-     * @param {string} labelUnzoom - Accessible label used while zoomed in.
-     * @returns {void} Nothing.
-     * @example
-     * bindZoom("athenaQrBtn", "Zoom QR", "Shrink QR");
-     */
-    function bindZoom(id, labelZoom, labelUnzoom) {
-        // Find the button; it may not exist on every page.
-        const btn = document.getElementById(id);
-        // Silently skip when the card is absent.
-        if (!btn) return;
-        // Toggle zoom on every click.
+    // QR zoom: every .js-qr-zoom button toggles .qr-zoomed and keeps ARIA state in sync.
+    // Used by the Athena card and the Athena deep-dive panel.
+    document.querySelectorAll(".js-qr-zoom").forEach((btn) => {
         btn.addEventListener("click", () => {
-            // classList.toggle returns true when the class was added.
             const zoomed = btn.classList.toggle("qr-zoomed");
-            // Tell assistive technology whether the preview is expanded.
             btn.setAttribute("aria-pressed", String(zoomed));
-            // Swap the accessible label between "zoom in" and "zoom out".
-            btn.setAttribute("aria-label", zoomed ? labelUnzoom : labelZoom);
+            btn.setAttribute("aria-label", zoomed ? "Shrink QR Museum Pass" : "Zoom Museum Pass QR");
         });
+    });
+
+    // Easy Work approval demo: every .approval-toggle works inside its own
+    // [data-approval-demo] scope (card + deep-dive panel), updating the label
+    // lines and the [data-status-pill] pill in the active language.
+    function approvalStrings(approved) {
+        var lang = document.documentElement.getAttribute("lang") === "it" ? "it" : "en";
+        if (lang === "it") {
+            return approved
+                ? { text: "Approvato dal manager", sub: "09 giu · 10:12", pill: "In attesa" }
+                : { text: "Manager non approvato", sub: "09 giu · 10:14 · Rifiutato", pill: "Rifiutato" };
+        }
+        return approved
+            ? { text: "Manager approved", sub: "09 Jun · 10:12", pill: "Pending" }
+            : { text: "Manager not approved", sub: "09 Jun · 10:14 · Rejected", pill: "Rejected" };
     }
 
-    // Athena Museum Pass QR code.
-    bindZoom("athenaQrBtn", "Ingrandisci QR Museum Pass", "Rimpicciolisci QR Museum Pass");
+    function syncApproval(approvalBtn) {
+        var scope = approvalBtn.closest("[data-approval-demo]") || document;
+        var statusPill = scope.querySelector("[data-status-pill]");
+        var textEl = approvalBtn.querySelector(".approval-text");
+        var subEl = approvalBtn.querySelector(".approval-sub");
+        var approved = approvalBtn.classList.contains("is-approved");
+        var str = approvalStrings(approved);
 
-    // Easy Work approval demo: button + status pill in the card.
-    const approvalBtn = document.getElementById("managerApprovalBtn");
-    const statusPill = document.getElementById("leaveStatusPill");
-    if (approvalBtn) {
-        // Text lines inside the button that change with the state.
-        const textEl = approvalBtn.querySelector(".approval-text");
-        const subEl = approvalBtn.querySelector(".approval-sub");
+        if (textEl) textEl.textContent = str.text;
+        if (subEl) subEl.textContent = str.sub;
 
-        // Click toggles between approved and denied.
+        // Status pill: amber "Pending / In attesa" when approved, red "Rejected / Rifiutato" otherwise.
+        if (statusPill) {
+            statusPill.textContent = str.pill;
+            statusPill.classList.toggle("bg-amber-500/15", approved);
+            statusPill.classList.toggle("text-amber-700", approved);
+            statusPill.classList.toggle("bg-red-500/15", !approved);
+            statusPill.classList.toggle("text-red-600", !approved);
+        }
+    }
+
+    document.querySelectorAll(".approval-toggle").forEach((approvalBtn) => {
         approvalBtn.addEventListener("click", () => {
-            // Read the current state from the CSS class.
-            const isApproved = approvalBtn.classList.contains("is-approved");
-            // The next state is the opposite.
-            const nowApproved = !isApproved;
-
+            var nowApproved = !approvalBtn.classList.contains("is-approved");
             // CSS shows the check icon in .is-approved and the x icon in .is-denied.
             approvalBtn.classList.toggle("is-approved", nowApproved);
             approvalBtn.classList.toggle("is-denied", !nowApproved);
-            // Keep the pressed state accessible.
             approvalBtn.setAttribute("aria-pressed", String(nowApproved));
-
-            // Update the two text lines without touching the icons.
-            if (textEl) textEl.textContent = nowApproved ? "Manager approved" : "Manager not approved";
-            if (subEl) subEl.textContent = nowApproved ? "09 Jun · 10:12" : "09 Jun · 10:14 · Rejected";
-
-            // Keep the status pill consistent: yellow Pending or red Rejected.
-            if (statusPill) {
-                statusPill.textContent = nowApproved ? "Pending" : "Rejected";
-                statusPill.classList.toggle("bg-yellow-500/15", nowApproved);
-                statusPill.classList.toggle("text-yellow-400", nowApproved);
-                statusPill.classList.toggle("bg-red-500/15", !nowApproved);
-                statusPill.classList.toggle("text-red-400", !nowApproved);
-            }
+            syncApproval(approvalBtn);
         });
-    }
+        syncApproval(approvalBtn);
+    });
+
+    // Used by the i18n module to refresh the dynamic approval labels on language change.
+    window.__refreshApprovals = function () {
+        document.querySelectorAll(".approval-toggle").forEach(syncApproval);
+    };
 
     /**
      * @description Formats a counter value with thousands separators and
@@ -199,48 +171,32 @@ lucide.createIcons();
      * @param {number|string} value - Numeric value to display.
      * @param {string} unit - Suffix such as " h" (may be empty).
      * @returns {string} The formatted value, e.g. "1,240 h".
-     * @example
-     * formatSky(1240, " h"); // "1,240 h"
      */
     function formatSky(value, unit) {
-        // toLocaleString("en-US") produces 1,240 instead of 1240.
         const grouped = Number(value).toLocaleString("en-US");
-        // Append the unit exactly as provided.
         return grouped + unit;
     }
 
     // Each .sky-metric is an independent counter with its own limits.
     document.querySelectorAll(".sky-metric").forEach((metric) => {
-        // The element that displays the number.
         const valueEl = metric.querySelector(".sky-value");
-        // Skip a malformed metric instead of throwing.
         if (!valueEl) return;
-        // Read limits from data-* attributes, falling back to window.__CONFIG.
         const step = parseInt(metric.dataset.step || String(window.__CONFIG.skyDefaultStep), 10);
         const min = parseInt(metric.dataset.min || String(window.__CONFIG.skyDefaultMin), 10);
         const max = parseInt(metric.dataset.max || String(window.__CONFIG.skyDefaultMax), 10);
         const unit = metric.dataset.unit || "";
-        // Current value kept in a local variable for fast updates.
         let current = parseInt(metric.dataset.value || "0", 10);
 
-        // Wire both arrow buttons (data-dir="1" up, data-dir="-1" down).
         metric.querySelectorAll(".sky-btn").forEach((btn) => {
             btn.addEventListener("click", (e) => {
-                // Stop the click from bubbling to other card handlers.
                 e.stopPropagation();
-                // Direction multiplier: 1 or -1.
                 const dir = parseInt(btn.dataset.dir || "1", 10);
-                // Add/subtract the step and clamp the result between min and max.
                 current = Math.min(max, Math.max(min, current + dir * step));
-                // Persist the value so other code can read it.
                 metric.dataset.value = String(current);
-                // Refresh the visible number.
                 valueEl.textContent = formatSky(current, unit);
-                // Restart the CSS "bump" flash: remove, force reflow, add again.
                 valueEl.classList.remove("bump");
                 void valueEl.offsetWidth;
                 valueEl.classList.add("bump");
-                // Remove the class after the configured duration.
                 window.setTimeout(() => valueEl.classList.remove("bump"), window.__CONFIG.bumpMs);
             });
         });
@@ -249,57 +205,31 @@ lucide.createIcons();
 
 /* ============================================================
    4. ACTIVE NAVIGATION LINK
-   Highlights the nav link whose section is crossing the middle
-   of the viewport, using the data-nav attributes in index.html.
+   Highlights the nav link whose section crosses the middle band
+   of the viewport. Desktop and mobile links share data-nav.
    ============================================================ */
 (function () {
-    // Collect all navigation links (Home, Projects, Process, Contact).
     const links = Array.from(document.querySelectorAll(".site-nav-link"));
-    // Skip the whole feature if there is no nav or no IntersectionObserver.
     if (!links.length || !("IntersectionObserver" in window)) return;
 
-    // Lookup table id -> link, useful for quick access/debugging; setActive()
-    // still loops over all links so it can clear the previously active one.
-    const byId = {};
-    links.forEach((a) => {
-        byId[a.getAttribute("data-nav")] = a;
-    });
-
-    /**
-     * @description Applies the active styles to the link matching a section id
-     *   and removes them from all the others.
-     * @param {string} id - Section id, e.g. "projects".
-     * @returns {void} Nothing.
-     * @example
-     * setActive("projects");
-     */
     function setActive(id) {
         links.forEach((a) => {
-            // on is true only for the link whose data-nav matches the section.
             const on = a.getAttribute("data-nav") === id;
-            // .is-active is styled in style.css for both dark and light themes;
             a.classList.toggle("is-active", on);
-            // Keep the legacy Tailwind helpers out: theme-aware CSS owns the look.
-            a.classList.remove("bg-white/10", "text-white", "text-zinc-400");
-            // aria-current tells screen readers which section is current.
             if (on) a.setAttribute("aria-current", "true");
             else a.removeAttribute("aria-current");
         });
     }
 
-    // A narrow band around the viewport centre decides which section is active.
     const io = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
-                // The section entering the band becomes the active one.
                 if (entry.isIntersecting) setActive(entry.target.id);
             });
         },
-        // -40% top + -55% bottom leaves a 5% detection band near the centre.
         { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
     );
 
-    // Observe only the four sections that have a matching nav link.
     ["home", "projects", "process", "contact"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) io.observe(el);
@@ -307,106 +237,199 @@ lucide.createIcons();
 })();
 
 /* ============================================================
-   5. HIDE NAVBAR ON SCROLL DOWN
-   The fixed navbar stays visible near the top; below 120px it
-   hides while scrolling down and returns when scrolling up.
+   5. HEADER SCROLL BORDER + MOBILE MENU
+   The fixed header always stays visible; once the page is
+   scrolled it gains a hairline bottom border (.is-scrolled).
    ============================================================ */
 (function () {
-    // The fixed header that receives .nav-hidden.
-    const nav = document.getElementById("siteNav");
-    // Skip if this page has no navbar.
-    if (!nav) return;
-    // Keep the navbar visible for the first 120 pixels of the page.
-    const HIDE_AFTER = 120;
-    // Remember the previous scroll position to detect direction.
-    let lastY = window.scrollY || 0;
-    // Prevents scheduling more than one animation-frame update at a time.
-    let ticking = false;
-
-    /**
-     * @description Reads the current scroll position and toggles .nav-hidden:
-     *   hidden when scrolling down after the threshold, visible otherwise.
-     * @returns {void} Nothing.
-     * @example
-     * update();
-     */
-    function update() {
-        // Release the frame lock so the next scroll event can schedule again.
-        ticking = false;
-        // Current vertical scroll offset.
-        const y = window.scrollY || 0;
-        // Direction: true when the user moved down since the last update.
-        const goingDown = y > lastY;
-        // Hide only below the threshold AND while moving down; otherwise show.
-        if (y > HIDE_AFTER && goingDown) nav.classList.add("nav-hidden");
-        else nav.classList.remove("nav-hidden");
-        // Store the position for the next comparison.
-        lastY = y;
+    const header = document.getElementById("siteHeader");
+    if (header) {
+        let ticking = false;
+        const update = () => {
+            ticking = false;
+            header.classList.toggle("is-scrolled", (window.scrollY || 0) > 8);
+        };
+        window.addEventListener(
+            "scroll",
+            () => {
+                if (!ticking) {
+                    ticking = true;
+                    window.requestAnimationFrame(update);
+                }
+            },
+            { passive: true }
+        );
+        update();
     }
 
-    window.addEventListener(
-        "scroll",
-        () => {
-            // Throttle with requestAnimationFrame: at most one update per frame.
-            if (!ticking) {
-                ticking = true;
-                window.requestAnimationFrame(update);
-            }
-        },
-        // passive: true tells the browser this listener never calls preventDefault(),
-        // which keeps scrolling smooth.
-        { passive: true }
-    );
+    // Mobile menu toggle.
+    const btn = document.getElementById("mobileMenuBtn");
+    const menu = document.getElementById("mobileMenu");
+    if (!btn || !menu) return;
+
+    function setMenu(open) {
+        btn.setAttribute("aria-expanded", String(open));
+        btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        menu.hidden = !open;
+    }
+
+    btn.addEventListener("click", () => {
+        setMenu(menu.hidden);
+    });
+
+    // Close the menu when a link inside it is chosen.
+    menu.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => setMenu(false));
+    });
+
+    // Close on Escape.
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !menu.hidden) setMenu(false);
+    });
 })();
 
 /* ============================================================
-   6. THEME TOGGLE (dark / light)
-   The theme lives on <html data-theme="..."> and is styled in
-   style.css (section 12). The choice is persisted in localStorage;
-   default is dark, like the original design.
+   6. TABS (showcase, Easy Work, Sky Fly)
+   Generic controller: every [data-tabs] wrapper contains
+   [role="tab"][data-tab] buttons and [data-panel] panels.
    ============================================================ */
 (function () {
-    // localStorage key for the visitor's theme choice.
+    document.querySelectorAll("[data-tabs]").forEach((root) => {
+        const tabs = Array.from(root.querySelectorAll('[role="tab"][data-tab]'));
+        const panels = Array.from(root.querySelectorAll("[data-panel]"));
+        if (!tabs.length) return;
+
+        const sideItems = Array.from(root.querySelectorAll("[data-side]"));
+
+        function select(name, focusTab) {
+            tabs.forEach((tab) => {
+                const on = tab.dataset.tab === name;
+                tab.setAttribute("aria-selected", String(on));
+                tab.tabIndex = on ? 0 : -1;
+                if (on && focusTab) tab.focus();
+            });
+            panels.forEach((panel) => {
+                panel.hidden = panel.dataset.panel !== name;
+            });
+            // Keep the mock sidebar highlight in sync with the active module.
+            sideItems.forEach((item) => {
+                const on = item.dataset.side === name;
+                item.classList.toggle("is-active", on);
+                if (item.tagName === "BUTTON") item.setAttribute("aria-pressed", String(on));
+            });
+        }
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener("click", () => select(tab.dataset.tab, false));
+            tab.addEventListener("keydown", (e) => {
+                if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                e.preventDefault();
+                const next = (index + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+                select(tabs[next].dataset.tab, true);
+            });
+        });
+
+        // Sidebar menu items are clickable shortcuts for the same tabs.
+        sideItems.forEach((item) => {
+            item.addEventListener("click", () => select(item.dataset.side, false));
+        });
+
+        // Sync initial state (active sidebar item + visible panel) on load.
+        const initialTab = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
+        select(initialTab.dataset.tab, false);
+    });
+})();
+
+/* ============================================================
+   7. ATHENA FEATURE ROWS + GALLERY SWAP
+   ============================================================ */
+(function () {
+    // Athena: selectable rows highlight the active module label on the pass.
+    const list = document.querySelector("[data-feature-list]");
+    const moduleLabel = document.getElementById("athenaModule");
+    if (list) {
+        const rows = Array.from(list.querySelectorAll(".feature-row"));
+        rows.forEach((row) => {
+            row.addEventListener("click", () => {
+                rows.forEach((r) => {
+                    const on = r === row;
+                    r.classList.toggle("is-active", on);
+                    r.setAttribute("aria-pressed", String(on));
+                });
+                if (moduleLabel && row.dataset.moduleLabel) {
+                    moduleLabel.textContent = row.dataset.moduleLabel;
+                }
+            });
+        });
+    }
+
+    // "More work" gallery: main slot + two side slots; clicking a side tile swaps it in.
+    const main = document.getElementById("galleryMain");
+    const sideWrap = document.getElementById("gallerySide");
+    if (!main || !sideWrap) return;
+
+    const slots = Array.from(sideWrap.querySelectorAll(".gallery-slot"));
+    const tiles = Array.from(document.querySelectorAll(".gallery-tile"));
+    if (tiles.length < 3) return;
+
+    // Distribute initial tiles: first tile in main, the others in the side slots.
+    tiles.forEach((tile, i) => {
+        tile.hidden = false;
+        if (i === 0) main.appendChild(tile);
+        else if (slots[i - 1]) slots[i - 1].appendChild(tile);
+    });
+
+    function swapIntoMain(tile) {
+        const parent = tile.parentElement;
+        if (!parent || parent === main) return;
+        const currentMain = main.querySelector(".gallery-tile");
+        if (!currentMain) return;
+        parent.appendChild(currentMain);
+        main.appendChild(tile);
+    }
+
+    tiles.forEach((tile) => {
+        tile.addEventListener("click", (e) => {
+            // Let links and the interactive ESG rows keep working inside the tile.
+            if (e.target.closest("a, button, .esg-row")) return;
+            swapIntoMain(tile);
+        });
+        tile.addEventListener("keydown", (e) => {
+            if (e.target !== tile) return;
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                swapIntoMain(tile);
+            }
+        });
+    });
+})();
+
+/* ============================================================
+   8. THEME TOGGLE (dark / light)
+   Uses Grok's light and dark palettes via <html data-theme="...">.
+   Dark is the default for this test build; the choice is persisted
+   in localStorage ("portfolio-theme").
+   ============================================================ */
+(function () {
     var STORAGE_KEY = "portfolio-theme";
-    // <html> carries data-theme so CSS can switch palettes.
     var root = document.documentElement;
-    // Button + its accessible label/pressed state.
     var btn = document.getElementById("themeBtn");
     if (!btn) return;
 
     /**
-     * @description Reads the saved theme, falling back to "dark".
-     * @returns {string} "dark" or "light".
-     */
-    function readTheme() {
-        try {
-            var saved = localStorage.getItem(STORAGE_KEY);
-            if (saved === "light" || saved === "dark") return saved;
-        } catch (e) {
-            // Storage unavailable (private mode): fall through to default.
-        }
-        return "dark";
-    }
-
-    /**
-     * @description Applies a theme: sets data-theme, the meta theme-color,
+     * @description Applies a theme: sets data-theme, the meta theme-color
      *   and keeps the toggle button accessible state in sync.
      * @param {string} theme - "dark" or "light".
      * @returns {void} Nothing.
      */
     function applyTheme(theme) {
+        if (theme !== "light") theme = "dark";
         root.setAttribute("data-theme", theme);
         try { window.__portfolioTheme = theme; } catch (e) { /* ignore */ }
-        // Dark mode has no animated scene: load the WebGL waves on demand
-        // only when switching to light mode (guarded, runs once).
-        if (theme === "light" && window.__loadAura) window.__loadAura();
-        // Keep the mobile browser UI in sync with the page background.
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "light" ? "#eef2f7" : "#09090b");
-        // aria-pressed = true means "light mode is on".
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f8f8f6" : "#131211");
         var isLight = theme === "light";
         btn.setAttribute("aria-pressed", String(isLight));
-        // Label always describes the action (the theme you switch TO).
         var label = isLight
             ? (window.__i18n && window.__i18n.t("theme.toDark")) || "Switch to dark theme"
             : (window.__i18n && window.__i18n.t("theme.toLight")) || "Switch to light theme";
@@ -418,29 +441,28 @@ lucide.createIcons();
         }
     }
 
-    // Toggle on click.
     btn.addEventListener("click", function () {
-        var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-        applyTheme(next);
+        applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
     });
 
-    // Apply the saved (or default) theme as early as possible.
-    applyTheme(readTheme());
+    // Apply the saved (or default dark) theme as early as possible.
+    var saved = "dark";
+    try { saved = localStorage.getItem(STORAGE_KEY) || "dark"; } catch (e) { /* ignore */ }
+    applyTheme(saved);
     // Expose for the i18n module, which refreshes the aria-label on language change.
     window.__applyTheme = applyTheme;
 })();
 
 /* ============================================================
-   7. INTERNATIONALIZATION (EN default / IT)
-   Every translatable element carries data-i18n="key". The English
-   copy lives directly in index.html (default); this module holds
-   the Italian strings, swaps text on demand and persists the
-   choice in localStorage ("portfolio-lang", default "en").
-   Demo mock-up internals (ticket rows, maps, KPIs) intentionally
-   stay in English: they depict product UIs, not page copy.
+   9. INTERNATIONALIZATION (EN default / IT)
+   Every translatable element carries data-i18n="key". English
+   lives directly in index.html; this module holds the Italian
+   strings, swaps text on demand and persists the choice in
+   localStorage ("portfolio-lang", default "en").
+   Demo mock-up internals (app windows, tables, chats) stay in
+   English on purpose: they depict product UIs, not page copy.
    ============================================================ */
 (function () {
-    // localStorage key for the visitor's language choice.
     var STORAGE_KEY = "portfolio-lang";
 
     /**
@@ -452,70 +474,219 @@ lucide.createIcons();
         "nav.projects": "Progetti",
         "nav.process": "Metodo",
         "nav.contact": "Contatti",
-        "hero.role": "Sviluppatore Software\n                        - Progettista di Sistemi IT",
-        "hero.f1t": "Sviluppo Full-Stack",
-        "hero.f1d": "Sviluppatore Software e Progettista di Sistemi IT con\n                            esperienza nella progettazione e nello sviluppo di ecosistemi web complessi in contesti\n                            ingegneristici.",
-        "hero.f2t": "Architettura Software &amp;\n                                SDLC",
-        "hero.f2d": "Grazie a una solida formazione accademica e\n                            professionale, gestisco l'intero ciclo di vita dello sviluppo software (SDLC),\n                            dall'architettura al rilascio in produzione.",
-        "hero.f3t": "Piattaforme Scalabili",
-        "hero.f3d": "Realizzo piattaforme gestionali su misura che uniscono\n                            robustezza strutturale, scalabilità e interoperabilità a un'eccellente esperienza\n                            utente.",
-        "hero.badgeKicker": "Specializzazione",
-        "hero.badgeTitle": "Piattaforme Enterprise • SDLC • Scalabili",
-        "projects.eyebrow": "\n                I MIEI PROGETTI\n            ",
-        "p1.desc": "Sistema intelligente per la\n                        classificazione e la prioritizzazione dei ticket per il supporto enterprise.",
-        "p2.desc": "Piattaforma multilivello che centralizza\n                        vendite, gestione e controllo accessi per i servizi museali.",
-        "p3.desc": "Piattaforma cloud all-in-one per la\n                        digitalizzazione dei processi aziendali, con app web e mobile native.",
-        "p4.desc": "Moduli software per la digitalizzazione di\n                        registri operativi e richieste di intervento nella depurazione delle acque.",
-        "p5.desc": "Sistema gestionale end-to-end per il\n                        commercio internazionale di ricambi aeronautici.",
+        "nav.cv": "CV",
+
+        "hero.eyebrowName": "Alex Di Paolo",
+        "hero.eyebrowRole": "Sviluppatore Software · Progettista di Sistemi IT",
+        "hero.title": "Software che fa crescere<br class=\"hidden lg:block\"> la tua azienda.",
+        "hero.lead": "Sviluppo Full-Stack, Architettura Software e Piattaforme Scalabili.",
+        "hero.sub": "Sviluppatore Software e Progettista di Sistemi IT: gestisco l'intero ciclo di vita (SDLC) di ecosistemi web complessi in contesti ingegneristici e realizzo piattaforme gestionali su misura che uniscono robustezza strutturale, scalabilità, interoperabilità ed eccellente esperienza utente.",
+        "hero.cta1": "Vedi i progetti",
+        "hero.cta2": "Contattami",
+
+        "projects.eyebrow": "Progetti",
+        "p1.desc": "Sistema intelligente per la classificazione e la prioritizzazione dei ticket per il supporto enterprise.",
+        "p2.desc": "Piattaforma multilivello che centralizza vendite, gestione e controllo accessi per i servizi museali.",
+        "p3.desc": "Piattaforma cloud all-in-one per la digitalizzazione dei processi aziendali, con app web e mobile native.",
+        "p4.desc": "Moduli software per la digitalizzazione di registri operativi e richieste di intervento nella depurazione delle acque.",
+        "p5.desc": "Sistema gestionale end-to-end per il commercio internazionale di ricambi aeronautici.",
+        "p6.desc": "Sito corporate WordPress con navigazione single-page e modulo di contatto completamente personalizzato.",
         "p6.btn": "Contatti",
-        "p6.desc": "Sito corporate WordPress con navigazione\n                        single-page e modulo di contatto completamente personalizzato.",
-        "p7.desc": "Piattaforma per raccogliere, valutare e\n                        tracciare i parametri ESG con riproducibilità deterministica.",
-        "p8.desc": "Piattaforma IoT multi-tenant per dispositivi,\n                        telemetria, allarmi e mappe geografiche in tempo reale.",
-        "process.eyebrow": "\n                DALL'OFFLINE ALL'ONLINE\n            ",
-        "process.titleA": "Un sito web è essenziale",
-        "process.titleB": "per la tua\n                    attività",
-        "process.intro": "\n                Aumenta le possibilità di vendere i tuoi prodotti e servizi. Ecco i principali vantaggi dell'essere\n                online.\n            ",
+        "p7.desc": "Piattaforma per raccogliere, valutare e tracciare i parametri ESG con riproducibilità deterministica.",
+        "card.tagMuseum": "Museo",
+        "card.museumPass": "Pass museale",
+        "card.validAdult": "Valido · Adulto",
+        "card.turinTime": "Torino · 12:30",
+        "card.accessGranted": "Accesso consentito",
+        "card.leaveRequest": "Richiesta ferie",
+        "card.leaveDates": "3 giorni · 12–14 giu",
+        "card.hrReview": "Revisione HR in attesa",
+        "card.awaitingApproval": "In attesa di approvazione",
+        "card.tagWater": "Acqua",
+        "card.plantReading": "Lettura impianto #1042",
+        "card.signed": "Firmato",
+        "card.phLine": "pH · Linea A",
+        "card.operator": "Operatore · Alex Di Paolo",
+        "card.dateTime": "09 giu 14:22",
+        "card.pdfReport": "Report PDF generato",
+        "card.engine": "Motore AutoTriage",
+        "card.t1title": "Stampante non funzionante · Piano 3",
+        "card.t1sub": "Classificato come Hardware",
+        "card.t1detail": "Assegnazione automatica alla coda Hardware · 98% di confidenza",
+        "card.high": "Alta",
+        "card.t2title": "Richiesta accesso VPN",
+        "card.t2sub": "Classificato come IT / Accessi",
+        "card.t2detail": "Pronto per l'approvazione automatica · 94% di confidenza",
+        "card.medium": "Media",
+        "card.t3title": "Reimposta password",
+        "card.t3sub": "Classificato come Account",
+        "card.t3detail": "Tutto automatizzato · link self-service inviato",
+        "card.low": "Bassa",
+        "card.triageSummary": "Riepilogo triage",
+        "card.live": "Live",
+        "card.tickets": "Ticket",
+        "card.autoResolved": "Risolti automaticamente",
+        "card.catItAccess": "IT / Accessi",
+        "card.avgConfidence": "Confidenza media 96% · ogni decisione spiegata.",
+        "card.tagAviation": "Aviazione",
+        "card.llp": "Componente a vita limitata",
+        "card.timeRemaining": "Tempo rimanente",
+        "card.cyclesRemaining": "Cicli rimanenti",
+        "card.earItar": "Conforme EAR / ITAR",
+        "card.esgAssessment": "Valutazione ESG",
+        "card.environment": "Ambiente",
+        "card.social": "Sociale",
+        "card.dossier": "Dossier tecnico · KPI versionati",
+
+
+        "process.eyebrow": "Metodo",
+        "process.title": "Un sito web è essenziale per la tua attività.",
+        "process.link": "Inizia un progetto",
+        "process.intro": "Aumenta le possibilità di vendere i tuoi prodotti e servizi. Ecco i principali vantaggi dell'essere online.",
+        "process.s1title": "Vantaggi dell'essere online",
         "process.s1tag": "Perché ti serve un sito web?",
-        "process.s1title": "Vantaggi dell'essere\n                                    online",
+        "process.s1panel": "Presenza online",
+        "process.s1badge": "7 vantaggi",
+        "process.s2panel": "Lavoro manuale",
+        "process.s2badge": "5 problemi",
         "process.s1i1": "Monitora le tue statistiche",
-        "process.s1i2": "Comprendi l'impatto del tuo\n                                        sito",
-        "process.s1i3": "Dai credibilità alla tua\n                                        attività",
+        "process.s1i2": "Comprendi l'impatto del tuo sito",
+        "process.s1i3": "Dai credibilità alla tua attività",
         "process.s1i4": "Digitalizza la tua attività",
         "process.s1i5": "Monetizza il tuo sito",
         "process.s1i6": "Posizionati su Google",
         "process.s1i7": "Supporta il tuo progetto online",
+        "process.s2title": "Problemi comuni",
         "process.s2tag": "Gestisci un'attività di servizi?",
-        "process.s2title": "Problemi\n                                    comuni",
         "process.s2i1": "Acquisti di prodotti in ritardo",
         "process.s2i2": "Cancellazioni dell'ultimo minuto",
-        "process.s2i3": "Disponibilità del personale\n                                        sovrapposte",
+        "process.s2i3": "Disponibilità del personale sovrapposte",
         "process.s2i4": "Calendario appuntamenti dispersivo",
-        "process.s2i5": "Prenotazioni sparse tra i\n                                        social",
-        "process.s3tag": "Pronto ad automatizzare?",
+        "process.s2i5": "Prenotazioni sparse tra i social",
         "process.s3titleA": "Tutto",
         "process.s3titleB": "automatizzato",
-        "process.s3webSub": "Appuntamenti e\n                                            acquisti",
+        "process.s3tag": "Pronto ad automatizzare?",
+        "process.s3webSub": "Appuntamenti e acquisti",
         "process.s3site": "Sito web",
-        "process.s3siteSub": "Clienti da social,\n                                            telefono e web",
+        "process.s3siteSub": "Clienti da social, telefono e web",
         "process.s3manual": "Prenotazione manuale",
-        "process.s3manualSub": "Niente più caos\n                                            dell'ultimo minuto",
-        "contact.eyebrow": "\n                    CONTATTI\n                ",
-        "contact.title": "Costruiamo qualcosa insieme\n                ",
-        "contact.sub": "Che si tratti di un progetto,\n                    una collaborazione o un semplice saluto, mi farebbe piacere sentirti.",
-        "footer.cookies": "Preferenze cookie",
+        "process.s3manualSub": "Niente più caos dell'ultimo minuto",
+
+
+
+
+        "suite.eyebrow": "Piattaforma gestionale",
+        "suite.title": "Una piattaforma. Ogni processo.",
+        "suite.link": "Parliamo del tuo progetto",
+        "suite.desc": "Un gestionale modulare: anagrafiche, vendite, magazzino, interventi e report in un unico posto.",
+        "suite.tab1": "Anagrafiche &amp; CRM",
+        "suite.tab2": "Vendite &amp; Acquisti",
+        "suite.tab3": "Magazzino &amp; Asset",
+        "suite.tab4": "Interventi &amp; Commesse",
+        "suite.tab5": "Report &amp; Compliance",
+        "suite.sideCustomers": "Clienti",
+        "suite.sideSales": "Vendite &amp; acquisti",
+        "suite.sideInventory": "Magazzino",
+        "suite.sideWorkorders": "Interventi",
+        "suite.sideReports": "Report",
+        "suite.userRole": "Amministratore",
+        "suite.breadcrumb": "Dashboard / Operazioni",
+        "suite.synced": "Sincronizzato 100%",
+        "suite.custDesc": "Aziende, contatti e storico in un'unica scheda.",
+        "suite.custActiveBadge": "128 attivi",
+        "suite.kpiActive": "Clienti attivi",
+        "suite.kpiOpp": "Opportunità aperte",
+        "suite.kpiResp": "Risposta media",
+        "suite.colCustomer": "Cliente",
+        "suite.colCity": "Città",
+        "suite.colContact": "Contatto",
+        "suite.colStatus": "Stato",
+        "suite.cityMilan": "Milano (MI)",
+        "suite.cityRome": "Roma (RM)",
+        "suite.cityTurin": "Torino (TO)",
+        "suite.cityNaples": "Napoli (NA)",
+        "suite.stActive": "Attivo",
+        "suite.salesDesc": "Dal preventivo alla fattura, un unico flusso documentale.",
+        "suite.flowQuote": "Preventivo",
+        "suite.flowOrder": "Ordine",
+        "suite.flowNote": "DDT",
+        "suite.flowInvoice": "Fattura",
+        "suite.colDocument": "Documento",
+        "suite.colAmount": "Importo",
+        "suite.stDraft": "Bozza",
+        "suite.stConfirmed": "Confermato",
+        "suite.stShipped": "Spedito",
+        "suite.stInvoiced": "Fatturato",
+        "suite.salesNote": "Documenti collegati: ogni passaggio mantiene sincronizzati prezzi, quantità e dati cliente.",
+        "suite.invDesc": "Giacenze, lotti e numeri di serie sotto controllo.",
+        "suite.invBadge": "Seriale · Lotto · Scadenza",
+        "suite.invSerial": "S/N 0042 · Magazzino A",
+        "suite.invHours": "Ore operative rimanenti",
+        "suite.invCycles": "Cicli rimanenti",
+        "suite.colItem": "Articolo",
+        "suite.colWarehouse": "Magazzino",
+        "suite.colOnHand": "Disponibili",
+        "suite.colReorder": "Riordino",
+        "suite.itemSeal": "Kit guarnizioni",
+        "suite.itemBearing": "Cuscinetto 6204",
+        "suite.itemFilter": "Cartuccia filtro",
+        "suite.low": "12 · Basso",
+        "suite.invNote": "Usa le frecce per aggiornare la vita residua — i valori lampeggiano in blu.",
+        "suite.woDesc": "Pianifica, assegna e monitora ogni attività.",
+        "suite.wo1": "Linea A · Manutenzione preventiva",
+        "suite.wo1meta": "M. Verdi · Oggi 14:00",
+        "suite.stScheduled": "Pianificato",
+        "suite.wo2": "Packaging · Aggiornamento linea",
+        "suite.wo2meta": "L. Bianchi · Domani 09:00",
+        "suite.stInProgress": "In corso",
+        "suite.wo3": "Magazzino · Inventario",
+        "suite.wo3meta": "S. Viola · 09 Giu",
+        "suite.stDone": "Completato",
+        "suite.repDesc": "KPI, export e audit trail.",
+        "suite.repStock": "Report giacenze mensile",
+        "suite.repStatement": "Estratto conto cliente",
+        "suite.repSales": "Vendite per cliente",
+        "suite.compGdpr": "Audit log GDPR",
+        "suite.stVerified": "Verificato",
+        "suite.compRbac": "Accessi basati su ruoli",
+        "suite.stEnabled": "Attivo",
+        "suite.compRetention": "Conservazione documenti",
+        "suite.stOnFile": "Archiviato",
+        "suite.compBackup": "Backup &amp; ripristino",
+        "suite.stTested": "Testato",
+
+
+
+        "contact.eyebrow": "Contatti",
+        "contact.title": "Costruiamo qualcosa insieme.",
+        "contact.sub": "Che si tratti di un progetto, una collaborazione o un semplice saluto, mi farebbe piacere sentirti.",
+        "contact.placeholder": "Raccontami il tuo progetto",
+
+        "footer.stripTitle": "Hai un progetto in mente?",
+        "footer.stripSub": "Parliamo della tua prossima piattaforma.",
+        "footer.email": "Email",
+        "footer.desc": "Sviluppatore Software &amp; Progettista di Sistemi IT con base a Napoli, Italia.",
+        "footer.find": "Trovami su",
+        "footer.and": "e",
+        "footer.col1": "Progetti",
+        "footer.col4": "Contatti",
+        "footer.col5": "Sito",
         "footer.rights": "© 2026 Alex Di Paolo. Tutti i diritti riservati.",
+        "footer.cookies": "Preferenze cookie",
+        "footer.top": "Torna su",
+
         "cookie.title": "Cookie e Privacy",
-        "cookie.text": "\n            Questo portfolio utilizza cookie analitici anonimi (Google Analytics) per capire come i visitatori usano il\n            sito. Nessun dato personale viene archiviato o venduto. Quando decidi di contattarmi — con il tuo numero di\n            telefono su\n            <a href=\"https://wa.me/393314643804\" target=\"_blank\" rel=\"noopener noreferrer\">WhatsApp</a> o il tuo\n            indirizzo\n            email — i tuoi dati sono usati solo per risponderti.\n        ",
+        "cookie.text": "Questo portfolio utilizza cookie analitici anonimi (Google Analytics) per capire come i visitatori usano il sito. Nessun dato personale viene archiviato o venduto. Quando decidi di contattarmi — con il tuo numero di telefono su <a href=\"https://wa.me/393314643804\" target=\"_blank\" rel=\"noopener noreferrer\">WhatsApp</a> o il tuo indirizzo email — i tuoi dati sono usati solo per risponderti.",
         "cookie.accept": "Accetta tutto",
         "cookie.necessary": "Solo necessari",
         "cookie.manage": "Gestisci preferenze",
         "cookie.prefsTitle": "Preferenze cookie",
-        "cookie.prefsIntro": "\n                Scegli quali cookie consentire. I cookie necessari sono sempre attivi perché il sito non può funzionare\n                senza di essi.\n            ",
+        "cookie.prefsIntro": "Scegli quali cookie consentire. I cookie necessari sono sempre attivi perché il sito non può funzionare senza di essi.",
         "cookie.reqName": "Necessari",
-        "cookie.reqDesc": "Necessari per il funzionamento del sito e per ricordare la tua\n                        scelta.",
+        "cookie.reqDesc": "Necessari per il funzionamento del sito e per ricordare la tua scelta.",
         "cookie.always": "Sempre attivi",
         "cookie.anaName": "Analitici",
-        "cookie.anaDesc": "Statistiche anonime (Google Analytics 4) su come i visitatori usano\n                        il portfolio. Nessun dato personale viene raccolto.",
+        "cookie.anaDesc": "Statistiche anonime (Google Analytics 4) su come i visitatori usano il portfolio. Nessun dato personale viene raccolto.",
         "cookie.save": "Salva preferenze",
         "theme.toLight": "Passa al tema chiaro",
         "theme.toDark": "Passa al tema scuro",
@@ -541,29 +712,19 @@ lucide.createIcons();
     var langBtn = document.getElementById("langBtn");
     var langFlag = document.getElementById("langFlag");
 
-    /**
-     * @description Looks up a UI string for the language switcher itself.
-     * @param {string} key - Dictionary key (e.g. "theme.toDark").
-     * @returns {string} The translated string.
-     */
     function t(key) {
         var lang = currentLang();
         if (lang === "it") return IT[key] || key;
         return EN_EXTRA[key] || key;
     }
 
-    /**
-     * @description Returns the active language ("en" default).
-     * @returns {string} "it" or "en".
-     */
     function currentLang() {
         return document.documentElement.getAttribute("lang") === "it" ? "it" : "en";
     }
 
     /**
      * @description Applies a language: swaps every [data-i18n] element,
-     *   updates <html lang>, the flag (which always shows the CURRENT
-     *   language) and the accessible labels. Persists the choice.
+     *   updates <html lang>, the flag and the accessible labels.
      * @param {string} lang - "it" or "en".
      * @returns {void} Nothing.
      */
@@ -581,12 +742,12 @@ lucide.createIcons();
                 el.innerHTML = el.dataset.i18nEn;
             }
         });
-        // The flag always shows the CURRENT language; the button label names
-        // the action (the language you switch TO).
         if (langFlag) langFlag.textContent = lang === "it" ? "🇮🇹" : "🇬🇧";
         if (langBtn) langBtn.setAttribute("aria-label", t("lang.action"));
         // Refresh the theme toggle label in the new language.
         if (window.__applyTheme) window.__applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+        // Refresh dynamic approval labels (card + panel) in the new language.
+        if (window.__refreshApprovals) window.__refreshApprovals();
         try {
             localStorage.setItem(STORAGE_KEY, lang);
         } catch (e) {
@@ -594,10 +755,6 @@ lucide.createIcons();
         }
     }
 
-    /**
-     * @description Reads the saved language, defaulting to English.
-     * @returns {string} "it" or "en".
-     */
     function readLang() {
         try {
             return localStorage.getItem(STORAGE_KEY) === "it" ? "it" : "en";
@@ -606,10 +763,9 @@ lucide.createIcons();
         }
     }
 
-    // Expose a tiny API for debugging and for the theme module above.
+    // Expose a tiny API for debugging.
     window.__i18n = { t: t, apply: applyLang, current: currentLang };
 
-    // Direct switch: every click toggles to the other language.
     if (langBtn) {
         langBtn.addEventListener("click", function () {
             applyLang(currentLang() === "en" ? "it" : "en");
