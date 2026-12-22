@@ -230,7 +230,12 @@ lucide.createIcons();
         { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
     );
 
-    ["home", "projects", "process", "contact"].forEach((id) => {
+    const ids = [];
+    links.forEach((a) => {
+        const id = a.getAttribute("data-nav");
+        if (id && ids.indexOf(id) === -1) ids.push(id);
+    });
+    ids.forEach((id) => {
         const el = document.getElementById(id);
         if (el) io.observe(el);
     });
@@ -349,18 +354,26 @@ lucide.createIcons();
     const moduleLabel = document.getElementById("athenaModule");
     if (list) {
         const rows = Array.from(list.querySelectorAll(".feature-row"));
-        rows.forEach((row) => {
-            row.addEventListener("click", () => {
-                rows.forEach((r) => {
-                    const on = r === row;
-                    r.classList.toggle("is-active", on);
-                    r.setAttribute("aria-pressed", String(on));
-                });
-                if (moduleLabel && row.dataset.moduleLabel) {
-                    moduleLabel.textContent = row.dataset.moduleLabel;
-                }
+        const labelFor = (row) => {
+            const label = row.querySelector(".feature-label");
+            return (label && label.textContent.trim()) || row.dataset.moduleLabel || "";
+        };
+        const selectRow = (row) => {
+            rows.forEach((r) => {
+                const on = r === row;
+                r.classList.toggle("is-active", on);
+                r.setAttribute("aria-pressed", String(on));
             });
+            if (moduleLabel) moduleLabel.textContent = labelFor(row);
+        };
+        rows.forEach((row) => {
+            row.addEventListener("click", () => selectRow(row));
         });
+        // Refresh the preview label when the language changes (i18n module).
+        window.__refreshAthenaFeature = () => {
+            const active = list.querySelector(".feature-row.is-active");
+            if (active) selectRow(active);
+        };
     }
 
     // "More work" gallery: main slot + two side slots; clicking a side tile swaps it in.
@@ -402,6 +415,92 @@ lucide.createIcons();
             }
         });
     });
+})();
+
+/* ============================================================
+   7b. ATHENA PRODUCT PAGE (journey flow + suggestion widget)
+   Only runs on athena.html where these elements exist.
+   ============================================================ */
+(function () {
+    // "Watch the flow" demo: cycles the four journey steps while playing.
+    const flow = document.querySelector("[data-athena-flow]");
+    const playBtn = document.querySelector("[data-flow-play]");
+    if (flow) {
+        const steps = Array.from(flow.querySelectorAll("[data-flow-step]"));
+        let timer = null;
+        let current = 0;
+
+        function setStep(index) {
+            current = index;
+            steps.forEach((step, i) => {
+                step.classList.toggle("is-active", i === index);
+                step.classList.toggle("is-done", i < index);
+            });
+        }
+
+        function stopFlow() {
+            if (timer) window.clearInterval(timer);
+            timer = null;
+            flow.classList.remove("is-playing");
+            if (playBtn) playBtn.setAttribute("aria-pressed", "false");
+        }
+
+        function startFlow() {
+            stopFlow();
+            flow.classList.add("is-playing");
+            if (playBtn) playBtn.setAttribute("aria-pressed", "true");
+            setStep(0);
+            timer = window.setInterval(() => {
+                setStep((current + 1) % steps.length);
+            }, 950);
+        }
+
+        if (playBtn) {
+            playBtn.addEventListener("click", () => {
+                if (flow.classList.contains("is-playing")) stopFlow();
+                else startFlow();
+            });
+        }
+        if (steps.length) setStep(0);
+    }
+
+    // Audit suggestion widget: accept or dismiss the MFA suggestion.
+    const suggestion = document.querySelector("[data-athena-suggestion]");
+    if (suggestion) {
+        const result = suggestion.querySelector("[data-suggestion-result]");
+        const actions = Array.from(suggestion.querySelectorAll("[data-suggestion-action]"));
+
+        function suggestionText(action) {
+            const lang = document.documentElement.getAttribute("lang") === "it" ? "it" : "en";
+            if (lang === "it") {
+                return action === "enable"
+                    ? "MFA attiva per tutti gli operatori."
+                    : "Suggerimento rimandato.";
+            }
+            return action === "enable"
+                ? "MFA enabled for all operators."
+                : "Suggestion dismissed.";
+        }
+
+        actions.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const action = btn.dataset.suggestionAction;
+                suggestion.dataset.state = action;
+                actions.forEach((b) => { b.disabled = true; });
+                if (result) {
+                    result.textContent = suggestionText(action);
+                    result.hidden = false;
+                }
+            });
+        });
+
+        // Keep the result message in sync when the language changes.
+        window.__refreshAthenaSuggestion = () => {
+            if (suggestion.dataset.state && result) {
+                result.textContent = suggestionText(suggestion.dataset.state);
+            }
+        };
+    }
 })();
 
 /* ============================================================
@@ -486,7 +585,7 @@ lucide.createIcons();
 
         "projects.eyebrow": "Progetti",
         "p1.desc": "Sistema intelligente per la classificazione e la prioritizzazione dei ticket per il supporto enterprise.",
-        "p2.desc": "Piattaforma multilivello che centralizza vendite, gestione e controllo accessi per i servizi museali.",
+        "p2.desc": "Piattaforma multi-tenant per vendere, gestire e validare abbonamenti museali, utilizzata da Abbonamento Musei e Torino Turismo e Provincia.",
         "p3.desc": "Piattaforma cloud all-in-one per la digitalizzazione dei processi aziendali, con app web e mobile native.",
         "p4.desc": "Moduli software per la digitalizzazione di registri operativi e richieste di intervento nella depurazione delle acque.",
         "p5.desc": "Sistema gestionale end-to-end per il commercio internazionale di ricambi aeronautici.",
@@ -537,6 +636,288 @@ lucide.createIcons();
         "card.environment": "Ambiente",
         "card.social": "Sociale",
         "card.dossier": "Dossier tecnico · KPI versionati",
+
+        "athena.nav.overview": "Panoramica",
+        "athena.nav.capabilities": "Funzionalità",
+        "athena.nav.operations": "In pratica",
+        "athena.nav.security": "Sicurezza",
+        "athena.nav.contact": "Contattami",
+        "athena.nav.back": "Torna al portfolio",
+
+        "athena.hero.eyebrowRole": "Piattaforma multi-tenant per abbonamenti e accessi museali",
+        "athena.hero.title": "Dalla vendita all'ingresso in museo,<br class=\"hidden lg:block\"> tutto in un'unica piattaforma.",
+        "athena.hero.lead": "Vendite, abbonamenti e controllo accessi per Abbonamento Musei e Torino Turismo e Provincia.",
+        "athena.hero.sub": "Athena è la piattaforma multi-tenant che collega punti vendita, musei, e-commerce, app mobile e partner B2B. Prodotti, tariffe, rinnovi, voucher, ingressi e report restano allineati in tempo reale, con un forte isolamento dei dati per ogni organizzazione.",
+        "athena.hero.cta1": "Scopri come funziona",
+        "athena.hero.cta2": "Parliamo del progetto",
+        "athena.hero.panelTitle": "Console operativa",
+        "athena.hero.panelLive": "Live",
+        "athena.hero.statSales": "Abbonamenti venduti oggi",
+        "athena.hero.statEntries": "Ingressi registrati",
+        "athena.hero.statChannels": "Canali collegati",
+        "athena.hero.feedTitle": "Attività in tempo reale",
+        "athena.hero.feedUpdated": "Aggiornato ora",
+        "athena.hero.feed1": "Abbonamento #01842 · Accesso registrato",
+        "athena.hero.feed2": "Rinnovo completato · Punto vendita",
+        "athena.hero.feed3": "Voucher riscattato · Attività",
+        "athena.hero.feed4": "Tablet sincronizzato · Sede museale",
+        "athena.hero.syncTitle": "Tablet e modalità offline",
+        "athena.hero.syncDesc": "I tablet nei musei registrano gli ingressi anche senza connessione e li sincronizzano con Athena alla fine del turno.",
+        "athena.hero.trust": "Utilizzata da Associazione Abbonamento Musei e Torino Turismo e Provincia.",
+        "athena.pass.title": "Abbonamento Musei",
+
+        "athena.intro.eyebrow": "Il ciclo completo",
+        "athena.intro.title": "Dal catalogo all'ingresso in museo.",
+        "athena.intro.desc": "Athena accompagna ogni abbonamento lungo tutto il suo ciclo di vita: configurazione di prodotti e tariffe, vendita o rinnovo, emissione della card, registrazione degli ingressi e reportistica.",
+        "athena.intro.watch": "Guarda il flusso",
+        "athena.flow.panel": "Athena · flusso end-to-end",
+        "athena.flow.live": "API e sincronizzazione",
+        "athena.flow.s1title": "Catalogo",
+        "athena.flow.s1sub": "Prodotti, percorsi e tariffe",
+        "athena.flow.s2title": "Vendita",
+        "athena.flow.s2sub": "Backoffice, e-commerce, API",
+        "athena.flow.s3title": "Card",
+        "athena.flow.s3sub": "Fisica o virtuale, con QR",
+        "athena.flow.s4title": "Accesso",
+        "athena.flow.s4sub": "Tablet, regole e report",
+        "athena.flow.note": "Le API collegano backoffice, e-commerce, app e partner B2B; i tablet nei musei sincronizzano gli ingressi anche dopo un turno offline.",
+
+        "athena.cap.eyebrow": "Cosa fa Athena",
+        "athena.cap.title": "Tutti i processi del network museale, in un unico sistema.",
+        "athena.cap.desc": "Moduli collegati tra loro, configurabili per organizzazione e accessibili in base al ruolo: ogni area lavora sugli stessi dati, senza doppioni né passaggi manuali.",
+        "athena.f1.tag": "Vendite",
+        "athena.f1.title": "Vendita e rinnovi su ogni canale",
+        "athena.f1.desc": "Backoffice, e-commerce, agenzie e API partner lavorano sullo stesso catalogo di prodotti, percorsi e tariffe. Abbonamenti nuovi, rinnovi, duplicati, gift e attività seguono un flusso guidato fino a pagamento, ricevuta e fattura.",
+        "athena.f1.panel": "Canali di vendita",
+        "athena.f1.backoffice": "Backoffice",
+        "athena.f1.ecommerce": "E-commerce",
+        "athena.f1.agencies": "Agenzie e rivenditori",
+        "athena.f1.app": "App mobile",
+        "athena.f1.partners": "Partner B2B",
+        "athena.f1.tablet": "Tablet musei",
+        "athena.f1.today": "vendite oggi",
+        "athena.f2.tag": "Abbonati e card",
+        "athena.f2.title": "Abbonati, abbonamenti e card in un unico posto",
+        "athena.f2.desc": "Anagrafiche, rinnovi, duplicati, proroghe e fusione account. Il magazzino card traccia card fisiche e virtuali, lotti, seriali e codici QR, mentre l'associazione all'abbonamento è un passaggio guidato.",
+        "athena.f2.panel": "Scheda abbonato",
+        "athena.f2.active": "Attivo",
+        "athena.f2.plan": "Abbonamento Musei · Piemonte",
+        "athena.f2.row1": "Card virtuale · NCC73401842",
+        "athena.f2.row2": "Rinnovo 12 mesi · scad. 31/12/2027",
+        "athena.f2.row3": "Proroghe e fusione account",
+        "athena.f3.tag": "Voucher e attività",
+        "athena.f3.title": "Voucher, gift e attività senza fogli di calcolo",
+        "athena.f3.desc": "Voucher di rinnovo, codice amico, PASS60, gift e attività prenotabili: Athena valida i codici, applica i vincoli di utilizzo e traccia vendite, riscatti e storni.",
+        "athena.f3.panel": "Voucher",
+        "athena.f3.valid": "Valido",
+        "athena.f3.codeNote": "Codice associato al codice fiscale dell'intestatario",
+        "athena.f3.r1": "Voucher rinnovo e codice amico",
+        "athena.f3.uses1": "1 uso",
+        "athena.f3.r2": "Attività e prenotazioni",
+        "athena.f3.seats3": "3 posti",
+        "athena.f3.r3": "Storno e riattivazione tracciati",
+        "athena.f4.tag": "Accessi e tablet",
+        "athena.f4.title": "Controllo accessi nei musei, anche offline",
+        "athena.f4.desc": "Registrazione ingressi da web e tablet Android: l'app dedicata lavora su una base dati locale, continua a validare gli abbonamenti senza connessione e sincronizza gli ingressi a fine turno. Le regole di accesso e anti-passback restano centralizzate.",
+        "athena.f4.panel": "Tablet museale · Sala A",
+        "athena.f4.online": "Sincronizzato",
+        "athena.f4.scan": "Scansiona abbonamento",
+        "athena.f4.mode": "App Android · database locale",
+        "athena.f4.row1": "Abbonamento #01842 · Accesso registrato",
+        "athena.f4.row2": "Abbonamento #01839 · Accesso registrato",
+        "athena.f4.row3": "Coda offline · 12 ingressi sincronizzati",
+        "athena.f4.note": "Regole di accesso e anti-passback applicate in modo centralizzato.",
+        "athena.f5.tag": "Report e contabilità",
+        "athena.f5.title": "Numeri sempre aggiornati, conti in ordine",
+        "athena.f5.desc": "Report di chiusura, incassi, accessi, attività, voucher, abbonati e card utilizzate. Documenti contabili, ricevute e fatture multi-BU nascono direttamente dai dati di vendita, senza riconciliazioni manuali.",
+        "athena.f5.panel": "Report e contabilità",
+        "athena.f5.updated": "Aggiornato",
+        "athena.f5.kpiRevenue": "Incassi oggi",
+        "athena.f5.kpiEntries": "Ingressi",
+        "athena.f5.r1": "Report chiusura e incassi",
+        "athena.f5.r2": "Ricevute e documenti contabili",
+        "athena.f5.r3": "Fatture multi-BU",
+        "athena.f5.ready": "Pronti",
+        "athena.f5.issued": "Emesse",
+        "athena.f6.tag": "Integrazioni e API",
+        "athena.f6.title": "Un ecosistema aperto, collegato via API",
+        "athena.f6.desc": "API REST v2 documentate in OpenAPI, autenticazione OAuth2 con Laravel Passport e token dedicati per ogni partner. Athena dialoga con e-commerce, app mobile, piattaforme OTA, CRM e servizi esterni come il Passaporto Culturale.",
+        "athena.f6.panel": "Integrazioni",
+        "athena.f6.connected": "Collegato",
+        "athena.f6.web": "E-commerce",
+        "athena.f6.webMsg": "Nuovo ordine ricevuto.",
+        "athena.f6.app": "Athena",
+        "athena.f6.appMsg": "Vendita registrata, card emessa.",
+        "athena.f6.mobile": "App mobile",
+        "athena.f6.mobileMsg": "Abbonamento aggiornato.",
+
+        "athena.tour.eyebrow": "Tour del prodotto",
+        "athena.tour.badge": "Dati di esempio",
+        "athena.tour.title": "Uno sguardo dentro Athena.",
+        "athena.tour.desc": "Una selezione di schermate del backoffice e del portale API, riadattata con lo stile del portfolio e popolata con dati di esempio: nessuna informazione reale di Athena o dei suoi clienti.",
+        "athena.tour.s1title": "Abbonamenti",
+        "athena.tour.s1desc": "Ricerca, filtri e lista degli abbonamenti con stato e scadenza.",
+        "athena.tour.s2title": "Accesso Musei",
+        "athena.tour.s2desc": "Inserimento del QRCode, scelta del percorso e registrazione dell'ingresso.",
+        "athena.tour.s3title": "Gestione abbonamento",
+        "athena.tour.s3desc": "Anagrafica prodotto, immagini, listini e configurazione Google Pass.",
+        "athena.tour.s4title": "Vendita voucher",
+        "athena.tour.s4desc": "Flusso guidato con privacy, punto vendita, riepilogo e generazione del voucher.",
+        "athena.tour.s5title": "Regole di accesso",
+        "athena.tour.s5desc": "Regole per gruppi e percorsi, prodotti, musei e anti-passback.",
+        "athena.tour.s7title": "Musei e sedi",
+        "athena.tour.s7desc": "Anagrafica musei, enti di riferimento, filtri e finestra di modifica.",
+        "athena.tour.s8title": "Dettaglio account",
+        "athena.tour.s8desc": "Dati persona fisica o giuridica, contatti, consensi e collegamento ad abbonamenti e ingressi.",
+        "athena.tour.s9title": "Monitoraggio",
+        "athena.tour.s9desc": "Registro delle richieste con metodo, path, stato, durata e orario.",
+        "athena.tour.s10title": "Report chiusura operatore",
+        "athena.tour.s10desc": "Filtri per operatore, sede e intervallo date, con riepiloghi incassi e modalità di pagamento.",
+        "athena.tour.s11title": "Documenti contabili",
+        "athena.tour.s11desc": "Ricerca fatture per tipo documento, con numero, data, azienda, importo e azioni.",
+        "athena.tour.s12title": "Portale API",
+        "athena.tour.s12desc": "Documentazione OpenAPI, endpoint di biglietteria e vendite, autenticazione Bearer.",
+
+        "athena.menu.eyebrow": "Tutto il gestionale",
+        "athena.menu.badge": "Permessi e capability",
+        "athena.menu.title": "Un unico back office, sei aree di lavoro.",
+        "athena.menu.desc": "Dall'amministrazione alla contabilità, Athena copre l'intero ciclo operativo. Ogni voce di menu è governata da permessi di ruolo e capability per organizzazione.",
+        "athena.menu.g1title": "Amministrazione",
+        "athena.menu.g1desc": "Organizzazioni, operatori, dispositivi e operazioni di vendita.",
+        "athena.menu.g2title": "Configurazione",
+        "athena.menu.g2desc": "Sedi, catalogo, tariffe, loyalty e regole di accesso.",
+        "athena.menu.g3title": "Vendita prodotti",
+        "athena.menu.g3desc": "Abbonamenti, voucher e attività venduti dal backoffice.",
+        "athena.menu.g4title": "Report",
+        "athena.menu.g4desc": "Chiusure, accessi, voucher, account e card utilizzate.",
+        "athena.menu.g5title": "Accessi Musei",
+        "athena.menu.g5desc": "Registrazione ingressi, import, liste e download app.",
+        "athena.menu.g6title": "Contabilità",
+        "athena.menu.g6desc": "Documenti contabili generati dalle vendite.",
+        "athena.menu.i1": "Organizzazioni",
+        "athena.menu.i2": "Operatori",
+        "athena.menu.i3": "Assegnazione Device",
+        "athena.menu.i4": "Inizializza tablet",
+        "athena.menu.i5": "Flussi tablet",
+        "athena.menu.i6": "Account",
+        "athena.menu.i7": "Proroghe",
+        "athena.menu.i8": "Import",
+        "athena.menu.i9": "Telescope",
+        "athena.menu.i10": "Storna abbonamenti",
+        "athena.menu.i11": "Storna voucher",
+        "athena.menu.i12": "Fusione account",
+        "athena.menu.i13": "Storico vendite",
+        "athena.menu.i14": "Musei",
+        "athena.menu.i15": "Agenzia",
+        "athena.menu.i16": "Magazzino Card",
+        "athena.menu.i17": "Contratti",
+        "athena.menu.i18": "Prodotti",
+        "athena.menu.i19": "Percorsi",
+        "athena.menu.i20": "Tariffe",
+        "athena.menu.i21": "Card sconto",
+        "athena.menu.i22": "Premi",
+        "athena.menu.i23": "Loyalty",
+        "athena.menu.i24": "Badge",
+        "athena.menu.i25": "Gestione regole accesso",
+        "athena.menu.i26": "Lista Abbonamenti",
+        "athena.menu.i27": "Lista Voucher",
+        "athena.menu.i28": "Vendita Voucher",
+        "athena.menu.i29": "Vendita Attività",
+        "athena.menu.i30": "Lista Attività",
+        "athena.menu.i31": "Report Chiusura",
+        "athena.menu.i32": "Report Attività",
+        "athena.menu.i33": "Report Voucher",
+        "athena.menu.i34": "Report Accessi",
+        "athena.menu.i35": "Report Riepilogo",
+        "athena.menu.i36": "Report Account",
+        "athena.menu.i37": "Report card utilizzate",
+        "athena.menu.i38": "Report Tariffe",
+        "athena.menu.i39": "Registra accesso",
+        "athena.menu.i40": "Registra accesso mobile",
+        "athena.menu.i41": "Lista accessi",
+        "athena.menu.i42": "Import accessi",
+        "athena.menu.i43": "Elimina accessi",
+        "athena.menu.i44": "Download App",
+        "athena.menu.i45": "Documenti contabili",
+
+        "athena.ops.eyebrow": "In pratica",
+        "athena.ops.title": "Come cambia il lavoro, area per area.",
+        "athena.ops.desc": "Dai punti vendita ai musei fino ai partner tecnici: ogni ruolo vede solo ciò che gli serve e lavora sugli stessi dati.",
+        "athena.ops.tab1": "Punti vendita",
+        "athena.ops.tab2": "Musei e accessi",
+        "athena.ops.tab3": "Partner e API",
+        "athena.ops.before": "Prima",
+        "athena.ops.after": "Dopo",
+        "athena.ops.p1title": "Una vendita guidata, dal cliente alla ricevuta.",
+        "athena.ops.p1desc": "L'operatore segue un flusso a step: dati dell'intestatario, prodotto e tariffa, accessori, fatturazione, pagamento e associazione della card. Athena controlla disponibilità, regole e permessi mentre l'operatore lavora.",
+        "athena.ops.p1before": "Moduli separati, dati reinseriti a mano e controlli manuali sulle carte.",
+        "athena.ops.p1after": "Un unico flusso guidato con validazioni in tempo reale, ricevute PDF e invio email.",
+        "athena.ops.salesPanel": "Flusso di vendita",
+        "athena.ops.step1": "Intestatario e privacy",
+        "athena.ops.step2": "Prodotto, tariffa e accessori",
+        "athena.ops.step3": "Fatturazione e pagamento",
+        "athena.ops.step4": "Card e ricevuta",
+        "athena.ops.stepDone": "Fatto",
+        "athena.ops.stepActive": "In corso",
+        "athena.ops.salesNote": "Ricevute e fatture vengono generate direttamente dalla vendita, pronte da stampare o inviare via email.",
+        "athena.ops.p2title": "Ingressi tracciati, anche quando la rete non c'è.",
+        "athena.ops.p2desc": "Gli operatori registrano gli accessi da web o tablet. L'app Android lavora con una copia locale dei dati, valida gli abbonamenti e sincronizza gli ingressi al server a fine turno; le regole di accesso e anti-passback restano centralizzate.",
+        "athena.ops.p2before": "Registrazioni sparse, dispositivi non allineati e report in ritardo.",
+        "athena.ops.p2after": "Tablet sincronizzati, regole centrali e report accessi aggiornati.",
+        "athena.ops.gatePanel": "Validazione · Sala A",
+        "athena.ops.pass1": "Abbonamento #01842 · Card virtuale",
+        "athena.ops.pass2": "Abbonamento #01839 · Pass partner",
+        "athena.ops.gateNote": "Validazione online e offline restano allineate: la coda offline viene sincronizzata al server a fine turno.",
+        "athena.ops.p3title": "Integrazioni sicure, senza lavori una tantum.",
+        "athena.ops.p3desc": "Ogni partner ha credenziali dedicate, scope limitati e un contratto API versionato. Token con scadenza e rotazione, rate limiting e audit trail proteggono gli scambi tra Athena, e-commerce, app e sistemi di terze parti.",
+        "athena.ops.p3before": "Scambi fragili, token condivisi e integrazioni difficili da monitorare.",
+        "athena.ops.p3after": "API REST v2, OAuth2, token dedicati e monitoraggio centralizzato.",
+        "athena.ops.integrationPanel": "Sistemi collegati",
+        "athena.ops.nodeWeb": "E-commerce",
+        "athena.ops.nodePos": "App mobile",
+        "athena.ops.nodePartners": "Partner, OTA e CRM",
+        "athena.ops.integrationNote": "Ogni integrazione ha token, scope e limiti di traffico dedicati.",
+
+        "athena.mod.eyebrow": "Aree funzionali",
+        "athena.mod.title": "Scegli da dove partire.",
+        "athena.mod.desc": "Athena è modulare per organizzazione: ogni ente abilita solo i moduli e le funzioni che gli servono, con permessi granulari per ruolo.",
+        "athena.mod.link": "Esplora le funzionalità",
+        "athena.mod.m1title": "Vendite e rinnovi",
+        "athena.mod.m1desc": "Backoffice, e-commerce, agenzie e API sullo stesso catalogo.",
+        "athena.mod.m2title": "Abbonamenti e card",
+        "athena.mod.m2desc": "Anagrafiche, rinnovi, duplicati, proroghe, card fisiche e virtuali.",
+        "athena.mod.m3title": "Voucher e attività",
+        "athena.mod.m3desc": "Voucher, gift, PASS60, attività e prenotazioni.",
+        "athena.mod.m4title": "Accessi e tablet",
+        "athena.mod.m4desc": "Ingressi, tablet museali offline, regole di accesso e anti-passback.",
+        "athena.mod.m5title": "Report e contabilità",
+        "athena.mod.m5desc": "Chiusure, incassi, report accessi, documenti contabili e fatture.",
+        "athena.mod.m6title": "Integrazioni e API",
+        "athena.mod.m6desc": "API REST v2, OAuth2, integrazioni B2B e multi-tenant.",
+
+        "athena.sec.eyebrow": "Sicurezza e multi-tenancy",
+        "athena.sec.title": "Sicurezza e isolamento dei dati fin dalla prima richiesta.",
+        "athena.sec.desc": "Athena separa i dati per organizzazione e business unit, applica permessi granulari per ruolo e protegge le operazioni critiche con autenticazione forte e piena tracciabilità.",
+        "athena.sec.s1title": "Isolamento multi-tenant",
+        "athena.sec.s1desc": "Ogni organizzazione e business unit vede solo i propri dati. I moduli si attivano per singolo ente tramite capability configurabili e i permessi sono assegnati ai ruoli, non agli utenti.",
+        "athena.sec.s2title": "Autenticazione e API protette",
+        "athena.sec.s2desc": "OAuth2 con token Bearer, scadenza e rotazione per i partner, OTP per gli operatori, rate limiting per tipo di utente e HTTPS su tutte le chiamate.",
+        "athena.sec.s3title": "Audit e privacy",
+        "athena.sec.s3desc": "Log delle operazioni, storico vendite e gestione del consenso privacy accompagnano ogni flusso, per rendere tracciabili attività e adempimenti GDPR.",
+        "athena.sec.stackTitle": "Costruita per durare e integrarsi",
+        "athena.sec.stackDesc": "Laravel 11, PHP 8.2 e MySQL 8, con OAuth2 (Laravel Passport), API REST documentate in OpenAPI e frontend Blade + Vue. I tablet Android nei musei lavorano anche offline e sincronizzano gli ingressi al server.",
+        "athena.sec.link": "Parliamo del progetto",
+        "athena.sec.chip7": "Tablet Android",
+        "athena.sec.chip8": "Sincronizzazione offline",
+        "athena.sec.chip12": "Audit log",
+
+        "athena.cta.eyebrow": "Il progetto",
+        "athena.cta.title": "Vuoi approfondire Athena?",
+        "athena.cta.desc": "Athena nasce in NETCaring per Abbonamento Musei e Torino Turismo e Provincia. Racconto volentieri architettura, integrazioni e scelte tecniche: contattami o sfoglia il resto del portfolio.",
+        "athena.cta.btn1": "Contattami",
+        "athena.cta.btn2": "Torna al portfolio",
+
+        "athena.footer.colAthena": "Athena",
 
 
         "process.eyebrow": "Metodo",
@@ -748,6 +1129,14 @@ lucide.createIcons();
         if (window.__applyTheme) window.__applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
         // Refresh dynamic approval labels (card + panel) in the new language.
         if (window.__refreshApprovals) window.__refreshApprovals();
+        // Refresh the Athena product page dynamic labels, if present.
+        if (window.__refreshAthenaFeature) window.__refreshAthenaFeature();
+        if (window.__refreshAthenaSuggestion) window.__refreshAthenaSuggestion();
+        if (document.documentElement.dataset.page === "athena") {
+            document.title = lang === "it"
+                ? "Athena — Piattaforma multi-tenant per abbonamenti e accessi museali | Alex Di Paolo"
+                : "Athena — Multi-tenant Museum Pass & Access Platform | Alex Di Paolo";
+        }
         try {
             localStorage.setItem(STORAGE_KEY, lang);
         } catch (e) {

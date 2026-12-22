@@ -30,6 +30,7 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 * **Hero** — Eyebrow, titolo editoriale, paragrafo introduttivo e due CTA (Full-Stack, architettura software, piattaforme scalabili).
 * **Navbar** — Header fisso con blur, link alle sezioni, link CV, switch lingua IT/EN (bandierina), toggle tema chiaro/scuro (sole/luna), CTA pillola e menu mobile.
 * **Progetti** — 7 card showcase (AutoTriage NLP, Athena, Easy Work, Akerus, Sky Fly, Kairos Tech Lab, ESGATE), ognuna con una miniatura viva del sistema reale.
+* **Pagina Athena** — `athena.html` è una product page dedicata (hero, lifecycle, funzionalità, tab operative, product tour con schermate adattate e dati di esempio, mappa completa del backoffice con 6 aree e 45 voci di menu, sicurezza, CTA) con contenuti Athena, tema chiaro/scuro e switch lingua IT/EN.
 * **Showcase gestionale** — Sezione con tab (Anagrafiche & CRM, Vendite & Acquisti, Magazzino & Asset, Interventi & Commesse, Report & Compliance) e pannello dati interattivo.
 * **Metodo** — 3 card (benefici, problemi comuni, tutto automatizzato) che spiegano perché un'azienda ha bisogno di un sito.
 * **Contatti** — Pannello CTA con composer in stile chat e canali diretti: **WhatsApp**, **Email**, **LinkedIn** e **GitHub**.
@@ -91,8 +92,10 @@ npx serve .
 ```
 Portfolio/
 ├── index.html              # hero, progetti, portfolio app, metodo, sezioni progetto, gallery, contatti
-├── style.css               # design system chiaro, header, bottoni, tab, mockup, gallery, responsive
-├── script.js               # animazioni scroll, tab, gallery, QR/approval/stepper, i18n IT/EN
+├── athena.html             # product page dedicata ad Athena (struttura Grok-style adattata)
+├── style.css               # design system chiaro/scuro, header, bottoni, tab, mockup, gallery, responsive
+├── athena.css              # stili specifici della pagina Athena (hero stage, flow demo, moduli, chip)
+├── script.js               # animazioni scroll, tab, gallery, QR/approval/stepper, i18n IT/EN, interazioni Athena
 ├── images/                 # hero_* + favicons/ + badges/ (21 badge Claude Academy)
 ├── fonts/                  # Inter, Inter Tight e Geist Mono self-hosted
 ├── vendor/                 # Lucide self-hosted e pinnato
