@@ -1,0 +1,602 @@
+/**
+ * File: projects/akerus/akerus.css
+ * Description: Page-specific visuals for akerus.html. Reuses the shared portfolio
+ *              tokens from ../../style.css and renders the Akerus operating-log
+ *              preview, workflow steps and method tabs in the portfolio style.
+ * Sections: 1. Hero & register preview  2. Workflow & cards  3. Method tabs
+ *           4. Responsive & reduced motion
+ */
+
+/* ============================================================
+   1. HERO & REGISTER PREVIEW
+   ============================================================ */
+.akerus-hero-stage {
+    background:
+        radial-gradient(circle at 88% 0%, rgba(16, 132, 254, 0.15), transparent 55%),
+        radial-gradient(circle at 0% 100%, rgba(16, 185, 129, 0.08), transparent 50%),
+        var(--surface);
+}
+
+.akerus-glow {
+    position: absolute;
+    right: -120px;
+    top: -160px;
+    height: 420px;
+    width: 420px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(16, 132, 254, 0.24) 0%, rgba(16, 132, 254, 0) 68%);
+    filter: blur(30px);
+    pointer-events: none;
+}
+
+html[data-theme="dark"] .akerus-glow {
+    background: radial-gradient(circle, rgba(56, 148, 255, 0.3) 0%, rgba(56, 148, 255, 0) 68%);
+}
+
+.akerus-register {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--background);
+    box-shadow: var(--elevation);
+}
+
+.akerus-register-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 12px 14px;
+}
+
+.akerus-register-head strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--primary);
+}
+
+.akerus-register-head span {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.akerus-register-body {
+    padding: 12px 14px 14px;
+}
+
+.akerus-register-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.akerus-register-meta div {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: 7px 9px;
+}
+
+.akerus-register-meta span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.akerus-register-meta strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--primary);
+}
+
+.akerus-register-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-radius: 8px;
+    background: rgba(16, 132, 254, 0.1);
+    padding: 6px 9px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.akerus-register-bar span {
+    font-weight: 400;
+    color: var(--secondary);
+}
+
+.akerus-table {
+    width: 100%;
+    margin-top: 8px;
+    border-collapse: collapse;
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.akerus-table th {
+    padding: 5px 6px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.akerus-table td {
+    padding: 6px 6px;
+    border-bottom: 1px solid var(--border);
+    color: var(--primary);
+    vertical-align: middle;
+}
+
+.akerus-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.akerus-table .is-mono {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--secondary);
+}
+
+.akerus-table .is-value {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.akerus-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--surface);
+    padding: 2px 7px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
+.akerus-pill.is-green {
+    border-color: rgba(16, 185, 129, 0.28);
+    background: rgba(16, 185, 129, 0.1);
+    color: #1f9254;
+}
+
+.akerus-pill.is-blue {
+    border-color: rgba(16, 132, 254, 0.28);
+    background: rgba(16, 132, 254, 0.1);
+    color: #0b6fd6;
+}
+
+.akerus-pill.is-amber {
+    border-color: rgba(245, 158, 11, 0.3);
+    background: rgba(245, 158, 11, 0.12);
+    color: #a16207;
+}
+
+html[data-theme="dark"] .akerus-pill.is-green { color: #6ee7a8; }
+html[data-theme="dark"] .akerus-pill.is-blue { color: #7cc4ff; }
+html[data-theme="dark"] .akerus-pill.is-amber { color: #facc15; }
+
+.akerus-sign {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 12px;
+    background: rgba(16, 185, 129, 0.08);
+    padding: 9px 10px;
+}
+
+.akerus-sign-icon {
+    display: flex;
+    height: 28px;
+    width: 28px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: rgba(16, 185, 129, 0.16);
+    color: #1f9254;
+}
+
+.akerus-sign-icon svg {
+    height: 14px;
+    width: 14px;
+}
+
+.akerus-sign strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--primary);
+}
+
+.akerus-sign span {
+    display: block;
+    margin-top: 1px;
+    font-size: 9.5px;
+    line-height: 1.35;
+    color: var(--secondary);
+}
+
+.akerus-hero-side {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.akerus-side-card {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--background);
+    padding: 12px 13px;
+    box-shadow: var(--elevation);
+}
+
+.akerus-side-card h4 {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.akerus-side-card strong {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--primary);
+}
+
+.akerus-side-card p {
+    margin-top: 4px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--secondary);
+}
+
+.akerus-side-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding: 6px 0;
+    font-size: 10.5px;
+    color: var(--secondary);
+}
+
+.akerus-side-row:first-of-type {
+    margin-top: 5px;
+}
+
+.akerus-side-row:last-of-type {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.akerus-side-row strong {
+    margin-top: 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+/* ============================================================
+   2. WORKFLOW & CARDS
+   ============================================================ */
+.akerus-flow-step {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 0.875rem;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.35s var(--ease-out),
+        opacity 0.3s ease;
+}
+
+.akerus-flow-step.is-active {
+    border-color: var(--ring-strong);
+    background: var(--background);
+    box-shadow: var(--elevation);
+    transform: translateY(-2px);
+}
+
+.akerus-flow-step.is-done {
+    opacity: 0.72;
+}
+
+.flow-live-dot {
+    opacity: 0.45;
+    transition: opacity 0.2s ease;
+}
+
+[data-flow-demo].is-playing .flow-live-dot {
+    opacity: 1;
+    animation: akerusPulse 0.95s ease-in-out infinite;
+}
+
+@keyframes akerusPulse {
+
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+.akerus-chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+    padding: 0.25rem 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    line-height: 1rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.akerus-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    padding: 1rem 1.1rem;
+}
+
+.akerus-fact-value {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 525;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+    color: var(--primary);
+}
+
+.akerus-fact-label {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--secondary);
+}
+
+/* ============================================================
+   3. METHOD TABS
+   ============================================================ */
+.akerus-method-panel {
+    animation: akerusPanelIn 0.35s var(--ease-out) both;
+}
+
+@keyframes akerusPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.akerus-method-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--surface);
+    padding: 1.25rem;
+}
+
+.akerus-method-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--background);
+    padding: 0.65rem 0.75rem;
+}
+
+.akerus-method-row.is-highlight {
+    border-color: rgba(16, 132, 254, 0.3);
+    background: rgba(16, 132, 254, 0.06);
+}
+
+.akerus-method-row strong {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--primary);
+}
+
+.akerus-method-row small {
+    display: block;
+    margin-top: 2px;
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: var(--secondary);
+}
+
+.akerus-state {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    border-radius: 9999px;
+    padding: 0.2rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.akerus-state.is-done {
+    background: rgba(16, 185, 129, 0.14);
+    color: #1f9254;
+}
+
+.akerus-state.is-open {
+    background: rgba(16, 132, 254, 0.12);
+    color: #0b6fd6;
+}
+
+.akerus-state.is-locked {
+    background: rgba(107, 114, 128, 0.14);
+    color: var(--secondary);
+}
+
+html[data-theme="dark"] .akerus-state.is-done { color: #6ee7a8; }
+html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
+
+.akerus-chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    line-height: 1.5;
+    color: var(--secondary);
+}
+
+.akerus-chain b {
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+    padding: 0.15rem 0.5rem;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+.akerus-shift-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+}
+
+.akerus-shift-cell {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    padding: 0.45rem 0.5rem;
+}
+
+.akerus-shift-cell span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.03em;
+    color: var(--secondary);
+}
+
+.akerus-shift-cell strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--primary);
+}
+
+.akerus-shift-cell.is-mine {
+    border-color: rgba(16, 132, 254, 0.3);
+    background: rgba(16, 132, 254, 0.06);
+}
+
+.akerus-shift-cell.is-locked {
+    opacity: 0.66;
+}
+
+/* ============================================================
+   4. RESPONSIVE & REDUCED MOTION
+   ============================================================ */
+@media (max-width: 639px) {
+    .akerus-register-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .akerus-table th:nth-child(2),
+    .akerus-table td:nth-child(2) {
+        display: none;
+    }
+
+    .akerus-shift-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .akerus-flow-step,
+    .flow-live-dot {
+        transition: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .akerus-flow-step,
+    .flow-live-dot,
+    .akerus-method-panel {
+        transition: none !important;
+        animation: none !important;
+    }
+}
