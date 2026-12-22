@@ -29,10 +29,10 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 
 * **Hero** — Eyebrow, titolo editoriale, paragrafo introduttivo e due CTA (Full-Stack, architettura software, piattaforme scalabili).
 * **Navbar** — Header fisso con blur, link alle sezioni, link CV, switch lingua IT/EN (bandierina), toggle tema chiaro/scuro (sole/luna), CTA pillola e menu mobile.
-* **Progetti** — 8 card showcase (AutoTriage NLP, Athena, Easy Work, Akerus, Sky Fly, Kairos Tech Lab, ESGATE, NetCaring), ognuna con una miniatura viva del sistema.
+* **Progetti** — 7 card showcase (AutoTriage NLP, Athena, Easy Work, Akerus, Sky Fly, Kairos Tech Lab, ESGATE), ognuna con una miniatura viva del sistema.
 * **Pagina Athena** — `athena.html` è una product page dedicata (hero, lifecycle, funzionalità, tab operative, product tour con schermate adattate e dati di esempio, mappa completa del backoffice con 6 aree e 45 voci di menu, sicurezza, CTA) con contenuti Athena, tema chiaro/scuro e switch lingua IT/EN.
 * **Pagina SkyFly** — `skyfly.html` è la product page dedicata al gestionale verticale per ricambi aeronautici: flusso documentale, funzionalità, tab operative, product tour con 9 schermate adattate e dati di esempio, mappa del backoffice con 7 aree e 25 voci, stack e sicurezza.
-* **Pagina NetCaring** — `netcaring.html` è la product page dedicata alla piattaforma gestionale interna e al flusso DevOps: timbrature e presenze, commesse e WBS, attività con repository Gitea e pull request, ordini fornitore/cliente, asset, bandi e documentale; product tour con 13 schermate adattate e dati di esempio, mappa del backoffice con 8 aree e 37 voci, pipeline dal ticket al deploy GitOps e stack/sicurezza, tema chiaro/scuro e switch lingua IT/EN.
+* **Pagina Easy Work** — `easywork.html` è la product page dedicata alla piattaforma gestionale e al flusso DevOps: timbrature e presenze, commesse e WBS, attività con repository Gitea e pull request, ordini fornitore/cliente, asset, bandi e documentale; product tour con 13 schermate adattate e dati di esempio, mappa del backoffice con 8 aree e 37 voci, pipeline dal ticket al deploy GitOps e stack/sicurezza, tema chiaro/scuro e switch lingua IT/EN.
 * **Pagina Kairos Tech Lab** — `kairos.html` è la product page dedicata al sito corporate WordPress di Kairos TechLab: hero, percorso del visitatore, servizi e competenze finance (AML → SDV → Finanza), mission, product tour con 8 schermate del sito ricostruite in HTML/CSS, mappa completa con 8 aree e 40 voci, documento ISO/IEC 27001 con carta intestata personalizzata (pagina 1 e pagina 6) e stack/realizzazione, tema chiaro/scuro e switch lingua IT/EN.
 * **Showcase gestionale** — Sezione con tab (Anagrafiche & CRM, Vendite & Acquisti, Magazzino & Asset, Interventi & Commesse, Report & Compliance) e pannello dati interattivo.
 * **Metodo** — 3 card (benefici, problemi comuni, tutto automatizzato) che spiegano perché un'azienda ha bisogno di un sito.
@@ -47,12 +47,11 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 |---|---|---|
 | **AutoTriage NLP** ([repo](https://github.com/dipaoloalex-dev/AutoTriageNLP)) | Tesi universitaria: pipeline ML/NLP per l'automazione del supporto clienti enterprise | Python, Scikit-Learn, Pandas, vettorizzazione TF-IDF + bigrammi, MultiOutputClassifier, LIME (Explainable AI), FastAPI, Next.js/Streamlit, Docker |
 | **Athena** | Piattaforma multi-livello per vendita, gestione e controllo accessi museali (Abbonamento Musei, Turismo Torino) | Laravel 11, PHP 8.3, MS SQL Server, MySQL 8, Apache, Tomcat 8.5, app Android in Modalità Kiosk, QR code, anti-passback, MFA, SSL/TLS, audit log GDPR |
-| **Easy Work** | Soluzione cloud all-in-one per la digitalizzazione dei processi aziendali (web + app native iOS/Android) | Motore di workflow (ferie/permessi/malattie), dashboard Gantt, timbratura geolocalizzata, integrazioni ERP/paghe, autenticazione RBAC |
+| **Easy Work** | Soluzione cloud all-in-one per la digitalizzazione dei processi aziendali (web + app native iOS/Android) | Motore di workflow (ferie/permessi/malattie), dashboard Gantt, timbratura geolocalizzata, integrazioni ERP/paghe, autenticazione RBAC; piattaforma personalizzata su OpenSTAManager 2.10, PHP 8.3, MySQL/MariaDB, Apache in Docker, Gitea, Jenkins, SonarQube, Portainer, Traefik, GitOps, migration versionate |
 | **Akerus** | Digitalizzazione di registri operativi e richieste di intervento per un impianto di depurazione | Compilazione collaborativa fedele al cartaceo, validazione real-time, "Firma" irreversibile delle misurazioni, report PDF automatici |
 | **Sky Fly** | Gestionale verticale per il trading internazionale di ricambi aeronautici | Tracciabilità LLP (Time/Cycles Remaining), conformità EAR/ITAR, moduli ATA 106, fatture USD, invio SMTP automatizzato |
 | **Kairos Tech Lab** | Sito corporate WordPress single-page con identità, servizi, privacy policy, cookie consent e carta intestata ISO/IEC 27001 | Tema WordPress personalizzato, tipografia Jost, form di contatto, privacy policy dedicata, PDF ISO 27001, carta intestata A4 personalizzata |
 | **ESGATE** | Piattaforma di raccolta, valutazione e tracciabilità dei parametri ESG | Librerie KPI versionate, Applicabilità Dinamica, RBAC, registro immutabile, dossier CSRD/ESRS/VSME |
-| **NetCaring** | Piattaforma gestionale interna (presenze, commesse, ticket, acquisti, asset, bandi, documentale) e flusso DevOps | Fork OpenSTAManager 2.10 su PHP 8.3, MySQL/MariaDB, Apache in Docker, Gitea, Jenkins, SonarQube, Portainer, Traefik, GitOps, migration versionate |
 
 <!-- Progetto MAGIS temporaneamente commentato (da riattivare a breve).
 | **MAGIS** | Piattaforma IoT multi-tenant geografica per dispositivi, telemetria, allarmi e mappe live | Go (BFF/API Gateway), React + TS + Vite + MapLibre, Magistrala, Keycloak OIDC, SpiceDB, TimescaleDB, PostgreSQL, Redis, FluxMQ MQTT, GeoServer, SeaweedFS S3, collector OPC-UA/Modbus/S7, ingress MQTT/SenML/LoRaWAN |
@@ -98,14 +97,14 @@ Portfolio/
 ├── index.html              # hero, progetti, portfolio app, metodo, sezioni progetto, gallery, contatti
 ├── athena.html             # product page dedicata ad Athena (struttura Grok-style adattata)
 ├── skyfly.html             # product page dedicata a SkyFly (ERP verticale ricambi aeronautici)
-├── netcaring.html          # product page dedicata a NetCaring (gestionale interno + flusso DevOps)
+├── easywork.html           # product page dedicata a Easy Work (piattaforma gestionale + flusso DevOps)
 ├── kairos.html             # product page dedicata a Kairos TechLab (sito corporate, privacy, carta intestata ISO 27001)
 ├── style.css               # design system chiaro/scuro, header, bottoni, tab, mockup, gallery, responsive
 ├── athena.css              # stili specifici della pagina Athena (hero stage, flow demo, moduli, chip)
 ├── skyfly.css              # stili specifici della pagina SkyFly (mini-app, calendario, modali, tabelle)
-├── netcaring.css           # stili specifici della pagina NetCaring (mini-app, pipeline DevOps, docs window)
+├── easywork.css            # stili specifici della pagina Easy Work (mini-app, pipeline DevOps, docs window)
 ├── kairos.css              # stili specifici della pagina Kairos (mock-up sito, diagramma finance, carta intestata)
-├── script.js               # animazioni scroll, tab, gallery, QR/approval/stepper, i18n IT/EN, interazioni Athena/SkyFly/NetCaring/Kairos
+├── script.js               # animazioni scroll, tab, gallery, QR/approval/stepper, i18n IT/EN, interazioni Athena/SkyFly/Easy Work/Kairos
 ├── images/                 # hero_* + favicons/ + badges/ (21 badge Claude Academy)
 ├── fonts/                  # Inter, Inter Tight e Geist Mono self-hosted
 ├── vendor/                 # Lucide self-hosted e pinnato
