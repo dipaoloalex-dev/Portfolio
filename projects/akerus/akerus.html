@@ -105,6 +105,7 @@
                     <li><a href="#overview" data-nav="overview" class="site-nav-link nav-item is-active" data-i18n="akerus.nav.overview">Overview</a></li>
                     <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link nav-item" data-i18n="akerus.nav.capabilities">Capabilities</a></li>
                     <li><a href="#method" data-nav="method" class="site-nav-link nav-item" data-i18n="akerus.nav.method">Method</a></li>
+                    <li><a href="#tour" data-nav="tour" class="site-nav-link nav-item" data-i18n="akerus.nav.tour">Tour</a></li>
                     <li><a href="#backoffice" data-nav="backoffice" class="site-nav-link nav-item" data-i18n="akerus.nav.backoffice">Back office</a></li>
                     <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="akerus.nav.stack">Stack</a></li>
                 </ul>
@@ -135,6 +136,7 @@
                     <li><a href="#overview" data-nav="overview" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.overview">Overview</a></li>
                     <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.capabilities">Capabilities</a></li>
                     <li><a href="#method" data-nav="method" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.method">Method</a></li>
+                    <li><a href="#tour" data-nav="tour" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.tour">Tour</a></li>
                     <li><a href="#backoffice" data-nav="backoffice" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.backoffice">Back office</a></li>
                     <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.stack">Stack</a></li>
                     <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.back">Back to portfolio</a></li>
@@ -495,6 +497,1004 @@
             </div>
         </section>
 
+        <!-- ===== Product tour (#tour) — adapted Akerus / EasyWork screens ===== -->
+        <section id="tour" aria-labelledby="tour-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+                <div class="lg:col-span-7">
+                    <div class="reveal mb-4 flex flex-wrap items-center gap-2 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll">
+                        <p class="font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty" data-i18n="akerus.tour.eyebrow">Product tour</p>
+                        <span class="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.tour.badge">Sample data</span>
+                    </div>
+                    <h2 id="tour-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="akerus.tour.title">Inside the plant back office.</h2>
+                </div>
+                <div class="lg:col-span-5">
+                    <p class="reveal text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="akerus.tour.desc">A selection of the EasyWork / Akerus screens, rebuilt in live HTML and CSS with demo data: no real plants, people, plant sections, serial numbers or interventions.</p>
+                </div>
+            </div>
+
+            <div class="akerus-tour-grid mt-8 sm:mt-10">
+
+                <!-- Screen 1: Dashboard & planning calendar (wide) -->
+                <article class="akerus-screen-card akerus-tour-wide reveal [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <div class="akerus-screen" aria-hidden="true">
+                        <div class="akerus-screen-chrome"><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-url">easywork.example/dashboard</span></div>
+                        <div class="akerus-screen-viewport is-dashboard">
+                            <div class="ak-ui">
+                                <aside class="ak-side">
+                                    <div class="ak-side-logo"><span>Easy</span>Work</div>
+                                    <div class="ak-side-user"><span class="ak-side-avatar">●</span><div><strong>admin</strong><small>22/12/2026 15:02</small></div></div>
+                                    <div class="ak-side-search">Cerca... <b>⌕</b></div>
+                                    <div class="ak-side-nav">
+                                        <span class="is-active">▦ Dashboard</span>
+                                        <span>◉ Anagrafiche <em>‹</em></span>
+                                        <span>✉ Gestione email <em>‹</em></span>
+                                        <span>◈ Gestione Squadre</span>
+                                        <span>⚒ Interventi <em>‹</em></span>
+                                        <span>▤ Gestione documentale <em>‹</em></span>
+                                        <span>▤ Vendite <em>‹</em></span>
+                                        <span>▤ Acquisti <em>‹</em></span>
+                                        <span>▣ Macchine <em>‹</em></span>
+                                        <span>▦ Magazzino <em>‹</em></span>
+                                        <span>▥ Statistiche</span>
+                                        <span>⚙ Strumenti <em>‹</em></span>
+                                    </div>
+                                </aside>
+                                <div class="ak-main">
+                                    <div class="ak-topbar"><span class="is-menu">☰</span><span class="ak-topbar-date">▾ 01/01/2026 - 31/12/2026</span><span class="ak-topbar-icons"><span>🔔</span><span>⎙</span><span>●</span><span>€</span></span><span class="ak-logout">⏻</span></div>
+                                    <div class="ak-page">
+                                        <div class="ak-widgets">
+                                            <div class="ak-widget"><span class="ak-widget-icon is-orange">⚙</span><div class="ak-widget-body"><span>Promemoria contratti da pianificare</span><strong>8</strong></div></div>
+                                            <div class="ak-widget"><span class="ak-widget-icon is-lime">⚙</span><div class="ak-widget-body"><span>Promemoria attività da pianificare</span><strong>3</strong></div></div>
+                                            <div class="ak-widget"><span class="ak-widget-icon is-green">▤</span><div class="ak-widget-body"><span>Notifiche interne</span><strong>0</strong></div></div>
+                                            <div class="ak-widget"><span class="ak-widget-icon is-red">▣</span><div class="ak-widget-body"><span>Scadenze</span><strong>0</strong></div></div>
+                                            <div class="ak-widget"><span class="ak-widget-icon is-brown">▤</span><div class="ak-widget-body"><span>Articoli in esaurimento</span><strong>0</strong></div></div>
+                                            <div class="ak-widget"><span class="ak-widget-icon is-blue">▤</span><div class="ak-widget-body"><span>Preventivi in lavorazione</span><strong>0</strong></div></div>
+                                            <div class="ak-widget"><span class="ak-widget-icon is-red">✎</span><div class="ak-widget-body"><span>Contratti in scadenza</span><strong>2</strong></div></div>
+                                            <div class="ak-widget"><span class="ak-widget-icon is-amber">⌛</span><div class="ak-widget-body"><span>Attività confermate</span><strong>184</strong></div></div>
+                                            <div class="ak-widget"><span class="ak-widget-icon is-cyan">⌛</span><div class="ak-widget-body"><span>Attività nello stato da programmare</span><strong>0</strong></div></div>
+                                            <div class="ak-widget"><span class="ak-widget-icon is-green">▤</span><div class="ak-widget-body"><span>Rate contrattuali</span><strong>0</strong></div></div>
+                                            <div class="ak-widget"><span class="ak-widget-icon is-orange">⎙</span><div class="ak-widget-body"><span>Stampa calendario</span><strong>&nbsp;</strong></div></div>
+                                            <div class="ak-widget"><span class="ak-widget-icon is-green">✓</span><div class="ak-widget-body"><span>Interventi chiusi nel mese</span><strong>42</strong></div></div>
+                                        </div>
+                                        <div class="ak-filters">
+                                            <span class="ak-filter-pill is-green">▾ Stati attività (12/12) -</span>
+                                            <span class="ak-filter-pill is-green">▾ Tipi attività (4/4) -</span>
+                                            <span class="ak-filter-pill is-amber">▾ Tecnici (6/6) -</span>
+                                            <span class="ak-filter-pill is-cyan">▾ Zone (12/12) -</span>
+                                        </div>
+                                        <div class="ak-page-head mt-2">
+                                            <span class="ak-page-title"><i data-lucide="gauge"></i>Dashboard</span>
+                                            <span class="ak-calendar-tools"><span>Mese</span><span>Settimana</span><span>Giorno</span></span>
+                                        </div>
+                                        <div class="ak-calendar-head"><span>‹</span><span>›</span><span>Oggi</span><span>21 – 27 dic 2026</span></div>
+                                        <div class="ak-calendar-wrap">
+                                            <div class="ak-calendar">
+                                                <div class="ak-calendar-grid">
+                                                    <div class="cell head"></div><div class="cell head">lun 21/12</div><div class="cell head is-today">mar 22/12</div><div class="cell head">mer 23/12</div><div class="cell head">gio 24/12</div><div class="cell head">ven 25/12</div><div class="cell head">sab 26/12</div><div class="cell head">dom 27/12</div>
+                                                    <div class="cell time">0.00</div><div class="cell"><span class="ak-event">Int. 22:30</span><span class="ak-event is-green">Man. 23:15</span></div><div class="cell is-today"><span class="ak-event">Int. 22:30</span><span class="ak-event">Int. 22:46</span><span class="ak-event is-cyan">Ver. 22:58</span></div><div class="cell"><span class="ak-event">Int. 22:30</span><span class="ak-event">Int. 22:44</span></div><div class="cell"><span class="ak-event">Int. 22:30</span><span class="ak-event is-green">Man. 22:45</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                                                    <div class="cell time">0.30</div><div class="cell"><span class="ak-event">Int. 22:32</span></div><div class="cell is-today"><span class="ak-event">Int. 22:47</span><span class="ak-event is-green">Man. 23:00</span></div><div class="cell"><span class="ak-event">Int. 22:48</span></div><div class="cell"><span class="ak-event is-green">Man. 22:50</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                                                    <div class="cell time">1.00</div><div class="cell"></div><div class="cell is-today"><span class="ak-event">Int. 23:20</span><span class="ak-event">Int. 23:40</span></div><div class="cell"><span class="ak-event">Int. 23:20</span><span class="ak-event">Int. 23:35</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                                                    <div class="cell time">1.30</div><div class="cell"></div><div class="cell is-today"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                                                    <div class="cell time">2.00</div><div class="cell"></div><div class="cell is-today"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                                                    <div class="cell time">3.00</div><div class="cell"></div><div class="cell is-today"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                                                    <div class="cell time">4.00</div><div class="cell"></div><div class="cell is-today"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                                                    <div class="cell time">5.00</div><div class="cell"></div><div class="cell is-today"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                                                    <div class="cell time">6.00</div><div class="cell"></div><div class="cell is-today"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                                                </div>
+                                            </div>
+                                            <div class="ak-calendar-side">
+                                                <div class="ak-reminder"><strong>Promemoria da pianificare</strong><p>⚠ Ci sono 24 attività scadute.</p></div>
+                                                <div class="ak-month">Dicembre 2026 ▾</div>
+                                                <div class="ak-reminder"><strong>Manutenzioni del mese</strong><p>6 interventi programmati da confermare.</p></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="akerus.tour.s1title">Dashboard &amp; planning calendar</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="akerus.tour.s1desc">Operational widgets, status and team filters, and the weekly planning calendar with intervention reminders.</p>
+                    </div>
+                </article>
+
+                <!-- Screen 2: Extraordinary interventions list (half) -->
+                <article class="akerus-screen-card reveal [animation:animationIn_0.7s_ease-out_0.13s_both] animate-on-scroll">
+                    <div class="akerus-screen" aria-hidden="true">
+                        <div class="akerus-screen-chrome"><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-url">easywork.example/interventi-straordinari</span></div>
+                        <div class="akerus-screen-viewport">
+                            <div class="ak-ui">
+                                <aside class="ak-side">
+                                    <div class="ak-side-logo"><span>Easy</span>Work</div>
+                                    <div class="ak-side-user"><span class="ak-side-avatar">●</span><div><strong>admin</strong><small>22/12/2026 15:02</small></div></div>
+                                    <div class="ak-side-search">Cerca... <b>⌕</b></div>
+                                    <div class="ak-side-nav">
+                                        <span>▦ Dashboard</span>
+                                        <span>◉ Anagrafiche <em>‹</em></span>
+                                        <span>✉ Gestione email</span>
+                                        <span>◈ Gestione Squadre</span>
+                                        <span class="is-open">⚒ Interventi <em>⌄</em></span>
+                                        <span class="sub is-active">⚒ Interventi Straordinari</span>
+                                        <span class="sub">▤ Interventi Programmiati</span>
+                                        <span class="sub">⌛ Elab. Manutenzione Programma</span>
+                                        <span>▤ Gestione documentale</span>
+                                        <span>▤ Vendite <em>‹</em></span>
+                                        <span>▤ Acquisti <em>‹</em></span>
+                                        <span>▣ Macchine <em>‹</em></span>
+                                        <span>▦ Magazzino <em>‹</em></span>
+                                        <span>▥ Statistiche</span>
+                                        <span>⚙ Strumenti <em>‹</em></span>
+                                    </div>
+                                </aside>
+                                <div class="ak-main">
+                                    <div class="ak-topbar"><span class="is-menu">☰</span><span class="ak-topbar-date">▾ 01/01/2026 - 31/12/2026</span><span class="ak-topbar-icons"><span>🔔</span><span>⎙</span><span>●</span><span>€</span></span><span class="ak-logout">⏻</span></div>
+                                    <div class="ak-page">
+                                        <div class="ak-page-head"><span class="ak-page-title"><i data-lucide="wrench"></i>Interventi Straordinari <span class="ak-add">+</span></span></div>
+                                        <div class="ak-table-wrap">
+                                            <table class="ak-table">
+                                                <colgroup><col style="width:4%"><col style="width:8%"><col style="width:12%"><col style="width:12%"><col style="width:11%"><col style="width:16%"><col style="width:12%"><col style="width:10%"><col style="width:8%"><col style="width:11%"></colgroup>
+                                                <thead><tr><th></th><th>Numero</th><th>Data richiesta</th><th>Sezione</th><th>Codice macchina</th><th>Impianto</th><th>Componenti</th><th>Attività principale</th><th>Stato</th><th>Data stato</th></tr></thead>
+                                                <tbody>
+                                                    <tr class="filter-line"><td></td><td><div class="ak-input">Filtra...</div></td><td><div class="ak-input">Filtra...</div></td><td><div class="ak-input">Filtra...</div></td><td><div class="ak-input">Filtra...</div></td><td><div class="ak-input">Filtra...</div></td><td><div class="ak-input">Filtra...</div></td><td><div class="ak-input">Filtra...</div></td><td><div class="ak-input">Filtra...</div></td><td><div class="ak-input">Filtra...</div></td></tr>
+                                                    <tr class="is-red"><td><span class="ak-check"></span></td><td>91024</td><td>21/12/2026 09:30</td><td>Grigliatura fine</td><td>MSA02F</td><td>GRIGLIA FINE</td><td>MSA02 D/E</td><td>Meccanico</td><td>Ticket Aperto</td><td>21/12/2026 11:04</td></tr>
+                                                    <tr class="is-green"><td><span class="ak-check"></span></td><td>91023</td><td>18/12/2026 12:00</td><td>Coclea</td><td>FIT02</td><td>MISURATORE PORTATA INGRESSO</td><td>FIT</td><td>Elettrico</td><td>Ticket Chiuso</td><td>18/12/2026 15:58</td></tr>
+                                                    <tr class="is-green"><td><span class="ak-check"></span></td><td>91022</td><td>15/12/2026 09:30</td><td>Grigliatura fine</td><td>MSA02F</td><td>GRIGLIA FINE</td><td>MSA02 D/E</td><td>Meccanico</td><td>Ticket Chiuso</td><td>16/12/2026 16:00</td></tr>
+                                                    <tr class="is-green"><td><span class="ak-check"></span></td><td>91021</td><td>12/12/2026 08:45</td><td>Grigliatura media</td><td>MSA02C</td><td>GRIGLIA MEDIA</td><td>MSA02 A/B/C</td><td>Pneumatico</td><td>Ticket Chiuso</td><td>12/12/2026 11:31</td></tr>
+                                                    <tr class="is-green"><td><span class="ak-check"></span></td><td>91020</td><td>09/12/2026 09:00</td><td>Disoleatore B</td><td>GASMIX02</td><td>GASMIX</td><td>GASMIX</td><td>Meccanico</td><td>Ticket Chiuso</td><td>09/12/2026 16:00</td></tr>
+                                                    <tr class="is-green"><td><span class="ak-check"></span></td><td>91019</td><td>05/12/2026 17:00</td><td>Disoleatore</td><td>MSA03B</td><td>CARROPONTE DISOLEATORE</td><td>MSA03</td><td>Elettrico</td><td>Ticket Chiuso</td><td>07/12/2026 13:55</td></tr>
+                                                    <tr class="is-red"><td><span class="ak-check"></span></td><td>91018</td><td>10/12/2026 08:30</td><td>Trattamento Biogas</td><td>DEU01</td><td>SISTEMA DEUMIDIFICAZIONE BIOGAS</td><td>UNITÀ FRIGORIFERA</td><td>Meccanico</td><td>Ticket Aperto</td><td>10/12/2026 12:11</td></tr>
+                                                    <tr class="is-green"><td><span class="ak-check"></span></td><td>91017</td><td>08/12/2026 08:30</td><td>Disoleatore</td><td>CLSA01</td><td>CLASSIFICATORE SABBIE</td><td>CLSA</td><td>Processo</td><td>Ticket Chiuso</td><td>20/12/2026 08:40</td></tr>
+                                                    <tr class="is-green"><td><span class="ak-check"></span></td><td>91016</td><td>04/12/2026 10:30</td><td>Disoleatore</td><td>CLSA01</td><td>CLASSIFICATORE SABBIE</td><td>CLSA</td><td>Meccanico</td><td>Ticket Chiuso</td><td>12/12/2026 12:34</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="ak-table-actions">
+                                            <span>Vista da 1 a 9 di 28 elementi</span>
+                                            <span class="right"><span class="ak-btn">Seleziona tutto</span><span class="ak-btn">Deseleziona tutto</span><span class="ak-btn is-cyan">Azioni di gruppo ▾</span><span class="ak-btn is-blue">Esporta</span><span class="ak-btn">Copia</span><span class="ak-btn">Stampa</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="akerus.tour.s2title">Extraordinary interventions</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="akerus.tour.s2desc">Colour-coded intervention list with section, machine code, plant, component, main activity and status.</p>
+                    </div>
+                </article>
+
+                <!-- Screen 3: Maintenance sheets list (half) -->
+                <article class="akerus-screen-card reveal [animation:animationIn_0.7s_ease-out_0.16s_both] animate-on-scroll">
+                    <div class="akerus-screen" aria-hidden="true">
+                        <div class="akerus-screen-chrome"><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-url">easywork.example/schede-manutenzione</span></div>
+                        <div class="akerus-screen-viewport">
+                            <div class="ak-ui">
+                                <aside class="ak-side">
+                                    <div class="ak-side-logo"><span>Easy</span>Work</div>
+                                    <div class="ak-side-user"><span class="ak-side-avatar">●</span><div><strong>admin</strong><small>22/12/2026 15:02</small></div></div>
+                                    <div class="ak-side-search">Cerca... <b>⌕</b></div>
+                                    <div class="ak-side-nav">
+                                        <span>▦ Dashboard</span>
+                                        <span>◉ Anagrafiche <em>‹</em></span>
+                                        <span>✉ Gestione email</span>
+                                        <span>◈ Gestione Squadre</span>
+                                        <span>⚒ Interventi <em>‹</em></span>
+                                        <span>▤ Gestione documentale</span>
+                                        <span>▤ Vendite <em>‹</em></span>
+                                        <span>▤ Acquisti <em>‹</em></span>
+                                        <span class="is-open">▣ Macchine <em>⌄</em></span>
+                                        <span class="sub">▸ Sezioni Impianto</span>
+                                        <span class="sub">▸ Categorie Asset</span>
+                                        <span class="sub">▸ Voci Manutenzione</span>
+                                        <span class="sub is-active">▤ Scheda Manutenzione</span>
+                                        <span class="sub">● Tag macchine</span>
+                                        <span class="sub">▤ Scheda macchina</span>
+                                        <span class="sub">▤ Quaderno macchina</span>
+                                        <span>▦ Magazzino <em>‹</em></span>
+                                        <span>▥ Statistiche</span>
+                                        <span>⚙ Strumenti <em>‹</em></span>
+                                    </div>
+                                </aside>
+                                <div class="ak-main">
+                                    <div class="ak-topbar"><span class="is-menu">☰</span><span class="ak-topbar-date">▾ 01/01/2026 - 31/12/2026</span><span class="ak-topbar-icons"><span>🔔</span><span>⎙</span><span>●</span><span>€</span></span><span class="ak-logout">⏻</span></div>
+                                    <div class="ak-page">
+                                        <div class="ak-page-head"><span class="ak-page-title"><i data-lucide="clipboard-list"></i>Scheda Manutenzione <span class="ak-add">+</span></span></div>
+                                        <div class="ak-table-wrap">
+                                            <table class="ak-table is-striped">
+                                                <colgroup><col style="width:7%"><col style="width:31%"><col style="width:38%"><col style="width:24%"></colgroup>
+                                                <thead><tr><th></th><th>Codice scheda</th><th>Categoria asset</th><th>Codice articolo ricambio</th></tr></thead>
+                                                <tbody>
+                                                    <tr class="filter-line"><td></td><td><div class="ak-input">Filtra...</div></td><td><div class="ak-input">Filtra...</div></td><td><div class="ak-input">Filtra...</div></td></tr>
+                                                    <tr><td><span class="ak-check"></span></td><td>00001</td><td>Cabina elettrica</td><td></td></tr>
+                                                    <tr><td><span class="ak-check"></span></td><td>C01</td><td>Paratoia motorizzata</td><td></td></tr>
+                                                    <tr><td><span class="ak-check"></span></td><td>GR03</td><td>Grigliatura fine</td><td></td></tr>
+                                                    <tr><td><span class="ak-check"></span></td><td>GR02</td><td>Grigliatura media</td><td></td></tr>
+                                                    <tr><td><span class="ak-check"></span></td><td>DM01</td><td>Dissabbiatore</td><td></td></tr>
+                                                    <tr><td><span class="ak-check"></span></td><td>DS01</td><td>Disoleatore</td><td></td></tr>
+                                                    <tr><td><span class="ak-check"></span></td><td>OX01</td><td>Diffusori ossidazione</td><td></td></tr>
+                                                    <tr><td><span class="ak-check"></span></td><td>SO01</td><td>Soffiante A</td><td></td></tr>
+                                                    <tr><td><span class="ak-check"></span></td><td>MX01</td><td>Mixer</td><td></td></tr>
+                                                    <tr><td><span class="ak-check"></span></td><td>CP01</td><td>Compressore A</td><td></td></tr>
+                                                    <tr><td><span class="ak-check"></span></td><td>SE01</td><td>Sedimentazione secondaria</td><td></td></tr>
+                                                    <tr><td><span class="ak-check"></span></td><td>UT01</td><td>Unità trattamento aria</td><td></td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="ak-table-actions">
+                                            <span>Vista da 1 a 12 di 36 elementi</span>
+                                            <span class="right"><span class="ak-btn">Seleziona tutto</span><span class="ak-btn">Deseleziona tutto</span><span class="ak-btn is-blue">Esporta</span><span class="ak-btn">Copia</span><span class="ak-btn">Stampa</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="akerus.tour.s3title">Maintenance sheets</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="akerus.tour.s3desc">Asset categories, maintenance sheets and spare-part codes in a single searchable list.</p>
+                    </div>
+                </article>
+
+                <!-- Screen 4: Operating register — digestors (wide) -->
+                <article class="akerus-screen-card akerus-tour-wide reveal [animation:animationIn_0.7s_ease-out_0.19s_both] animate-on-scroll">
+                    <div class="akerus-screen" aria-hidden="true">
+                        <div class="akerus-screen-chrome"><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-url">easywork.example/registri-operativi/digestori</span></div>
+                        <div class="akerus-screen-viewport is-register">
+                            <div class="ak-ui">
+                                <aside class="ak-side">
+                                    <div class="ak-side-logo"><span>Easy</span>Work</div>
+                                    <div class="ak-side-user"><span class="ak-side-avatar">●</span><div><strong>admin</strong><small>22/12/2026 15:07</small></div></div>
+                                    <div class="ak-side-search">Cerca... <b>⌕</b></div>
+                                    <div class="ak-side-nav">
+                                        <span>▦ Dashboard</span>
+                                        <span>◉ Anagrafiche <em>‹</em></span>
+                                        <span>✉ Gestione email</span>
+                                        <span>◈ Gestione Squadre</span>
+                                        <span>⚒ Interventi <em>‹</em></span>
+                                        <span>▤ Gestione documentale</span>
+                                        <span>▤ Vendite <em>‹</em></span>
+                                        <span>▤ Acquisti <em>‹</em></span>
+                                        <span>▣ Macchine <em>‹</em></span>
+                                        <span>▦ Magazzino <em>‹</em></span>
+                                        <span>▥ Statistiche</span>
+                                        <span class="is-open">⚙ Strumenti <em>⌄</em></span>
+                                        <span class="sub">◉ Viste</span>
+                                        <span class="sub">🔒 Utenti e permessi</span>
+                                        <span class="sub">▤ Impostazioni</span>
+                                        <span class="sub">▤ Tabelle</span>
+                                        <span class="sub">▤ Segmenti</span>
+                                        <span class="sub">▤ Import</span>
+                                        <span class="sub">▤ Campi personalizzati</span>
+                                        <span class="sub">◉ Stato dei servizi</span>
+                                        <span class="sub">☑ Checkboxes</span>
+                                        <span class="sub">▣ Backup</span>
+                                        <span class="sub">▤ Aggiornamenti</span>
+                                        <span class="sub is-active">▤ Gestione registri operativi</span>
+                                    </div>
+                                </aside>
+                                <div class="ak-main">
+                                    <div class="ak-topbar"><span class="is-menu">☰</span><span class="ak-topbar-date">▾ 01/01/2026 - 31/12/2026</span><span class="ak-topbar-icons"><span>🔔</span><span>⎙</span><span>●</span><span>€</span></span><span class="ak-logout">⏻</span></div>
+                                    <div class="ak-page">
+                                        <div class="ak-page-head"><span class="ak-page-title"><i data-lucide="clipboard-list"></i>Gestione registri operativi</span></div>
+                                        <div class="ak-toolbar"><span class="ak-btn is-orange">‹ Torna all'elenco</span></div>
+                                        <div class="ak-register-banner">
+                                            <div><strong>Modulo conduzione digestori</strong><span>Registro di conduzione digestori - Linea A e B con produzione gas</span></div>
+                                            <div class="ak-register-controls"><span class="ak-btn is-amber">Modifica Min/Max</span><span class="ak-btn is-cyan">Scheda vuota</span><span class="ak-date-box">‹ 22/12/2026 ›</span><span class="ak-btn is-blue">▣</span></div>
+                                        </div>
+                                        <div class="ak-panel mt-1">
+                                            <div class="ak-panel-head">Compilazione Letture · 22/12/2026</div>
+                                            <div class="ak-panel-body">
+                                                <div class="ak-legend"><span>Legenda:</span><span><i class="is-in"></i>Valore interno alla soglia</span><span><i class="is-out"></i>Valore fuori dalla soglia</span><span><i class="is-filled"></i>Valore compilato</span><span><i class="is-empty"></i>Cella vuota</span></div>
+                                                <div class="ak-line-bar">▥ LINEA A - DIGESTORE A</div>
+                                                <div class="ak-register-scroll">
+                                                    <table class="ak-register-table">
+                                                        <colgroup><col style="width:5.6%"><col span="15"></colgroup>
+                                                        <thead>
+                                                            <tr>
+                                                                <th rowspan="3"></th>
+                                                                <th class="group" colspan="4">CARICAMENTO E RICIRCOLO</th>
+                                                                <th class="group" colspan="7">RISCALDAMENTO FANGHI</th>
+                                                                <th class="group" colspan="2">LIVELLO DIGESTORE</th>
+                                                                <th class="group" colspan="2">PRODUZIONE GAS</th>
+                                                            </tr>
+                                                            <tr>
+                                                                <th class="code">FITF03A</th><th class="code">FITF05A</th><th class="code">PI01A</th><th class="code">PHF01A</th>
+                                                                <th class="code">FITF04A</th><th class="code">TTF05</th><th class="code">TTF03A</th><th class="code">TIF03A</th><th class="code">TTF04A</th><th class="code">TTF01A</th><th class="code">TTF02A</th>
+                                                                <th class="code">PTF02A</th><th class="code">LITF02A</th>
+                                                                <th class="code">PTF01A</th><th class="code">FITF10A</th>
+                                                            </tr>
+                                                            <tr>
+                                                                <th class="desc">Portata caricamento digestore [m³/h]</th><th class="desc">Portata ricircolo digestore [m³/h]</th><th class="desc">Pressione mandata pompe PF01A [bar]</th><th class="desc">Aspirazione digestore</th>
+                                                                <th class="desc">Portata acqua calda [m³/h]</th><th class="desc">Temperatura acqua ingresso scambiatore [°C]</th><th class="desc">Temperatura uscita acqua calda scambiatore [°C]</th><th class="desc">Temperatura fango ingresso scambiatore [°C]</th><th class="desc">Temperatura fango uscita scambiatore [°C]</th><th class="desc">Temperatura testa digestore [°C]</th><th class="desc">Temperatura fondo digestore [°C]</th>
+                                                                <th class="desc">Livello digestore [m]</th><th class="desc">Livello digestore schiume [m]</th>
+                                                                <th class="desc">Pressione gas cupola digestore [mbar]</th><th class="desc">Portata gas prodotto [m³/h]</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr><td class="first">Min</td><td class="limit">10.00</td><td class="limit">25.00</td><td class="limit">2.0</td><td class="limit">7.00</td><td class="limit">15.00</td><td class="limit">45.00</td><td class="limit">40.00</td><td class="limit">25</td><td class="limit">25.00</td><td class="limit">30.00</td><td class="limit">30.00</td><td class="limit">17.30</td><td class="limit">21.30</td><td class="limit">17.00</td><td class="limit">20.00</td></tr>
+                                                            <tr><td class="first">Max</td><td class="limit is-max">30.00</td><td class="limit is-max">30.00</td><td class="limit is-max">5.0</td><td class="limit is-max">10.00</td><td class="limit is-max">30.00</td><td class="limit is-max">65.00</td><td class="limit is-max">50.00</td><td class="limit is-max">38</td><td class="limit is-max">45.00</td><td class="limit is-max">40.00</td><td class="limit is-max">40.00</td><td class="limit is-max">18.50</td><td class="limit is-max">23.00</td><td class="limit is-max">25.00</td><td class="limit is-max">300.00</td></tr>
+                                                            <tr><td class="hour">02:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">04:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">06:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">08:00</td><td class="cell is-filled"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">10:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">12:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">14:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">16:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">18:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">20:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">22:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">00:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="ak-line-bar is-b mt-1">▥ LINEA B - DIGESTORE B</div>
+                                                <div class="ak-register-scroll">
+                                                    <table class="ak-register-table">
+                                                        <colgroup><col style="width:5.6%"><col span="15"></colgroup>
+                                                        <thead>
+                                                            <tr>
+                                                                <th rowspan="2"></th>
+                                                                <th class="group" colspan="4">CARICAMENTO E RICIRCOLO</th>
+                                                                <th class="group" colspan="7">RISCALDAMENTO FANGHI</th>
+                                                                <th class="group" colspan="2">LIVELLO DIGESTORE</th>
+                                                                <th class="group" colspan="2">PRODUZIONE GAS</th>
+                                                            </tr>
+                                                            <tr>
+                                                                <th class="code">FITF03B</th><th class="code">FITF05B</th><th class="code">PI01B</th><th class="code">PHF01B</th>
+                                                                <th class="code">FITF04B</th><th class="code">TTF05</th><th class="code">TTF03B</th><th class="code">TIF04B</th><th class="code">TTF04B</th><th class="code">TTF01B</th><th class="code">TTF02B</th>
+                                                                <th class="code">PTF02B</th><th class="code">LITF02B</th>
+                                                                <th class="code">PTF01B</th><th class="code">FITF10B</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr><td class="first">Min</td><td class="limit">10.00</td><td class="limit">25.00</td><td class="limit">2.0</td><td class="limit">7.00</td><td class="limit">15.00</td><td class="limit">45.00</td><td class="limit">40.00</td><td class="limit">25</td><td class="limit">25.00</td><td class="limit">30.00</td><td class="limit">30.00</td><td class="limit">17.30</td><td class="limit">21.30</td><td class="limit">17.00</td><td class="limit">20.00</td></tr>
+                                                            <tr><td class="hour">02:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">04:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">06:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">08:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">10:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">12:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">14:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">16:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="hour">18:00</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="akerus.tour.s4title">Digestors register</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="akerus.tour.s4desc">Line A and Line B sheets with grouped technical codes, units, min/max thresholds and hourly reading cells.</p>
+                    </div>
+                </article>
+
+                <!-- Screen 5: Daily counters, notes & totalisers (wide) -->
+                <article class="akerus-screen-card akerus-tour-wide reveal [animation:animationIn_0.7s_ease-out_0.22s_both] animate-on-scroll">
+                    <div class="akerus-screen" aria-hidden="true">
+                        <div class="akerus-screen-chrome"><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-url">easywork.example/registri-operativi/contatori</span></div>
+                        <div class="akerus-screen-viewport is-register is-contatori">
+                            <div class="ak-ui">
+                                <aside class="ak-side">
+                                    <div class="ak-side-logo"><span>Easy</span>Work</div>
+                                    <div class="ak-side-user"><span class="ak-side-avatar">●</span><div><strong>admin</strong><small>22/12/2026 15:08</small></div></div>
+                                    <div class="ak-side-search">Cerca... <b>⌕</b></div>
+                                    <div class="ak-side-nav">
+                                        <span>▦ Dashboard</span>
+                                        <span>◉ Anagrafiche <em>‹</em></span>
+                                        <span>✉ Gestione email</span>
+                                        <span>◈ Gestione Squadre</span>
+                                        <span>⚒ Interventi <em>‹</em></span>
+                                        <span>▤ Gestione documentale</span>
+                                        <span>▤ Vendite <em>‹</em></span>
+                                        <span>▤ Acquisti <em>‹</em></span>
+                                        <span class="is-open">▣ Macchine <em>⌄</em></span>
+                                        <span class="sub">▸ Sezioni Impianto</span>
+                                        <span class="sub">▸ Categorie Asset</span>
+                                        <span class="sub">▸ Voci Manutenzione</span>
+                                        <span class="sub">▤ Scheda Manutenzione</span>
+                                        <span class="sub">● Tag macchine</span>
+                                        <span class="sub">▤ Scheda macchina</span>
+                                        <span class="sub">▤ Quaderno macchina</span>
+                                        <span>▦ Magazzino <em>‹</em></span>
+                                        <span>▥ Statistiche</span>
+                                        <span class="is-open">⚙ Strumenti <em>⌄</em></span>
+                                        <span class="sub is-active">▤ Gestione registri operativi</span>
+                                    </div>
+                                </aside>
+                                <div class="ak-main">
+                                    <div class="ak-topbar"><span class="is-menu">☰</span><span class="ak-topbar-date">▾ 01/01/2026 - 31/12/2026</span><span class="ak-topbar-icons"><span>🔔</span><span>⎙</span><span>●</span><span>€</span></span><span class="ak-logout">⏻</span></div>
+                                    <div class="ak-page">
+                                        <div class="ak-toolbar"><span class="ak-btn is-orange">‹ Torna all'elenco</span></div>
+                                        <div class="ak-green-bar">▤ CONTATORI GIORNALIERI</div>
+                                        <div class="ak-shifts">
+                                            <div class="ak-shift">
+                                                <strong>Turno mattina</strong>
+                                                <table class="ak-shift-table">
+                                                    <thead><tr><th>Marca</th><th>Fermo</th><th>A/B</th><th>Descrizione</th></tr></thead>
+                                                    <tbody>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">AGITATORE</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">MSF01A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">MSF01B</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF18A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF18B</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF17C</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF08A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF08B</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF01A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">MX01A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">MX01B</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">KF01C</td></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="ak-shift">
+                                                <strong>Turno pomeriggio</strong>
+                                                <table class="ak-shift-table">
+                                                    <thead><tr><th>Marca</th><th>Fermo</th><th>A/B</th><th>Descrizione</th></tr></thead>
+                                                    <tbody>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">AGITATORE</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">MSF01A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">MSF01B</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF18A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF18B</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF17C</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF08A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF08B</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF01A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">MX01A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">MX01B</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">KF01D</td></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="ak-shift">
+                                                <strong>Turno notte</strong>
+                                                <table class="ak-shift-table">
+                                                    <thead><tr><th>Marca</th><th>Fermo</th><th>A/B</th><th>Descrizione</th></tr></thead>
+                                                    <tbody>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">AGITATORE</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">MSF01A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">MSF01B</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF18A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF18B</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF17C</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF08A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF08B</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">PF01A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">MX01A</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">MX01B</td></tr>
+                                                        <tr><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td class="name">KF02A</td></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="ak-notes-row">
+                                            <div class="ak-note-box"><strong>Note di fine turno:</strong><div class="ak-textarea">Scrivi qui la tua nota...</div><small>Massimo 600 caratteri</small></div>
+                                            <div class="ak-note-box"><strong>Note di fine turno:</strong><div class="ak-textarea">Scrivi qui la tua nota...</div><small>Massimo 600 caratteri</small></div>
+                                            <div class="ak-note-box"><strong>Note di fine turno:</strong><div class="ak-textarea">Scrivi qui la tua nota...</div><small>Massimo 600 caratteri</small></div>
+                                        </div>
+                                        <div class="ak-amber-bar mt-1">▤ TOTALIZZATORI ORE 08:00</div>
+                                        <table class="ak-totalizer-table">
+                                            <thead><tr><th></th><th>FITF03A</th><th>FITF10C</th><th>FITF03B</th><th>FITF10D</th><th>ACC_TORCIA</th></tr></thead>
+                                            <tbody>
+                                                <tr><td>Descrizione</td><td>Totalizzatore caricamento digestore A</td><td>Totalizzatore produzione gas</td><td>Totalizzatore caricamento digestore B</td><td>Totalizzatore gas bruciato in torcia</td><td>Accumulatore torcia</td></tr>
+                                                <tr><td>Valore</td><td><div class="ak-input"></div></td><td><div class="ak-input"></div></td><td><div class="ak-input"></div></td><td><div class="ak-input"></div></td><td><div class="ak-input"></div></td></tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="ak-actions-row">
+                                            <span class="left"><span class="ak-btn">‹ Indietro</span></span>
+                                            <span class="right"><span class="ak-btn is-green">▣ Salva Modifiche</span><span class="ak-btn is-amber">🔒 Firma Scheda</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="akerus.tour.s5title">Daily counters, shift notes &amp; totalisers</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="akerus.tour.s5desc">Morning, afternoon and night counters, end-of-shift notes and hourly totalisers before saving and signing.</p>
+                    </div>
+                </article>
+
+                <!-- Screen 6: Drying register (wide) -->
+                <article class="akerus-screen-card akerus-tour-wide reveal [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
+                    <div class="akerus-screen" aria-hidden="true">
+                        <div class="akerus-screen-chrome"><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-url">easywork.example/registri-operativi/essiccamento</span></div>
+                        <div class="akerus-screen-viewport is-register is-essiccamento">
+                            <div class="ak-ui">
+                                <aside class="ak-side">
+                                    <div class="ak-side-logo"><span>Easy</span>Work</div>
+                                    <div class="ak-side-user"><span class="ak-side-avatar">●</span><div><strong>admin</strong><small>22/12/2026 15:08</small></div></div>
+                                    <div class="ak-side-search">Cerca... <b>⌕</b></div>
+                                    <div class="ak-side-nav">
+                                        <span>▦ Dashboard</span>
+                                        <span>◉ Anagrafiche <em>‹</em></span>
+                                        <span>✉ Gestione email</span>
+                                        <span>◈ Gestione Squadre</span>
+                                        <span>⚒ Interventi <em>‹</em></span>
+                                        <span>▤ Gestione documentale</span>
+                                        <span>▤ Vendite <em>‹</em></span>
+                                        <span>▤ Acquisti <em>‹</em></span>
+                                        <span>▣ Macchine <em>‹</em></span>
+                                        <span>▦ Magazzino <em>‹</em></span>
+                                        <span>▥ Statistiche</span>
+                                        <span class="is-open">⚙ Strumenti <em>⌄</em></span>
+                                        <span class="sub is-active">▤ Gestione registri operativi</span>
+                                    </div>
+                                </aside>
+                                <div class="ak-main">
+                                    <div class="ak-topbar"><span class="is-menu">☰</span><span class="ak-topbar-date">▾ 01/01/2026 - 31/12/2026</span><span class="ak-topbar-icons"><span>🔔</span><span>⎙</span><span>●</span><span>€</span></span><span class="ak-logout">⏻</span></div>
+                                    <div class="ak-page">
+                                        <div class="ak-page-head"><span class="ak-page-title"><i data-lucide="clipboard-list"></i>Gestione registri operativi</span></div>
+                                        <div class="ak-toolbar"><span class="ak-btn is-orange">‹ Torna all'elenco</span></div>
+                                        <div class="ak-register-banner">
+                                            <div><strong>Modulo conduzione essiccamento</strong><span>Registro di conduzione comparto essiccamento</span></div>
+                                            <div class="ak-register-controls"><span class="ak-btn is-amber">Modifica Min/Max</span><span class="ak-btn is-cyan">Scheda vuota</span><span class="ak-date-box">‹ 22/12/2026 ›</span><span class="ak-btn is-blue">▣</span></div>
+                                        </div>
+                                        <div class="ak-panel mt-1">
+                                            <div class="ak-panel-head">Compilazione Letture · 22/12/2026</div>
+                                            <div class="ak-panel-body">
+                                                <div class="ak-legend"><span>Legenda:</span><span><i class="is-in"></i>Valore interno alla soglia</span><span><i class="is-out"></i>Valore fuori dalla soglia</span><span><i class="is-filled"></i>Valore compilato</span><span><i class="is-empty"></i>Cella vuota</span></div>
+                                                <div class="ak-line-bar">▥ COMPARTO ESSICCAMENTO</div>
+                                                <div class="ak-register-scroll">
+                                                    <table class="ak-register-table">
+                                                        <colgroup><col style="width:11%"><col style="width:20%"><col style="width:5%"><col style="width:5%"><col style="width:5.5%"><col span="12"></colgroup>
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Codice</th><th>Descrizione</th><th>Unità</th><th>Min</th><th>Max</th><th>01:30</th><th>03:30</th><th>05:30</th><th>07:30</th><th>09:30</th><th>11:30</th><th>13:30</th><th>15:30</th><th>17:30</th><th>19:30</th><th>21:30</th><th>23:30</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr><td class="first">INGRESSO FANGO</td><td class="item-name">Portata fango ingresso</td><td class="limit">[kg/h]</td><td class="limit">1400</td><td class="limit is-max">2400</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">210PT103</td><td class="item-name">Pressione mandata fango</td><td class="limit">[bar]</td><td class="limit">3.0</td><td class="limit is-max">17.0</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">210LT202</td><td class="item-name">Livello fango ingresso nastro</td><td class="limit">[mm]</td><td class="limit">1</td><td class="limit is-max">40</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">210LT203</td><td class="item-name">Livello fango ingresso nastro</td><td class="limit">[mm]</td><td class="limit">1</td><td class="limit is-max">40</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">240TT492</td><td class="item-name">Temperatura aria scarico</td><td class="limit">[°C]</td><td class="limit">10.0</td><td class="limit is-max">98.0</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">240FT492</td><td class="item-name">Portata aria di scarico</td><td class="limit">[m³/h]</td><td class="limit">7500</td><td class="limit is-max">45239</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">240QT491</td><td class="item-name">Polveri uscita essiccatore</td><td class="limit">[mg/m³]</td><td class="limit">0.0</td><td class="limit is-max">15.0</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">240PT102</td><td class="item-name">Pressione aria lato alimentazione</td><td class="limit">[mbar]</td><td class="limit">-5.0</td><td class="limit is-max">2.0</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">251TT404</td><td class="item-name">Temperatura aria calda bruciatore</td><td class="limit">[°C]</td><td class="limit">70.0</td><td class="limit is-max">385.0</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">250TT111</td><td class="item-name">Temperatura iniziale nastro superiore</td><td class="limit">[°C]</td><td class="limit">85.7</td><td class="limit is-max">125.0</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">250TT121</td><td class="item-name">Temperatura intermedia nastro superiore</td><td class="limit">[°C]</td><td class="limit">70.0</td><td class="limit is-max">125.0</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">250TT131</td><td class="item-name">Temperatura finale nastro superiore</td><td class="limit">[°C]</td><td class="limit">70.0</td><td class="limit is-max">125.0</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">250TT113</td><td class="item-name">Temperatura iniziale nastro inferiore</td><td class="limit">[°C]</td><td class="limit">85.7</td><td class="limit is-max">130.0</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">MEDIA</td><td class="item-name">Valore medio</td><td class="limit">[°C]</td><td class="limit">85.7</td><td class="limit is-max">135.0</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">FT META</td><td class="item-name">Misurazione portata gas metano</td><td class="limit">[m³/h]</td><td class="limit">0.1</td><td class="limit is-max">140.0</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                            <tr><td class="first">TOT MET</td><td class="item-name">Totalizzatore metano</td><td class="limit">[m³]</td><td class="limit">-</td><td class="limit is-max">-</td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td><td class="cell"><span></span></td></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ak-actions-row">
+                                            <span class="left"><span class="ak-btn is-green">▣ Salva Modifiche</span></span>
+                                            <span class="right"><span class="ak-btn is-amber">🔒 Firma Scheda</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="akerus.tour.s6title">Drying register</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="akerus.tour.s6desc">Transposed reading sheet for the drying compartment: codes, descriptions, units, thresholds and time columns.</p>
+                    </div>
+                </article>
+
+                <!-- Screen 7: Plant sections tree (half tall) -->
+                <article class="akerus-screen-card reveal [animation:animationIn_0.7s_ease-out_0.28s_both] animate-on-scroll">
+                    <div class="akerus-screen" aria-hidden="true">
+                        <div class="akerus-screen-chrome"><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-url">easywork.example/sezioni-impianto</span></div>
+                        <div class="akerus-screen-viewport is-tall">
+                            <div class="ak-ui">
+                                <aside class="ak-side">
+                                    <div class="ak-side-logo"><span>Easy</span>Work</div>
+                                    <div class="ak-side-user"><span class="ak-side-avatar">●</span><div><strong>admin</strong><small>22/12/2026 15:08</small></div></div>
+                                    <div class="ak-side-search">Cerca... <b>⌕</b></div>
+                                    <div class="ak-side-nav">
+                                        <span>▦ Dashboard</span>
+                                        <span>◉ Anagrafiche <em>‹</em></span>
+                                        <span>✉ Gestione email</span>
+                                        <span>◈ Gestione Squadre</span>
+                                        <span>⚒ Interventi <em>‹</em></span>
+                                        <span>▤ Gestione documentale</span>
+                                        <span>▤ Vendite <em>‹</em></span>
+                                        <span>▤ Acquisti <em>‹</em></span>
+                                        <span class="is-open">▣ Macchine <em>⌄</em></span>
+                                        <span class="sub is-active">▸ Sezioni Impianto</span>
+                                        <span class="sub">▸ Categorie Asset</span>
+                                        <span class="sub">▸ Voci Manutenzione</span>
+                                        <span class="sub">▤ Scheda Manutenzione</span>
+                                        <span class="sub">● Tag macchine</span>
+                                        <span class="sub">▤ Scheda macchina</span>
+                                        <span class="sub">▤ Quaderno macchina</span>
+                                        <span>▦ Magazzino <em>‹</em></span>
+                                        <span>▥ Statistiche</span>
+                                        <span>⚙ Strumenti <em>‹</em></span>
+                                    </div>
+                                </aside>
+                                <div class="ak-main">
+                                    <div class="ak-topbar"><span class="is-menu">☰</span><span class="ak-topbar-date">▾ 01/01/2026 - 31/12/2026</span><span class="ak-topbar-icons"><span>🔔</span><span>⎙</span><span>●</span><span>€</span></span><span class="ak-logout">⏻</span></div>
+                                    <div class="ak-page">
+                                        <div class="ak-page-head"><span class="ak-page-title">▸ Sezioni Impianto <span class="ak-add">+</span></span></div>
+                                        <div class="ak-register-grid-2">
+                                            <div class="ak-panel">
+                                                <div class="ak-panel-head">Lista sezioni</div>
+                                                <div class="ak-panel-body">
+                                                    <span class="ak-label">Cerca sezione:</span>
+                                                    <div class="ak-input mb-1"></div>
+                                                    <div class="ak-tree">
+                                                        <div class="ak-tree-row l1"><span class="caret">›</span>AKERUS - Impianto Demo <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l2"><span class="caret">›</span>01 - Acque <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l3"><span class="caret">›</span>01.1 - Sollevamento - Pretrattamento <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4"><span class="caret">›</span>01.1.1 - Sollevamento iniziale <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l5">01.1.1.1 - Grigliatura <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l5">01.1.1.2 - Rete elettrica e servizi <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l5">01.1.1.3 - Pompe di sollevamento <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4"><span class="caret">›</span>01.1.2 - Sollevamento iniziale <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l5">01.1.2.2 - Coclea <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l5">01.1.2.3 - Ricircoli interni <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4"><span class="caret">›</span>01.1.3 - Grigliatura <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l5">01.1.3.1 - Grigliatura media <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l5">01.1.3.2 - Grigliatura fine <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4"><span class="caret">›</span>01.1.4 - Dissabbiatura - Disoleatura <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l5">01.1.4.1 - Dissabbiatore <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l5">01.1.4.2 - Disoleatore <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l5">01.1.4.3 - Trattamento Chimico-Fisico <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l3"><span class="caret">›</span>01.2 - Sedimentazione Primaria <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4">01.2.1 - Linea A-B <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4">01.2.2 - Linea C-D <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4">01.2.3 - Linea E-F <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4"><span class="caret">›</span>01.2.4 - Sollevamento Flottanti Primari <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l5">01.2.4.1 - Pozzetto Summatanti Primari A-B <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l5">01.2.4.2 - Pozzetto Summatanti Primari C-D <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l3"><span class="caret">›</span>01.3 - Trattamento Ossidativo Biologico <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4">01.3.1 - Vasca di Ossidazione A <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4">01.3.2 - Vasca di Ossidazione B <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4">01.3.3 - Vasca di Ossidazione C <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4">01.3.4 - Vasca di Ossidazione D <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4">01.3.5 - Vasca di Ossidazione E <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4">01.3.6 - Vasca di Ossidazione F <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4">01.3.7 - Bypass Ossidazione Biologica <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4">01.3.8 - Stazione di Dosaggio Linea A-B-C-D <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4">01.3.9 - Stazione di Dosaggio Linea E-F <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l4">01.3.10 - Locale Compressori <span class="ico">▣</span></div>
+                                                        <div class="ak-tree-row l3"><span class="caret">›</span>01.4 - Sedimentazione Secondaria <span class="ico">▣</span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-col gap-1.5">
+                                                <div class="ak-panel">
+                                                    <div class="ak-panel-head">Macchine in sezioni selezionate</div>
+                                                    <div class="ak-panel-body"><div class="ak-info-strip">ⓘ Seleziona una sezione in cui è presente un impianto!</div></div>
+                                                </div>
+                                                <div class="ak-panel">
+                                                    <div class="ak-panel-head">Dati sezione selezionata</div>
+                                                    <div class="ak-panel-body text-[5.4px] text-[#555]">Nessuna sezione selezionata</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="akerus.tour.s7title">Plant sections</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="akerus.tour.s7desc">The hierarchical plant tree, from the plant down to each treatment section and sub-section.</p>
+                    </div>
+                </article>
+
+                <!-- Screen 8: Asset categories (half tall) -->
+                <article class="akerus-screen-card reveal [animation:animationIn_0.7s_ease-out_0.31s_both] animate-on-scroll">
+                    <div class="akerus-screen" aria-hidden="true">
+                        <div class="akerus-screen-chrome"><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-url">easywork.example/categorie-asset</span></div>
+                        <div class="akerus-screen-viewport is-tall">
+                            <div class="ak-ui">
+                                <aside class="ak-side">
+                                    <div class="ak-side-logo"><span>Easy</span>Work</div>
+                                    <div class="ak-side-user"><span class="ak-side-avatar">●</span><div><strong>admin</strong><small>22/12/2026 15:08</small></div></div>
+                                    <div class="ak-side-search">Cerca... <b>⌕</b></div>
+                                    <div class="ak-side-nav">
+                                        <span>▦ Dashboard</span>
+                                        <span>◉ Anagrafiche <em>‹</em></span>
+                                        <span>✉ Gestione email</span>
+                                        <span>◈ Gestione Squadre</span>
+                                        <span>⚒ Interventi <em>‹</em></span>
+                                        <span>▤ Gestione documentale</span>
+                                        <span>▤ Vendite <em>‹</em></span>
+                                        <span>▤ Acquisti <em>‹</em></span>
+                                        <span class="is-open">▣ Macchine <em>⌄</em></span>
+                                        <span class="sub">▸ Sezioni Impianto</span>
+                                        <span class="sub is-active">▸ Categorie Asset</span>
+                                        <span class="sub">▸ Voci Manutenzione</span>
+                                        <span class="sub">▤ Scheda Manutenzione</span>
+                                        <span class="sub">● Tag macchine</span>
+                                        <span class="sub">▤ Scheda macchina</span>
+                                        <span class="sub">▤ Quaderno macchina</span>
+                                        <span>▦ Magazzino <em>‹</em></span>
+                                        <span>▥ Statistiche</span>
+                                        <span>⚙ Strumenti <em>‹</em></span>
+                                    </div>
+                                </aside>
+                                <div class="ak-main">
+                                    <div class="ak-topbar"><span class="is-menu">☰</span><span class="ak-topbar-date">▾ 01/01/2026 - 31/12/2026</span><span class="ak-topbar-icons"><span>🔔</span><span>⎙</span><span>●</span><span>€</span></span><span class="ak-logout">⏻</span></div>
+                                    <div class="ak-page">
+                                        <div class="ak-page-head"><span class="ak-page-title">▸ Categorie Asset <span class="ak-add">+</span></span><span class="flex gap-1"><span class="ak-btn is-green">Checklist</span><span class="ak-btn is-green">Info</span></span></div>
+                                        <div class="ak-toolbar"><span class="ak-btn is-orange">‹ Torna all'elenco</span><span class="ml-auto ak-btn is-green">✓ Salva</span></div>
+                                        <div class="ak-panel">
+                                            <div class="ak-panel-head">Dettaglio gruppo asset</div>
+                                            <div class="ak-panel-body">
+                                                <div class="ak-field-grid">
+                                                    <div><span class="ak-label">Nome*</span><div class="ak-input">Sistemi per l'aria</div></div>
+                                                    <div><span class="ak-label">Colore</span><div class="ak-input">&nbsp;</div></div>
+                                                </div>
+                                                <div class="mt-1"><span class="ak-label">Note</span><div class="ak-input">L'insieme degli apparati e sistemi per l'utilizzo dell'aria nei processi di depurazione</div></div>
+                                            </div>
+                                        </div>
+                                        <div class="ak-panel mt-1">
+                                            <div class="ak-panel-head">Asset</div>
+                                            <div class="ak-panel-body">
+                                                <span class="ak-btn is-cyan mb-1">+ Aggiungi</span>
+                                                <div class="ak-asset-list">
+                                                    <div class="ak-asset-row"><span>COMPRESSORE A</span><span class="ak-asset-actions"><span class="ak-mini-btn is-edit">✎</span><span class="ak-mini-btn is-del">🗑</span></span></div>
+                                                    <div class="ak-asset-row"><span>DIFFUSORI OSSIDAZIONE</span><span class="ak-asset-actions"><span class="ak-mini-btn is-edit">✎</span><span class="ak-mini-btn is-del">🗑</span></span></div>
+                                                    <div class="ak-asset-row"><span>AIR LIFT</span><span class="ak-asset-actions"><span class="ak-mini-btn is-edit">✎</span><span class="ak-mini-btn is-del">🗑</span></span></div>
+                                                    <div class="ak-asset-row"><span>TURBOCOMPRESSORE B</span><span class="ak-asset-actions"><span class="ak-mini-btn is-edit">✎</span><span class="ak-mini-btn is-del">🗑</span></span></div>
+                                                    <div class="ak-asset-row"><span>MIXER</span><span class="ak-asset-actions"><span class="ak-mini-btn is-edit">✎</span><span class="ak-mini-btn is-del">🗑</span></span></div>
+                                                    <div class="ak-asset-row"><span>SOFFIANTE 1</span><span class="ak-asset-actions"><span class="ak-mini-btn is-edit">✎</span><span class="ak-mini-btn is-del">🗑</span></span></div>
+                                                    <div class="ak-asset-row"><span>SOFFIANTE 2</span><span class="ak-asset-actions"><span class="ak-mini-btn is-edit">✎</span><span class="ak-mini-btn is-del">🗑</span></span></div>
+                                                    <div class="ak-asset-row"><span>COMPRESSORE C</span><span class="ak-asset-actions"><span class="ak-mini-btn is-edit">✎</span><span class="ak-mini-btn is-del">🗑</span></span></div>
+                                                    <div class="ak-asset-row"><span>COMPRESSORE D</span><span class="ak-asset-actions"><span class="ak-mini-btn is-edit">✎</span><span class="ak-mini-btn is-del">🗑</span></span></div>
+                                                    <div class="ak-asset-row"><span>VALVOLA AUTOMATICA ARIA</span><span class="ak-asset-actions"><span class="ak-mini-btn is-edit">✎</span><span class="ak-mini-btn is-del">🗑</span></span></div>
+                                                    <div class="ak-asset-row"><span>UNITÀ TRATTAMENTO ARIA</span><span class="ak-asset-actions"><span class="ak-mini-btn is-edit">✎</span><span class="ak-mini-btn is-del">🗑</span></span></div>
+                                                </div>
+                                                <div class="ak-danger-strip">Ci sono 18 impianti collegati a questa categoria. Non è possibile eliminarla.</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-1"><span class="ak-btn">‹ Indietro</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="akerus.tour.s8title">Asset categories</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="akerus.tour.s8desc">Asset groups with colour, notes, associated equipment and deletion guard when plants are linked.</p>
+                    </div>
+                </article>
+
+                <!-- Screen 9: Machine logbook (half tall) -->
+                <article class="akerus-screen-card reveal [animation:animationIn_0.7s_ease-out_0.34s_both] animate-on-scroll">
+                    <div class="akerus-screen" aria-hidden="true">
+                        <div class="akerus-screen-chrome"><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-url">easywork.example/quaderno-macchina/301</span></div>
+                        <div class="akerus-screen-viewport is-tall is-logbook">
+                            <div class="ak-ui">
+                                <aside class="ak-side">
+                                    <div class="ak-side-logo"><span>Easy</span>Work</div>
+                                    <div class="ak-side-user"><span class="ak-side-avatar">●</span><div><strong>admin</strong><small>22/12/2026 15:03</small></div></div>
+                                    <div class="ak-side-search">Cerca... <b>⌕</b></div>
+                                    <div class="ak-side-nav">
+                                        <span>▦ Dashboard</span>
+                                        <span>◉ Anagrafiche <em>‹</em></span>
+                                        <span>✉ Gestione email</span>
+                                        <span>◈ Gestione Squadre</span>
+                                        <span>⚒ Interventi <em>‹</em></span>
+                                        <span>▤ Gestione documentale</span>
+                                        <span>▤ Vendite <em>‹</em></span>
+                                        <span>▤ Acquisti <em>‹</em></span>
+                                        <span class="is-open">▣ Macchine <em>⌄</em></span>
+                                        <span class="sub">▸ Sezioni Impianto</span>
+                                        <span class="sub">▸ Categorie Asset</span>
+                                        <span class="sub">▸ Voci Manutenzione</span>
+                                        <span class="sub">▤ Scheda Manutenzione</span>
+                                        <span class="sub">● Tag macchine</span>
+                                        <span class="sub">▤ Scheda macchina</span>
+                                        <span class="sub is-active">▤ Quaderno macchina</span>
+                                        <span>▦ Magazzino <em>‹</em></span>
+                                        <span>▥ Statistiche</span>
+                                        <span>⚙ Strumenti <em>‹</em></span>
+                                    </div>
+                                </aside>
+                                <div class="ak-main">
+                                    <div class="ak-topbar"><span class="is-menu">☰</span><span class="ak-topbar-date">▾ 01/01/2026 - 31/12/2026</span><span class="ak-topbar-icons"><span>🔔</span><span>⎙</span><span>●</span><span>€</span></span><span class="ak-logout">⏻</span></div>
+                                    <div class="ak-page">
+                                        <div class="ak-page-head"><span class="ak-page-title"><i data-lucide="book-open"></i>Quaderno macchina</span><span class="flex gap-1"><span class="ak-btn is-green">Visite macchina</span><span class="ak-btn is-amber">Info</span></span></div>
+                                        <div class="ak-toolbar"><span class="ak-btn is-orange">‹ Torna all'elenco</span><span class="ml-auto flex gap-1"><span class="ak-btn is-cyan">⎙ Stampa quaderno macchina</span><span class="ak-btn is-green">✓ Salva</span></span></div>
+                                        <div class="ak-panel">
+                                            <div class="ak-panel-head">Dettagli Impianto</div>
+                                            <div class="ak-panel-body">
+                                                <div class="ak-field-grid">
+                                                    <div><span class="ak-label">Codice</span><div class="ak-input">301</div></div>
+                                                    <div><span class="ak-label">Matricola</span><div class="ak-input">301</div></div>
+                                                    <div><span class="ak-label">Nome</span><div class="ak-input">GRIGLIATURA FINE</div></div>
+                                                    <div><span class="ak-label">Descrizione</span><div class="ak-input">GRIGLIATURA FINE</div></div>
+                                                    <div><span class="ak-label">Tipo Impianto</span><div class="ak-input">Grigliatura</div></div>
+                                                    <div><span class="ak-label">Sezione</span><div class="ak-input">01.1.3.2 - Grigliatura fine</div></div>
+                                                    <div><span class="ak-label">Latitudine</span><div class="ak-input">0.000000</div></div>
+                                                    <div><span class="ak-label">Longitudine</span><div class="ak-input">0.000000</div></div>
+                                                    <div><span class="ak-label">Ubicazione</span><div class="ak-input">Linea acque</div></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ak-panel mt-1">
+                                            <div class="ak-panel-head">Statistica Interventi</div>
+                                            <div class="ak-panel-body">
+                                                <div class="ak-field-grid is-2">
+                                                    <div><span class="ak-label">Data ultimo intervento straordinario</span><div class="ak-input">22/02/2026</div></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ak-panel mt-1">
+                                            <div class="ak-panel-head">Allegati</div>
+                                            <div class="ak-panel-body">
+                                                <span class="ak-label">Nuovo allegato:</span>
+                                                <div class="ak-field-grid">
+                                                    <div><div class="ak-input is-placeholder">Nome</div></div>
+                                                    <div><div class="ak-select">FOTO</div></div>
+                                                    <div class="ak-upload-row"><span class="ak-input">Scegli file · Nessun file selezionato</span><span class="ak-btn is-green">▣ Carica</span></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-1"><span class="ak-btn">‹ Indietro</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="akerus.tour.s9title">Machine logbook</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="akerus.tour.s9desc">Plant details, last extraordinary intervention, attachments and printable machine logbook.</p>
+                    </div>
+                </article>
+
+                <!-- Screen 10: Intervention request module (half tall) -->
+                <article class="akerus-screen-card reveal [animation:animationIn_0.7s_ease-out_0.37s_both] animate-on-scroll">
+                    <div class="akerus-screen" aria-hidden="true">
+                        <div class="akerus-screen-chrome"><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-url">easywork.example/registri-operativi/richiesta-intervento</span></div>
+                        <div class="akerus-screen-viewport is-tall is-logbook">
+                            <div class="ak-ui">
+                                <aside class="ak-side">
+                                    <div class="ak-side-logo"><span>Easy</span>Work</div>
+                                    <div class="ak-side-user"><span class="ak-side-avatar">●</span><div><strong>admin</strong><small>22/12/2026 15:07</small></div></div>
+                                    <div class="ak-side-search">Cerca... <b>⌕</b></div>
+                                    <div class="ak-side-nav">
+                                        <span>▦ Dashboard</span>
+                                        <span>◉ Anagrafiche <em>‹</em></span>
+                                        <span>✉ Gestione email</span>
+                                        <span>◈ Gestione Squadre</span>
+                                        <span>⚒ Interventi <em>‹</em></span>
+                                        <span>▤ Gestione documentale</span>
+                                        <span>▤ Vendite <em>‹</em></span>
+                                        <span>▤ Acquisti <em>‹</em></span>
+                                        <span>▣ Macchine <em>‹</em></span>
+                                        <span>▦ Magazzino <em>‹</em></span>
+                                        <span>▥ Statistiche</span>
+                                        <span class="is-open">⚙ Strumenti <em>⌄</em></span>
+                                        <span class="sub">◉ Viste</span>
+                                        <span class="sub">🔒 Utenti e permessi</span>
+                                        <span class="sub">▤ Impostazioni</span>
+                                        <span class="sub">▤ Tabelle</span>
+                                        <span class="sub">▤ Segmenti</span>
+                                        <span class="sub">▤ Import</span>
+                                        <span class="sub">▤ Campi personalizzati</span>
+                                        <span class="sub">◉ Stato dei servizi</span>
+                                        <span class="sub">☑ Checkboxes</span>
+                                        <span class="sub">▣ Backup</span>
+                                        <span class="sub">▤ Aggiornamenti</span>
+                                        <span class="sub is-active">▤ Gestione registri operativi</span>
+                                    </div>
+                                </aside>
+                                <div class="ak-main">
+                                    <div class="ak-topbar"><span class="is-menu">☰</span><span class="ak-topbar-date">▾ 01/01/2026 - 31/12/2026</span><span class="ak-topbar-icons"><span>🔔</span><span>⎙</span><span>●</span><span>€</span></span><span class="ak-logout">⏻</span></div>
+                                    <div class="ak-page">
+                                        <div class="ak-page-head"><span class="ak-page-title"><i data-lucide="clipboard-list"></i>Gestione registri operativi</span></div>
+                                        <div class="ak-toolbar"><span class="ak-btn is-orange">‹ Torna all'elenco</span></div>
+                                        <div class="ak-register-banner">
+                                            <div><strong>Modulo richiesta intervento</strong><span>Modulo richiesta intervento</span></div>
+                                            <div class="ak-register-controls"><span class="ak-btn is-cyan">Scheda vuota</span><span class="ak-btn is-green">▤ Interventi del mese</span><span class="ak-date-box">‹ 22/12/2026 ›</span><span class="ak-btn is-blue">▣</span></div>
+                                        </div>
+                                        <div class="ak-panel mt-1">
+                                            <div class="ak-panel-head">▣ Inserimento Richiesta Intervento</div>
+                                            <div class="ak-panel-body">
+                                                <div class="ak-request-grid">
+                                                    <div><span class="ak-label">Numero richiesta intervento*</span><div class="ak-input is-placeholder">Solo caratteri numerici</div></div>
+                                                    <div>
+                                                        <span class="ak-label">Tipo di lavoro*</span>
+                                                        <div class="ak-checks"><span><span class="ak-check"></span>Elettrico</span><span><span class="ak-check"></span>Meccanico</span><span><span class="ak-check"></span>Strumentale</span><span><span class="ak-check"></span>Verniciatura</span><span><span class="ak-check"></span>Spurgo e Pulizia</span><span><span class="ak-check"></span>Altro</span></div>
+                                                    </div>
+                                                    <div><span class="ak-label">Altro tipo di lavoro</span><div class="ak-input is-placeholder">Seleziona 'Altro' per abilitare questo campo</div></div>
+                                                </div>
+                                                <div class="ak-request-grid mt-1">
+                                                    <div class="col-span-2"><span class="ak-label">Descrizione*</span><div class="ak-textarea">Inserire una descrizione dettagliata dell'intervento</div><small class="text-[4.8px] text-[#6c757d]">Massimo 1000 caratteri</small></div>
+                                                    <div><span class="ak-label">Firma del richiedente</span><div class="ak-input">Utente Demo</div></div>
+                                                </div>
+                                                <div class="mt-2"><span class="ak-btn is-green">+ Aggiungi intervento</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="ak-panel mt-1">
+                                            <div class="ak-panel-head">▤ Interventi inseriti</div>
+                                            <div class="ak-panel-body"><div class="ak-info-strip">ⓘ Nessun intervento inserito per questa data.</div></div>
+                                        </div>
+                                        <div class="mt-1"><span class="ak-btn">‹ Indietro</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="akerus.tour.s10title">Intervention request</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="akerus.tour.s10desc">The register-based request form with work type, description, requester signature and the interventions logged for the day.</p>
+                    </div>
+                </article>
+
+                <!-- Screen 11: PDF A3 register sheet (wide) -->
+                <article class="akerus-screen-card akerus-tour-wide reveal [animation:animationIn_0.7s_ease-out_0.4s_both] animate-on-scroll">
+                    <div class="akerus-screen" aria-hidden="true">
+                        <div class="akerus-screen-chrome"><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-dot"></span><span class="akerus-screen-url">easywork.example/registri-operativi/stampa-pdf</span></div>
+                        <div class="akerus-screen-viewport is-compact">
+                            <div class="ak-pdf-stage">
+                                <div class="ak-pdf-page">
+                                    <div class="ak-pdf-head">
+                                        <div class="ak-pdf-brand">
+                                            <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 4 C13 4 6 11 6 20 C6 29 13 36 24 36 C20 32 18 27 18 20 C18 13 20 8 24 4 Z" fill="#7cc7c4"/><path d="M24 8 C32 8 39 13 42 20 C39 27 32 32 24 32 C28 28 30 24 30 20 C30 16 28 12 24 8 Z" fill="#4aa3b5" opacity=".85"/></svg>
+                                            <strong>Akerus</strong>
+                                        </div>
+                                        <span class="ak-pdf-client">Utente Demo</span>
+                                    </div>
+                                    <div class="ak-pdf-title">COMPARTO ESSICCAMENTO</div>
+                                    <table class="ak-pdf-table">
+                                        <colgroup><col style="width:11%"><col style="width:23%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col span="12"></colgroup>
+                                        <thead>
+                                            <tr><th>Item</th><th>Descrizione</th><th>Unità</th><th>Min</th><th>Max</th><th>01:30</th><th>03:30</th><th>05:30</th><th>07:30</th><th>09:30</th><th>11:30</th><th>13:30</th><th>15:30</th><th>17:30</th><th>19:30</th><th>21:30</th><th>23:30</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>INGRESSO FANGO</td><td class="left">Portata fango ingresso</td><td>[kg/h]</td><td class="green">1400</td><td class="green">2400</td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td></tr>
+                                            <tr><td>210PT103</td><td class="left">Pressione mandata fango</td><td>[bar]</td><td class="green">3.0</td><td class="green">17.0</td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td></tr>
+                                            <tr><td>210LT202</td><td class="left">Livello fango ingresso nastro</td><td>[mm]</td><td class="green">1</td><td class="green">40</td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td></tr>
+                                            <tr><td>210LT203</td><td class="left">Livello fango ingresso nastro</td><td>[mm]</td><td class="green">1</td><td class="green">40</td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td></tr>
+                                            <tr><td>240TT492</td><td class="left">Temperatura aria scarico</td><td>[°C]</td><td class="green">10.0</td><td class="green">98.0</td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td></tr>
+                                            <tr><td>240FT492</td><td class="left">Portata aria di scarico</td><td>[m³/h]</td><td class="green">7500</td><td class="green">45239</td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td></tr>
+                                            <tr><td>240QT491</td><td class="left">Polveri uscita essiccatore</td><td>[mg/m³]</td><td class="green">0.0</td><td class="green">15.0</td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td></tr>
+                                            <tr><td>251TT404</td><td class="left">Temperatura aria calda bruciatore</td><td>[°C]</td><td class="green">70.0</td><td class="green">385.0</td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td></tr>
+                                            <tr><td>250TT111</td><td class="left">Temperatura iniziale nastro superiore</td><td>[°C]</td><td class="green">85.7</td><td class="green">125.0</td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td></tr>
+                                            <tr><td>250TT121</td><td class="left">Temperatura intermedia nastro superiore</td><td>[°C]</td><td class="green">70.0</td><td class="green">125.0</td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td></tr>
+                                            <tr><td>250TT131</td><td class="left">Temperatura finale nastro superiore</td><td>[°C]</td><td class="green">70.0</td><td class="green">125.0</td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td></tr>
+                                            <tr><td>MEDIA</td><td class="left">Valore medio</td><td>[°C]</td><td class="green">85.7</td><td class="green">135.0</td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td></tr>
+                                            <tr><td>FT META</td><td class="left">Misurazione portata gas metano</td><td>[m³/h]</td><td class="green">0.1</td><td class="green">140.0</td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td><td class="time"></td></tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="ak-pdf-sign">
+                                        <div><strong>Turno mattina</strong><span></span>Nome</div>
+                                        <div><strong>Turno pomeriggio</strong><span></span>Nome</div>
+                                        <div><strong>Turno notte</strong><span></span>Nome</div>
+                                    </div>
+                                    <div class="ak-pdf-sign mt-1">
+                                        <div><strong>Firma operatori</strong><span></span></div>
+                                        <div><strong>Data</strong><span></span></div>
+                                        <div><strong>Firma responsabile</strong><span></span></div>
+                                    </div>
+                                    <div class="ak-pdf-footer"><span>Stampato con EasyWork</span><span>Pagina 1 di 1</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="akerus.tour.s11title">PDF A3 register sheet</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="akerus.tour.s11desc">The printable A3 sheet with Akerus letterhead, thresholds, time columns and signature blocks.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <!-- ===== Full back office (#backoffice) ===== -->
         <section id="backoffice" aria-labelledby="backoffice-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
@@ -725,6 +1725,7 @@
                         <li><a href="#overview" class="footer-link" data-i18n="akerus.nav.overview">Overview</a></li>
                         <li><a href="#capabilities" class="footer-link" data-i18n="akerus.nav.capabilities">Capabilities</a></li>
                         <li><a href="#method" class="footer-link" data-i18n="akerus.nav.method">Method</a></li>
+                        <li><a href="#tour" class="footer-link" data-i18n="akerus.nav.tour">Tour</a></li>
                         <li><a href="#backoffice" class="footer-link" data-i18n="akerus.nav.backoffice">Back office</a></li>
                         <li><a href="#stack" class="footer-link" data-i18n="akerus.nav.stack">Stack</a></li>
                     </ul>
