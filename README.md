@@ -30,10 +30,11 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 * **Hero** — Eyebrow, titolo editoriale, paragrafo introduttivo e due CTA (Full-Stack, architettura software, piattaforme scalabili).
 * **Navbar** — Header fisso con blur, link alle sezioni, link CV, switch lingua IT/EN (bandierina), toggle tema chiaro/scuro (sole/luna), CTA pillola e menu mobile.
 * **Progetti** — 7 card showcase (AutoTriage NLP, Athena, Easy Work, Akerus, Sky Fly, Kairos Tech Lab, ESGATE), ognuna con una miniatura viva del sistema.
-* **Pagina Athena** — `athena.html` è una product page dedicata (hero, lifecycle, funzionalità, tab operative, product tour con schermate adattate e dati di esempio, mappa completa del backoffice con 6 aree e 45 voci di menu, sicurezza, CTA) con contenuti Athena, tema chiaro/scuro e switch lingua IT/EN.
-* **Pagina SkyFly** — `skyfly.html` è la product page dedicata al gestionale verticale per ricambi aeronautici: flusso documentale, funzionalità, tab operative, product tour con 9 schermate adattate e dati di esempio, mappa del backoffice con 7 aree e 25 voci, stack e sicurezza.
-* **Pagina Easy Work** — `easywork.html` è la product page dedicata alla piattaforma gestionale e al flusso DevOps: timbrature e presenze, commesse e WBS, attività con repository Gitea e pull request, ordini fornitore/cliente, asset, bandi e documentale; product tour con 13 schermate adattate e dati di esempio, mappa del backoffice con 8 aree e 37 voci, pipeline dal ticket al deploy GitOps e stack/sicurezza, tema chiaro/scuro e switch lingua IT/EN.
-* **Pagina Kairos Tech Lab** — `kairos.html` è la product page dedicata al sito corporate WordPress di Kairos TechLab: hero, percorso del visitatore, servizi e competenze finance (AML → SDV → Finanza), mission, product tour con 8 schermate del sito ricostruite in HTML/CSS, mappa completa con 8 aree e 40 voci, documento ISO/IEC 27001 con carta intestata personalizzata (pagina 1 e pagina 6) e stack/realizzazione, tema chiaro/scuro e switch lingua IT/EN.
+* **Pagina Athena** — `projects/athena/athena.html` è una product page dedicata (hero, lifecycle, funzionalità, tab operative, product tour con schermate adattate e dati di esempio, mappa completa del backoffice con 6 aree e 45 voci di menu, sicurezza, CTA) con contenuti Athena, tema chiaro/scuro e switch lingua IT/EN.
+* **Pagina SkyFly** — `projects/skyfly/skyfly.html` è la product page dedicata al gestionale verticale per ricambi aeronautici: flusso documentale, funzionalità, tab operative, product tour con 9 schermate adattate e dati di esempio, mappa del backoffice con 7 aree e 25 voci, stack e sicurezza.
+* **Pagina Easy Work** — `projects/easywork/easywork.html` è la product page dedicata alla piattaforma gestionale e al flusso DevOps: timbrature e presenze, commesse e WBS, attività con repository Gitea e pull request, ordini fornitore/cliente, asset, bandi e documentale; product tour con 13 schermate adattate e dati di esempio, mappa del backoffice con 8 aree e 37 voci, pipeline dal ticket al deploy GitOps e stack/sicurezza, tema chiaro/scuro e switch lingua IT/EN.
+* **Pagina Kairos Tech Lab** — `projects/kairos/kairos.html` è la product page dedicata al sito corporate WordPress di Kairos TechLab: hero, percorso del visitatore, servizi e competenze finance (AML → SDV → Finanza), mission, product tour con 8 schermate del sito ricostruite in HTML/CSS, mappa completa con 8 aree e 40 voci, documento ISO/IEC 27001 con carta intestata personalizzata (pagina 1 e pagina 6) e stack/realizzazione, tema chiaro/scuro e switch lingua IT/EN.
+* **Pagina ESGATE** — `projects/esgate/esgate.html` è la product page dedicata al motore di regole ESG versionato: profilo aziendale e perimetro, catalogo KPI (1.309 KPI, regole tri-stato, famiglie e pesi), metodo con aritmetica decimale half-up, evidenze, criticità e gate di emissione, product tour con 11 schermate del back office ricostruite in HTML/CSS, mappa completa con 8 aree e 43 funzioni, stack/sicurezza e snapshot immutabili, tema chiaro/scuro e switch lingua IT/EN.
 * **Showcase gestionale** — Sezione con tab (Anagrafiche & CRM, Vendite & Acquisti, Magazzino & Asset, Interventi & Commesse, Report & Compliance) e pannello dati interattivo.
 * **Metodo** — 3 card (benefici, problemi comuni, tutto automatizzato) che spiegano perché un'azienda ha bisogno di un sito.
 * **Contatti** — Pannello CTA con composer in stile chat e canali diretti: **WhatsApp**, **Email**, **LinkedIn** e **GitHub**.
@@ -51,7 +52,7 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 | **Akerus** | Digitalizzazione di registri operativi e richieste di intervento per un impianto di depurazione | Compilazione collaborativa fedele al cartaceo, validazione real-time, "Firma" irreversibile delle misurazioni, report PDF automatici |
 | **Sky Fly** | Gestionale verticale per il trading internazionale di ricambi aeronautici | Tracciabilità LLP (Time/Cycles Remaining), conformità EAR/ITAR, moduli ATA 106, fatture USD, invio SMTP automatizzato |
 | **Kairos Tech Lab** | Sito corporate WordPress single-page con identità, servizi, privacy policy, cookie consent e carta intestata ISO/IEC 27001 | Tema WordPress personalizzato, tipografia Jost, form di contatto, privacy policy dedicata, PDF ISO 27001, carta intestata A4 personalizzata |
-| **ESGATE** | Piattaforma di raccolta, valutazione e tracciabilità dei parametri ESG | Librerie KPI versionate, Applicabilità Dinamica, RBAC, registro immutabile, dossier CSRD/ESRS/VSME |
+| **ESGATE** | Motore di regole ESG versionato: profilo aziendale, catalogo KPI, valutazione delle evidenze e fascicolo tecnico verificabile | 1.309 KPI, regole di attivazione tri-stato, 19 blocchi Privacy e IA, calcolo decimale half-up, indici SOV, gate di emissione, snapshot immutabili JSON + HTML; OpenSTAManager, PHP 8.3, MySQL/MariaDB, Apache, Docker |
 
 <!-- Progetto MAGIS temporaneamente commentato (da riattivare a breve).
 | **MAGIS** | Piattaforma IoT multi-tenant geografica per dispositivi, telemetria, allarmi e mappe live | Go (BFF/API Gateway), React + TS + Vite + MapLibre, Magistrala, Keycloak OIDC, SpiceDB, TimescaleDB, PostgreSQL, Redis, FluxMQ MQTT, GeoServer, SeaweedFS S3, collector OPC-UA/Modbus/S7, ingress MQTT/SenML/LoRaWAN |
@@ -95,16 +96,25 @@ npx serve .
 ```
 Portfolio/
 ├── index.html              # hero, progetti, portfolio app, metodo, sezioni progetto, gallery, contatti
-├── athena.html             # product page dedicata ad Athena (struttura Grok-style adattata)
-├── skyfly.html             # product page dedicata a SkyFly (ERP verticale ricambi aeronautici)
-├── easywork.html           # product page dedicata a Easy Work (piattaforma gestionale + flusso DevOps)
-├── kairos.html             # product page dedicata a Kairos TechLab (sito corporate, privacy, carta intestata ISO 27001)
 ├── style.css               # design system chiaro/scuro, header, bottoni, tab, mockup, gallery, responsive
-├── athena.css              # stili specifici della pagina Athena (hero stage, flow demo, moduli, chip)
-├── skyfly.css              # stili specifici della pagina SkyFly (mini-app, calendario, modali, tabelle)
-├── easywork.css            # stili specifici della pagina Easy Work (mini-app, pipeline DevOps, docs window)
-├── kairos.css              # stili specifici della pagina Kairos (mock-up sito, diagramma finance, carta intestata)
-├── script.js               # animazioni scroll, tab, gallery, QR/approval/stepper, i18n IT/EN, interazioni Athena/SkyFly/Easy Work/Kairos
+├── script.js               # animazioni scroll, tab, gallery, QR/approval/stepper, i18n IT/EN, interazioni pagine progetto
+├── projects/
+│   ├── athena/
+│   │   ├── athena.html     # product page Athena (struttura Grok-style adattata)
+│   │   └── athena.css      # stili specifici Athena (hero stage, flow demo, moduli, chip)
+│   ├── easywork/
+│   │   ├── easywork.html   # product page Easy Work (piattaforma gestionale + flusso DevOps)
+│   │   └── easywork.css    # stili specifici Easy Work (mini-app, pipeline DevOps, docs window)
+│   ├── kairos/
+│   │   ├── kairos.html     # product page Kairos TechLab (sito corporate, privacy, carta intestata ISO 27001)
+│   │   └── kairos.css      # stili specifici Kairos (mock-up sito, diagramma finance, carta intestata)
+│   ├── skyfly/
+│   │   ├── skyfly.html     # product page SkyFly (ERP verticale ricambi aeronautici)
+│   │   └── skyfly.css      # stili specifici SkyFly (mini-app, calendario, modali, tabelle)
+│   ├── esgate/
+│   │   ├── esgate.html     # product page ESGATE (motore di regole ESG, KPI, metodo, report)
+│   │   └── esgate.css      # stili specifici ESGATE (back office, dashboard, KPI report, table)
+│   └── akerus/             # cartella pronta per la futura product page Akerus
 ├── images/                 # hero_* + favicons/ + badges/ (21 badge Claude Academy)
 ├── fonts/                  # Inter, Inter Tight e Geist Mono self-hosted
 ├── vendor/                 # Lucide self-hosted e pinnato
