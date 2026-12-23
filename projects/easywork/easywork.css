@@ -1378,3 +1378,247 @@ html[data-theme="dark"] .easywork-cal-event {
     text-transform: uppercase;
     color: var(--secondary);
 }
+
+
+/* ============================================================
+   CARDS — no hover effect (matches Athena's capability cards).
+   Inner mock-up rows keep their own hover states.
+   ============================================================ */
+.product-card::after {
+    display: none;
+}
+
+/* Technology stack (#stack): category tiles lift subtly on hover. */
+.tech-card {
+    transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.tech-logo {
+    transition: transform 0.35s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tech-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--ring-strong);
+        box-shadow: var(--elevation-strong);
+    }
+
+    .tech-card:hover .tech-logo {
+        transform: scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tech-card,
+    .tech-logo {
+        transition: none;
+    }
+}
+
+
+/* Hero dashboard KPI cards as interactive steppers (mirrors Athena hero). */
+.easywork-hero-stage .easywork-kpi-card {
+    align-items: center;
+    gap: 8px;
+    border-radius: 14px;
+    background: var(--surface);
+    padding: 8px 8px 8px 10px;
+}
+
+.easywork-hero-stage .easywork-kpi-icon {
+    height: 26px;
+    width: 26px;
+    border-radius: 8px;
+}
+
+.easywork-hero-stage .easywork-kpi-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.35;
+}
+
+.easywork-hero-stage .easywork-kpi-value {
+    margin-top: 2px;
+    font-size: 20px;
+    font-weight: 525;
+    line-height: 1.05;
+}
+
+.easywork-hero-stage .sky-controls {
+    gap: 0;
+}
+
+.easywork-hero-stage .sky-btn {
+    height: 16px;
+    width: 20px;
+    border-radius: 5px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .easywork-hero-stage .sky-btn:hover {
+        background-color: var(--wash-2);
+        color: var(--primary);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .easywork-hero-stage .sky-btn,
+    .easywork-hero-stage .sky-value {
+        transition: none;
+    }
+}
+
+
+/* ============================================================
+   INTERACTIVE CARD DEMOS
+   Clock-in toggle, ESG-style progress hover, work-hours stepper,
+   order status toggle, hoverable rows and counter tiles.
+   ============================================================ */
+
+/* Mock UI buttons should feel clickable. */
+button.easywork-btn,
+button.easywork-pill {
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button.easywork-btn {
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.easywork-btn:hover {
+    box-shadow: var(--elevation);
+}
+
+button.easywork-btn:disabled {
+    cursor: default;
+}
+
+button.easywork-btn:focus-visible,
+button.easywork-pill:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 2px;
+}
+
+/* "Avanzamento" meter: same hover language as the ESG rows. */
+.easywork-meter {
+    cursor: default;
+    transition: background-color 0.3s ease;
+}
+
+.easywork-meter .easywork-progress {
+    overflow: visible;
+}
+
+.easywork-meter .easywork-progress > span {
+    transform-origin: left center;
+    transition: filter 0.3s ease, transform 0.35s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.easywork-meter .easywork-meter-value {
+    transition: color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .easywork-meter:hover,
+    .easywork-meter:focus-visible {
+        background-color: var(--wash-1);
+        outline: none;
+    }
+
+    .easywork-meter:hover .easywork-progress > span,
+    .easywork-meter:focus-visible .easywork-progress > span {
+        filter: brightness(1.12) saturate(1.12);
+        transform: scaleY(1.6);
+        box-shadow: var(--elevation);
+    }
+
+    .easywork-meter:hover .easywork-meter-value,
+    .easywork-meter:focus-visible .easywork-meter-value {
+        color: var(--primary);
+    }
+}
+
+.easywork-meter:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 2px;
+}
+
+/* Work hours stepper inside the ticket card. */
+.easywork-hours {
+    border-radius: 5px;
+}
+
+.easywork-hours .sky-btn {
+    height: 12px;
+    width: 15px;
+    border-radius: 3px;
+}
+
+.easywork-hours .sky-btn svg {
+    height: 8px;
+    width: 8px;
+}
+
+.easywork-hours .sky-value.bump {
+    color: var(--brand);
+}
+
+/* Order status pill: toggles between Draft and Completed. */
+.easywork-status-toggle {
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.easywork-status-toggle:hover {
+    box-shadow: 0 0 0 1px var(--ring-strong);
+}
+
+/* Hoverable rows inside the assets card and counter tiles in the dashboard card. */
+.easywork-hover-row,
+.easywork-counter {
+    cursor: default;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .easywork-hover-row:hover,
+    .easywork-hover-row:focus-visible {
+        background-color: var(--wash-2);
+        border-color: var(--ring-strong);
+        box-shadow: var(--elevation-strong);
+        outline: none;
+    }
+
+    .easywork-counter:hover,
+    .easywork-counter:focus-visible {
+        background-color: var(--wash-2);
+        border-color: var(--ring-strong);
+        box-shadow: var(--elevation);
+        outline: none;
+    }
+}
+
+.easywork-hover-row:focus-visible,
+.easywork-counter:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .easywork-meter,
+    .easywork-meter .easywork-progress > span,
+    .easywork-meter .easywork-meter-value,
+    .easywork-status-toggle,
+    .easywork-hover-row,
+    .easywork-counter,
+    button.easywork-btn,
+    .easywork-hours .sky-btn,
+    .easywork-hours .sky-value {
+        transition: none;
+    }
+}

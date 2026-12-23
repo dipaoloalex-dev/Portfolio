@@ -520,6 +520,11 @@ html[data-theme="light"] #themeBtn .icon-sun {
     opacity: 1;
 }
 
+/* Home "Projects" cards stay still on hover, like Athena's capability cards. */
+#projects .product-card::after {
+    display: none;
+}
+
 .product-card:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
