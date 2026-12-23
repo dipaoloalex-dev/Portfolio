@@ -166,11 +166,11 @@
         </div>
     </header>
 
-    <main id="home" class="scroll-mt-24">
+    <main>
 
         <!-- ===== Hero ===== -->
         <!-- Eyebrow row, asymmetric 12-column headline + paragraph, two pill buttons. -->
-        <header class="mx-auto w-full max-w-[1200px] px-6 pt-28 sm:px-8 sm:pt-32">
+        <header id="home" class="mx-auto w-full max-w-[1200px] scroll-mt-24 px-6 pt-28 sm:px-8 sm:pt-32">
             <div>
                 <div class="reveal mb-7 flex flex-wrap items-center gap-x-2 gap-y-3 text-[13px] text-secondary [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
                     <span class="font-mono uppercase tracking-[0.02em] text-primary" data-i18n="hero.eyebrowName">Alex Di Paolo</span>
@@ -217,7 +217,7 @@
                                         Athena
                                         <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
                                     </a>
-                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p2.desc">Multi-tenant platform for selling, managing and validating museum passes, used by Abbonamento Musei and Torino Turismo e Provincia.</p>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p2.desc">Multi-tenant platform for selling, managing and validating museum passes.</p>
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagMuseum">MUSEUM</span>
 
@@ -235,8 +235,8 @@
                                             </button>
                                             <div class="flex flex-col gap-0.5">
                                                 <span class="text-[11.5px] font-medium text-primary" data-i18n="card.validAdult">Valid · Adult</span>
-                                                <span class="text-[11px] text-secondary">Abbonamento Musei</span>
-                                                <span class="text-[10.5px] text-secondary/80" data-i18n="card.turinTime">Turin · 12:30</span>
+                                                <span class="text-[11px] text-secondary" data-i18n="card.museumNetwork">City museums</span>
+                                                <span class="text-[10.5px] text-secondary/80" data-i18n="card.validTime">Today · 12:30</span>
                                             </div>
                                         </div>
                                     </div>
@@ -303,7 +303,7 @@
 
                         <!-- Card 3: Kairos Tech Lab (Kairos website mock-up) -->
                         <li class="reveal [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
-                            <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                            <div class="product-card kairos-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
                                 <div class="relative z-[1] block pr-24">
                                     <a href="projects/kairos/kairos.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
                                         Kairos Tech Lab
@@ -315,7 +315,7 @@
 
                                 <!-- Live Kairos website mock-up (anonymised structure, brand palette). -->
                                 <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
-                                    <div class="mock-card w-[92%] max-w-[300px] overflow-hidden rounded-2xl">
+                                    <div class="kairos-window mock-card w-[92%] max-w-[300px] overflow-hidden rounded-2xl">
                                         <div class="flex items-center gap-1.5 border-b border-border bg-primary/[0.02] px-3 py-2">
                                             <span class="h-2 w-2 rounded-full bg-red-400/70"></span>
                                             <span class="h-2 w-2 rounded-full bg-amber-400/70"></span>
@@ -325,7 +325,7 @@
                                         <div class="flex flex-col gap-3 p-4">
                                             <div class="flex items-center justify-between gap-2">
                                                 <span class="flex items-center gap-1.5 text-[10.5px] font-medium text-primary">
-                                                    <svg class="h-4 w-4" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7">
+                                                    <svg class="kairos-logo h-4 w-4" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7">
                                                         <rect x="14" y="14" width="72" height="72" rx="16"/>
                                                         <path d="M27 67 L44 45 M50 61 L68 36 M50 61 L64 70" stroke-linecap="round"/>
                                                         <circle cx="45" cy="43" r="6" fill="currentColor" stroke="none"/>
@@ -337,18 +337,11 @@
                                                 </span>
                                                 <span class="font-mono text-[8px] uppercase tracking-[0.1em] text-secondary">Coding a new way</span>
                                             </div>
-                                            <div class="rounded-xl bg-[#1d3557] p-3 text-white">
-                                                <span class="block text-[11.5px] font-medium leading-[1.25]">Ogni decisione ha un momento esatto. Noi costruiamo i sistemi che lo riconoscono.</span>
-                                                <div class="mt-2.5 flex gap-1.5">
-                                                    <span class="h-4 w-20 rounded-[3px] bg-white"></span>
-                                                    <span class="h-4 w-16 rounded-[3px] border border-white/40"></span>
-                                                </div>
-                                            </div>
                                             <div class="grid grid-cols-2 gap-1.5">
-                                                <span class="flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="trending-up" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>AI per il Finance</span>
-                                                <span class="flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="layout-grid" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>Sistemi IT</span>
-                                                <span class="flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="users" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>Consulenza</span>
-                                                <span class="flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="landmark" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>PA</span>
+                                                <span class="kairos-tile flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="trending-up" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>AI per il Finance</span>
+                                                <span class="kairos-tile flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="layout-grid" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>Sistemi IT</span>
+                                                <span class="kairos-tile flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="users" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>Consulenza</span>
+                                                <span class="kairos-tile flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="landmark" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>PA</span>
                                             </div>
                                         </div>
                                     </div>
@@ -501,7 +494,7 @@
                                         SkyFly
                                         <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
                                     </a>
-                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p5.desc">Vertical ERP for the international trading of aeronautical spare parts, customised on OpenSTAManager.</p>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p5.desc">Vertical ERP for the international trading of aeronautical spare parts.</p>
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagAviation">AVIATION</span>
 
@@ -608,7 +601,7 @@
                     <div class="col-start-2 row-start-2 hidden lg:block">
                         <a href="#contact" class="arrow-link"><span data-i18n="suite.link">Talk about your project</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
                     </div>
-                    <p class="reveal col-span-2 mt-4 max-w-[58ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="suite.desc">A modular management suite: customers, sales, inventory, work orders and reports in one place.</p>
+                    <p class="reveal col-span-2 mt-4 max-w-[58ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="suite.desc">A modular management suite: registry, purchases &amp; sales, inventory, jobs, reports and many more modules in one place.</p>
                     <div class="col-span-2 mt-4 lg:hidden">
                         <a href="#contact" class="arrow-link"><span data-i18n="suite.link">Talk about your project</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
                     </div>
@@ -616,11 +609,11 @@
 
                 <div class="mt-8 sm:mt-10" data-tabs>
                     <div role="tablist" aria-label="Management suite modules" class="no-scrollbar -mx-6 flex items-center gap-0.5 overflow-x-auto overflow-y-hidden px-6 sm:mx-0 sm:px-0">
-                        <button type="button" role="tab" aria-selected="true" data-tab="customers" class="tab-btn"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab1">Customers &amp; CRM</span></button>
-                        <button type="button" role="tab" aria-selected="false" data-tab="sales" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab2">Sales &amp; Purchasing</span></button>
-                        <button type="button" role="tab" aria-selected="false" data-tab="inventory" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab3">Inventory &amp; Assets</span></button>
-                        <button type="button" role="tab" aria-selected="false" data-tab="workorders" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab4">Work Orders</span></button>
-                        <button type="button" role="tab" aria-selected="false" data-tab="reports" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab5">Reports &amp; Compliance</span></button>
+                        <button type="button" role="tab" aria-selected="true" data-tab="customers" class="tab-btn"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab1">Registry</span></button>
+                        <button type="button" role="tab" aria-selected="false" data-tab="sales" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab2">Purchases &amp; Sales</span></button>
+                        <button type="button" role="tab" aria-selected="false" data-tab="inventory" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab3">Inventory</span></button>
+                        <button type="button" role="tab" aria-selected="false" data-tab="workorders" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab4">Jobs</span></button>
+                        <button type="button" role="tab" aria-selected="false" data-tab="reports" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab5">Reports</span></button>
                     </div>
 
                     <div class="demo-window mt-4" role="tabpanel" aria-label="Management suite demo">
@@ -631,10 +624,10 @@
                                 <span class="text-[13px] font-medium text-[var(--app-fg)]">Dashboard</span>
                             </div>
                             <div class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-hidden px-2 pb-3">
-                                <button type="button" data-side="customers" aria-pressed="true" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="users" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideCustomers">Customers</span></button>
-                                <button type="button" data-side="sales" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="receipt" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideSales">Sales &amp; purchasing</span></button>
+                                <button type="button" data-side="customers" aria-pressed="true" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="users" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideCustomers">Registry</span></button>
+                                <button type="button" data-side="sales" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="receipt" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideSales">Purchases &amp; Sales</span></button>
                                 <button type="button" data-side="inventory" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="package" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideInventory">Inventory</span></button>
-                                <button type="button" data-side="workorders" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="wrench" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideWorkorders">Work orders</span></button>
+                                <button type="button" data-side="workorders" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="wrench" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideWorkorders">Jobs</span></button>
                                 <button type="button" data-side="reports" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="file-bar-chart" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideReports">Reports</span></button>
                                 <div class="mt-auto flex items-center gap-2.5 rounded-[12px] border border-[var(--app-border)] bg-[var(--app-bg)] px-3 py-2">
                                     <img src="images/avatar-alex.png" alt="Alex Di Paolo" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover" loading="lazy">
@@ -655,7 +648,7 @@
                                 <div data-panel="customers" class="demo-panel">
                                     <div class="flex flex-wrap items-start justify-between gap-3">
                                         <div>
-                                            <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab1">Customers &amp; CRM</h3>
+                                            <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab1">Registry</h3>
                                             <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.custDesc">Companies, contacts and history in one record.</p>
                                         </div>
                                         <span class="flex w-fit items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="suite.custActiveBadge">128 active</span></span>
@@ -685,7 +678,7 @@
 
                                 <!-- Panel: Sales & Purchasing -->
                                 <div data-panel="sales" class="demo-panel" hidden>
-                                    <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.sideSales">Sales &amp; purchasing</h3>
+                                    <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab2">Purchases &amp; Sales</h3>
                                     <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.salesDesc">From quote to invoice, one document flow.</p>
                                     <div class="mt-4 flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5 text-[11.5px] font-medium text-[var(--app-fg)]">
                                         <span class="rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-2.5 py-1.5" data-i18n="suite.flowQuote">Quote</span>
@@ -710,7 +703,7 @@
                                 <div data-panel="inventory" class="demo-panel" hidden>
                                     <div class="flex flex-wrap items-start justify-between gap-3">
                                         <div>
-                                            <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab3">Inventory &amp; assets</h3>
+                                            <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab3">Inventory</h3>
                                             <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.invDesc">Stock, lots and serial numbers under control.</p>
                                         </div>
                                         <span class="flex w-fit items-center gap-1.5 rounded-full border border-[var(--app-border)] bg-[var(--app-sidebar)] px-2.5 py-1 text-[11px] font-medium text-[var(--app-fg-secondary)]"><i data-lucide="barcode" class="h-3.5 w-3.5" stroke-width="1.8"></i><span data-i18n="suite.invBadge">Serial · Lot · Expiry</span></span>
@@ -755,7 +748,7 @@
 
                                 <!-- Panel: Work Orders -->
                                 <div data-panel="workorders" class="demo-panel" hidden>
-                                    <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.sideWorkorders">Work orders</h3>
+                                    <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab4">Jobs</h3>
                                     <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.woDesc">Plan, assign and track every job.</p>
                                     <ul class="mt-4 flex flex-col gap-2.5">
                                         <li class="flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] px-4 py-3">
@@ -778,7 +771,7 @@
 
                                 <!-- Panel: Reports & Compliance -->
                                 <div data-panel="reports" class="demo-panel" hidden>
-                                    <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab5">Reports &amp; compliance</h3>
+                                    <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab5">Reports</h3>
                                     <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.repDesc">KPIs, exports and audit trail.</p>
                                     <div class="mt-4 grid gap-3 sm:grid-cols-2">
                                         <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5">
@@ -911,7 +904,7 @@
             <p class="reveal mb-8 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty sm:mb-10 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="contact.eyebrow">Contact</p>
             <div class="flex flex-col items-center rounded-[28px] border border-border bg-background px-6 py-16 text-center sm:py-20">
                 <h2 id="contact-title" class="reveal font-display text-[32px] font-[525] leading-[1.1] tracking-[-0.005em] text-primary text-balance sm:text-[40px] [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="contact.title">Let's build something together.</h2>
-                <p class="reveal mt-4 max-w-[52ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="contact.sub">Whether it's a project, a collaboration, or just a hello, I'd love to hear from you.</p>
+                <p class="reveal mt-4 max-w-[52ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="contact.sub">Whether it's a project, a collaboration, or a proposal, I'd love to hear from you.</p>
 
                 <!-- Composer-style mailto link -->
                 <div class="reveal mt-8 w-full [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
@@ -977,18 +970,12 @@
                     <span class="font-mono text-[17px] uppercase leading-none tracking-[0.02em]">Alex Di Paolo</span>
                 </a>
                 <p class="max-w-[26ch] text-[14px] leading-6 text-secondary" data-i18n="footer.desc">Software Developer &amp; IT System Designer based in Naples, Italy.</p>
-                <p class="text-[13px] leading-6 text-secondary">
-                    <span data-i18n="footer.find">Find me on</span>
-                    <a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer" class="font-medium text-primary transition-opacity hover:opacity-70">LinkedIn</a>
-                    <span data-i18n="footer.and">and</span>
-                    <a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer" class="font-medium text-primary transition-opacity hover:opacity-70">GitHub</a>.
-                </p>
             </div>
 
             <div aria-hidden="true" class="hidden bg-border lg:block"></div>
 
             <!-- Link columns -->
-            <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+            <div class="grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
                 <div>
                     <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col1">Projects</p>
                     <ul class="mt-2.5 flex flex-col gap-1">

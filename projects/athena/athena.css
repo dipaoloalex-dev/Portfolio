@@ -851,3 +851,106 @@ html[data-theme="dark"] .athena-app-tab.is-active {
         opacity: 1;
     }
 }
+
+
+/* ============================================================
+   TECHNOLOGY STACK (#stack)
+   Category rows with logo/label tiles; subtle lift on hover.
+   ============================================================ */
+.tech-card {
+    transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.tech-logo {
+    transition: transform 0.35s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tech-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--ring-strong);
+        box-shadow: var(--elevation-strong);
+    }
+
+    .tech-card:hover .tech-logo {
+        transform: scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tech-card,
+    .tech-logo {
+        transition: none;
+    }
+}
+
+
+/* ============================================================
+   INTERACTIVE ATHENA WIDGETS
+   Dashboard/KPI steppers, hoverable integration rows, selectable
+   voucher card and QR zoom tweaks.
+   ============================================================ */
+.hero-stat .sky-btn {
+    width: 22px;
+    height: 18px;
+}
+
+@media (max-width: 639px) {
+    .hero-stat {
+        padding: 0.6rem;
+    }
+
+    .hero-stat .sky-value {
+        font-size: 22px;
+    }
+}
+
+/* Hover/focus highlight for integration rows (mirrors AutoTriage rows). */
+.athena-hover-row {
+    cursor: default;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s var(--ease-out);
+}
+
+.athena-hover-row:not(li) {
+    border: 1px solid transparent;
+    border-radius: 14px;
+    padding: 0.35rem 0.45rem;
+    margin: -0.35rem -0.45rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .athena-hover-row:hover,
+    .athena-hover-row:focus-visible {
+        background-color: var(--wash-2);
+        border-color: var(--ring-strong);
+        box-shadow: var(--elevation-strong);
+        outline: none;
+    }
+}
+
+.athena-hover-row:focus-visible {
+    background-color: var(--wash-2);
+    border-color: var(--ring-strong);
+    outline: none;
+}
+
+/* Voucher code card: looks selected on hover/focus. */
+.athena-select {
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s var(--ease-out);
+}
+
+.athena-select:hover,
+.athena-select:focus-visible {
+    background-color: var(--wash-2);
+    border-color: var(--ring-strong);
+    box-shadow: var(--elevation-strong);
+    outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .athena-hover-row,
+    .athena-select {
+        transition: none;
+    }
+}

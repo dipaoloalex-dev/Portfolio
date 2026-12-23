@@ -107,7 +107,7 @@
                     <li><a href="#overview" data-nav="overview" class="site-nav-link nav-item is-active" data-i18n="athena.nav.overview">Overview</a></li>
                     <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link nav-item" data-i18n="athena.nav.capabilities">Capabilities</a></li>
                     <li><a href="#operations" data-nav="operations" class="site-nav-link nav-item" data-i18n="athena.nav.operations">In practice</a></li>
-                    <li><a href="#security" data-nav="security" class="site-nav-link nav-item" data-i18n="athena.nav.security">Security</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="athena.nav.stack">Stack</a></li>
                 </ul>
             </nav>
 
@@ -136,7 +136,7 @@
                     <li><a href="#overview" data-nav="overview" class="site-nav-link mobile-nav-link" data-i18n="athena.nav.overview">Overview</a></li>
                     <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link mobile-nav-link" data-i18n="athena.nav.capabilities">Capabilities</a></li>
                     <li><a href="#operations" data-nav="operations" class="site-nav-link mobile-nav-link" data-i18n="athena.nav.operations">In practice</a></li>
-                    <li><a href="#security" data-nav="security" class="site-nav-link mobile-nav-link" data-i18n="athena.nav.security">Security</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="athena.nav.stack">Stack</a></li>
                     <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="athena.nav.back">Back to portfolio</a></li>
                 </ul>
                 <a href="../../index.html#contact" class="btn btn-primary mt-4 w-full" data-i18n="athena.nav.contact">Contact</a>
@@ -158,7 +158,7 @@
                 </div>
                 <div class="reveal lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:pt-2 [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
                     <p class="text-[18px] leading-[30px] text-pretty">
-                        <span class="font-medium text-primary" data-i18n="athena.hero.lead">Sales, passes and access control for Abbonamento Musei and Torino Turismo e Provincia.</span>
+                        <span class="font-medium text-primary" data-i18n="athena.hero.lead">Sales, passes and access control for museum organisations.</span>
                         <span class="text-secondary" data-i18n="athena.hero.sub">Athena is the multi-tenant platform that connects points of sale, museums, e-commerce, mobile apps and B2B partners. Products, tariffs, renewals, vouchers, entries and reports stay aligned in real time, with strong data isolation for every organisation.</span>
                     </p>
                 </div>
@@ -178,7 +178,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-3">
                                 <div class="flex items-center gap-2.5">
                                     <span aria-hidden="true" class="athena-orb h-6 w-6 shrink-0 rounded-full"></span>
-                                    <span class="text-[13px] font-medium text-primary" data-i18n="athena.hero.panelTitle">Operations console</span>
+                                    <span class="text-[13px] font-medium text-primary" data-i18n="athena.hero.panelTitle">Dashboard</span>
                                 </div>
                                 <span class="flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[10.5px] font-medium text-emerald-700">
                                     <span class="relative flex h-1.5 w-1.5">
@@ -189,17 +189,35 @@
                                 </span>
                             </div>
                             <div class="mt-4 grid grid-cols-3 gap-2">
-                                <div class="rounded-2xl border border-border bg-surface p-3 sm:p-3.5">
+                                <div class="sky-metric hero-stat rounded-2xl border border-border bg-surface p-3 sm:p-3.5" data-value="1938" data-step="1" data-min="0" data-max="99999" data-unit="">
                                     <span class="block font-mono text-[9.5px] uppercase leading-4 tracking-[0.02em] text-secondary" data-i18n="athena.hero.statSales">Passes sold today</span>
-                                    <span class="mt-1.5 block font-display text-[26px] font-[525] leading-none text-primary sm:text-[30px]">1,938</span>
+                                    <div class="mt-1.5 flex items-center justify-between gap-1">
+                                        <span class="sky-value font-display text-[26px] font-[525] leading-none text-primary sm:text-[30px]">1,938</span>
+                                        <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                            <button type="button" class="sky-btn" data-dir="1" aria-label="Increase passes sold today"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                            <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease passes sold today"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                        </span>
+                                    </div>
                                 </div>
-                                <div class="rounded-2xl border border-border bg-surface p-3 sm:p-3.5">
+                                <div class="sky-metric hero-stat rounded-2xl border border-border bg-surface p-3 sm:p-3.5" data-value="2480" data-step="10" data-min="0" data-max="99999" data-unit="">
                                     <span class="block font-mono text-[9.5px] uppercase leading-4 tracking-[0.02em] text-secondary" data-i18n="athena.hero.statEntries">Entries recorded</span>
-                                    <span class="mt-1.5 block font-display text-[26px] font-[525] leading-none text-primary sm:text-[30px]">2,480</span>
+                                    <div class="mt-1.5 flex items-center justify-between gap-1">
+                                        <span class="sky-value font-display text-[26px] font-[525] leading-none text-primary sm:text-[30px]">2,480</span>
+                                        <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                            <button type="button" class="sky-btn" data-dir="1" aria-label="Increase entries recorded"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                            <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease entries recorded"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                        </span>
+                                    </div>
                                 </div>
-                                <div class="rounded-2xl border border-border bg-surface p-3 sm:p-3.5">
+                                <div class="sky-metric hero-stat rounded-2xl border border-border bg-surface p-3 sm:p-3.5" data-value="6" data-step="1" data-min="0" data-max="99" data-unit="">
                                     <span class="block font-mono text-[9.5px] uppercase leading-4 tracking-[0.02em] text-secondary" data-i18n="athena.hero.statChannels">Connected channels</span>
-                                    <span class="mt-1.5 block font-display text-[26px] font-[525] leading-none text-primary sm:text-[30px]">6</span>
+                                    <div class="mt-1.5 flex items-center justify-between gap-1">
+                                        <span class="sky-value font-display text-[26px] font-[525] leading-none text-primary sm:text-[30px]">6</span>
+                                        <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                            <button type="button" class="sky-btn" data-dir="1" aria-label="Increase connected channels"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                            <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease connected channels"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
                             <div class="mt-4 overflow-hidden rounded-2xl border border-border">
@@ -280,7 +298,7 @@
                 </div>
                 <p class="mt-4 flex items-start gap-2 text-[12.5px] leading-5 text-secondary">
                     <i data-lucide="landmark" class="mt-0.5 h-3.5 w-3.5 shrink-0" stroke-width="1.8"></i>
-                    <span data-i18n="athena.hero.trust">Used by Associazione Abbonamento Musei and Torino Turismo e Provincia.</span>
+                    <span data-i18n="athena.hero.trust">Used by <a href="https://abbonamentomusei.it/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70">Associazione Abbonamento Musei</a> and <a href="https://turismotorino.org/it" target="_blank" rel="noopener noreferrer" class="font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70">Torino Turismo e Provincia</a>.</span>
                 </p>
             </div>
         </section>
@@ -296,7 +314,8 @@
                 <div class="lg:col-span-5">
                     <p class="reveal text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="athena.intro.desc">Athena follows every pass through its whole lifecycle: product and tariff setup, sale or renewal, card issuance, entry recording and reporting.</p>
                     <button type="button" data-flow-play aria-pressed="false" class="btn btn-ring reveal mt-4 [animation:animationIn_0.7s_ease-out_0.12s_both] animate-on-scroll">
-                        <i data-lucide="play" class="h-3.5 w-3.5" stroke-width="2"></i>
+                        <i data-lucide="play" class="icon-play h-3.5 w-3.5" stroke-width="2"></i>
+                        <i data-lucide="square" class="icon-stop h-3.5 w-3.5" stroke-width="2"></i>
                         <span data-i18n="athena.intro.watch">Watch the flow</span>
                     </button>
                 </div>
@@ -391,7 +410,7 @@
                                     <button type="button" class="feature-row" aria-pressed="false" data-module-label="E-commerce">
                                         <span class="feature-dot"><i data-lucide="globe" class="h-4 w-4" stroke-width="1.7"></i></span>
                                         <span class="feature-label text-[12px] font-medium" data-i18n="athena.f1.ecommerce">E-commerce</span>
-                                        <span class="ml-auto font-mono text-[10.5px] text-secondary">1,120</span>
+                                        <span class="ml-auto font-mono text-[10.5px] text-secondary">980</span>
                                     </button>
                                     <button type="button" class="feature-row" aria-pressed="false" data-module-label="Agencies & resellers">
                                         <span class="feature-dot"><i data-lucide="handshake" class="h-4 w-4" stroke-width="1.7"></i></span>
@@ -410,7 +429,7 @@
                                         <span class="font-mono text-[9.5px] text-secondary">#01842</span>
                                     </div>
                                     <div class="mt-2.5 flex items-center gap-2.5">
-                                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-primary"><i data-lucide="qr-code" class="h-6 w-6" stroke-width="1.5"></i></span>
+                                        <button type="button" class="athena-qr js-qr-zoom flex h-10 w-10 shrink-0 cursor-zoom-in items-center justify-center rounded-lg border border-border bg-background text-primary" aria-pressed="false" aria-label="Zoom pass QR"><i data-lucide="qr-code" class="h-6 w-6 pointer-events-none" stroke-width="1.5"></i></button>
                                         <div class="min-w-0">
                                             <span id="athenaModule" class="block truncate text-[11px] font-medium text-primary">Back office</span>
                                             <span class="mt-0.5 block text-[10px] leading-4 text-secondary"><span class="font-medium text-primary">1,938</span> <span data-i18n="athena.f1.today">sales today</span></span>
@@ -444,7 +463,7 @@
                                     <span class="block text-[12.5px] font-medium text-primary">Giulia Bianchi</span>
                                     <span class="mt-0.5 block text-[10.5px] text-secondary" data-i18n="athena.f2.plan">Abbonamento Musei · Piemonte</span>
                                 </div>
-                                <span class="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-primary"><i data-lucide="qr-code" class="h-6 w-6" stroke-width="1.5"></i></span>
+                                <button type="button" class="athena-qr js-qr-zoom ml-auto flex h-10 w-10 shrink-0 cursor-zoom-in items-center justify-center rounded-lg border border-border bg-surface text-primary" aria-pressed="false" aria-label="Zoom subscriber QR"><i data-lucide="qr-code" class="h-6 w-6 pointer-events-none" stroke-width="1.5"></i></button>
                             </div>
                             <ul class="mt-3 flex flex-col gap-1.5 text-[11px]">
                                 <li class="flex items-center gap-2.5 rounded-lg border border-border bg-surface px-2.5 py-2">
@@ -474,7 +493,7 @@
                             <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="badge-check" class="h-4 w-4" stroke-width="1.7"></i></span>
                         </div>
                         <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="athena.f3.title">Vouchers, gifts and activities without spreadsheets</h3>
-                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="athena.f3.desc">Renewal vouchers, friend codes, PASS60, gifts and bookable activities: Athena validates codes, enforces usage rules and tracks sales, redemptions and refunds.</p>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="athena.f3.desc">Renewal vouchers, friend codes, promo codes, gifts and bookable activities: Athena validates codes, enforces usage rules and tracks sales, redemptions and refunds.</p>
                     </div>
                     <div class="relative z-[1] mt-auto pt-7">
                         <div class="mock-card rounded-2xl p-4">
@@ -482,9 +501,9 @@
                                 <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="athena.f3.panel">Voucher</span>
                                 <span class="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700" data-i18n="athena.f3.valid">Valid</span>
                             </div>
-                            <div class="mt-3 rounded-xl border border-border bg-surface p-3">
+                            <div tabindex="0" class="athena-select mt-3 rounded-xl border border-border bg-surface p-3">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="font-mono text-[11px] font-medium tracking-[0.02em] text-primary">PASS60 · N63-79866Q-S2027</span>
+                                    <span class="font-mono text-[11px] font-medium tracking-[0.02em] text-primary">VOUCHER · N63-79866Q-S2027</span>
                                     <i data-lucide="ticket" class="h-4 w-4 shrink-0 text-secondary" stroke-width="1.8"></i>
                                 </div>
                                 <div class="mt-2 flex items-center gap-2 text-[10.5px] leading-4 text-secondary">
@@ -581,13 +600,25 @@
                                 <span class="flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="athena.f5.updated">Updated</span></span>
                             </div>
                             <div class="mt-3 grid grid-cols-2 gap-2">
-                                <div class="rounded-xl border border-border bg-surface p-3">
+                                <div class="sky-metric rounded-xl border border-border bg-surface p-3" data-value="12480" data-step="10" data-min="0" data-max="999999" data-unit=" €">
                                     <span class="block font-mono text-[9.5px] uppercase leading-4 tracking-[0.02em] text-secondary" data-i18n="athena.f5.kpiRevenue">Revenue today</span>
-                                    <span class="mt-1 block font-display text-[22px] font-[525] leading-none text-primary">€ 12.480</span>
+                                    <div class="mt-1 flex items-center justify-between gap-1">
+                                        <span class="sky-value font-display text-[22px] font-[525] leading-none text-primary">12,480 €</span>
+                                        <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                            <button type="button" class="sky-btn" data-dir="1" aria-label="Increase revenue today"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                            <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease revenue today"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                        </span>
+                                    </div>
                                 </div>
-                                <div class="rounded-xl border border-border bg-surface p-3">
+                                <div class="sky-metric rounded-xl border border-border bg-surface p-3" data-value="2480" data-step="10" data-min="0" data-max="99999" data-unit="">
                                     <span class="block font-mono text-[9.5px] uppercase leading-4 tracking-[0.02em] text-secondary" data-i18n="athena.f5.kpiEntries">Entries</span>
-                                    <span class="mt-1 block font-display text-[22px] font-[525] leading-none text-primary">2,480</span>
+                                    <div class="mt-1 flex items-center justify-between gap-1">
+                                        <span class="sky-value font-display text-[22px] font-[525] leading-none text-primary">2,480</span>
+                                        <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                            <button type="button" class="sky-btn" data-dir="1" aria-label="Increase entries"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                            <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease entries"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
                             <ul class="mt-2.5 flex flex-col gap-1.5 text-[11px]">
@@ -619,7 +650,7 @@
                             <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="plug" class="h-4 w-4" stroke-width="1.7"></i></span>
                         </div>
                         <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="athena.f6.title">An open ecosystem, connected through APIs</h3>
-                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="athena.f6.desc">REST API v2 documented in OpenAPI, OAuth2 authentication with Laravel Passport and dedicated tokens for each partner. Athena talks to e-commerce, mobile apps, OTA platforms, CRMs and external services such as the Cultural Passport.</p>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="athena.f6.desc">REST API documented in OpenAPI, OAuth2 authentication and dedicated tokens for each partner. Athena talks to e-commerce, mobile apps, OTA platforms, CRMs and external services.</p>
                     </div>
                     <div class="relative z-[1] mt-auto pt-7">
                         <div class="mock-card flex flex-col gap-3 rounded-2xl p-4">
@@ -627,28 +658,28 @@
                                 <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="athena.f6.panel">Integrations</span>
                                 <span class="flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="athena.f6.connected">Connected</span></span>
                             </div>
-                            <div class="flex items-start gap-2.5">
+                            <div class="athena-hover-row flex items-start gap-2.5" tabindex="0">
                                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-blue-500/20 bg-blue-500/10 text-blue-500"><i data-lucide="globe" class="h-3.5 w-3.5" stroke-width="1.7"></i></span>
                                 <div class="min-w-0">
                                     <div class="flex items-baseline gap-2"><span class="text-[11px] font-medium text-primary" data-i18n="athena.f6.web">E-commerce</span><span class="font-mono text-[9.5px] text-secondary">12:28</span></div>
                                     <p class="mt-1 w-fit rounded-xl rounded-tl-sm border border-border bg-surface px-2.5 py-1.5 text-[11px] leading-4 text-primary" data-i18n="athena.f6.webMsg">New order received.</p>
                                 </div>
                             </div>
-                            <div class="flex items-start gap-2.5">
+                            <div class="athena-hover-row flex items-start gap-2.5" tabindex="0">
                                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-500/10 text-emerald-700"><i data-lucide="sparkles" class="h-3.5 w-3.5" stroke-width="1.7"></i></span>
                                 <div class="min-w-0">
                                     <div class="flex items-baseline gap-2"><span class="text-[11px] font-medium text-primary" data-i18n="athena.f6.app">Athena</span><span class="rounded bg-primary/[0.06] px-1.5 py-px font-mono text-[8.5px] uppercase tracking-[0.02em] text-secondary">API</span><span class="font-mono text-[9.5px] text-secondary">12:28</span></div>
                                     <p class="mt-1 w-fit rounded-xl rounded-tl-sm border border-border bg-surface px-2.5 py-1.5 text-[11px] leading-4 text-primary" data-i18n="athena.f6.appMsg">Sale recorded, card issued.</p>
                                 </div>
                             </div>
-                            <div class="flex items-start gap-2.5">
+                            <div class="athena-hover-row flex items-start gap-2.5" tabindex="0">
                                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-primary/[0.04] text-primary"><i data-lucide="tablet-smartphone" class="h-3.5 w-3.5" stroke-width="1.7"></i></span>
                                 <div class="min-w-0">
                                     <div class="flex items-baseline gap-2"><span class="text-[11px] font-medium text-primary" data-i18n="athena.f6.mobile">Mobile app</span><span class="font-mono text-[9.5px] text-secondary">12:29</span></div>
                                     <p class="mt-1 w-fit rounded-xl rounded-tl-sm border border-border bg-surface px-2.5 py-1.5 text-[11px] leading-4 text-primary" data-i18n="athena.f6.mobileMsg">Pass updated.</p>
                                 </div>
                             </div>
-                            <div class="border-t border-border pt-2.5 font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary">OAuth2 · REST API v2 · OpenAPI</div>
+                            <div class="border-t border-border pt-2.5 font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary">OAuth2 · REST API · OpenAPI</div>
                         </div>
                     </div>
                 </article>
@@ -735,7 +766,7 @@
                                 <span class="flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700"><i data-lucide="check" class="h-3 w-3" stroke-width="2.5"></i><span data-i18n="card.accessGranted">Access granted</span></span>
                             </div>
                             <div class="mt-3 flex items-center gap-3 rounded-xl border border-border bg-surface p-3">
-                                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="qr-code" class="h-8 w-8" stroke-width="1.5"></i></span>
+                                <button type="button" class="athena-qr js-qr-zoom flex h-14 w-14 shrink-0 cursor-zoom-in items-center justify-center rounded-xl border border-border bg-background text-primary" aria-pressed="false" aria-label="Zoom pass QR"><i data-lucide="qr-code" class="h-8 w-8 pointer-events-none" stroke-width="1.5"></i></button>
                                 <div class="min-w-0">
                                     <span class="block text-[12px] font-medium text-primary" data-i18n="athena.ops.pass1">Pass #01842 · Virtual card</span>
                                     <span class="mt-0.5 block font-mono text-[10.5px] text-secondary">Gallery A · 12:30</span>
@@ -761,7 +792,7 @@
                             <p class="mt-3 max-w-[48ch] text-[14.5px] leading-6 text-secondary text-pretty" data-i18n="athena.ops.p3desc">Each partner has dedicated credentials, limited scopes and a versioned API contract. Expiring and rotating tokens, rate limiting and audit trails protect exchanges between Athena, e-commerce, apps and third-party systems.</p>
                             <dl class="mt-5 grid gap-2.5 text-[13px] leading-5">
                                 <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-secondary" data-i18n="athena.ops.before">Before</dt><dd class="text-secondary" data-i18n="athena.ops.p3before">Fragile exchanges, shared tokens and hard-to-monitor integrations.</dd></div>
-                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="athena.ops.after">After</dt><dd class="font-medium text-primary" data-i18n="athena.ops.p3after">REST API v2, OAuth2, dedicated tokens and central monitoring.</dd></div>
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="athena.ops.after">After</dt><dd class="font-medium text-primary" data-i18n="athena.ops.p3after">REST API, OAuth2, dedicated tokens and central monitoring.</dd></div>
                             </dl>
                         </div>
                         <div class="mock-card rounded-2xl p-4">
@@ -770,17 +801,17 @@
                                 <span class="flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="athena.f6.connected">Connected</span></span>
                             </div>
                             <ul class="mt-3 flex flex-col gap-2">
-                                <li class="flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5">
+                                <li tabindex="0" class="athena-hover-row flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5">
                                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-500/20 bg-blue-500/10 text-blue-500"><i data-lucide="globe" class="h-4 w-4" stroke-width="1.7"></i></span>
                                     <span class="min-w-0 flex-1 text-[12px] font-medium text-primary" data-i18n="athena.ops.nodeWeb">E-commerce</span>
                                     <i data-lucide="arrow-left-right" class="h-3.5 w-3.5 shrink-0 text-secondary" stroke-width="1.8"></i>
                                 </li>
-                                <li class="flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5">
+                                <li tabindex="0" class="athena-hover-row flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5">
                                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-700"><i data-lucide="tablet-smartphone" class="h-4 w-4" stroke-width="1.7"></i></span>
                                     <span class="min-w-0 flex-1 text-[12px] font-medium text-primary" data-i18n="athena.ops.nodePos">Mobile app</span>
                                     <i data-lucide="arrow-left-right" class="h-3.5 w-3.5 shrink-0 text-secondary" stroke-width="1.8"></i>
                                 </li>
-                                <li class="flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5">
+                                <li tabindex="0" class="athena-hover-row flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5">
                                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-amber-500/20 bg-amber-500/10 text-amber-700"><i data-lucide="handshake" class="h-4 w-4" stroke-width="1.7"></i></span>
                                     <span class="min-w-0 flex-1 text-[12px] font-medium text-primary" data-i18n="athena.ops.nodePartners">Partners, OTA &amp; CRM</span>
                                     <i data-lucide="arrow-left-right" class="h-3.5 w-3.5 shrink-0 text-secondary" stroke-width="1.8"></i>
@@ -789,1037 +820,130 @@
                             <p class="mt-3 text-[11px] leading-5 text-secondary" data-i18n="athena.ops.integrationNote">Each integration has its own token, scopes and traffic limits.</p>
                         </div>
                     </div>
+
+
                 </div>
             </div>
         </section>
 
-        <!-- ===== Product tour (#product-tour) — adapted Athena screens ===== -->
-        <section id="product-tour" aria-labelledby="product-tour-title" class="mx-auto mt-24 w-full max-w-[1200px] px-6 sm:mt-32 sm:px-8">
+        <!-- ===== Technology stack (#stack) — logos and labels by category ===== -->
+        <section id="stack" aria-labelledby="stack-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
             <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
                 <div class="lg:col-span-7">
-                    <div class="reveal mb-4 flex flex-wrap items-center gap-2 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll">
-                        <p class="font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty" data-i18n="athena.tour.eyebrow">Product tour</p>
-                        <span class="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="athena.tour.badge">Sample data</span>
-                    </div>
-                    <h2 id="product-tour-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="athena.tour.title">A look inside Athena.</h2>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="athena.stack.eyebrow">Technology stack</p>
+                    <h2 id="stack-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="athena.stack.title">Proven technologies, layer by layer.</h2>
                 </div>
                 <div class="lg:col-span-5">
-                    <p class="reveal text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="athena.tour.desc">A selection of backoffice and API portal screens, restyled to match the portfolio and filled with sample data: no real Athena or customer information.</p>
+                    <p class="reveal text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="athena.stack.desc">From the database to museum tablets: every layer of Athena is built on established, documented technologies.</p>
                 </div>
             </div>
 
-            <div class="athena-tour-grid mt-8 sm:mt-10">
-
-                <!-- Screen 1: Subscriptions list -->
-                <article class="athena-screen-card reveal [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
-                    <div class="athena-screen" aria-hidden="true">
-                        <div class="athena-screen-chrome">
-                            <span class="athena-screen-dot"></span><span class="athena-screen-dot"></span><span class="athena-screen-dot"></span>
-                            <span class="athena-screen-url">athena.example/abbonamenti</span>
-                        </div>
-                        <div class="athena-screen-viewport">
-                            <div class="athena-app-topbar"><span>ATHENA</span><span class="athena-app-avatar">AD</span></div>
-                            <div class="athena-app-shell">
-                                <aside class="athena-app-sidebar">
-                                    <div class="athena-side-heading">Amministrazione</div>
-                                    <span class="athena-side-item">Organizzazioni</span>
-                                    <span class="athena-side-item">Operatori</span>
-                                    <span class="athena-side-item">Account</span>
-                                    <span class="athena-side-item">Proroghe</span>
-                                    <div class="athena-side-heading">Configurazione</div>
-                                    <span class="athena-side-item">Musei</span>
-                                    <span class="athena-side-item">Prodotti</span>
-                                    <span class="athena-side-item">Percorsi</span>
-                                    <span class="athena-side-item">Tariffe</span>
-                                    <div class="athena-side-heading">Vendita prodotti</div>
-                                    <span class="athena-side-item is-active">Lista Abbonamenti</span>
-                                    <span class="athena-side-item">Lista Voucher</span>
-                                    <span class="athena-side-item">Vendita Voucher</span>
-                                    <span class="athena-side-item">Vendita Attività</span>
-                                    <div class="athena-side-heading">Report</div>
-                                    <span class="athena-side-item">Report Chiusura</span>
-                                    <span class="athena-side-item">Report Accessi</span>
-                                    <span class="athena-side-item">Report Riepilogo</span>
-                                </aside>
-                                <div class="athena-app-main">
-                                    <div class="athena-app-title">Abbonamenti</div>
-                                    <div class="athena-app-card mt-2">
-                                        <span class="athena-app-label">Filtri</span>
-                                        <div class="mt-1.5 grid grid-cols-2 gap-1.5">
-                                            <div><span class="athena-app-label">Abbonato</span><div class="athena-app-input">Inserisci nominativo</div></div>
-                                            <div><span class="athena-app-label">Codice</span><div class="athena-app-input">Inserisci codice</div></div>
-                                            <div><span class="athena-app-label">Data acquisto</span><div class="athena-app-input">Seleziona data</div></div>
-                                            <div><span class="athena-app-label">Descrizione prodotto</span><div class="athena-app-input">Inserisci descrizione</div></div>
-                                        </div>
-                                        <div class="mt-2 flex flex-wrap items-center justify-between gap-1.5">
-                                            <div class="flex flex-wrap gap-1">
-                                                <span class="athena-app-pill is-blue">Attivo</span>
-                                                <span class="athena-app-pill">Non attivo</span>
-                                                <span class="athena-app-pill">Tutti</span>
-                                            </div>
-                                            <span class="athena-app-btn">Ricerca abbonamenti</span>
-                                        </div>
-                                    </div>
-                                    <div class="mt-2 flex items-center justify-between">
-                                        <span class="athena-app-section-title">Lista Abbonamenti</span>
-                                        <span class="athena-app-label">3 risultati</span>
-                                    </div>
-                                    <div class="athena-app-card mt-1 overflow-hidden p-0">
-                                        <table class="athena-app-table">
-                                            <colgroup><col style="width:23%"><col style="width:22%"><col style="width:28%"><col style="width:14%"><col style="width:13%"></colgroup>
-                                            <thead><tr><th>Abbonato</th><th>Codice</th><th>Prodotto</th><th>Stato</th><th>Scadenza</th></tr></thead>
-                                            <tbody>
-                                                <tr><td>Giulia Bianchi</td><td class="font-mono">NCC73401842</td><td>Abbonamento Demo Annuale</td><td><span class="athena-app-pill is-green">Attivo</span></td><td>31/12/2027</td></tr>
-                                                <tr><td>Marco Verdi</td><td class="font-mono">NCC73401843</td><td>Abbonamento Demo Annuale</td><td><span class="athena-app-pill is-green">Attivo</span></td><td>31/12/2027</td></tr>
-                                                <tr><td>Anna Neri</td><td class="font-mono">NCC73401844</td><td>Abbonamento Demo Young</td><td><span class="athena-app-pill is-amber">Da associare</span></td><td>31/12/2027</td></tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="athena.tour.s1title">Subscriptions</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.tour.s1desc">Search, filters and subscription list with status and expiry.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 2: Museum access -->
-                <article class="athena-screen-card reveal [animation:animationIn_0.7s_ease-out_0.13s_both] animate-on-scroll">
-                    <div class="athena-screen" aria-hidden="true">
-                        <div class="athena-screen-chrome">
-                            <span class="athena-screen-dot"></span><span class="athena-screen-dot"></span><span class="athena-screen-dot"></span>
-                            <span class="athena-screen-url">athena.example/accessomusei</span>
-                        </div>
-                        <div class="athena-screen-viewport">
-                            <div class="athena-app-topbar"><span>ATHENA</span><span class="athena-app-avatar">AD</span></div>
-                            <div class="athena-app-shell">
-                                <aside class="athena-app-sidebar">
-                                    <div class="athena-side-heading">Accessi Musei</div>
-                                    <span class="athena-side-item is-active">Registra accesso</span>
-                                    <span class="athena-side-item">Registra accesso mobile</span>
-                                    <span class="athena-side-item">Lista accessi</span>
-                                    <span class="athena-side-item">Import accessi</span>
-                                    <span class="athena-side-item">Download App</span>
-                                    <div class="athena-side-heading">Configurazione</div>
-                                    <span class="athena-side-item">Musei</span>
-                                    <span class="athena-side-item">Percorsi</span>
-                                    <span class="athena-side-item">Gestione regole accesso</span>
-                                    <div class="athena-side-heading">Report</div>
-                                    <span class="athena-side-item">Report Accessi</span>
-                                    <span class="athena-side-item">Report Riepilogo</span>
-                                    <span class="athena-side-item">Report Chiusura</span>
-                                </aside>
-                                <div class="athena-app-main">
-                                    <div class="athena-app-title">Accesso Musei</div>
-                                    <div class="athena-app-card mt-2">
-                                        <div class="flex items-center justify-between">
-                                            <span class="athena-app-label">Codice bpoint</span>
-                                            <span class="font-mono text-[7px] text-primary">DEMO01</span>
-                                        </div>
-                                        <div class="mt-1.5 flex items-center gap-1.5">
-                                            <div class="athena-app-input min-w-0 flex-1 font-mono">QRCode</div>
-                                            <span class="athena-app-btn">Inserisci il QRCode</span>
-                                        </div>
-                                    </div>
-                                    <div class="athena-app-card mt-2 overflow-hidden p-0">
-                                        <table class="athena-app-table">
-                                            <colgroup><col style="width:42%"><col style="width:58%"></colgroup>
-                                            <thead><tr><th>Percorso</th><th>Seleziona percorso</th></tr></thead>
-                                            <tbody><tr><td>Museo Civico Demo</td><td>Percorso A · Sala 1</td></tr></tbody>
-                                        </table>
-                                    </div>
-                                    <div class="mt-2 flex flex-wrap items-center justify-between gap-1.5">
-                                        <span class="athena-app-btn">Accedi</span>
-                                        <span class="athena-app-pill is-green">Accesso registrato · 12:30</span>
-                                    </div>
-                                    <p class="mt-2 text-[7px] leading-3.5 text-secondary">La validazione locale resta disponibile anche sui tablet offline.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="athena.tour.s2title">Museum access</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.tour.s2desc">QR code entry, route selection and entry recording.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 3: Pass configuration -->
-                <article class="athena-screen-card reveal [animation:animationIn_0.7s_ease-out_0.16s_both] animate-on-scroll">
-                    <div class="athena-screen" aria-hidden="true">
-                        <div class="athena-screen-chrome">
-                            <span class="athena-screen-dot"></span><span class="athena-screen-dot"></span><span class="athena-screen-dot"></span>
-                            <span class="athena-screen-url">athena.example/prodotti/101</span>
-                        </div>
-                        <div class="athena-screen-viewport">
-                            <div class="athena-app-topbar"><span>ATHENA</span><span class="athena-app-avatar">AD</span></div>
-                            <div class="athena-app-shell">
-                                <aside class="athena-app-sidebar">
-                                    <div class="athena-side-heading">Configurazione</div>
-                                    <span class="athena-side-item">Musei</span>
-                                    <span class="athena-side-item">Agenzia</span>
-                                    <span class="athena-side-item">Magazzino Card</span>
-                                    <span class="athena-side-item">Contratti</span>
-                                    <span class="athena-side-item is-active">Prodotti</span>
-                                    <span class="athena-side-item">Percorsi</span>
-                                    <span class="athena-side-item">Tariffe</span>
-                                    <span class="athena-side-item">Card sconto</span>
-                                    <span class="athena-side-item">Premi</span>
-                                    <span class="athena-side-item">Loyalty</span>
-                                    <span class="athena-side-item">Badge</span>
-                                    <div class="athena-side-heading">Vendita prodotti</div>
-                                    <span class="athena-side-item">Lista Abbonamenti</span>
-                                    <span class="athena-side-item">Vendita Voucher</span>
-                                </aside>
-                                <div class="athena-app-main">
-                                    <div class="athena-app-title">Gestione abbonamento</div>
-                                    <div class="mt-1.5"><span class="athena-app-btn is-ghost">← Torna indietro</span></div>
-                                    <div class="athena-app-tabs mt-2">
-                                        <span class="athena-app-tab is-active">Prodotto</span>
-                                        <span class="athena-app-tab">Percorsi Associati</span>
-                                        <span class="athena-app-tab">Prodotto Listino</span>
-                                    </div>
-                                    <div class="athena-app-card mt-2">
-                                        <div class="flex items-center justify-between">
-                                            <span class="athena-app-section-title">Modifica Prodotto</span>
-                                            <span class="athena-app-label">ABB_DEMO</span>
-                                        </div>
-                                        <div class="mt-2 grid grid-cols-2 gap-2">
-                                            <div><span class="athena-app-label">Immagine app</span><div class="athena-app-thumb mt-1"><span class="athena-app-monogram">ATH</span></div></div>
-                                            <div><span class="athena-app-label">Immagine shop</span><div class="athena-app-thumb mt-1"><span class="athena-app-monogram">ATH</span></div></div>
-                                        </div>
-                                        <div class="mt-1.5 flex items-center justify-between rounded-md border border-border bg-surface px-2 py-1">
-                                            <span class="athena-app-label">Configurazione Google Pass</span>
-                                            <span class="athena-app-chip">Sfondo #0f766e</span>
-                                        </div>
-                                        <div class="mt-1.5 grid grid-cols-2 gap-1.5">
-                                            <div><span class="athena-app-label">Categoria prodotto *</span><div class="athena-app-select mt-0.5">REGIONALE</div></div>
-                                            <div><span class="athena-app-label">Codice prodotto *</span><div class="athena-app-input mt-0.5">ABB_DEMO</div></div>
-                                        </div>
-                                        <div class="mt-1.5"><span class="athena-app-label">Titolo *</span><div class="athena-app-input mt-0.5">Abbonamento Demo Annuale</div></div>
-                                        <div class="mt-1.5 grid grid-cols-2 gap-1.5">
-                                            <div><span class="athena-app-label">Data inizio vendita *</span><div class="athena-app-input mt-0.5">01/01/2026 00:00</div></div>
-                                            <div><span class="athena-app-label">Data termine vendita *</span><div class="athena-app-input mt-0.5">31/12/2027 23:59</div></div>
-                                        </div>
-                                        <div class="mt-1.5 grid grid-cols-2 gap-1.5">
-                                            <div><span class="athena-app-label">Tipo durata *</span><div class="athena-app-select mt-0.5">ANNUALE</div></div>
-                                            <div><span class="athena-app-label">Durata prodotto *</span><div class="athena-app-input mt-0.5">1</div></div>
-                                        </div>
-                                        <div class="mt-1.5 flex flex-wrap items-center gap-1">
-                                            <span class="athena-app-label mr-1">BU</span>
-                                            <span class="athena-app-chip">BU Demo</span><span class="athena-app-chip">BU Nord</span><span class="athena-app-chip">BU Sud</span>
-                                            <span class="athena-app-label ml-2 mr-1">E-commerce</span>
-                                            <span class="athena-app-chip">E-commerce Demo</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="athena.tour.s3title">Pass configuration</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.tour.s3desc">Product record, images, price lists and Google Pass setup.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 4: Voucher sale -->
-                <article class="athena-screen-card reveal [animation:animationIn_0.7s_ease-out_0.19s_both] animate-on-scroll">
-                    <div class="athena-screen" aria-hidden="true">
-                        <div class="athena-screen-chrome">
-                            <span class="athena-screen-dot"></span><span class="athena-screen-dot"></span><span class="athena-screen-dot"></span>
-                            <span class="athena-screen-url">athena.example/voucher/acquista</span>
-                        </div>
-                        <div class="athena-screen-viewport">
-                            <div class="athena-app-topbar"><span>ATHENA</span><span class="athena-app-avatar">AD</span></div>
-                            <div class="athena-app-shell">
-                                <aside class="athena-app-sidebar">
-                                    <div class="athena-side-heading">Vendita prodotti</div>
-                                    <span class="athena-side-item">Lista Abbonamenti</span>
-                                    <span class="athena-side-item">Vendita Abbonamento</span>
-                                    <span class="athena-side-item">Lista Voucher</span>
-                                    <span class="athena-side-item is-active">Vendita Voucher</span>
-                                    <span class="athena-side-item">Vendita Attività</span>
-                                    <span class="athena-side-item">Lista Attività</span>
-                                    <div class="athena-side-heading">Accessi Musei</div>
-                                    <span class="athena-side-item">Registra accesso</span>
-                                    <span class="athena-side-item">Lista accessi</span>
-                                    <div class="athena-side-heading">Report</div>
-                                    <span class="athena-side-item">Report Voucher</span>
-                                    <span class="athena-side-item">Report Chiusura</span>
-                                </aside>
-                                <div class="athena-app-main">
-                                    <div class="athena-app-title">Vendita nuovo voucher</div>
-                                    <div class="athena-app-card mt-2">
-                                        <div class="grid grid-cols-2 gap-x-2 gap-y-1">
-                                            <div><span class="athena-app-label">Organizzazione</span><span class="block text-[7.5px] font-medium text-primary">Organizzazione Demo</span></div>
-                                            <div><span class="athena-app-label">Punto vendita</span><span class="block text-[7.5px] font-medium text-primary">Sede Demo</span></div>
-                                            <div><span class="athena-app-label">Codice bpoint</span><span class="block font-mono text-[7.5px] text-primary">DEMO01</span></div>
-                                            <div><span class="athena-app-label">Stato</span><span class="athena-app-pill is-blue">Pronto</span></div>
-                                        </div>
-                                        <div class="mt-2">
-                                            <span class="athena-app-label">Privacy dati servizio *</span>
-                                            <div class="athena-app-select mt-0.5">Seleziona opzione</div>
-                                        </div>
-                                        <div class="mt-2 flex justify-end"><span class="athena-app-btn">Conferma</span></div>
-                                    </div>
-                                    <div class="athena-app-card mt-2">
-                                        <div class="athena-app-tabs">
-                                            <span class="athena-app-tab is-active">1 · Voucher</span>
-                                            <span class="athena-app-tab">2 · Fatturazione</span>
-                                            <span class="athena-app-tab">3 · Riepilogo</span>
-                                        </div>
-                                        <div class="mt-2 flex items-center justify-between gap-2">
-                                            <div class="min-w-0">
-                                                <span class="block text-[8px] font-medium text-primary">Voucher regalo · 2 ingressi</span>
-                                                <span class="mt-0.5 block font-mono text-[7px] text-secondary">DEMO-VCH-01842</span>
-                                            </div>
-                                            <span class="athena-app-pill is-green">Pronto</span>
-                                        </div>
-                                        <div class="mt-2 flex items-center gap-1.5">
-                                            <span class="athena-app-btn">Genera voucher</span>
-                                            <span class="athena-app-btn is-ghost">Invia ricevuta</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="athena.tour.s4title">Voucher sale</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.tour.s4desc">Guided flow with privacy consent, point of sale, summary and voucher generation.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 5: Access rules (wide) -->
-                <article class="athena-screen-card athena-tour-wide reveal [animation:animationIn_0.7s_ease-out_0.22s_both] animate-on-scroll">
-                    <div class="athena-screen" aria-hidden="true">
-                        <div class="athena-screen-chrome">
-                            <span class="athena-screen-dot"></span><span class="athena-screen-dot"></span><span class="athena-screen-dot"></span>
-                            <span class="athena-screen-url">athena.example/gestione-regole-accesso</span>
-                        </div>
-                        <div class="athena-screen-viewport is-compact">
-                            <div class="athena-app-topbar"><span>ATHENA</span><span class="athena-app-avatar">AD</span></div>
-                            <div class="athena-app-shell">
-                                <aside class="athena-app-sidebar">
-                                    <div class="athena-side-heading">Configurazione</div>
-                                    <span class="athena-side-item">Musei</span>
-                                    <span class="athena-side-item">Agenzia</span>
-                                    <span class="athena-side-item">Magazzino Card</span>
-                                    <span class="athena-side-item">Prodotti</span>
-                                    <span class="athena-side-item">Percorsi</span>
-                                    <span class="athena-side-item">Tariffe</span>
-                                    <span class="athena-side-item">Premi</span>
-                                    <span class="athena-side-item is-active">Gestione regole accesso</span>
-                                    <div class="athena-side-heading">Accessi Musei</div>
-                                    <span class="athena-side-item">Registra accesso</span>
-                                    <span class="athena-side-item">Lista accessi</span>
-                                    <div class="athena-side-heading">Report</div>
-                                    <span class="athena-side-item">Report Accessi</span>
-                                    <span class="athena-side-item">Report Riepilogo</span>
-                                </aside>
-                                <div class="athena-app-main">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <div class="athena-app-title">Gestione regole accesso</div>
-                                        <span class="athena-app-btn">Aggiungi</span>
-                                    </div>
-                                    <div class="athena-app-tabs mt-2">
-                                        <span class="athena-app-tab">Gestione Passback</span>
-                                        <span class="athena-app-tab is-active">Gestione Gruppi/Percorsi</span>
-                                        <span class="athena-app-tab">Gestione Prodotti</span>
-                                        <span class="athena-app-tab">Gestione Museo</span>
-                                    </div>
-                                    <div class="athena-app-card mt-2 overflow-hidden p-0">
-                                        <table class="athena-app-table">
-                                            <colgroup><col style="width:18%"><col style="width:12%"><col style="width:27%"><col style="width:15%"><col style="width:9%"><col style="width:10%"><col style="width:9%"></colgroup>
-                                            <thead><tr><th>Descrizione</th><th>Sede Museo</th><th>Percorsi Associati</th><th>Prodotti Associati</th><th>Stato</th><th>Max ingressi</th><th>Azioni</th></tr></thead>
-                                            <tbody>
-                                                <tr><td>Museo Civico Demo (1 ingresso)</td><td>Sede Demo</td><td>Percorso A, Percorso B</td><td>ABB_DEMO</td><td><span class="athena-app-pill is-green">Attivo</span></td><td>1</td><td>⚙</td></tr>
-                                                <tr><td>Galleria Esempio (3 ingressi)</td><td>Sede Demo</td><td>Percorso A, Percorso B, Percorso C</td><td>ABB_DEMO, ABB_YOUNG</td><td><span class="athena-app-pill is-green">Attivo</span></td><td>3</td><td>⚙</td></tr>
-                                                <tr><td>Museo del Territorio (2 ingressi)</td><td>Sede Demo 2</td><td>Percorso D</td><td>ABB_DEMO</td><td><span class="athena-app-pill is-amber">Bozza</span></td><td>2</td><td>⚙</td></tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="athena.tour.s5title">Access rules</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.tour.s5desc">Rules for groups and routes, products, museums and anti-passback.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 6: Museums & venues (wide) -->
-                <article class="athena-screen-card athena-tour-wide reveal [animation:animationIn_0.7s_ease-out_0.22s_both] animate-on-scroll">
-                    <div class="athena-screen" aria-hidden="true">
-                        <div class="athena-screen-chrome">
-                            <span class="athena-screen-dot"></span><span class="athena-screen-dot"></span><span class="athena-screen-dot"></span>
-                            <span class="athena-screen-url">athena.example/musei</span>
-                        </div>
-                        <div class="athena-screen-viewport is-compact">
-                            <div class="athena-app-topbar"><span>ATHENA</span><span class="athena-app-avatar">AD</span></div>
-                            <div class="athena-app-shell">
-                                <aside class="athena-app-sidebar">
-                                    <div class="athena-side-heading">Amministrazione</div>
-                                    <span class="athena-side-item">Organizzazioni</span>
-                                    <span class="athena-side-item">Operatori</span>
-                                    <span class="athena-side-item">Account</span>
-                                    <div class="athena-side-heading">Configurazione</div>
-                                    <span class="athena-side-item is-active">Musei</span>
-                                    <span class="athena-side-item">Agenzia</span>
-                                    <span class="athena-side-item">Magazzino Card</span>
-                                    <span class="athena-side-item">Contratti</span>
-                                    <span class="athena-side-item">Prodotti</span>
-                                    <span class="athena-side-item">Percorsi</span>
-                                    <span class="athena-side-item">Tariffe</span>
-                                    <div class="athena-side-heading">Report</div>
-                                    <span class="athena-side-item">Report Accessi</span>
-                                    <span class="athena-side-item">Report Riepilogo</span>
-                                </aside>
-                                <div class="athena-app-main">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <div class="athena-app-title">Musei</div>
-                                        <span class="athena-app-btn">Aggiungi nuovo</span>
-                                    </div>
-                                    <div class="athena-app-card mt-2">
-                                        <span class="athena-app-label">Filtri</span>
-                                        <div class="mt-1.5 grid grid-cols-3 gap-1.5">
-                                            <div><span class="athena-app-label">Museo</span><div class="athena-app-input">Inserisci nome museo</div></div>
-                                            <div><span class="athena-app-label">Ente</span><div class="athena-app-input">Inserisci nome ente</div></div>
-                                            <div><span class="athena-app-label">Tipologia sedi</span><div class="athena-app-select">Seleziona tipologia</div></div>
-                                        </div>
-                                    </div>
-                                    <div class="mt-2 flex items-center justify-between">
-                                        <span class="athena-app-section-title">Lista musei</span>
-                                        <span class="athena-app-label">3 risultati</span>
-                                    </div>
-                                    <div class="athena-app-card mt-1 overflow-hidden p-0">
-                                        <table class="athena-app-table">
-                                            <colgroup><col style="width:28%"><col style="width:32%"><col style="width:28%"><col style="width:12%"></colgroup>
-                                            <thead><tr><th>Nome museo</th><th>Ente di riferimento</th><th>Tipologia</th><th>Azioni</th></tr></thead>
-                                            <tbody>
-                                                <tr><td>Museo Civico Demo</td><td>Comune di Esempio</td><td>Museo</td><td>⚙</td></tr>
-                                                <tr><td>Galleria Esempio</td><td>Fondazione Esempio</td><td>Galleria</td><td>⚙</td></tr>
-                                                <tr><td>Museo del Territorio</td><td>Associazione Demo</td><td>Museo</td><td>⚙</td></tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="athena-app-modal-wrap">
-                                <div class="athena-app-modal">
-                                    <div class="flex items-center justify-between">
-                                        <span class="athena-app-section-title">Modifica museo</span>
-                                        <span class="text-[9px] leading-none text-secondary">×</span>
-                                    </div>
-                                    <div class="mt-2">
-                                        <span class="athena-app-label">Nome museo *</span>
-                                        <div class="athena-app-input mt-0.5">Museo Civico Demo</div>
-                                    </div>
-                                    <div class="mt-1.5">
-                                        <span class="athena-app-label">Ente di riferimento *</span>
-                                        <div class="athena-app-select mt-0.5">Comune di Esempio</div>
-                                    </div>
-                                    <div class="mt-2"><span class="athena-app-check">Visibile per sito vetrina</span></div>
-                                    <div class="mt-3 flex items-center justify-end gap-1.5">
-                                        <span class="athena-app-btn is-ghost">Annulla</span>
-                                        <span class="athena-app-btn">Conferma</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="athena.tour.s7title">Museums &amp; venues</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.tour.s7desc">Museum registry, reference organisations, filters and edit dialog.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 7: Account detail -->
-                <article class="athena-screen-card reveal [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
-                    <div class="athena-screen" aria-hidden="true">
-                        <div class="athena-screen-chrome">
-                            <span class="athena-screen-dot"></span><span class="athena-screen-dot"></span><span class="athena-screen-dot"></span>
-                            <span class="athena-screen-url">athena.example/account/1042</span>
-                        </div>
-                        <div class="athena-screen-viewport">
-                            <div class="athena-app-topbar"><span>ATHENA</span><span class="athena-app-avatar">AD</span></div>
-                            <div class="athena-app-shell">
-                                <aside class="athena-app-sidebar">
-                                    <div class="athena-side-heading">Amministrazione</div>
-                                    <span class="athena-side-item">Organizzazioni</span>
-                                    <span class="athena-side-item">Operatori</span>
-                                    <span class="athena-side-item">Assegnazione Device</span>
-                                    <span class="athena-side-item">Inizializza tablet</span>
-                                    <span class="athena-side-item is-active">Account</span>
-                                    <span class="athena-side-item">Proroghe</span>
-                                    <span class="athena-side-item">Fusione account</span>
-                                    <span class="athena-side-item">Storico vendite</span>
-                                    <div class="athena-side-heading">Vendita prodotti</div>
-                                    <span class="athena-side-item">Lista Abbonamenti</span>
-                                    <span class="athena-side-item">Lista Voucher</span>
-                                </aside>
-                                <div class="athena-app-main">
-                                    <div class="athena-app-title">Dettaglio account</div>
-                                    <div class="mt-1.5"><span class="athena-app-btn is-ghost">← Torna indietro</span></div>
-                                    <div class="athena-app-card mt-2">
-                                        <div class="flex flex-wrap gap-x-3 gap-y-1">
-                                            <span class="athena-app-label w-full">Tipo soggetto</span>
-                                            <span class="athena-app-radio is-checked">Persona fisica</span>
-                                            <span class="athena-app-radio">Persona giuridica</span>
-                                            <span class="athena-app-radio">Ente pubblico</span>
-                                            <span class="athena-app-radio">Ente nonprofit</span>
-                                            <span class="athena-app-radio">Soggetto privato</span>
-                                        </div>
-                                        <div class="mt-1.5 grid grid-cols-2 items-end gap-1.5">
-                                            <div><span class="athena-app-label">Tipologia account *</span><div class="athena-app-select mt-0.5">Iscritto newsletter</div></div>
-                                            <div class="flex items-center gap-1"><span class="athena-app-btn is-ghost">Abbonamenti</span><span class="athena-app-btn is-ghost">Ingressi</span></div>
-                                        </div>
-                                        <div class="athena-app-divider my-2"></div>
-                                        <div class="athena-app-section-title">Anagrafica</div>
-                                        <div class="mt-1.5 grid grid-cols-2 gap-1.5">
-                                            <div><span class="athena-app-label">Nome</span><div class="athena-app-input mt-0.5">Mario</div></div>
-                                            <div><span class="athena-app-label">Cognome</span><div class="athena-app-input mt-0.5">Rossi</div></div>
-                                            <div><span class="athena-app-label">Sesso</span><div class="athena-app-select mt-0.5">M</div></div>
-                                            <div><span class="athena-app-label">Data nascita</span><div class="athena-app-input mt-0.5">01/01/1990</div></div>
-                                            <div><span class="athena-app-label">Comune di nascita *</span><div class="athena-app-input mt-0.5">Torino (TO)</div></div>
-                                            <div><span class="athena-app-label">Codice Fiscale *</span><div class="athena-app-input mt-0.5 font-mono">RSSMRA90A01L219X</div></div>
-                                        </div>
-                                        <div class="athena-app-divider my-2"></div>
-                                        <div class="athena-app-section-title">Generalità</div>
-                                        <div class="mt-1.5 grid grid-cols-2 gap-1.5">
-                                            <div><span class="athena-app-label">Email</span><div class="athena-app-input mt-0.5">mario.rossi@example.test</div></div>
-                                            <div><span class="athena-app-label">Cellulare</span><div class="athena-app-input mt-0.5">333 000 0000</div></div>
-                                        </div>
-                                        <div class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
-                                            <span class="athena-app-check">PEC</span>
-                                            <span class="athena-app-check">Codice fatturazione elettronica</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="athena.tour.s8title">Account detail</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.tour.s8desc">Personal or legal entity data, contacts, consents and linked passes and entries.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 8: Monitoring -->
-                <article class="athena-screen-card reveal [animation:animationIn_0.7s_ease-out_0.28s_both] animate-on-scroll">
-                    <div class="athena-screen" aria-hidden="true">
-                        <div class="athena-screen-chrome">
-                            <span class="athena-screen-dot"></span><span class="athena-screen-dot"></span><span class="athena-screen-dot"></span>
-                            <span class="athena-screen-url">athena.example/telescope</span>
-                        </div>
-                        <div class="athena-screen-viewport">
-                            <div class="athena-api-topbar">
-                                <span class="athena-api-brand">ATHENA MONITOR</span>
-                                <span class="athena-api-badge">Telescope</span>
-                                <span class="ml-auto font-mono text-[6.5px] text-white/60">Requests</span>
-                            </div>
-                            <div class="athena-app-shell">
-                                <aside class="athena-app-sidebar">
-                                    <span class="athena-side-item is-active">Requests</span>
-                                    <span class="athena-side-item">Commands</span>
-                                    <span class="athena-side-item">Schedule</span>
-                                    <span class="athena-side-item">Jobs</span>
-                                    <span class="athena-side-item">Cache</span>
-                                    <span class="athena-side-item">Events</span>
-                                    <span class="athena-side-item">Exceptions</span>
-                                    <span class="athena-side-item">Gates</span>
-                                    <span class="athena-side-item">Logs</span>
-                                    <span class="athena-side-item">Queries</span>
-                                </aside>
-                                <div class="athena-app-main">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="athena-app-section-title">Requests</span>
-                                        <span class="athena-app-input w-[86px] text-right">Search tag</span>
-                                    </div>
-                                    <div class="athena-app-card mt-1.5 overflow-hidden p-0">
-                                        <table class="athena-app-table">
-                                            <colgroup><col style="width:17%"><col style="width:41%"><col style="width:14%"><col style="width:14%"><col style="width:14%"></colgroup>
-                                            <thead><tr><th>Verb</th><th>Path</th><th>Status</th><th>Duration</th><th>Happened</th></tr></thead>
-                                            <tbody>
-                                                <tr><td><span class="athena-app-pill is-blue">GET</span></td><td class="font-mono">/api/v2/prodotti</td><td><span class="athena-app-pill is-green">200</span></td><td>31ms</td><td>3s ago</td></tr>
-                                                <tr><td><span class="athena-app-pill is-blue">GET</span></td><td class="font-mono">/api/v2/abbonamenti</td><td><span class="athena-app-pill is-green">200</span></td><td>42ms</td><td>14s ago</td></tr>
-                                                <tr><td><span class="athena-app-pill is-blue">POST</span></td><td class="font-mono">/api/v2/nuovo-abbonamento</td><td><span class="athena-app-pill is-green">200</span></td><td>106ms</td><td>26s ago</td></tr>
-                                                <tr><td><span class="athena-app-pill is-blue">GET</span></td><td class="font-mono">/api/v2/valida-voucher</td><td><span class="athena-app-pill is-green">200</span></td><td>67ms</td><td>29s ago</td></tr>
-                                                <tr><td><span class="athena-app-pill is-blue">GET</span></td><td class="font-mono">/api/v2/nuova-vendita</td><td><span class="athena-app-pill is-green">200</span></td><td>1080ms</td><td>33s ago</td></tr>
-                                                <tr><td><span class="athena-app-pill is-blue">POST</span></td><td class="font-mono">/api/v2/nuovo-abbonamento</td><td><span class="athena-app-pill is-amber">422</span></td><td>62ms</td><td>41s ago</td></tr>
-                                                <tr><td><span class="athena-app-pill is-blue">POST</span></td><td class="font-mono">/api/v2/registra-vendita</td><td><span class="athena-app-pill is-green">200</span></td><td>80ms</td><td>47s ago</td></tr>
-                                                <tr><td><span class="athena-app-pill is-blue">POST</span></td><td class="font-mono">/api/v2/nuovo-voucher</td><td><span class="athena-app-pill is-green">200</span></td><td>73ms</td><td>47s ago</td></tr>
-                                                <tr><td><span class="athena-app-pill is-blue">GET</span></td><td class="font-mono">/api/v2/card-convenzione</td><td><span class="athena-app-pill is-green">200</span></td><td>26ms</td><td>3m ago</td></tr>
-                                                <tr><td><span class="athena-app-pill is-blue">GET</span></td><td class="font-mono">/api/v2/accessi</td><td><span class="athena-app-pill is-green">200</span></td><td>35ms</td><td>4m ago</td></tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="athena.tour.s9title">Monitoring</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.tour.s9desc">Request log with methods, paths, status codes, duration and timestamp.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 9: Operator closure report -->
-                <article class="athena-screen-card reveal [animation:animationIn_0.7s_ease-out_0.31s_both] animate-on-scroll">
-                    <div class="athena-screen" aria-hidden="true">
-                        <div class="athena-screen-chrome">
-                            <span class="athena-screen-dot"></span><span class="athena-screen-dot"></span><span class="athena-screen-dot"></span>
-                            <span class="athena-screen-url">athena.example/report-chiusura</span>
-                        </div>
-                        <div class="athena-screen-viewport">
-                            <div class="athena-app-topbar"><span>ATHENA</span><span class="athena-app-avatar">AD</span></div>
-                            <div class="athena-app-shell">
-                                <aside class="athena-app-sidebar">
-                                    <div class="athena-side-heading">Report</div>
-                                    <span class="athena-side-item is-active">Report Chiusura</span>
-                                    <span class="athena-side-item">Report Attività</span>
-                                    <span class="athena-side-item">Report Voucher</span>
-                                    <span class="athena-side-item">Report Accessi</span>
-                                    <span class="athena-side-item">Report Riepilogo</span>
-                                    <span class="athena-side-item">Report Account</span>
-                                    <span class="athena-side-item">Report card utilizzate</span>
-                                    <span class="athena-side-item">Report Tariffe</span>
-                                    <div class="athena-side-heading">Contabilità</div>
-                                    <span class="athena-side-item">Documenti contabili</span>
-                                </aside>
-                                <div class="athena-app-main">
-                                    <div class="athena-app-title">Report Chiusura Operatore</div>
-                                    <div class="athena-app-card mt-2">
-                                        <div class="grid grid-cols-2 gap-1.5">
-                                            <div><span class="athena-app-label">Seleziona operatore</span><div class="athena-app-select mt-0.5">Operatore Demo</div></div>
-                                            <div><span class="athena-app-label">Seleziona agenzia</span><div class="athena-app-select mt-0.5">Sede Demo</div></div>
-                                            <div><span class="athena-app-label">Data dal *</span><div class="athena-app-input mt-0.5">01/12/2026</div></div>
-                                            <div><span class="athena-app-label">Data al *</span><div class="athena-app-input mt-0.5">22/12/2026</div></div>
-                                        </div>
-                                        <div class="mt-2 flex flex-wrap items-center gap-1.5">
-                                            <span class="athena-app-btn">Report incassi</span>
-                                            <span class="athena-app-btn is-ghost">Report riepilogo modalità pagamento</span>
-                                        </div>
-                                    </div>
-                                    <div class="athena-app-card mt-2">
-                                        <div class="flex items-center justify-between">
-                                            <span class="athena-app-section-title">Riepilogo chiusura</span>
-                                            <span class="athena-app-pill is-green">Demo</span>
-                                        </div>
-                                        <div class="mt-1.5 grid grid-cols-2 gap-1.5">
-                                            <div class="rounded-md border border-border bg-surface p-1.5">
-                                                <span class="athena-app-label">Incassi totali</span>
-                                                <span class="mt-0.5 block font-display text-[13px] font-semibold leading-none text-primary">€ 6.100,00</span>
-                                            </div>
-                                            <div class="rounded-md border border-border bg-surface p-1.5">
-                                                <span class="athena-app-label">Documenti</span>
-                                                <span class="mt-0.5 block font-display text-[13px] font-semibold leading-none text-primary">24</span>
-                                            </div>
-                                        </div>
-                                        <ul class="mt-2 flex flex-col gap-1 text-[7.5px]">
-                                            <li class="flex items-center justify-between text-secondary"><span>Contanti</span><span class="font-mono text-primary">€ 1.240,00</span></li>
-                                            <li class="flex items-center justify-between text-secondary"><span>Pagamenti elettronici</span><span class="font-mono text-primary">€ 4.860,00</span></li>
-                                            <li class="flex items-center justify-between text-secondary"><span>Voucher e attività</span><span class="font-mono text-primary">€ 0,00</span></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="athena.tour.s10title">Operator closure report</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.tour.s10desc">Filters by operator, venue and date range, with revenue and payment-method summaries.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 10: Accounting documents -->
-                <article class="athena-screen-card reveal [animation:animationIn_0.7s_ease-out_0.34s_both] animate-on-scroll">
-                    <div class="athena-screen" aria-hidden="true">
-                        <div class="athena-screen-chrome">
-                            <span class="athena-screen-dot"></span><span class="athena-screen-dot"></span><span class="athena-screen-dot"></span>
-                            <span class="athena-screen-url">athena.example/fatture-vendita</span>
-                        </div>
-                        <div class="athena-screen-viewport">
-                            <div class="athena-app-topbar"><span>ATHENA</span><span class="athena-app-avatar">AD</span></div>
-                            <div class="athena-app-shell">
-                                <aside class="athena-app-sidebar">
-                                    <div class="athena-side-heading">Contabilità</div>
-                                    <span class="athena-side-item is-active">Documenti contabili</span>
-                                    <div class="athena-side-heading">Report</div>
-                                    <span class="athena-side-item">Report Chiusura</span>
-                                    <span class="athena-side-item">Report Voucher</span>
-                                    <span class="athena-side-item">Report Accessi</span>
-                                    <span class="athena-side-item">Report Riepilogo</span>
-                                    <span class="athena-side-item">Report Account</span>
-                                    <span class="athena-side-item">Report Tariffe</span>
-                                    <div class="athena-side-heading">Accessi Musei</div>
-                                    <span class="athena-side-item">Lista accessi</span>
-                                    <span class="athena-side-item">Elimina accessi</span>
-                                </aside>
-                                <div class="athena-app-main">
-                                    <div class="athena-app-title">Gestione documenti contabili</div>
-                                    <div class="athena-app-card mt-2">
-                                        <div class="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
-                                            <div><span class="athena-app-label">Tipo documento</span><div class="athena-app-select mt-0.5">Fatture</div></div>
-                                            <span class="athena-app-btn">Ricerca documenti</span>
-                                        </div>
-                                    </div>
-                                    <div class="athena-app-card mt-2 overflow-hidden p-0">
-                                        <table class="athena-app-table">
-                                            <colgroup><col style="width:11%"><col style="width:15%"><col style="width:32%"><col style="width:12%"><col style="width:20%"><col style="width:10%"></colgroup>
-                                            <thead><tr><th>Numero</th><th>Data</th><th>Ragione sociale</th><th>Totale</th><th>Documento</th><th>Azioni</th></tr></thead>
-                                            <tbody>
-                                                <tr><td>910</td><td>22/12/2026</td><td>Studio Demo SRL</td><td>52,00</td><td>FATTURA VENDITA</td><td>⚙</td></tr>
-                                                <tr><td>909</td><td>21/12/2026</td><td>Officina Esempio SNC</td><td>73,95</td><td>FATTURA VENDITA</td><td>⚙</td></tr>
-                                                <tr><td>908</td><td>21/12/2026</td><td>Galleria Esempio SRL</td><td>208,00</td><td>FATTURA VENDITA</td><td>⚙</td></tr>
-                                                <tr><td>907</td><td>21/12/2026</td><td>Associazione Demo</td><td>58,00</td><td>FATTURA VENDITA</td><td>⚙</td></tr>
-                                                <tr><td>906</td><td>21/12/2026</td><td>Cooperativa Esempio</td><td>116,00</td><td>FATTURA VENDITA</td><td>⚙</td></tr>
-                                                <tr><td>905</td><td>21/12/2026</td><td>Ente Culturale Demo</td><td>114,20</td><td>FATTURA VENDITA</td><td>⚙</td></tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <div class="mt-1.5 flex items-center justify-between px-0.5">
-                                        <span class="athena-app-label">‹ Precedente</span>
-                                        <span class="athena-app-label">Successivo ›</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="athena.tour.s11title">Accounting documents</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.tour.s11desc">Invoice search by document type, with number, date, company, amount and actions.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 11: API portal (wide) -->
-                <article class="athena-screen-card athena-tour-wide reveal [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
-                    <div class="athena-screen" aria-hidden="true">
-                        <div class="athena-screen-chrome">
-                            <span class="athena-screen-dot"></span><span class="athena-screen-dot"></span><span class="athena-screen-dot"></span>
-                            <span class="athena-screen-url">developer.athena.example/api</span>
-                        </div>
-                        <div class="athena-screen-viewport is-compact">
-                            <div class="athena-api-topbar">
-                                <span class="athena-api-brand">ATHENA API</span>
-                                <span class="athena-api-badge">OpenAPI 3.0</span>
-                                <span class="ml-auto font-mono text-[6.5px] text-white/60">Portale sviluppatori</span>
-                            </div>
-                            <div class="athena-api-body">
-                                <div class="min-w-0">
-                                    <div class="flex flex-wrap items-center gap-1.5">
-                                        <span class="athena-app-title">Athena API</span>
-                                        <span class="athena-api-version">v2</span>
-                                        <span class="athena-api-version">OAS 3.0</span>
-                                    </div>
-                                    <p class="mt-1 text-[7.5px] leading-3.5 text-secondary">Documentazione REST per biglietteria, vendite, abbonamenti, catalogo e voucher.</p>
-                                    <div class="mt-2 flex items-center gap-1.5">
-                                        <span class="athena-app-label shrink-0">Server</span>
-                                        <span class="athena-app-input min-w-0 flex-1 font-mono">https://api.athena.example/v2</span>
-                                        <span class="athena-app-btn">Authorize</span>
-                                    </div>
-                                    <div class="athena-api-group mt-2">
-                                        <div class="athena-api-group-title">Biglietteria</div>
-                                        <div class="athena-api-endpoint"><span class="athena-method athena-method-post">POST</span><span class="athena-api-path">/biglietteria/verifica</span><span class="athena-api-desc">Verifica tessera e slot</span></div>
-                                        <div class="athena-api-endpoint"><span class="athena-method athena-method-post">POST</span><span class="athena-api-path">/biglietteria/prenotazione</span><span class="athena-api-desc">Crea prenotazione</span></div>
-                                        <div class="athena-api-endpoint"><span class="athena-method athena-method-put">PUT</span><span class="athena-api-path">/biglietteria/prenotazione</span><span class="athena-api-desc">Aggiorna prenotazione</span></div>
-                                    </div>
-                                    <div class="athena-api-group mt-1.5">
-                                        <div class="athena-api-group-title">Vendite</div>
-                                        <div class="athena-api-endpoint"><span class="athena-method athena-method-get">GET</span><span class="athena-api-path">/v2/nuova-vendita</span><span class="athena-api-desc">Inizializza sessione</span></div>
-                                        <div class="athena-api-endpoint"><span class="athena-method athena-method-post">POST</span><span class="athena-api-path">/v2/registra-vendita</span><span class="athena-api-desc">Finalizza vendita</span></div>
-                                        <div class="athena-api-endpoint"><span class="athena-method athena-method-delete">DELETE</span><span class="athena-api-path">/v2/annulla-vendita/{id}</span><span class="athena-api-desc">Annulla vendita</span></div>
-                                    </div>
-                                </div>
-                                <div class="athena-api-detail">
-                                    <div class="flex flex-wrap items-center gap-1.5">
-                                        <span class="athena-method athena-method-delete">DELETE</span>
-                                        <span class="athena-api-path">/v2/annulla-vendita/{id}</span>
-                                    </div>
-                                    <p class="mt-1.5 text-[7.5px] leading-3.5 text-secondary">Annulla una vendita non ancora finalizzata. Le vendite concluse non possono essere annullate.</p>
-                                    <span class="athena-app-label mt-2">Parametri</span>
-                                    <div class="mt-1 rounded-md border border-border bg-background p-1.5">
-                                        <div class="flex items-center justify-between gap-2"><span class="font-mono text-[7px] text-primary">id</span><span class="font-mono text-[6px] text-secondary">path · integer · required</span></div>
-                                        <div class="athena-app-input mt-1">211324</div>
-                                    </div>
-                                    <span class="athena-app-label mt-2">Risposta 200</span>
-                                    <pre class="athena-api-code mt-1">{
-  "success": true,
-  "message": "Vendita annullata",
-  "data": { "id_vendita": 211324 }
-}</pre>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="athena.tour.s12title">API portal</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.tour.s12desc">OpenAPI documentation, ticketing and sales endpoints, Bearer authentication.</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- ===== Full back office (#full-backoffice) — complete menu map ===== -->
-        <section id="full-backoffice" aria-labelledby="full-backoffice-title" class="mx-auto mt-24 w-full max-w-[1200px] px-6 sm:mt-32 sm:px-8">
-            <div aria-hidden="true" class="section-rule"></div>
-            <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-                <div class="lg:col-span-7">
-                    <div class="reveal mb-4 flex flex-wrap items-center gap-2 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll">
-                        <p class="font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty" data-i18n="athena.menu.eyebrow">Full back office</p>
-                        <span class="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="athena.menu.badge">Permissions &amp; capabilities</span>
-                    </div>
-                    <h2 id="full-backoffice-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="athena.menu.title">One back office, six areas of work.</h2>
+            <div class="mt-8 flex flex-col gap-8 sm:mt-10">
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="athena.stack.catBackend">Backend &amp; data</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
                 </div>
-                <div class="lg:col-span-5">
-                    <p class="reveal text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="athena.menu.desc">From administration to accounting, Athena covers the whole operational cycle. Every menu item is governed by role permissions and per-organisation capabilities.</p>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:laravel" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#FF2D20"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Laravel</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleLaravel">Backend framework</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:php" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#777BB4"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">PHP</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.rolePhp">Server language</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:mysql" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#4479A1"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">MySQL</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleMysql">Relational database</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:apache" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#D22128"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Apache</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleApache">Web server</span>
+                            </div>
                 </div>
             </div>
-
-            <div class="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-6">
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="users" class="h-4 w-4" stroke-width="1.7"></i></span>
-                        <span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">13</span>
-                    </div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="athena.menu.g1title">Administration</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.menu.g1desc">Organisations, operators, devices and sales operations.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i1">Organisations</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i2">Operators</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i3">Device assignment</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i4">Initialise tablets</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i5">Tablet flows</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i6">Accounts</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i7">Extensions</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i8">Import</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i9">Telescope</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i10">Refund passes</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i11">Refund vouchers</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i12">Account merge</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i13">Sales history</span></li>
-                    </ul>
-                </article>
-
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.13s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="sliders-horizontal" class="h-4 w-4" stroke-width="1.7"></i></span>
-                        <span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">12</span>
-                    </div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="athena.menu.g2title">Configuration</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.menu.g2desc">Venues, catalogue, pricing, loyalty and access rules.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i14">Museums</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i15">Agencies</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i16">Card warehouse</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i17">Contracts</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i18">Products</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i19">Routes</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i20">Tariffs</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i21">Discount cards</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i22">Rewards</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i23">Loyalty</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i24">Badges</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i25">Access rules</span></li>
-                    </ul>
-                </article>
-
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.16s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="ticket" class="h-4 w-4" stroke-width="1.7"></i></span>
-                        <span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">5</span>
-                    </div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="athena.menu.g3title">Product sales</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.menu.g3desc">Passes, vouchers and activities sold from the back office.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i26">Pass list</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i27">Voucher list</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i28">Sell vouchers</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i29">Sell activities</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i30">Activity list</span></li>
-                    </ul>
-                </article>
-
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.19s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="file-text" class="h-4 w-4" stroke-width="1.7"></i></span>
-                        <span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">8</span>
-                    </div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="athena.menu.g4title">Reporting</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.menu.g4desc">Closures, accesses, vouchers, accounts and card usage.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i31">Closure report</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i32">Activity report</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i33">Voucher report</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i34">Access report</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i35">Summary report</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i36">Account report</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i37">Card usage report</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i38">Tariff report</span></li>
-                    </ul>
-                </article>
-
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.22s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="scan-line" class="h-4 w-4" stroke-width="1.7"></i></span>
-                        <span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">6</span>
-                    </div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="athena.menu.g5title">Museum access</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.menu.g5desc">Entry recording, imports, lists and app downloads.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i39">Record access</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i40">Mobile access</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i41">Access list</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i42">Import accesses</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i43">Delete accesses</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i44">Download app</span></li>
-                    </ul>
-                </article>
-
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="receipt" class="h-4 w-4" stroke-width="1.7"></i></span>
-                        <span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">1</span>
-                    </div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="athena.menu.g6title">Accounting</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.menu.g6desc">Accounting documents generated from sales.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="athena.menu.i45">Accounting documents</span></li>
-                    </ul>
-                </article>
-            </div>
-        </section>
-
-        <!-- ===== Modules (#modules) ===== -->
-        <section id="modules" aria-labelledby="modules-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
-            <div aria-hidden="true" class="section-rule"></div>
-            <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-                <div class="lg:col-span-7">
-                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="athena.mod.eyebrow">Modules</p>
-                    <h2 id="modules-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="athena.mod.title">Start with the area you need.</h2>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="athena.stack.catFrontend">Frontend &amp; devices</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
                 </div>
-                <div class="lg:col-span-5">
-                    <p class="reveal text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="athena.mod.desc">Athena is modular per organisation: each entity enables only the modules and functions it needs, with granular role-based permissions.</p>
-                    <a href="#capabilities" class="arrow-link reveal mt-4 [animation:animationIn_0.7s_ease-out_0.12s_both] animate-on-scroll">
-                        <span data-i18n="athena.mod.link">Explore capabilities</span>
-                        <i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i>
-                    </a>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="code" class="tech-logo h-9 w-9" style="color:#FF2D20" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Blade</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleBlade">Template engine</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:vuedotjs" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#4FC08D"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Vue</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleVue">Reactive UI</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:android" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#3DDC84"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary" data-i18n="athena.stack.techTablet">Android tablet</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleTablet">In-museum device</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="refresh-cw" class="tech-logo h-9 w-9" style="color:#1084fe" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary" data-i18n="athena.stack.techOffline">Offline sync</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleOffline">Offline entries, synced</span>
+                            </div>
                 </div>
             </div>
-
-            <div class="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-6">
-                <a href="#get-started" class="module-card reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="ticket" class="h-4 w-4" stroke-width="1.7"></i></span>
-                        <i data-lucide="arrow-up-right" class="module-arrow h-4 w-4 text-secondary" stroke-width="1.8"></i>
-                    </div>
-                    <h3 class="mt-4 text-[16px] font-medium leading-5 text-primary" data-i18n="athena.mod.m1title">Sales &amp; renewals</h3>
-                    <p class="mt-1.5 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.mod.m1desc">Back office, e-commerce, agencies and APIs on the same catalogue.</p>
-                </a>
-                <a href="#get-started" class="module-card reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.13s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="credit-card" class="h-4 w-4" stroke-width="1.7"></i></span>
-                        <i data-lucide="arrow-up-right" class="module-arrow h-4 w-4 text-secondary" stroke-width="1.8"></i>
-                    </div>
-                    <h3 class="mt-4 text-[16px] font-medium leading-5 text-primary" data-i18n="athena.mod.m2title">Passes &amp; cards</h3>
-                    <p class="mt-1.5 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.mod.m2desc">Subscribers, renewals, duplicates, extensions, physical and virtual cards.</p>
-                </a>
-                <a href="#get-started" class="module-card reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.16s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="badge-check" class="h-4 w-4" stroke-width="1.7"></i></span>
-                        <i data-lucide="arrow-up-right" class="module-arrow h-4 w-4 text-secondary" stroke-width="1.8"></i>
-                    </div>
-                    <h3 class="mt-4 text-[16px] font-medium leading-5 text-primary" data-i18n="athena.mod.m3title">Vouchers &amp; activities</h3>
-                    <p class="mt-1.5 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.mod.m3desc">Vouchers, gifts, PASS60, activities and bookings.</p>
-                </a>
-                <a href="#get-started" class="module-card reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.19s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="scan-line" class="h-4 w-4" stroke-width="1.7"></i></span>
-                        <i data-lucide="arrow-up-right" class="module-arrow h-4 w-4 text-secondary" stroke-width="1.8"></i>
-                    </div>
-                    <h3 class="mt-4 text-[16px] font-medium leading-5 text-primary" data-i18n="athena.mod.m4title">Access &amp; tablets</h3>
-                    <p class="mt-1.5 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.mod.m4desc">Entries, offline museum tablets, access and anti-passback rules.</p>
-                </a>
-                <a href="#get-started" class="module-card reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.22s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="file-check" class="h-4 w-4" stroke-width="1.7"></i></span>
-                        <i data-lucide="arrow-up-right" class="module-arrow h-4 w-4 text-secondary" stroke-width="1.8"></i>
-                    </div>
-                    <h3 class="mt-4 text-[16px] font-medium leading-5 text-primary" data-i18n="athena.mod.m5title">Reporting &amp; accounting</h3>
-                    <p class="mt-1.5 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.mod.m5desc">Closures, revenue, access reports, accounting documents and invoices.</p>
-                </a>
-                <a href="#get-started" class="module-card reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="plug" class="h-4 w-4" stroke-width="1.7"></i></span>
-                        <i data-lucide="arrow-up-right" class="module-arrow h-4 w-4 text-secondary" stroke-width="1.8"></i>
-                    </div>
-                    <h3 class="mt-4 text-[16px] font-medium leading-5 text-primary" data-i18n="athena.mod.m6title">Integrations &amp; APIs</h3>
-                    <p class="mt-1.5 text-[13px] leading-5 text-secondary text-pretty" data-i18n="athena.mod.m6desc">REST API v2, OAuth2, B2B integrations and multi-tenancy.</p>
-                </a>
-            </div>
-        </section>
-
-        <!-- ===== Security (#security) ===== -->
-        <section id="security" aria-labelledby="security-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
-            <div aria-hidden="true" class="section-rule"></div>
-            <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-                <div class="lg:col-span-7">
-                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="athena.sec.eyebrow">Security &amp; multi-tenancy</p>
-                    <h2 id="security-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="athena.sec.title">Security and data isolation from the first request.</h2>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="athena.stack.catSecurity">Security &amp; APIs</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
                 </div>
-                <div class="lg:col-span-5">
-                    <p class="reveal text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="athena.sec.desc">Athena separates data by organisation and business unit, applies granular role permissions and protects critical operations with strong authentication and full traceability.</p>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="key-round" class="tech-logo h-9 w-9" style="color:#6366f1" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">OAuth2</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleOauth">Authentication</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="webhook" class="tech-logo h-9 w-9" style="color:#ff6a00" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">REST API</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleRest">Partner & app APIs</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:openapiinitiative" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#6BA539"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">OpenAPI</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleOpenapi">API documentation</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="shield-check" class="tech-logo h-9 w-9" style="color:#10b981" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">RBAC</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleRbac">Role permissions</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="layers" class="tech-logo h-9 w-9" style="color:#8b5cf6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Multi-tenant</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleMultitenant">Per-organisation data</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="file-check" class="tech-logo h-9 w-9" style="color:#0ea5e9" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary" data-i18n="athena.stack.techAudit">Audit log</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleAudit">Traceable operations</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="gauge" class="tech-logo h-9 w-9" style="color:#f59e0b" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary" data-i18n="athena.stack.techRate">Rate limiting</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleRate">Per-user traffic limits</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="rotate-cw" class="tech-logo h-9 w-9" style="color:#14b8a6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary" data-i18n="athena.stack.techTokens">Token rotation</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="athena.stack.roleTokens">Expiring partner tokens</span>
+                            </div>
                 </div>
             </div>
-
-            <div class="mt-8 grid gap-3 sm:mt-10 lg:grid-cols-3 xl:gap-6">
-                <article class="reveal rounded-[24px] border border-border bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="network" class="h-4 w-4" stroke-width="1.7"></i></span>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="athena.sec.s1title">Multi-tenant isolation</h3>
-                    <p class="mt-2 text-[13.5px] leading-6 text-secondary text-pretty" data-i18n="athena.sec.s1desc">Each organisation and business unit sees only its own data. Modules are enabled per entity through configurable capabilities, and permissions are assigned to roles, not users.</p>
-                </article>
-                <article class="reveal rounded-[24px] border border-border bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="key-round" class="h-4 w-4" stroke-width="1.7"></i></span>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="athena.sec.s2title">Authentication &amp; protected APIs</h3>
-                    <p class="mt-2 text-[13.5px] leading-6 text-secondary text-pretty" data-i18n="athena.sec.s2desc">OAuth2 with Bearer tokens, expiry and rotation for partners, OTP for operators, rate limiting per user type and HTTPS on every call.</p>
-                </article>
-                <article class="reveal rounded-[24px] border border-border bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="file-check" class="h-4 w-4" stroke-width="1.7"></i></span>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="athena.sec.s3title">Audit &amp; privacy</h3>
-                    <p class="mt-2 text-[13.5px] leading-6 text-secondary text-pretty" data-i18n="athena.sec.s3desc">Operation logs, sales history and privacy consent management support every flow, making activities and GDPR requirements traceable.</p>
-                </article>
-            </div>
-
-            <div class="reveal mt-6 rounded-[28px] border border-border bg-surface p-6 sm:p-8 [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
-                <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
-                    <div class="max-w-[56ch]">
-                        <h3 class="text-[18px] font-medium leading-6 text-primary" data-i18n="athena.sec.stackTitle">Built to last and integrate</h3>
-                        <p class="mt-2 text-[13.5px] leading-6 text-secondary text-pretty" data-i18n="athena.sec.stackDesc">Laravel 11, PHP 8.2 and MySQL 8, with OAuth2 (Laravel Passport), REST APIs documented in OpenAPI and a Blade + Vue front end. Android tablets in museums work offline and sync entries back to the server.</p>
-                    </div>
-                    <a href="../../index.html#contact" class="arrow-link shrink-0">
-                        <span data-i18n="athena.sec.link">Talk about the project</span>
-                        <i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i>
-                    </a>
-                </div>
-                <ul class="mt-5 flex flex-wrap gap-1.5">
-                    <li class="athena-chip">Laravel 11</li>
-                    <li class="athena-chip">PHP 8.2</li>
-                    <li class="athena-chip">MySQL 8</li>
-                    <li class="athena-chip">Laravel Passport</li>
-                    <li class="athena-chip">OAuth2</li>
-                    <li class="athena-chip">REST API v2</li>
-                    <li class="athena-chip">OpenAPI</li>
-                    <li class="athena-chip">Blade + Vue</li>
-                    <li class="athena-chip">Apache</li>
-                    <li class="athena-chip" data-i18n="athena.sec.chip7">Android tablet</li>
-                    <li class="athena-chip" data-i18n="athena.sec.chip8">Offline sync</li>
-                    <li class="athena-chip">RBAC</li>
-                    <li class="athena-chip">Multi-tenant</li>
-                    <li class="athena-chip" data-i18n="athena.sec.chip12">Audit log</li>
-                </ul>
             </div>
         </section>
 
@@ -1829,7 +953,7 @@
             <p class="reveal mb-8 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty sm:mb-10 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="athena.cta.eyebrow">The project</p>
             <div class="flex flex-col items-center rounded-[28px] border border-border bg-background px-6 py-16 text-center sm:py-20">
                 <h2 id="get-started-title" class="reveal font-display text-[32px] font-[525] leading-[1.1] tracking-[-0.005em] text-primary text-balance sm:text-[40px] [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="athena.cta.title">Want to dive into Athena?</h2>
-                <p class="reveal mt-4 max-w-[54ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="athena.cta.desc">Athena is built at NETCaring for Abbonamento Musei and Torino Turismo e Provincia. I'm happy to talk about architecture, integrations and technical choices: get in touch or browse the rest of the portfolio.</p>
+                <p class="reveal mt-4 max-w-[54ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="athena.cta.desc">Athena is built at NETCaring as a multi-tenant platform for museums. We can talk about architecture, integrations and technical choices: get in touch or browse the rest of the portfolio.</p>
                 <div class="reveal mt-8 flex flex-wrap justify-center gap-2 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
                     <a href="../../index.html#contact" class="btn btn-primary" data-i18n="athena.cta.btn1">Talk to me</a>
                     <a href="../../index.html" class="btn btn-ring" data-i18n="athena.cta.btn2">Back to portfolio</a>
@@ -1857,26 +981,11 @@
                     <span class="font-mono text-[17px] uppercase leading-none tracking-[0.02em]">Alex Di Paolo</span>
                 </a>
                 <p class="max-w-[26ch] text-[14px] leading-6 text-secondary" data-i18n="footer.desc">Software Developer &amp; IT System Designer based in Naples, Italy.</p>
-                <p class="text-[13px] leading-6 text-secondary">
-                    <span data-i18n="footer.find">Find me on</span>
-                    <a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer" class="font-medium text-primary transition-opacity hover:opacity-70">LinkedIn</a>
-                    <span data-i18n="footer.and">and</span>
-                    <a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer" class="font-medium text-primary transition-opacity hover:opacity-70">GitHub</a>.
-                </p>
             </div>
 
             <div aria-hidden="true" class="hidden bg-border lg:block"></div>
 
-            <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
-                <div>
-                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="athena.footer.colAthena">Athena</p>
-                    <ul class="mt-2.5 flex flex-col gap-1">
-                        <li><a href="#overview" class="footer-link" data-i18n="athena.nav.overview">Overview</a></li>
-                        <li><a href="#capabilities" class="footer-link" data-i18n="athena.nav.capabilities">Capabilities</a></li>
-                        <li><a href="#operations" class="footer-link" data-i18n="athena.nav.operations">In practice</a></li>
-                        <li><a href="#security" class="footer-link" data-i18n="athena.nav.security">Security</a></li>
-                    </ul>
-                </div>
+            <div class="grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
                 <div>
                     <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col1">Projects</p>
                     <ul class="mt-2.5 flex flex-col gap-1">
