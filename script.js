@@ -165,6 +165,63 @@ lucide.createIcons();
         document.querySelectorAll(".approval-toggle").forEach(syncApproval);
     };
 
+    // Akerus hero showcase: toggle the signed state, hide/show the frozen-data
+    // panel and keep the intervention pills in sync as a mini checklist.
+    document.querySelectorAll("[data-akerus-sign]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const next = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(next));
+            btn.classList.toggle("is-green", next);
+            btn.classList.toggle("is-red", !next);
+            btn.textContent = next ? "✓ Firmato · snapshot 10:42" : "Non firmato";
+            const scope = btn.closest(".akerus-register");
+            const panel = scope && scope.querySelector("[data-akerus-sign-panel]");
+            if (panel) panel.hidden = !next;
+        });
+    });
+
+    // Akerus method tabs: selectable shift slots and hoverable detail rows.
+    document.querySelectorAll(".akerus-shift-grid").forEach((grid) => {
+        const cells = Array.from(grid.querySelectorAll("[data-akerus-shift]"));
+        cells.forEach((cell) => {
+            cell.addEventListener("click", () => {
+                cells.forEach((c) => {
+                    const on = c === cell;
+                    c.classList.toggle("is-selected", on);
+                    c.setAttribute("aria-pressed", String(on));
+                });
+            });
+        });
+    });
+    document.querySelectorAll(".akerus-method-row").forEach((row) => {
+        if (!row.hasAttribute("tabindex")) row.setAttribute("tabindex", "0");
+    });
+
+    document.querySelectorAll("[data-akerus-flow-status]").forEach((status) => {
+        const scope = status.closest(".akerus-side-card") || document;
+        const steps = Array.from(scope.querySelectorAll("[data-akerus-step]"));
+        const sync = () => {
+            steps.forEach((btn) => {
+                const on = btn.getAttribute("aria-pressed") === "true";
+                if (!btn.dataset.label) btn.dataset.label = btn.textContent.replace(/^✓\s*/, "");
+                btn.classList.toggle("is-blue", on);
+                btn.textContent = (on ? "✓ " : "") + btn.dataset.label;
+            });
+            const done = steps.filter((b) => b.getAttribute("aria-pressed") === "true").length;
+            const all = steps.length;
+            status.textContent = done === all ? "Intervento pronto per la chiusura" : done + " di " + all + " passi completati";
+            status.classList.toggle("is-done", done === all);
+        };
+        steps.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const on = btn.getAttribute("aria-pressed") === "true";
+                btn.setAttribute("aria-pressed", String(!on));
+                sync();
+            });
+        });
+        sync();
+    });
+
     /**
      * @description Formats a counter value with thousands separators and
      *   appends the optional unit.
@@ -1876,20 +1933,41 @@ lucide.createIcons();
 
         "akerus.nav.overview": "Panoramica",
         "akerus.nav.capabilities": "Funzionalità",
-        "akerus.nav.method": "Come funziona",
-        "akerus.nav.tour": "Tour",
-        "akerus.nav.backoffice": "Back office",
-        "akerus.nav.stack": "Stack",
+        "akerus.nav.method": "Sul campo",
+        "akerus.nav.stack": "Tecnologie",
         "akerus.nav.contact": "Contattami",
         "akerus.nav.back": "Torna al portfolio",
+        "akerus.stack.eyebrow": "Stack tecnologico",
+        "akerus.stack.title": "Tecnologie consolidate, strato per strato.",
+        "akerus.stack.desc": "Dal database alle firme in campo: ogni livello di Akerus è costruito su tecnologie consolidate e documentate.",
+        "akerus.stack.catBackend": "Backend &amp; dati",
+        "akerus.stack.rolePhp": "Linguaggio server",
+        "akerus.stack.roleMysql": "Database relazionale",
+        "akerus.stack.roleApache": "Web server",
+        "akerus.stack.roleEloquent": "Modelli e accesso ai dati",
+        "akerus.stack.catFrontend": "Frontend &amp; interfaccia",
+        "akerus.stack.roleBootstrap": "Componenti interfaccia",
+        "akerus.stack.roleAdminlte": "Tema back office",
+        "akerus.stack.roleJquery": "DOM &amp; Ajax",
+        "akerus.stack.roleDatatables": "Tabelle interattive",
+        "akerus.stack.catDocuments": "Documenti &amp; pianificazione",
+        "akerus.stack.roleFullcalendar": "Turni e pianificazione",
+        "akerus.stack.roleSignature": "Acquisizione firme",
+        "akerus.stack.roleMpdf": "Report e registri PDF",
+        "akerus.stack.roleChartjs": "Dashboard e grafici",
+        "akerus.stack.catQuality": "Qualità &amp; sicurezza",
+        "akerus.stack.roleCodeception": "Test automatici",
+        "akerus.stack.roleCsfixer": "Stile del codice",
+        "akerus.stack.roleValidation": "Validazione input",
+        "akerus.stack.roleCsrf": "Protezione richieste",
 
         "akerus.hero.eyebrowRole": "Registri di conduzione e manutenzione impianti",
         "akerus.hero.title": "Ogni lettura,<br class=\"hidden lg:block\"> firmata e tracciabile.",
         "akerus.hero.lead": "Registri di conduzione digitali, piani di manutenzione, presidi e richieste di intervento per un impianto di depurazione.",
-        "akerus.hero.sub": "Akerus trasforma i registri cartacei in una scheda condivisa e guidata dalla data: gli operatori inseriscono letture e note ora per ora, la firma congela i dati in uno snapshot e una richiesta diventa un intervento straordinario senza reinserire nulla. Intorno ai registri, impianti, componenti, schede e voci di manutenzione, interventi programmati, collaudi e report PDF A3 restano in un unico sistema.",
+        "akerus.hero.sub": "Akerus trasforma i registri cartacei in una scheda condivisa e guidata dalla data: gli operatori inseriscono letture e note ora per ora, la firma congela i dati in uno snapshot e una richiesta diventa un intervento straordinario senza reinserire nulla. Intorno ai registri, impianti, componenti, schede e voci di manutenzione, interventi programmati, collaudi e report PDF restano in un unico sistema.",
         "akerus.hero.cta1": "Scopri come funziona",
-        "akerus.hero.cta2": "Esplora il flusso",
-        "akerus.hero.trust": "Registri di conduzione · Firme e snapshot · Interventi programmati · Manutenzione impianti · Report PDF A3.",
+        "akerus.hero.cta2": "Parliamo del progetto",
+        "akerus.hero.trust": "Utilizzata da <span class=\"font-medium text-primary\">Akerus S.c.a.r.l.</span>",
 
         "akerus.intro.eyebrow": "Il flusso operativo",
         "akerus.intro.title": "Dalla lettura oraria al report firmato.",
@@ -1905,7 +1983,7 @@ lucide.createIcons();
         "akerus.flow.s3title": "Firma e snapshot",
         "akerus.flow.s3sub": "Dati congelati, modifiche bloccate, storico",
         "akerus.flow.s4title": "Report e azione",
-        "akerus.flow.s4sub": "PDF A3, recap mensile, intervento straordinario",
+        "akerus.flow.s4sub": "PDF, recap mensile, intervento straordinario",
         "akerus.flow.note": "Ogni lettura resta legata all'operatore, all'ora e all'impianto. Quando un valore è fuori soglia o serve un intervento, la richiesta nasce dalla scheda con un riferimento diretto al registro di origine.",
 
         "akerus.cap.eyebrow": "Cosa fa Akerus",
@@ -1913,28 +1991,28 @@ lucide.createIcons();
         "akerus.cap.desc": "Sei aree costruite attorno al vero ciclo operativo di un impianto di depurazione: registro, firma, intervento, manutenzione, asset e collaudi.",
         "akerus.f1.tag": "Registri di conduzione",
         "akerus.f1.title": "Registri di conduzione modellati",
-        "akerus.f1.desc": "Quattro modelli pronti — digestori (Linea A/B), centrifuga, essiccamento e richiesta intervento — con gruppi, codici tecnici, unità, soglie Min/Max, ore, letture, contatori e totalizzatori configurabili.",
+        "akerus.f1.desc": "Ogni impianto parte da un registro già pronto: digestori, centrifuga, essiccamento o richiesta intervento. Gruppi, codici tecnici, unità, soglie e contatori si adattano all'impianto senza dover ricostruire il modello.",
         "akerus.f2.tag": "Compilazione condivisa",
         "akerus.f2.title": "Compilazione condivisa per turno",
-        "akerus.f2.desc": "Gli operatori lavorano sulla stessa scheda giornaliera nelle 24 ore. La riga viene assegnata a chi la salva per primo, le celle compilate da altri diventano in sola lettura e i valori pre-firma restano bloccati.",
+        "akerus.f2.desc": "Tutto il team lavora sulla stessa scheda giornaliera, lungo le 24 ore. Ogni riga appartiene a chi la salva per primo, le celle compilate dagli altri si aprono in sola lettura e i valori restano bloccati fino alla firma.",
         "akerus.f3.tag": "Firma",
         "akerus.f3.title": "Firma con snapshot immutabile",
-        "akerus.f3.desc": "Più operatori possono firmare la scheda; ogni firma conserva uno snapshot di letture, turni e soglie. Le righe firmate si bloccano, le soglie non sono più modificabili e report e note usano solo valori firmati.",
+        "akerus.f3.desc": "Uno o più operatori possono firmare la scheda e ogni firma congela letture, turni e soglie in uno snapshot dedicato. Dopo la firma le righe non si modificano più e i report usano solo i valori firmati.",
         "akerus.f4.tag": "Interventi",
         "akerus.f4.title": "Dal registro all'intervento",
-        "akerus.f4.desc": "Una richiesta aperta nel registro diventa un intervento straordinario collegato alla scheda di origine, con ore, materiali, spese, CIG/CUP, priorità, sessione e firma del responsabile con data.",
+        "akerus.f4.desc": "Una richiesta aperta nel registro diventa un intervento straordinario, senza perdere il legame con la scheda di origine. Ore, materiali, spese, CIG/CUP, priorità, sessione e firma del responsabile accompagnano il lavoro passo dopo passo.",
         "akerus.f5.tag": "Asset e presidi",
         "akerus.f5.title": "Impianti, componenti e presidi",
-        "akerus.f5.desc": "Anagrafica impianti con matricola, cliente, sede, categoria, tecnico e ubicazione; componenti e storico; schede manutenzione con frequenze e ricambi; presidi con tecnici e giorni.",
+        "akerus.f5.desc": "Impianti, componenti e presidi convivono con il proprio storico: matricole, clienti, sedi, tecnici e ubicazioni restano collegati a schede di manutenzione, frequenze e ricambi.",
         "akerus.f6.tag": "Manutenzione e report",
-        "akerus.f6.title": "Piani di manutenzione, collaudi e PDF A3",
-        "akerus.f6.desc": "Interventi programmati generati da contratti, impianti, giorno mensile preferito e festivi; collaudi biennali-normativi e per interventi invasivi con prossime scadenze; report PDF A3 automatici e recap mensili.",
+        "akerus.f6.title": "Piani di manutenzione, collaudi e PDF",
+        "akerus.f6.desc": "Gli interventi programmati nascono automaticamente da contratti, impianti, giorno mensile preferito e festivi, mentre i collaudi normativi e per interventi invasivi tengono d'occhio le prossime scadenze. A chiusura arrivano da soli i report PDF e i recap mensili.",
         "akerus.facts.f1": "Modelli di registro: digestori, centrifuga, essiccamento, richiesta",
         "akerus.facts.f2": "Turni condivisi con letture Linea A / B",
         "akerus.facts.f3": "Snapshot immutabile per ogni firma",
-        "akerus.facts.f4": "Report PDF A3 generati automaticamente",
+        "akerus.facts.f4": "Report PDF generati automaticamente",
 
-        "akerus.method.eyebrow": "Come funziona",
+        "akerus.method.eyebrow": "Sul campo",
         "akerus.method.title": "La logica della carta, senza la carta.",
         "akerus.method.desc": "Il registro mantiene la struttura del modulo cartaceo — modelli, gruppi, righe e colonne — e aggiunge quello che la carta non può fare: turni condivisi, validazione in tempo reale, firme con snapshot e report automatici.",
         "akerus.method.tab1": "Compilazione condivisa",
@@ -1985,8 +2063,8 @@ lucide.createIcons();
         "akerus.tour.s9desc": "Dettagli impianto, ultimo intervento straordinario, allegati e stampa del quaderno macchina.",
         "akerus.tour.s10title": "Richiesta intervento",
         "akerus.tour.s10desc": "Modulo di richiesta dal registro con tipo di lavoro, descrizione, firma del richiedente e interventi inseriti nella giornata.",
-        "akerus.tour.s11title": "Scheda registro PDF A3",
-        "akerus.tour.s11desc": "Scheda A3 stampabile con carta intestata Akerus, soglie, colonne orarie e spazi per le firme.",
+        "akerus.tour.s11title": "Scheda registro PDF",
+        "akerus.tour.s11desc": "Scheda PDF stampabile con carta intestata Akerus, soglie, colonne orarie e spazi per le firme.",
 
         "akerus.menu.eyebrow": "Mappa completa del back office",
         "akerus.menu.badge": "8 aree · 40+ funzioni",
@@ -2006,7 +2084,7 @@ lucide.createIcons();
         "akerus.menu.i8": "Assegnazione righe e blocchi",
         "akerus.menu.i9": "Valori pre-firma",
         "akerus.menu.i10": "Firme multiple e snapshot",
-        "akerus.menu.i11": "Schede e stampe PDF A3",
+        "akerus.menu.i11": "Schede e stampe PDF",
         "akerus.menu.g3title": "Interventi",
         "akerus.menu.g3desc": "Richieste, interventi programmati e straordinari tracciati.",
         "akerus.menu.i12": "Richieste di intervento",
@@ -2059,10 +2137,10 @@ lucide.createIcons();
         "akerus.sec.s1desc": "Moduli dedicati per registri di conduzione, presidi, schede manutenzione, programmi di manutenzione, interventi programmati e impianti, con tabelle osm_* e my_* e migrazioni versionate e idempotenti.",
         "akerus.sec.s2title": "Dati congelati e blocchi per ruolo",
         "akerus.sec.s2desc": "Snapshot salvati alla firma, righe e soglie bloccate, valori di altri operatori in sola lettura, tabelle storiche separate e permessi per gruppo, incluso il ruolo capo squadra amministratore.",
-        "akerus.sec.s3title": "Automazione, pianificazione e PDF A3",
-        "akerus.sec.s3desc": "Programmazione automatica dai piani di manutenzione con giorno mensile preferito, festivi e limite giornaliero; template PDF A3 per i registri e recap mensile degli interventi generati dai dati registrati.",
+        "akerus.sec.s3title": "Automazione, pianificazione e PDF",
+        "akerus.sec.s3desc": "Programmazione automatica dai piani di manutenzione con giorno mensile preferito, festivi e limite giornaliero; template PDF per i registri e recap mensile degli interventi generati dai dati registrati.",
         "akerus.sec.stackTitle": "Costruito su OpenSTAManager, su misura per le operazioni d'impianto",
-        "akerus.sec.stackDesc": "PHP e MySQL/MariaDB su Bootstrap/AdminLTE, esteso con moduli dedicati, tabelle storiche per campi, totalizzatori e contatori, script di programmazione automatica, template PDF A3 e permessi granulari per gruppo. Impianti, contratti, articoli, fatture e interventi restano nello stesso gestionale.",
+        "akerus.sec.stackDesc": "PHP e MySQL/MariaDB su Bootstrap/AdminLTE, esteso con moduli dedicati, tabelle storiche per campi, totalizzatori e contatori, script di programmazione automatica, template PDF e permessi granulari per gruppo. Impianti, contratti, articoli, fatture e interventi restano nello stesso gestionale.",
         "akerus.sec.link": "Parliamo del progetto",
 
         "akerus.cta.eyebrow": "Il progetto",
