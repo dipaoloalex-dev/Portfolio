@@ -2302,37 +2302,6 @@ html[data-theme="dark"] .akerus-flow-status.is-done {
 }
 
 /* ============================================================
-   TECHNOLOGY STACK (#stack)
-   Tiles reuse the Athena / Easy Work tech-card look.
-   ============================================================ */
-.tech-card {
-    transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-}
-
-.tech-logo {
-    transition: transform 0.35s var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .tech-card:hover {
-        transform: translateY(-3px);
-        border-color: var(--ring-strong);
-        box-shadow: var(--elevation-strong);
-    }
-
-    .tech-card:hover .tech-logo {
-        transform: scale(1.08);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .tech-card,
-    .tech-logo {
-        transition: none;
-    }
-}
-
-/* ============================================================
    METHOD TABS — INTERACTIVE DEMOS
    Selectable shift slots and hoverable detail rows
    ============================================================ */

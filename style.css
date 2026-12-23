@@ -498,31 +498,11 @@ html[data-theme="light"] #themeBtn .icon-sun {
     background: var(--primary);
 }
 
+/* Product cards stay still on hover (Athena / Easy Work / Kairos / Akerus);
+   only the interactive elements inside mock-ups react. */
 .product-card {
     text-decoration: none;
     color: inherit;
-    transition: background-color 0.3s ease;
-}
-
-/* Subtle dark wash on hover, like Grok's product tiles. */
-.product-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--wash-card-hover);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease-out;
-}
-
-.product-card:hover::after {
-    opacity: 1;
-}
-
-/* Home "Projects" cards stay still on hover, like Athena's capability cards. */
-#projects .product-card::after {
-    display: none;
 }
 
 .product-card:focus-visible {
@@ -1540,7 +1520,6 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
     .btn,
     .btn-fill,
     .tab-bg,
-    .product-card::after,
     .arrow-icon,
     .gallery-tile > div:first-child,
     .plan-card,
@@ -1570,5 +1549,37 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
     .triage-ticket .triage-go,
     .triage-ticket .triage-detail {
         transition: none !important;
+    }
+}
+
+
+/* ============================================================
+   TECHNOLOGY STACK TILES
+   Shared across project pages (#stack / #techstack).
+   ============================================================ */
+.tech-card {
+    transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.tech-logo {
+    transition: transform 0.35s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tech-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--ring-strong);
+        box-shadow: var(--elevation-strong);
+    }
+
+    .tech-card:hover .tech-logo {
+        transform: scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tech-card,
+    .tech-logo {
+        transition: none;
     }
 }

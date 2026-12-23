@@ -1380,43 +1380,6 @@ html[data-theme="dark"] .easywork-cal-event {
 }
 
 
-/* ============================================================
-   CARDS — no hover effect (matches Athena's capability cards).
-   Inner mock-up rows keep their own hover states.
-   ============================================================ */
-.product-card::after {
-    display: none;
-}
-
-/* Technology stack (#stack): category tiles lift subtly on hover. */
-.tech-card {
-    transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-}
-
-.tech-logo {
-    transition: transform 0.35s var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .tech-card:hover {
-        transform: translateY(-3px);
-        border-color: var(--ring-strong);
-        box-shadow: var(--elevation-strong);
-    }
-
-    .tech-card:hover .tech-logo {
-        transform: scale(1.08);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .tech-card,
-    .tech-logo {
-        transition: none;
-    }
-}
-
-
 /* Hero dashboard KPI cards as interactive steppers (mirrors Athena hero). */
 .easywork-hero-stage .easywork-kpi-card {
     align-items: center;
