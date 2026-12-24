@@ -28,7 +28,7 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 ## ✨ Cosa Trovi sul Sito
 
 * **Hero** — Eyebrow, titolo editoriale, paragrafo introduttivo e due CTA (**Progetti**, **Contattami**).
-* **Navbar** — Header fisso con blur, link alle sezioni, link CV, switch lingua IT/EN (bandierina), toggle tema chiaro/scuro (sole/luna), CTA pillola e menu mobile.
+* **Navbar** — Header fisso con blur, link alle sezioni, link CV, switch lingua IT/EN/ES (bandierina, cicla italiano → spagnolo → inglese), toggle tema chiaro/scuro (sole/luna), CTA pillola e menu mobile.
 * **Progetti** — 7 card showcase (AutoTriage NLP, Athena, Easy Work, Akerus, Sky Fly, Kairos Tech Lab, ESGATE), ognuna con una miniatura viva del sistema.
 * **Pagina Athena** — `projects/athena/athena.html` è la product page dedicata (hero con dashboard interattiva e contatori con frecce, Flusso operativo con demo "Guarda/Ferma il flusso", Architettura funzionale con 6 card, Scenari operativi con tab e before/after, Infrastruttura tecnologica con 16 tile: Laravel, PHP, MySQL, Apache, Blade, Vue, Android tablet, offline sync, OAuth2, REST API, OpenAPI, RBAC, multi-tenant, audit log, rate limiting, token rotation, CTA), tema chiaro/scuro e switch lingua IT/EN.
 * **Pagina SkyFly** — `projects/skyfly/skyfly.html` è la product page dedicata al gestionale verticale per ricambi aeronautici: hero con dashboard interattiva (peso/volume e totale documento con frecce, documenti recenti in hover), Flusso documentale, Architettura funzionale con 6 card interattive, Scenari operativi con tab, Infrastruttura tecnologica (PHP, Eloquent ORM, MySQL, Apache, Bootstrap, AdminLTE, jQuery, DataTables, FullCalendar, Chart.js, mPDF, CKEditor, Docker, OpenAPI, OAuth2, PHP-CS-Fixer), trust "Utilizzato da SkyFly.", CTA, tema chiaro/scuro e switch lingua IT/EN.
@@ -39,7 +39,7 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 * **Suite gestionale** — Sezione con tab (**Registry**, **Purchases & Sales**, **Inventory**, **Jobs**, **Reports**) e pannello dati interattivo con sidebar cliccabile.
 * **Metodo** — Sezione con 3 card (benefici, problemi comuni, tutto automatizzato) che spiegano perché un'azienda ha bisogno di un sito.
 * **Contatti** — Pannello CTA con composer in stile chat e canali diretti: **WhatsApp**, **Email**, **LinkedIn** e **GitHub**.
-* **CV** — Pagine `cv/` in inglese e italiano con sezione Licenze e Certificazioni: 21 badge Claude Academy con anteprime e link alle pagine ufficiali di verifica.
+* **CV** — Pagine `cv/` in inglese, italiano e spagnolo (`index.html`, `index_it.html`, `index_es.html`) con selettore a tre bandiere e sezione Licenze e Certificazioni: 21 badge Claude Academy con anteprime e link alle pagine ufficiali di verifica.
 
 ---
 
@@ -70,7 +70,7 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 | **Interattività** | JavaScript vanilla (`script.js`: animazioni allo scroll, tab, gallery swap, micro-interazioni, menu mobile, toggle tema chiaro/scuro e switch lingua IT/EN con persistenza) |
 | **Tipografia** | Inter (corpo), Inter Tight (display) e Geist Mono (etichette) self-hosted |
 | **Icone** | Lucide self-hosted (pinnato) + Iconify |
-| **CV** | Pagine `cv/` EN/IT con 21 badge Claude Academy (`images/badges/`) e link di verifica, stampa ottimizzata |
+| **CV** | Pagine `cv/` EN/IT/ES con 21 badge Claude Academy (`images/badges/`) e link di verifica, stampa ottimizzata |
 | **Analytics** | Google Analytics 4, caricato solo dopo consenso GDPR esplicito |
 | **Hosting** | GitHub Pages (statico, senza build) |
 
@@ -122,7 +122,7 @@ Portfolio/
 ├── fonts/                  # Inter, Inter Tight e Geist Mono self-hosted
 ├── vendor/                 # Lucide self-hosted e pinnato
 ├── banner/                 # banner cookie GDPR + loader GA4
-└── cv/                     # CV inglese/italiano + sezione Licenze e Certificazioni
+└── cv/                     # CV inglese/italiano/spagnolo + sezione Licenze e Certificazioni
 ```
 
 ---

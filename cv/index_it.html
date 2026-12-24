@@ -5,7 +5,7 @@
                licenses and language levels using Tailwind CSS utility classes.
   Structure: Toolbar / Profile header / Main (Experience, Education, Licenses & Certifications, Languages) / Scripts
   Linked files: style.css (custom font + print rules), script.js (Lucide icon setup),
-                index.html (English version of the same CV)
+                index.html (English version), index_es.html (Spanish version)
 -->
 <!DOCTYPE html>
 <!-- lang="it" declares Italian to browsers, screen readers and search engines. -->
@@ -48,10 +48,15 @@
          .print-hidden is hidden by style.css when printing. -->
     <header id="cvNav" class="fixed top-4 z-50 print-hidden">
         <nav class="cv-nav-shell" aria-label="Barra strumenti CV">
-            <!-- Language switch: flag of the CURRENT language (like the portfolio);
-                 click to open the English version of this CV. -->
-            <a href="index.html" class="cv-nav-flag" aria-label="Passa all'inglese">
+            <!-- Language switch: Italian, English and Spanish versions of this CV. -->
+            <a href="index.html" class="cv-nav-flag" aria-label="Passa all'inglese" title="English">
+                <span class="cv-flag" aria-hidden="true">🇬🇧</span>
+            </a>
+            <span class="cv-nav-flag is-current" aria-label="Italiano" aria-current="true" title="Italiano">
                 <span class="cv-flag" aria-hidden="true">🇮🇹</span>
+            </span>
+            <a href="index_es.html" class="cv-nav-flag" aria-label="Passa allo spagnolo" title="Español">
+                <span class="cv-flag" aria-hidden="true">🇪🇸</span>
             </a>
 
             <span class="cv-nav-divider" aria-hidden="true"></span>
