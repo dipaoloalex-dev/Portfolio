@@ -1,0 +1,1313 @@
+/**
+ * File: skyfly.css
+ * Description: Page-specific visuals for skyfly.html. Reuses the shared tokens
+ *              and components from style.css, and renders the SkyFly screens
+ *              as live mini-app mock-ups with portfolio typography, warm
+ *              light/dark surfaces and SkyFly's blue/green/amber accents.
+ * Sections: 1. Hero & flow  2. Tour grid  3. Mini-app chrome & sidebar
+ *           4. Controls, cards, tables  5. Dashboard & calendar  6. Modals
+ *           7. Responsive & reduced motion
+ */
+
+/* ============================================================
+   1. HERO & FLOW
+   ============================================================ */
+.skyfly-hero-stage {
+    background:
+        radial-gradient(circle at 88% 0%, rgba(16, 132, 254, 0.1), transparent 55%),
+        var(--surface);
+}
+
+.skyfly-glow {
+    position: absolute;
+    right: -120px;
+    top: -160px;
+    height: 420px;
+    width: 420px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(16, 132, 254, 0.24) 0%, rgba(16, 132, 254, 0) 68%);
+    filter: blur(30px);
+    pointer-events: none;
+}
+
+html[data-theme="dark"] .skyfly-glow {
+    background: radial-gradient(circle, rgba(16, 132, 254, 0.32) 0%, rgba(16, 132, 254, 0) 68%);
+}
+
+.skyfly-orb {
+    background: radial-gradient(circle at 34% 30%, #cfe8ff 0%, #6bb8ff 20%, #1084fe 45%, #0b4ea8 70%, #0b2345 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.7),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+        inset 0 0 32px rgba(255, 255, 255, 0.16);
+    animation: skyflyOrbFloat 9s ease-in-out infinite;
+}
+
+@keyframes skyflyOrbFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-5px) scale(1.015);
+    }
+}
+
+.skyfly-flow-step {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 0.875rem;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.35s var(--ease-out),
+        opacity 0.3s ease;
+}
+
+.skyfly-flow-step.is-active {
+    border-color: var(--ring-strong);
+    background: var(--background);
+    box-shadow: var(--elevation);
+    transform: translateY(-2px);
+}
+
+.skyfly-flow-step.is-done {
+    opacity: 0.72;
+}
+
+.flow-live-dot {
+    opacity: 0.45;
+    transition: opacity 0.2s ease;
+}
+
+[data-flow-demo].is-playing .flow-live-dot {
+    opacity: 1;
+    animation: skyflyPulse 0.95s ease-in-out infinite;
+}
+
+@keyframes skyflyPulse {
+
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* ============================================================
+   2. TOUR GRID
+   ============================================================ */
+.skyfly-tour-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .skyfly-tour-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skyfly-tour-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+.skyfly-screen-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--surface);
+    padding: 0.75rem;
+}
+
+.skyfly-screen {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--background);
+    box-shadow: var(--elevation);
+}
+
+.skyfly-screen-chrome {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 7px 10px;
+}
+
+.skyfly-screen-dot {
+    height: 6px;
+    width: 6px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: var(--border);
+}
+
+.skyfly-screen-url {
+    min-width: 0;
+    flex: 1;
+    margin-left: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+    padding: 2px 10px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    line-height: 1.3;
+    color: var(--secondary);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.skyfly-screen-viewport {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.skyfly-screen-viewport.is-compact {
+    height: 300px;
+}
+
+.skyfly-screen-viewport.is-tall {
+    height: 560px;
+}
+
+/* ============================================================
+   3. MINI-APP CHROME & SIDEBAR
+   ============================================================ */
+.skyfly-app-shell {
+    display: flex;
+    height: 100%;
+}
+
+.skyfly-app-sidebar {
+    display: none;
+    width: 104px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #2e3439;
+    padding: 7px 5px;
+    color: #e5e7eb;
+}
+
+html[data-theme="dark"] .skyfly-app-sidebar {
+    background: #181716;
+}
+
+@media (min-width: 640px) {
+    .skyfly-app-sidebar {
+        display: block;
+    }
+}
+
+.skyfly-side-logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 3px 7px;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #fff;
+}
+
+.skyfly-logo-mark {
+    display: flex;
+    height: 14px;
+    width: 14px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: #fff;
+    color: #2e3439;
+    font-family: var(--font-mono);
+    font-size: 5.5px;
+    font-weight: 700;
+}
+
+.skyfly-side-search {
+    margin-bottom: 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 3px 5px;
+    font-size: 6.5px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.skyfly-side-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.skyfly-side-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    overflow: hidden;
+    border-radius: 4px;
+    padding: 2.5px 4px;
+    font-size: 7px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.72);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.skyfly-side-item.is-active {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-weight: 600;
+}
+
+.skyfly-side-item.is-open {
+    color: #fff;
+    font-weight: 600;
+}
+
+.skyfly-side-caret {
+    font-size: 6px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.skyfly-side-sub {
+    display: block;
+    overflow: hidden;
+    border-radius: 4px;
+    padding: 2px 4px 2px 10px;
+    font-size: 6.5px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.58);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.skyfly-side-sub.is-active {
+    background: rgba(16, 132, 254, 0.28);
+    color: #fff;
+    font-weight: 600;
+}
+
+.skyfly-app-content {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.skyfly-app-topbar {
+    display: flex;
+    height: 24px;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 7px;
+    border-bottom: 1px solid var(--border);
+    background: var(--background);
+    padding: 0 8px;
+    font-family: var(--font-mono);
+    font-size: 6px;
+    color: var(--secondary);
+}
+
+.skyfly-top-icon {
+    display: inline-flex;
+    height: 12px;
+    min-width: 12px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    font-size: 7px;
+    color: var(--secondary);
+}
+
+.skyfly-top-icon.is-danger {
+    background: #ef4444;
+    color: #fff;
+}
+
+.skyfly-top-date {
+    margin-left: 2px;
+    white-space: nowrap;
+}
+
+.skyfly-app-main {
+    min-height: 0;
+    flex: 1;
+    overflow: hidden;
+    background: var(--surface);
+    padding: 8px;
+}
+
+/* ============================================================
+   4. CONTROLS, CARDS, TABLES
+   ============================================================ */
+.skyfly-app-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.skyfly-app-title-wrap {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 4px;
+}
+
+.skyfly-app-title {
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--primary);
+}
+
+.skyfly-title-badge {
+    display: inline-flex;
+    height: 12px;
+    width: 12px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    background: #1084fe;
+    font-size: 7px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+}
+
+.skyfly-breadcrumb {
+    flex-shrink: 0;
+    font-size: 6.5px;
+    color: #1084fe;
+    white-space: nowrap;
+}
+
+.skyfly-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px;
+    margin-top: 6px;
+}
+
+.skyfly-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 4px;
+    background: #1084fe;
+    padding: 2.5px 6px;
+    font-size: 6.2px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.skyfly-btn.is-green {
+    background: #10b981;
+}
+
+.skyfly-btn.is-amber {
+    background: #f59e0b;
+}
+
+.skyfly-btn.is-red {
+    background: #ef4444;
+}
+
+.skyfly-btn.is-ghost {
+    background: transparent;
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--ring-soft);
+}
+
+.skyfly-btn.is-soft {
+    background: rgba(16, 132, 254, 0.12);
+    color: #1084fe;
+}
+
+.skyfly-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+}
+
+.skyfly-card + .skyfly-card {
+    margin-top: 6px;
+}
+
+.skyfly-section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    background: #1084fe;
+    padding: 3px 6px;
+    font-size: 6.6px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #fff;
+}
+
+.skyfly-section-bar.is-muted {
+    background: var(--surface);
+    color: var(--secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.skyfly-card-body {
+    padding: 6px;
+}
+
+.skyfly-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 6px;
+}
+
+.skyfly-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 6px;
+}
+
+.skyfly-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px 6px;
+}
+
+.skyfly-field-label {
+    display: block;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 5.5px;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.skyfly-input,
+.skyfly-select {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 2.5px 4px;
+    font-size: 6.8px;
+    line-height: 1.35;
+    color: var(--primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.skyfly-select::after {
+    content: "▾";
+    float: right;
+    margin-left: 3px;
+    font-size: 5px;
+    color: var(--secondary);
+}
+
+.skyfly-input.is-muted,
+.skyfly-select.is-muted {
+    color: var(--secondary);
+}
+
+.skyfly-textarea {
+    min-height: 30px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 3px 4px;
+    font-size: 6.8px;
+    line-height: 1.45;
+    color: var(--secondary);
+}
+
+.skyfly-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.skyfly-table th {
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 2.5px 3px;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 5.3px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.skyfly-table td {
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    padding: 3px;
+    font-size: 6.6px;
+    line-height: 1.35;
+    color: var(--primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.skyfly-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.skyfly-table tr.is-cyan td {
+    background: rgba(16, 185, 129, 0.14);
+}
+
+.skyfly-table tr.is-green td {
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.skyfly-table tr.is-amber td {
+    background: rgba(245, 158, 11, 0.16);
+}
+
+.skyfly-table tr.is-blue td {
+    background: rgba(16, 132, 254, 0.08);
+}
+
+.skyfly-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    background: var(--surface);
+    padding: 1px 5px;
+    font-size: 5.8px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
+.skyfly-pill.is-green {
+    background: rgba(16, 185, 129, 0.14);
+    color: #047857;
+}
+
+html[data-theme="dark"] .skyfly-pill.is-green {
+    color: #4ade80;
+}
+
+.skyfly-pill.is-amber {
+    background: rgba(245, 158, 11, 0.16);
+    color: #b45309;
+}
+
+html[data-theme="dark"] .skyfly-pill.is-amber {
+    color: #fbbf24;
+}
+
+.skyfly-pill.is-blue {
+    background: rgba(16, 132, 254, 0.14);
+    color: #1084fe;
+}
+
+.skyfly-pill.is-red {
+    background: rgba(239, 68, 68, 0.14);
+    color: #dc2626;
+}
+
+html[data-theme="dark"] .skyfly-pill.is-red {
+    color: #f87171;
+}
+
+.skyfly-alert {
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    border-radius: 5px;
+    background: rgba(245, 158, 11, 0.16);
+    padding: 3px 6px;
+    font-size: 6.2px;
+    line-height: 1.45;
+    color: #92400e;
+}
+
+html[data-theme="dark"] .skyfly-alert {
+    color: #fbbf24;
+}
+
+.skyfly-alert.is-red {
+    border-color: rgba(239, 68, 68, 0.28);
+    background: rgba(239, 68, 68, 0.14);
+    color: #b91c1c;
+}
+
+html[data-theme="dark"] .skyfly-alert.is-red {
+    color: #f87171;
+}
+
+.skyfly-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 6.4px;
+    line-height: 1.4;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.skyfly-radio::before {
+    content: "";
+    height: 6px;
+    width: 6px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+}
+
+.skyfly-radio.is-checked::before {
+    border-color: #1084fe;
+    background: radial-gradient(circle, #1084fe 0 42%, transparent 46%);
+}
+
+.skyfly-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 6.4px;
+    line-height: 1.4;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.skyfly-check::before {
+    content: "";
+    height: 6px;
+    width: 6px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--background);
+}
+
+.skyfly-editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background: var(--surface);
+    padding: 2.5px 4px;
+    font-family: var(--font-mono);
+    font-size: 5.4px;
+    color: var(--secondary);
+}
+
+.skyfly-editor-area {
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 0 0 4px 4px;
+    background: var(--background);
+    padding: 3px 4px;
+    font-size: 6.4px;
+    line-height: 1.45;
+    color: var(--secondary);
+}
+
+.skyfly-dropzone {
+    display: flex;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--border);
+    border-radius: 5px;
+    background: var(--surface);
+    padding: 4px;
+    font-size: 6px;
+    line-height: 1.4;
+    color: var(--secondary);
+    text-align: center;
+}
+
+.skyfly-attach-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    padding: 3px 4px;
+    font-size: 6.2px;
+    color: var(--primary);
+}
+
+.skyfly-attach-row:last-child {
+    border-bottom: 0;
+}
+
+.skyfly-attach-actions {
+    display: flex;
+    margin-left: auto;
+    flex-shrink: 0;
+    gap: 1.5px;
+}
+
+.skyfly-attach-actions span {
+    display: inline-flex;
+    height: 8px;
+    width: 8px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    font-size: 5px;
+    color: #fff;
+}
+
+.skyfly-attach-actions .is-blue {
+    background: #1084fe;
+}
+
+.skyfly-attach-actions .is-green {
+    background: #10b981;
+}
+
+.skyfly-attach-actions .is-amber {
+    background: #f59e0b;
+}
+
+.skyfly-attach-actions .is-red {
+    background: #ef4444;
+}
+
+.skyfly-mini-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.skyfly-mini-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    border-radius: 3px;
+    padding: 2px 3px;
+    font-size: 6.4px;
+    line-height: 1.4;
+    color: var(--secondary);
+}
+
+.skyfly-mini-row.is-highlight {
+    background: var(--surface);
+    color: var(--primary);
+}
+
+.skyfly-article-thumb {
+    display: flex;
+    height: 34px;
+    width: 34px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--surface);
+    font-size: 6px;
+    color: var(--secondary);
+}
+
+.skyfly-summary-card {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--background);
+    padding: 5px;
+}
+
+.skyfly-summary-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+    font-size: 6.4px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.skyfly-price-box {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 3px 4px;
+    text-align: right;
+    font-size: 6.8px;
+    color: var(--primary);
+}
+
+/* ============================================================
+   5. DASHBOARD & CALENDAR
+   ============================================================ */
+.skyfly-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.skyfly-kpi-card {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--background);
+    padding: 4px 5px;
+}
+
+.skyfly-kpi-icon {
+    display: flex;
+    height: 22px;
+    width: 22px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    color: #fff;
+}
+
+.skyfly-kpi-icon.is-blue {
+    background: #1084fe;
+}
+
+.skyfly-kpi-icon.is-green {
+    background: #10b981;
+}
+
+.skyfly-kpi-icon.is-amber {
+    background: #f59e0b;
+}
+
+.skyfly-kpi-icon.is-red {
+    background: #ef4444;
+}
+
+.skyfly-kpi-label {
+    display: block;
+    overflow: hidden;
+    font-size: 6px;
+    line-height: 1.3;
+    color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.skyfly-kpi-value {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--primary);
+}
+
+.skyfly-kpi-close {
+    margin-left: auto;
+    align-self: flex-start;
+    font-size: 6px;
+    color: var(--secondary);
+}
+
+.skyfly-cal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin: 6px 0 4px;
+}
+
+.skyfly-cal-title {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.skyfly-cal-seg {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--background);
+    font-size: 5.8px;
+    color: var(--secondary);
+}
+
+.skyfly-cal-seg span {
+    padding: 2px 4px;
+}
+
+.skyfly-cal-seg .is-active {
+    background: #2e3439;
+    color: #fff;
+}
+
+.skyfly-calendar {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--background);
+}
+
+.skyfly-cal-head {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 5.8px;
+    font-weight: 600;
+    color: #1084fe;
+}
+
+.skyfly-cal-head span {
+    border-right: 1px solid var(--border);
+    padding: 2px 3px;
+    text-align: right;
+}
+
+.skyfly-cal-head span:last-child {
+    border-right: 0;
+}
+
+.skyfly-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.skyfly-cal-cell {
+    position: relative;
+    min-height: 20px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2px 3px;
+    font-size: 6px;
+    color: #1084fe;
+}
+
+.skyfly-cal-cell:nth-child(7n) {
+    border-right: 0;
+}
+
+.skyfly-cal-cell.is-weekend,
+.skyfly-cal-cell.is-holiday {
+    background: rgba(239, 68, 68, 0.16);
+}
+
+.skyfly-cal-cell.is-muted {
+    color: var(--secondary);
+    opacity: 0.55;
+}
+
+.skyfly-cal-cell.is-today {
+    background: rgba(245, 158, 11, 0.14);
+}
+
+.skyfly-cal-week {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    font-size: 5.2px;
+    color: var(--secondary);
+}
+
+.skyfly-cal-day {
+    display: block;
+    text-align: right;
+}
+
+.skyfly-cal-event {
+    display: block;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgba(239, 68, 68, 0.22);
+    padding: 1px 2px;
+    font-size: 5.2px;
+    line-height: 1.3;
+    color: #b91c1c;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+html[data-theme="dark"] .skyfly-cal-event {
+    color: #fca5a5;
+}
+
+/* ============================================================
+   6. MODALS
+   ============================================================ */
+.skyfly-modal-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 10, 10, 0.42);
+    padding: 12px;
+}
+
+.skyfly-modal {
+    width: min(340px, 94%);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    padding: 10px;
+    box-shadow: var(--elevation-strong);
+}
+
+.skyfly-modal-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.skyfly-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+/* ============================================================
+   7. RESPONSIVE & REDUCED MOTION
+   ============================================================ */
+@media (max-width: 639px) {
+    .skyfly-glow {
+        right: -180px;
+        top: -200px;
+    }
+
+    .skyfly-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .skyfly-flow-step,
+    .flow-live-dot,
+    .skyfly-orb {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ============================================================
+   8. INTERACTIVE DEMOS
+   Hero steppers, recent rows, selectable cards, pills, calendar,
+   workflow rows and connected tools.
+   ============================================================ */
+.skyfly-step-btn {
+    display: inline-flex;
+    height: 12px;
+    width: 16px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    padding: 0;
+    color: var(--secondary);
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.skyfly-step-btn:hover {
+    background-color: var(--wash-2);
+    color: var(--primary);
+}
+
+.skyfly-step-btn:active {
+    transform: scale(0.9);
+}
+
+.skyfly-step-btn:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 1px;
+}
+
+.skyfly-metric-value {
+    font-variant-numeric: tabular-nums;
+    transition: color 0.2s ease;
+}
+
+.skyfly-metric-value.bump {
+    color: var(--brand);
+}
+
+.skyfly-recent-row {
+    cursor: default;
+    transition: background-color 0.3s ease;
+}
+
+.skyfly-recent-row svg {
+    transition: transform 0.3s var(--ease-out);
+}
+
+.skyfly-recent-time {
+    transition: color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .skyfly-recent-row:hover {
+        background-color: var(--wash-2);
+    }
+
+    .skyfly-recent-row:hover svg {
+        transform: scale(1.1);
+    }
+
+    .skyfly-recent-row:hover .skyfly-recent-time {
+        color: var(--primary);
+    }
+}
+
+button.skyfly-pill {
+    border: 0;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+button.skyfly-pill:hover,
+button.skyfly-pill:focus-visible {
+    box-shadow: 0 0 0 1px var(--ring-strong);
+    outline: none;
+}
+
+.skyfly-table tr[data-skyfly-pick] {
+    cursor: pointer;
+}
+
+.skyfly-table tr[data-skyfly-pick] td {
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skyfly-table tr[data-skyfly-pick]:hover td,
+.skyfly-table tr[data-skyfly-pick].is-picked td {
+    background-color: var(--wash-2) !important;
+}
+
+.skyfly-table tr[data-skyfly-pick].is-picked td {
+    box-shadow: inset 0 1px 0 var(--ring-strong), inset 0 -1px 0 var(--ring-strong);
+}
+
+.skyfly-table tr[data-skyfly-pick]:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: -1px;
+}
+
+.skyfly-file-row {
+    cursor: default;
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .skyfly-file-row:hover,
+    .skyfly-file-row:focus-visible {
+        background-color: var(--wash-2) !important;
+        border-color: var(--ring-strong);
+        box-shadow: var(--elevation);
+        outline: none;
+    }
+}
+
+.skyfly-cal-day {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skyfly-cal-day:hover {
+    box-shadow: inset 0 0 0 1px var(--ring-strong);
+}
+
+.skyfly-cal-day.is-selected {
+    background-color: var(--wash-2) !important;
+    box-shadow: inset 0 0 0 1px var(--ring-strong);
+}
+
+.skyfly-cal-day:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 1px;
+}
+
+[data-skyfly-step],
+[data-skyfly-tool] {
+    cursor: pointer;
+}
+
+.automation-row.is-active,
+.skyfly-tool-row:hover,
+.skyfly-tool-row:focus-visible,
+.skyfly-tool-row.is-active {
+    background-color: var(--wash-2) !important;
+    border-color: var(--ring-strong) !important;
+    box-shadow: var(--elevation-strong);
+    outline: none;
+}
+
+[data-skyfly-step]:focus-visible,
+[data-skyfly-tool]:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skyfly-step-btn,
+    .skyfly-metric-value,
+    .skyfly-recent-row,
+    .skyfly-recent-row svg,
+    .skyfly-recent-time,
+    button.skyfly-pill,
+    .skyfly-file-row,
+    .skyfly-cal-day {
+        transition: none;
+    }
+}

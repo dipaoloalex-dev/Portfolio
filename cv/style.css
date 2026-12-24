@@ -352,3 +352,14 @@ body {
 .timeline-dot {
     left: -33px;
 }
+
+/* Active language flag: shows which CV translation is currently open. */
+.cv-nav-flag.is-current {
+    background-color: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.12);
+    cursor: default;
+}
+
+.cv-nav-flag.is-current:active {
+    transform: none;
+}

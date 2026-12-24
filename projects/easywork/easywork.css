@@ -1,0 +1,1587 @@
+/**
+ * File: easywork.css
+ * Description: Page-specific visuals for easywork.html. Reuses the shared tokens
+ *              and components from style.css, and renders the easywork screens
+ *              as live mini-app mock-ups with portfolio typography, warm
+ *              light/dark surfaces and easywork's blue/green/amber accents.
+ * Sections: 1. Hero & flow  2. Tour grid  3. Mini-app chrome & sidebar
+ *           4. Controls, cards, tables  5. Dashboard & calendar  6. Modals
+ *           7. Responsive & reduced motion
+ */
+
+/* ============================================================
+   1. HERO & FLOW
+   ============================================================ */
+.easywork-hero-stage {
+    background:
+        radial-gradient(circle at 88% 0%, rgba(16, 132, 254, 0.1), transparent 55%),
+        var(--surface);
+}
+
+.easywork-glow {
+    position: absolute;
+    right: -120px;
+    top: -160px;
+    height: 420px;
+    width: 420px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(16, 132, 254, 0.24) 0%, rgba(16, 132, 254, 0) 68%);
+    filter: blur(30px);
+    pointer-events: none;
+}
+
+html[data-theme="dark"] .easywork-glow {
+    background: radial-gradient(circle, rgba(16, 132, 254, 0.32) 0%, rgba(16, 132, 254, 0) 68%);
+}
+
+.easywork-orb {
+    background: radial-gradient(circle at 34% 30%, #cfe8ff 0%, #6bb8ff 20%, #1084fe 45%, #0b4ea8 70%, #0b2345 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.7),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+        inset 0 0 32px rgba(255, 255, 255, 0.16);
+    animation: easyworkOrbFloat 9s ease-in-out infinite;
+}
+
+@keyframes easyworkOrbFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-5px) scale(1.015);
+    }
+}
+
+.easywork-flow-step {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 0.875rem;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.35s var(--ease-out),
+        opacity 0.3s ease;
+}
+
+.easywork-flow-step.is-active {
+    border-color: var(--ring-strong);
+    background: var(--background);
+    box-shadow: var(--elevation);
+    transform: translateY(-2px);
+}
+
+.easywork-flow-step.is-done {
+    opacity: 0.72;
+}
+
+.flow-live-dot {
+    opacity: 0.45;
+    transition: opacity 0.2s ease;
+}
+
+[data-flow-demo].is-playing .flow-live-dot {
+    opacity: 1;
+    animation: easyworkPulse 0.95s ease-in-out infinite;
+}
+
+@keyframes easyworkPulse {
+
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* ============================================================
+   2. TOUR GRID
+   ============================================================ */
+.easywork-tour-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .easywork-tour-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .easywork-tour-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+.easywork-screen-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--surface);
+    padding: 0.75rem;
+}
+
+.easywork-screen {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--background);
+    box-shadow: var(--elevation);
+}
+
+.easywork-screen-chrome {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 7px 10px;
+}
+
+.easywork-screen-dot {
+    height: 6px;
+    width: 6px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: var(--border);
+}
+
+.easywork-screen-url {
+    min-width: 0;
+    flex: 1;
+    margin-left: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+    padding: 2px 10px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    line-height: 1.3;
+    color: var(--secondary);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.easywork-screen-viewport {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.easywork-screen-viewport.is-compact {
+    height: 300px;
+}
+
+.easywork-screen-viewport.is-tall {
+    height: 560px;
+}
+
+/* ============================================================
+   3. MINI-APP CHROME & SIDEBAR
+   ============================================================ */
+.easywork-app-shell {
+    display: flex;
+    height: 100%;
+}
+
+.easywork-app-sidebar {
+    display: none;
+    width: 104px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #2e3439;
+    padding: 7px 5px;
+    color: #e5e7eb;
+}
+
+html[data-theme="dark"] .easywork-app-sidebar {
+    background: #181716;
+}
+
+@media (min-width: 640px) {
+    .easywork-app-sidebar {
+        display: block;
+    }
+}
+
+.easywork-side-logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 3px 7px;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #fff;
+}
+
+.easywork-logo-mark {
+    display: flex;
+    height: 14px;
+    width: 14px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: #fff;
+    color: #2e3439;
+    font-family: var(--font-mono);
+    font-size: 5.5px;
+    font-weight: 700;
+}
+
+.easywork-side-search {
+    margin-bottom: 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 3px 5px;
+    font-size: 6.5px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.easywork-side-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.easywork-side-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    overflow: hidden;
+    border-radius: 4px;
+    padding: 2.5px 4px;
+    font-size: 7px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.72);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.easywork-side-item.is-active {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-weight: 600;
+}
+
+.easywork-side-item.is-open {
+    color: #fff;
+    font-weight: 600;
+}
+
+.easywork-side-caret {
+    font-size: 6px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.easywork-side-sub {
+    display: block;
+    overflow: hidden;
+    border-radius: 4px;
+    padding: 2px 4px 2px 10px;
+    font-size: 6.5px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.58);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.easywork-side-sub.is-active {
+    background: rgba(16, 132, 254, 0.28);
+    color: #fff;
+    font-weight: 600;
+}
+
+.easywork-app-content {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.easywork-app-topbar {
+    display: flex;
+    height: 24px;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 7px;
+    border-bottom: 1px solid var(--border);
+    background: var(--background);
+    padding: 0 8px;
+    font-family: var(--font-mono);
+    font-size: 6px;
+    color: var(--secondary);
+}
+
+.easywork-top-icon {
+    display: inline-flex;
+    height: 12px;
+    min-width: 12px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    font-size: 7px;
+    color: var(--secondary);
+}
+
+.easywork-top-icon.is-danger {
+    background: #ef4444;
+    color: #fff;
+}
+
+.easywork-top-date {
+    margin-left: 2px;
+    white-space: nowrap;
+}
+
+.easywork-app-main {
+    min-height: 0;
+    flex: 1;
+    overflow: hidden;
+    background: var(--surface);
+    padding: 8px;
+}
+
+/* ============================================================
+   4. CONTROLS, CARDS, TABLES
+   ============================================================ */
+.easywork-app-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.easywork-app-title-wrap {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 4px;
+}
+
+.easywork-app-title {
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--primary);
+}
+
+.easywork-title-badge {
+    display: inline-flex;
+    height: 12px;
+    width: 12px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    background: #1084fe;
+    font-size: 7px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+}
+
+.easywork-breadcrumb {
+    flex-shrink: 0;
+    font-size: 6.5px;
+    color: #1084fe;
+    white-space: nowrap;
+}
+
+.easywork-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px;
+    margin-top: 6px;
+}
+
+.easywork-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 4px;
+    background: #1084fe;
+    padding: 2.5px 6px;
+    font-size: 6.2px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.easywork-btn.is-green {
+    background: #10b981;
+}
+
+.easywork-btn.is-amber {
+    background: #f59e0b;
+}
+
+.easywork-btn.is-red {
+    background: #ef4444;
+}
+
+.easywork-btn.is-ghost {
+    background: transparent;
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--ring-soft);
+}
+
+.easywork-btn.is-soft {
+    background: rgba(16, 132, 254, 0.12);
+    color: #1084fe;
+}
+
+.easywork-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+}
+
+.easywork-card + .easywork-card {
+    margin-top: 6px;
+}
+
+.easywork-section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    background: #1084fe;
+    padding: 3px 6px;
+    font-size: 6.6px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #fff;
+}
+
+.easywork-section-bar.is-muted {
+    background: var(--surface);
+    color: var(--secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.easywork-card-body {
+    padding: 6px;
+}
+
+.easywork-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 6px;
+}
+
+.easywork-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 6px;
+}
+
+.easywork-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px 6px;
+}
+
+.easywork-field-label {
+    display: block;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 5.5px;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.easywork-input,
+.easywork-select {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 2.5px 4px;
+    font-size: 6.8px;
+    line-height: 1.35;
+    color: var(--primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.easywork-select::after {
+    content: "▾";
+    float: right;
+    margin-left: 3px;
+    font-size: 5px;
+    color: var(--secondary);
+}
+
+.easywork-input.is-muted,
+.easywork-select.is-muted {
+    color: var(--secondary);
+}
+
+.easywork-textarea {
+    min-height: 30px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 3px 4px;
+    font-size: 6.8px;
+    line-height: 1.45;
+    color: var(--secondary);
+}
+
+.easywork-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.easywork-table th {
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 2.5px 3px;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 5.3px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.easywork-table td {
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    padding: 3px;
+    font-size: 6.6px;
+    line-height: 1.35;
+    color: var(--primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.easywork-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.easywork-table tr.is-cyan td {
+    background: rgba(16, 185, 129, 0.14);
+}
+
+.easywork-table tr.is-green td {
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.easywork-table tr.is-amber td {
+    background: rgba(245, 158, 11, 0.16);
+}
+
+.easywork-table tr.is-blue td {
+    background: rgba(16, 132, 254, 0.08);
+}
+
+.easywork-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    background: var(--surface);
+    padding: 1px 5px;
+    font-size: 5.8px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
+.easywork-pill.is-green {
+    background: rgba(16, 185, 129, 0.14);
+    color: #047857;
+}
+
+html[data-theme="dark"] .easywork-pill.is-green {
+    color: #4ade80;
+}
+
+.easywork-pill.is-amber {
+    background: rgba(245, 158, 11, 0.16);
+    color: #b45309;
+}
+
+html[data-theme="dark"] .easywork-pill.is-amber {
+    color: #fbbf24;
+}
+
+.easywork-pill.is-blue {
+    background: rgba(16, 132, 254, 0.14);
+    color: #1084fe;
+}
+
+.easywork-pill.is-red {
+    background: rgba(239, 68, 68, 0.14);
+    color: #dc2626;
+}
+
+html[data-theme="dark"] .easywork-pill.is-red {
+    color: #f87171;
+}
+
+.easywork-alert {
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    border-radius: 5px;
+    background: rgba(245, 158, 11, 0.16);
+    padding: 3px 6px;
+    font-size: 6.2px;
+    line-height: 1.45;
+    color: #92400e;
+}
+
+html[data-theme="dark"] .easywork-alert {
+    color: #fbbf24;
+}
+
+.easywork-alert.is-red {
+    border-color: rgba(239, 68, 68, 0.28);
+    background: rgba(239, 68, 68, 0.14);
+    color: #b91c1c;
+}
+
+html[data-theme="dark"] .easywork-alert.is-red {
+    color: #f87171;
+}
+
+.easywork-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 6.4px;
+    line-height: 1.4;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.easywork-radio::before {
+    content: "";
+    height: 6px;
+    width: 6px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+}
+
+.easywork-radio.is-checked::before {
+    border-color: #1084fe;
+    background: radial-gradient(circle, #1084fe 0 42%, transparent 46%);
+}
+
+.easywork-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 6.4px;
+    line-height: 1.4;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.easywork-check::before {
+    content: "";
+    height: 6px;
+    width: 6px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--background);
+}
+
+.easywork-editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background: var(--surface);
+    padding: 2.5px 4px;
+    font-family: var(--font-mono);
+    font-size: 5.4px;
+    color: var(--secondary);
+}
+
+.easywork-editor-area {
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 0 0 4px 4px;
+    background: var(--background);
+    padding: 3px 4px;
+    font-size: 6.4px;
+    line-height: 1.45;
+    color: var(--secondary);
+}
+
+.easywork-dropzone {
+    display: flex;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--border);
+    border-radius: 5px;
+    background: var(--surface);
+    padding: 4px;
+    font-size: 6px;
+    line-height: 1.4;
+    color: var(--secondary);
+    text-align: center;
+}
+
+.easywork-attach-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    padding: 3px 4px;
+    font-size: 6.2px;
+    color: var(--primary);
+}
+
+.easywork-attach-row:last-child {
+    border-bottom: 0;
+}
+
+.easywork-attach-actions {
+    display: flex;
+    margin-left: auto;
+    flex-shrink: 0;
+    gap: 1.5px;
+}
+
+.easywork-attach-actions span {
+    display: inline-flex;
+    height: 8px;
+    width: 8px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    font-size: 5px;
+    color: #fff;
+}
+
+.easywork-attach-actions .is-blue {
+    background: #1084fe;
+}
+
+.easywork-attach-actions .is-green {
+    background: #10b981;
+}
+
+.easywork-attach-actions .is-amber {
+    background: #f59e0b;
+}
+
+.easywork-attach-actions .is-red {
+    background: #ef4444;
+}
+
+.easywork-mini-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.easywork-mini-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    border-radius: 3px;
+    padding: 2px 3px;
+    font-size: 6.4px;
+    line-height: 1.4;
+    color: var(--secondary);
+}
+
+.easywork-mini-row.is-highlight {
+    background: var(--surface);
+    color: var(--primary);
+}
+
+.easywork-article-thumb {
+    display: flex;
+    height: 34px;
+    width: 34px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--surface);
+    font-size: 6px;
+    color: var(--secondary);
+}
+
+.easywork-summary-card {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--background);
+    padding: 5px;
+}
+
+.easywork-summary-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+    font-size: 6.4px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.easywork-price-box {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 3px 4px;
+    text-align: right;
+    font-size: 6.8px;
+    color: var(--primary);
+}
+
+/* ============================================================
+   5. DASHBOARD & CALENDAR
+   ============================================================ */
+.easywork-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.easywork-kpi-card {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--background);
+    padding: 4px 5px;
+}
+
+.easywork-kpi-icon {
+    display: flex;
+    height: 22px;
+    width: 22px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    color: #fff;
+}
+
+.easywork-kpi-icon.is-blue {
+    background: #1084fe;
+}
+
+.easywork-kpi-icon.is-green {
+    background: #10b981;
+}
+
+.easywork-kpi-icon.is-amber {
+    background: #f59e0b;
+}
+
+.easywork-kpi-icon.is-red {
+    background: #ef4444;
+}
+
+.easywork-kpi-label {
+    display: block;
+    overflow: hidden;
+    font-size: 6px;
+    line-height: 1.3;
+    color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.easywork-kpi-value {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--primary);
+}
+
+.easywork-kpi-close {
+    margin-left: auto;
+    align-self: flex-start;
+    font-size: 6px;
+    color: var(--secondary);
+}
+
+.easywork-cal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin: 6px 0 4px;
+}
+
+.easywork-cal-title {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.easywork-cal-seg {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--background);
+    font-size: 5.8px;
+    color: var(--secondary);
+}
+
+.easywork-cal-seg span {
+    padding: 2px 4px;
+}
+
+.easywork-cal-seg .is-active {
+    background: #2e3439;
+    color: #fff;
+}
+
+.easywork-calendar {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--background);
+}
+
+.easywork-cal-head {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 5.8px;
+    font-weight: 600;
+    color: #1084fe;
+}
+
+.easywork-cal-head span {
+    border-right: 1px solid var(--border);
+    padding: 2px 3px;
+    text-align: right;
+}
+
+.easywork-cal-head span:last-child {
+    border-right: 0;
+}
+
+.easywork-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.easywork-cal-cell {
+    position: relative;
+    min-height: 20px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2px 3px;
+    font-size: 6px;
+    color: #1084fe;
+}
+
+.easywork-cal-cell:nth-child(7n) {
+    border-right: 0;
+}
+
+.easywork-cal-cell.is-weekend,
+.easywork-cal-cell.is-holiday {
+    background: rgba(239, 68, 68, 0.16);
+}
+
+.easywork-cal-cell.is-muted {
+    color: var(--secondary);
+    opacity: 0.55;
+}
+
+.easywork-cal-cell.is-today {
+    background: rgba(245, 158, 11, 0.14);
+}
+
+.easywork-cal-week {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    font-size: 5.2px;
+    color: var(--secondary);
+}
+
+.easywork-cal-day {
+    display: block;
+    text-align: right;
+}
+
+.easywork-cal-event {
+    display: block;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgba(239, 68, 68, 0.22);
+    padding: 1px 2px;
+    font-size: 5.2px;
+    line-height: 1.3;
+    color: #b91c1c;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+html[data-theme="dark"] .easywork-cal-event {
+    color: #fca5a5;
+}
+
+/* ============================================================
+   6. MODALS
+   ============================================================ */
+.easywork-modal-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 10, 10, 0.42);
+    padding: 12px;
+}
+
+.easywork-modal {
+    width: min(340px, 94%);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    padding: 10px;
+    box-shadow: var(--elevation-strong);
+}
+
+.easywork-modal-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.easywork-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+/* ============================================================
+   7. RESPONSIVE & REDUCED MOTION
+   ============================================================ */
+@media (max-width: 639px) {
+    .easywork-glow {
+        right: -180px;
+        top: -200px;
+    }
+
+    .easywork-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .easywork-screen-viewport.is-tall {
+        height: 580px;
+    }
+
+    .easywork-tour-wide .easywork-screen-viewport:not(.is-tall) {
+        height: 420px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .easywork-flow-step,
+    .flow-live-dot,
+    .easywork-orb {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ============================================================
+   8. EASYWORK DEVOPS SECTION
+   ============================================================ */
+.easywork-pipeline {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+    .easywork-pipeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .easywork-pipeline {
+        grid-template-columns: 1fr;
+    }
+}
+
+.easywork-pipeline-phase {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.easywork-pipeline-phase::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+}
+
+.easywork-pipeline-step {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--background);
+    padding: 12px;
+}
+
+.easywork-pipeline-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--secondary);
+}
+
+.easywork-pipeline-step h3 {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--primary);
+}
+
+.easywork-pipeline-step p {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--secondary);
+}
+
+.easywork-progress {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--surface);
+}
+
+.easywork-progress > span {
+    display: block;
+    height: 100%;
+    border-radius: 9999px;
+    background: #1084fe;
+}
+
+.easywork-docs-window {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--background);
+    box-shadow: var(--elevation);
+}
+
+.easywork-docs-topbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #3f51b5;
+    padding: 8px 12px;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.easywork-docs-topbar .is-search {
+    margin-left: auto;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 2px 8px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.easywork-docs-body {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr) 104px;
+    min-height: 300px;
+}
+
+@media (max-width: 640px) {
+    .easywork-docs-body {
+        grid-template-columns: 1fr;
+    }
+
+    .easywork-docs-side,
+    .easywork-docs-toc {
+        display: none;
+    }
+}
+
+.easywork-docs-side,
+.easywork-docs-toc {
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+    padding: 10px 8px;
+    font-size: 8px;
+    line-height: 1.5;
+    color: var(--secondary);
+}
+
+.easywork-docs-toc {
+    border-right: 0;
+    border-left: 1px solid var(--border);
+}
+
+.easywork-docs-side strong,
+.easywork-docs-toc strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 8px;
+    color: var(--primary);
+}
+
+.easywork-docs-side span,
+.easywork-docs-toc span {
+    display: block;
+    padding: 1.5px 0;
+}
+
+.easywork-docs-side .is-active {
+    color: #3f51b5;
+    font-weight: 600;
+}
+
+.easywork-docs-main {
+    overflow: hidden;
+    background: var(--background);
+    padding: 14px 16px;
+}
+
+.easywork-docs-main h3 {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--primary);
+}
+
+.easywork-docs-main h4 {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.easywork-docs-main p {
+    margin-top: 5px;
+    font-size: 9.5px;
+    line-height: 1.6;
+    color: var(--secondary);
+}
+
+.easywork-docs-main ol {
+    margin-top: 5px;
+    padding-left: 16px;
+    font-size: 9.5px;
+    line-height: 1.7;
+    color: #3f51b5;
+}
+
+.easywork-docs-code {
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #131211;
+    padding: 8px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    line-height: 1.6;
+    color: #d4d4d4;
+    white-space: pre;
+}
+
+/* Tech chips in the DevOps stack block */
+.easywork-chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+    padding: 0.25rem 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    line-height: 1rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+
+/* Hero dashboard KPI cards as interactive steppers (mirrors Athena hero). */
+.easywork-hero-stage .easywork-kpi-card {
+    align-items: center;
+    gap: 8px;
+    border-radius: 14px;
+    background: var(--surface);
+    padding: 8px 8px 8px 10px;
+}
+
+.easywork-hero-stage .easywork-kpi-icon {
+    height: 26px;
+    width: 26px;
+    border-radius: 8px;
+}
+
+.easywork-hero-stage .easywork-kpi-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.35;
+}
+
+.easywork-hero-stage .easywork-kpi-value {
+    margin-top: 2px;
+    font-size: 20px;
+    font-weight: 525;
+    line-height: 1.05;
+}
+
+.easywork-hero-stage .sky-controls {
+    gap: 0;
+}
+
+.easywork-hero-stage .sky-btn {
+    height: 16px;
+    width: 20px;
+    border-radius: 5px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .easywork-hero-stage .sky-btn:hover {
+        background-color: var(--wash-2);
+        color: var(--primary);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .easywork-hero-stage .sky-btn,
+    .easywork-hero-stage .sky-value {
+        transition: none;
+    }
+}
+
+
+/* ============================================================
+   INTERACTIVE CARD DEMOS
+   Clock-in toggle, ESG-style progress hover, work-hours stepper,
+   order status toggle, hoverable rows and counter tiles.
+   ============================================================ */
+
+/* Mock UI buttons should feel clickable. */
+button.easywork-btn,
+button.easywork-pill {
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button.easywork-btn {
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.easywork-btn:hover {
+    box-shadow: var(--elevation);
+}
+
+button.easywork-btn:disabled {
+    cursor: default;
+}
+
+button.easywork-btn:focus-visible,
+button.easywork-pill:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 2px;
+}
+
+/* "Avanzamento" meter: same hover language as the ESG rows. */
+.easywork-meter {
+    cursor: default;
+    transition: background-color 0.3s ease;
+}
+
+.easywork-meter .easywork-progress {
+    overflow: visible;
+}
+
+.easywork-meter .easywork-progress > span {
+    transform-origin: left center;
+    transition: filter 0.3s ease, transform 0.35s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.easywork-meter .easywork-meter-value {
+    transition: color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .easywork-meter:hover,
+    .easywork-meter:focus-visible {
+        background-color: var(--wash-1);
+        outline: none;
+    }
+
+    .easywork-meter:hover .easywork-progress > span,
+    .easywork-meter:focus-visible .easywork-progress > span {
+        filter: brightness(1.12) saturate(1.12);
+        transform: scaleY(1.6);
+        box-shadow: var(--elevation);
+    }
+
+    .easywork-meter:hover .easywork-meter-value,
+    .easywork-meter:focus-visible .easywork-meter-value {
+        color: var(--primary);
+    }
+}
+
+.easywork-meter:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 2px;
+}
+
+/* Work hours stepper inside the ticket card. */
+.easywork-hours {
+    border-radius: 5px;
+}
+
+.easywork-hours .sky-btn {
+    height: 12px;
+    width: 15px;
+    border-radius: 3px;
+}
+
+.easywork-hours .sky-btn svg {
+    height: 8px;
+    width: 8px;
+}
+
+.easywork-hours .sky-value.bump {
+    color: var(--brand);
+}
+
+/* Order status pill: toggles between Draft and Completed. */
+.easywork-status-toggle {
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.easywork-status-toggle:hover {
+    box-shadow: 0 0 0 1px var(--ring-strong);
+}
+
+/* Hoverable rows inside the assets card and counter tiles in the dashboard card. */
+.easywork-hover-row,
+.easywork-counter {
+    cursor: default;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .easywork-hover-row:hover,
+    .easywork-hover-row:focus-visible {
+        background-color: var(--wash-2);
+        border-color: var(--ring-strong);
+        box-shadow: var(--elevation-strong);
+        outline: none;
+    }
+
+    .easywork-counter:hover,
+    .easywork-counter:focus-visible {
+        background-color: var(--wash-2);
+        border-color: var(--ring-strong);
+        box-shadow: var(--elevation);
+        outline: none;
+    }
+}
+
+.easywork-hover-row:focus-visible,
+.easywork-counter:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .easywork-meter,
+    .easywork-meter .easywork-progress > span,
+    .easywork-meter .easywork-meter-value,
+    .easywork-status-toggle,
+    .easywork-hover-row,
+    .easywork-counter,
+    button.easywork-btn,
+    .easywork-hours .sky-btn,
+    .easywork-hours .sky-value {
+        transition: none;
+    }
+}

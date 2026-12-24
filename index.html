@@ -1,38 +1,34 @@
 <!--
   File: index.html
   Description: Single-page portfolio for Alex Di Paolo, presenting his profile,
-               selected projects, process and contact links (English default,
-               dark/light themes, English/Italian switch).
-  Structure: Head / Fixed nav / Hero (#home) / Projects (#projects) / Process (#process) /
-             Contact footer (#contact) / Cookie consent banner + preferences modal
-  Linked files: style.css (visual system, navbar and light theme), script.js (scroll, nav,
-                theme, language and card interactions),
+               selected projects, method, capabilities and contact links.
+               Visual language: warm light theme, editorial typography, pill buttons,
+               hairline borders and large rounded showcase panels (Grok-inspired).
+  Structure: Head / Fixed header / Hero (#home) / Projects (#projects) / Management suite (#suite) /
+             Method (#process) / Contact (#contact) / Footer /
+             Cookie consent banner + preferences modal
+  Linked files: style.css (visual system, header, mockups, tabs, responsive),
+                script.js (scroll, nav, tabs, gallery, language switch, card interactions),
                 banner/cookie_banner.css + banner/cookie_banner.js (GDPR consent),
-                fonts/inter.css (Inter font), vendor/lucide.min.js (Lucide icons)
+                fonts/inter.css (Inter), fonts/display.css (Inter Tight + Geist Mono),
+                vendor/lucide.min.js (Lucide icons)
 -->
 
-<!-- Root element: default language English, default theme dark (toggled via JS). -->
-<html lang="en" data-theme="dark" class="antialiased">
+<!-- Root element: default language English. Theme is always light (Grok-inspired warm ivory). -->
+<html lang="en" data-theme="dark" data-page="index" class="antialiased">
 
-<!-- ===== Head: SEO/social metadata, third-party libraries, fonts and stylesheets ===== -->
+<!-- ===== Head: SEO/social metadata, fonts, libraries and stylesheets ===== -->
 <head>
-    <!-- Referral snippet: when this page is embedded in an iframe, store the Promotekit
-         referral id on the parent window and in a .aura.build cookie. The try/catch
-         silently ignores cross-origin access errors. -->
-    <script>
-        try { if (window.parent && window.parent !== window) { window.parent.promotekit_referral = "1fd2949a-d22c-431b-92bf-02d4ad04ee24"; window.parent.document.cookie = "promotekit_referral=1fd2949a-d22c-431b-92bf-02d4ad04ee24;path=/;domain=.aura.build;max-age=31536000" } } catch (e) { }
-    </script>
     <!-- Character encoding, responsive viewport and the browser/SEO title. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alex Di Paolo — Software Developer & IT System Designer</title>
-    <!-- SEO description and theme colour (synced with the active theme by script.js). -->
+    <!-- SEO description and theme colour. -->
     <meta name="description"
-        content="Alex Di Paolo — Software Developer and IT System Designer. Full-stack development, software architecture (SDLC) and scalable management platforms: projects, process and contacts.">
-    <meta name="theme-color" content="#09090b">
-    <!-- Early theme + language: reads the saved choices before first paint so the correct
-         palette, language and background behaviour apply with no flash. The deferred
-         script.js keeps using window.__portfolioTheme / window.__portfolioLang from here. -->
+        content="Alex Di Paolo — Software Developer and IT System Designer. Full-stack development, software architecture (SDLC) and scalable management platforms: projects, method and contacts.">
+    <meta name="theme-color" content="#131211">
+    <!-- Early theme + language boot: reads the saved choices before first paint so there
+         is no flash. Default theme for this test build is dark (Grok palette). -->
     <script>
         try { window.__portfolioTheme = localStorage.getItem("portfolio-theme") || "dark"; }
         catch (e) { window.__portfolioTheme = "dark"; }
@@ -41,20 +37,19 @@
         catch (e) { window.__portfolioLang = "en"; }
         document.documentElement.setAttribute("lang", window.__portfolioLang);
     </script>
-    <!-- Canonical URL: tells search engines the preferred address of this page. -->
+    <!-- Canonical URL. -->
     <link rel="canonical" href="https://dipaoloalex-dev.github.io/Portfolio/">
-    <!-- Favicons and the web app manifest used by tabs, bookmarks and mobile home screens. -->
+    <!-- Favicons and web app manifest. -->
     <link rel="icon" href="images/favicons/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicons/favicon_32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicons/favicon_16x16.png">
     <link rel="apple-touch-icon" href="images/favicons/apple_touch_icon.png">
     <link rel="manifest" href="images/favicons/site.webmanifest">
-    <!-- Open Graph and Twitter Card metadata: control the preview shown when the
-         portfolio is shared on social networks or messaging apps. -->
+    <!-- Open Graph and Twitter Card metadata. -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Alex Di Paolo — Software Developer & IT System Designer">
     <meta property="og:description"
-        content="Full-stack development, software architecture and scalable platforms: explore projects, process and contacts.">
+        content="Full-stack development, software architecture and scalable platforms: explore projects, method and contacts.">
     <meta property="og:url" content="https://dipaoloalex-dev.github.io/Portfolio/">
     <meta property="og:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/hero_neon_ring.png">
     <meta property="og:locale" content="en_US">
@@ -62,22 +57,37 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Alex Di Paolo — Software Developer & IT System Designer">
     <meta name="twitter:description"
-        content="Full-stack development, software architecture and scalable platforms: explore projects, process and contacts.">
+        content="Full-stack development, software architecture and scalable platforms: explore projects, method and contacts.">
     <meta name="twitter:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/hero_neon_ring.png">
-    <!-- Tailwind CSS (CDN): provides the utility classes used throughout the markup. -->
+    <!-- Tailwind CSS (CDN): utility classes used throughout the markup. -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tailwind configuration: custom breakpoints (tablet 830px, desktop 1440px)
-         and hoverOnlyWhenSupported to avoid sticky hover styles on touch devices. -->
+    <!-- Tailwind configuration: warm palette tokens, fonts and breakpoints. -->
     <script>
-
         tailwind.config = {
             theme: {
                 extend: {
+                    colors: {
+                        primary: 'rgb(var(--rgb-primary) / <alpha-value>)',
+                        secondary: 'rgb(var(--rgb-secondary) / <alpha-value>)',
+                        border: 'rgb(var(--rgb-border) / <alpha-value>)',
+                        card: 'rgb(var(--rgb-card) / <alpha-value>)',
+                        background: 'rgb(var(--rgb-background) / <alpha-value>)',
+                        ivory: 'rgb(var(--rgb-ivory) / <alpha-value>)',
+                        surface: 'rgb(var(--rgb-surface) / <alpha-value>)',
+                        surface2: 'rgb(var(--rgb-surface2) / <alpha-value>)',
+                        brand: '#1084fe',
+                        accent: '#ff6a00'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        display: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'sans-serif'],
+                        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+                    },
                     screens: {
                         tablet: '830px',
-                        desktop: '1440px',
-                    },
-                },
+                        desktop: '1440px'
+                    }
+                }
             },
             future: { hoverOnlyWhenSupported: true }
         };
@@ -87,1100 +97,933 @@
     <!-- Local Lucide bundle. script.js -> lucide.createIcons() replaces every
          <i data-lucide="..."> placeholder with the corresponding SVG icon. -->
     <script src="vendor/lucide.min.js" defer></script>
-    <!-- Preload the Inter font file used above the fold, then load its @font-face rules. -->
+    <!-- Self-hosted fonts: Inter (body), Inter Tight + Geist Mono (display / labels). -->
+    <link rel="preload" href="fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="stylesheet" href="fonts/inter.css">
-    <!-- Custom design system/animations and cookie banner styles. The ?v= values
-         are cache-busting version numbers. -->
-    <link rel="stylesheet" href="style.css?v=27">
-    <link rel="stylesheet" href="banner/cookie_banner.css?v=5">
-    <!-- Main script (deferred): scroll animations, Lucide icons, card micro-interactions,
-         fixed navigation behaviour, theme toggle and language switch. -->
-    <script src="script.js?v=18" defer></script>
+    <link rel="stylesheet" href="fonts/display.css">
+    <!-- Custom design system and cookie banner styles (cache-busted). -->
+    <link rel="stylesheet" href="style.css?v=28">
+    <link rel="stylesheet" href="banner/cookie_banner.css?v=6">
+    <!-- Main script (deferred): reveal animations, tabs, gallery, nav, language switch. -->
+    <script src="script.js?v=25" defer></script>
 </head>
 
-<!-- ===== Body: full-height page, Inter as base font (dark by default) ===== -->
-<!-- overflow-x-hidden prevents horizontal scrollbars caused by decorative elements. -->
-<body class="min-h-screen overflow-x-hidden selection:bg-white/10 text-white font-sans bg-[#09090b] relative"
-    style="font-family: 'Inter', sans-serif;">
+<!-- ===== Body: warm ivory page, near-black text, Inter as base font ===== -->
+<body class="min-h-screen overflow-x-hidden bg-ivory text-primary font-sans antialiased selection:bg-primary/10">
 
-    <!-- ===== Fixed Navigation Bar (#siteNav) ===== -->
-    <!-- Compact centred pill: section links + language switch + theme toggle.
-         script.js -> update() adds .nav-hidden when scrolling down;
-         style.css animates top/opacity. -->
-    <header id="siteNav"
-        class="fixed top-4 z-50 w-max max-w-[calc(100vw-1.5rem)] [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
-        <!-- aria-label gives the navigation a name for screen readers. -->
-        <nav aria-label="Portfolio navigation" class="nav-shell">
-            <!-- Section links. data-nav is read by script.js -> setActive()
-                 to highlight the link of the section currently in view. -->
-            <div class="nav-links">
-                <a href="#home" data-nav="home" class="site-nav-link nav-link" data-i18n="nav.home">Home</a>
-                <a href="#projects" data-nav="projects" class="site-nav-link nav-link"
-                    data-i18n="nav.projects">Projects</a>
-                <a href="#process" data-nav="process" class="site-nav-link nav-link"
-                    data-i18n="nav.process">Method</a>
-                <a href="#contact" data-nav="contact" class="site-nav-link nav-link"
-                    data-i18n="nav.contact">Contact</a>
-            </div>
+    <!-- ===== Fixed Header (#siteHeader) ===== -->
+    <!-- Light translucent bar with blur; gains a hairline bottom border on scroll (.is-scrolled). -->
+    <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50">
+        <div class="relative flex h-14 items-center justify-between gap-2 px-3">
+            <!-- Brand: avatar + uppercase wordmark. -->
+            <a href="#home" aria-label="Alex Di Paolo — Home" class="header-logo flex shrink-0 items-center gap-2.5 px-2 text-primary">
+                <img src="images/avatar-alex.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                <span class="font-mono text-[13px] uppercase leading-none tracking-[0.02em] hidden sm:inline">Alex Di Paolo</span>
+            </a>
 
-            <span class="nav-divider" aria-hidden="true"></span>
+            <!-- Desktop navigation: centred links. -->
+            <nav aria-label="Sections" class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
+                <ul class="flex items-center">
+                    <li><a href="#home" data-nav="home" class="site-nav-link nav-item is-active" data-i18n="nav.home">Home</a></li>
+                    <li><a href="#projects" data-nav="projects" class="site-nav-link nav-item" data-i18n="nav.projects">Projects</a></li>
+                    <li><a href="#process" data-nav="process" class="site-nav-link nav-item" data-i18n="nav.process">Method</a></li>
+                    <li><a href="#contact" data-nav="contact" class="site-nav-link nav-item" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
 
-            <!-- Language switch (flag only, toggles IT <-> EN) + theme toggle. -->
-            <div class="nav-controls">
-                <button type="button" id="langBtn" class="nav-icon-btn" aria-label="Switch to Italian">
+            <!-- Right controls: language switch, theme toggle, CV pill button, mobile menu button. -->
+            <div class="me-[3px] flex shrink-0 items-center">
+                <button type="button" id="langBtn" class="icon-pill ml-1" aria-label="Switch to Italian">
                     <span id="langFlag" aria-hidden="true">🇬🇧</span>
                 </button>
-                <button type="button" id="themeBtn" class="nav-icon-btn" aria-label="Passa al tema chiaro"
-                    aria-pressed="false">
-                    <i data-lucide="moon" class="icon-moon w-5 h-5" stroke-width="1.8"></i>
-                    <i data-lucide="sun" class="icon-sun w-5 h-5" stroke-width="1.8"></i>
+                <button type="button" id="themeBtn" class="icon-pill ml-1" aria-label="Switch to light theme" aria-pressed="false">
+                    <i data-lucide="sun" class="icon-sun h-[18px] w-[18px]" stroke-width="1.8"></i>
+                    <i data-lucide="moon" class="icon-moon h-[18px] w-[18px]" stroke-width="1.8"></i>
+                </button>
+                <a href="cv/index.html" class="btn btn-ring group relative ml-3.5 hidden sm:inline-flex">
+                    <span data-i18n="nav.cv">CV</span>
+                    <span aria-hidden="true" class="btn-fill" data-i18n="nav.cv">CV</span>
+                </a>
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn ml-1 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-top"></span>
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-bottom"></span>
                 </button>
             </div>
-        </nav>
+        </div>
+
+        <!-- Mobile menu: collapsible panel under the header. -->
+        <div id="mobileMenu" class="mobile-menu lg:hidden" hidden>
+            <nav aria-label="Mobile sections" class="mx-auto w-full max-w-[1200px] px-6 pb-5 pt-1 sm:px-8">
+                <ul class="flex flex-col">
+                    <li><a href="#home" data-nav="home" class="site-nav-link mobile-nav-link" data-i18n="nav.home">Home</a></li>
+                    <li><a href="#projects" data-nav="projects" class="site-nav-link mobile-nav-link" data-i18n="nav.projects">Projects</a></li>
+                    <li><a href="#process" data-nav="process" class="site-nav-link mobile-nav-link" data-i18n="nav.process">Method</a></li>
+                    <li><a href="#contact" data-nav="contact" class="site-nav-link mobile-nav-link" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+                <a href="cv/index.html" class="btn btn-primary mt-4 w-full" data-i18n="nav.cv">CV</a>
+            </nav>
+        </div>
     </header>
 
-    <!-- ===== Animated WebGL Background (UnicornStudio) ===== -->
-    <!-- Decorative full-screen layer behind everything (-z-10), with a mask that
-         fades its top and bottom edges into the page background. -->
-    <div class="aura-background-component top-0 w-full h-screen -z-10 brightness-75 mix-blend-screen absolute"
-        data-alpha-mask="80"
-        style="mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)">
-        <!-- data-us-project identifies the UnicornStudio scene to render. -->
-        <div class="aura-background-component top-0 w-full -z-10 absolute h-full">
-            <div data-us-project="uFY4IYPs2LU8fWm96Im2" class="absolute w-full h-full left-0 top-0 -z-10"></div>
-            <!-- The UnicornStudio UMD bundle is heavy, so it only loads in
-                 light mode (or on demand when switching to it via
-                 window.__loadAura() from script.js). Dark mode hides the
-                 animated scene entirely: no moving lights. -->
-            <script type="text/javascript">
-                window.__loadAura = function () {
-                    if (window.__auraLoading) return;
-                    window.__auraLoading = true;
-                    !function () { if (!window.UnicornStudio) { window.UnicornStudio = { isInitialized: !1 }; var i = document.createElement("script"); i.src = "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js", i.onload = function () { window.UnicornStudio.isInitialized || (UnicornStudio.init(), window.UnicornStudio.isInitialized = !0) }, (document.head || document.body).appendChild(i) } }();
-                };
-                if ((window.__portfolioTheme || "dark") !== "dark") window.__loadAura();
-            </script>
-        </div>
-    </div>
+    <main>
 
-    <!-- ===== Decorative Background Layers (pure CSS) ===== -->
-    <!-- fixed + inset-0 + pointer-events-none: covers the viewport but never blocks
-         clicks; z-0 puts it behind the main content (z-20). -->
-    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden flex items-center justify-center">
-        <div
-            class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-[60vh] bg-gradient-to-b from-zinc-400/30 via-zinc-500/5 to-transparent z-10">
-        </div>
-        <div
-            class="absolute top-[10%] left-1/2 -translate-x-1/2 w-48 h-56 bg-zinc-400/10 blur-[100px] rounded-full z-10">
-        </div>
-        <div
-            class="absolute -top-[50vh] w-[150vw] h-[100vh] rounded-[100%] border border-zinc-500/10 shadow-[0_0_120px_rgba(161,161,170,0.1)]">
-        </div>
-        <div
-            class="absolute top-[20vh] w-[120vw] h-[120vh] rounded-[100%] border border-zinc-600/5 shadow-[0_0_80px_rgba(161,161,170,0.05)]">
-        </div>
-        <div class="absolute top-[30%] left-[15%] w-64 h-64 bg-zinc-500/5 blur-[80px] rounded-full"></div>
-        <div class="absolute bottom-[20%] right-[20%] w-80 h-80 bg-zinc-400/5 blur-[100px] rounded-full"></div>
-    </div>
-
-    <!-- ===== Hero Section (#home) ===== -->
-    <!-- id="home" is the nav target; scroll-mt-24 offsets the fixed navbar.
-         The section ignores pointer events so decorative layers show through, while
-         the inner hero grid re-enables them with pointer-events-auto. -->
-    <main id="home"
-        class="relative z-20 container mx-auto px-5 tablet:px-16 desktop:px-[120px] flex flex-col justify-center pt-28 tablet:pt-28 desktop:pt-[120px] pb-5 tablet:pb-14 desktop:pb-16 pointer-events-none scroll-mt-24">
-
-        <!-- Two-column hero on desktop, one column below; items-center aligns text and collage. -->
-        <div
-            class="grid grid-cols-1 desktop:grid-cols-2 desktop:gap-12 pointer-events-auto gap-x-16 gap-y-16 items-center min-h-[70vh]">
-
-            <!-- Left column: headline, three value propositions and specialization badge. -->
-            <div class="flex flex-col gap-10 text-left desktop:pr-8">
-                <!-- Main headline. .animate-on-scroll starts paused; script.js adds .animate
-                     when the element enters the viewport. -->
-                <h1
-                    class="type-h1 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll animate font-semibold text-white/95 tracking-tight">
-                    Alex Di Paolo <br>
-                    <span class="type-h1-sub block text-zinc-500" data-i18n="hero.role">Software Developer - IT System Designer</span>
-                </h1>
-
-                <!-- Value propositions: Iconify icons; group-hover lightens each icon. -->
-                <div class="flex flex-col gap-5 pt-4 [animation:animationIn_0.8s_ease-out_0.3s_both] animate-on-scroll">
-                    <div class="flex items-start gap-4 type-body-lg font-normal text-zinc-400 group">
-                        <iconify-icon icon="solar:check-circle-linear"
-                            class="w-6 h-6 flex items-center justify-center text-zinc-500 mt-0.5 group-hover:text-zinc-300 transition-colors flex-shrink-0"
-                            style="stroke-width: 1.5;"></iconify-icon>
-                        <span><span class="text-zinc-200 font-medium" data-i18n="hero.f1t">Full-Stack Development</span><span
-                                class="text-zinc-600 mx-2.5">|</span><span data-i18n="hero.f1d">Software Developer and IT System Designer with experience in designing and developing complex web ecosystems within engineering environments.</span></span>
-                    </div>
-                    <div class="flex items-start gap-4 type-body-lg font-normal text-zinc-400 group">
-                        <iconify-icon icon="solar:check-circle-linear"
-                            class="w-6 h-6 flex items-center justify-center text-zinc-500 mt-0.5 group-hover:text-zinc-300 transition-colors flex-shrink-0"
-                            style="stroke-width: 1.5;"></iconify-icon>
-                        <span class=""><span class="text-zinc-200 font-medium" data-i18n="hero.f2t">Software Architecture &amp; SDLC</span><span class="text-zinc-600 mx-2.5">|</span><span data-i18n="hero.f2d">Backed by a strong academic and professional background, I manage the entire software development life cycle (SDLC), from architecture to production deployment.</span></span>
-                    </div>
-                    <div class="flex items-start gap-4 type-body-lg font-normal text-zinc-400 group">
-                        <iconify-icon icon="solar:check-circle-linear"
-                            class="w-6 h-6 flex items-center justify-center text-zinc-500 mt-0.5 group-hover:text-zinc-300 transition-colors flex-shrink-0"
-                            style="stroke-width: 1.5;"></iconify-icon>
-                        <span class=""><span class="text-zinc-200 font-medium" data-i18n="hero.f3t">Scalable Platform Engineering</span><span
-                                class="text-zinc-600 mx-2.5">|</span><span data-i18n="hero.f3d">I build custom management platforms that combine structural robustness, scalability, and interoperability with an excellent end-user experience.</span></span>
-                    </div>
+        <!-- ===== Hero ===== -->
+        <!-- Eyebrow row, asymmetric 12-column headline + paragraph, two pill buttons. -->
+        <header id="home" class="mx-auto w-full max-w-[1200px] scroll-mt-24 px-6 pt-28 sm:px-8 sm:pt-32">
+            <div>
+                <div class="reveal mb-7 flex flex-wrap items-center gap-x-2 gap-y-3 text-[13px] text-secondary [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
+                    <span class="font-mono uppercase tracking-[0.02em] text-primary" data-i18n="hero.eyebrowName">Alex Di Paolo</span>
+                    <span class="sm:ml-2 sm:border-l sm:border-border sm:pl-4" data-i18n="hero.eyebrowRole">Software Developer · IT System Designer</span>
                 </div>
-
-                <!-- Specialization badge. .gold-badge (style.css) adds the gold gradient
-                     and the moving sheen. -->
-                <div
-                    class="gold-badge flex items-center gap-3 rounded-2xl px-5 py-4 w-fit max-w-full [animation:animationIn_0.8s_ease-out_0.45s_both] animate-on-scroll">
-                    <div
-                        class="relative z-[2] w-10 h-10 rounded-full bg-yellow-950/15 border border-yellow-950/20 flex items-center justify-center shrink-0">
-                        <i data-lucide="award" class="w-5 h-5 text-yellow-950" stroke-width="1.8"></i>
+                <div class="grid gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-6 lg:gap-y-0 lg:pb-4">
+                    <div class="reveal lg:col-span-7 lg:row-start-1 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                        <h1 class="font-display text-[44px] font-[525] leading-[1.02] tracking-[-0.01em] text-primary text-balance sm:text-[60px] lg:pr-10 lg:text-[68px]" data-i18n="hero.title">Software that moves<br class="hidden lg:block"> your business forward.</h1>
                     </div>
-                    <div class="relative z-[2] flex flex-col leading-tight min-w-0">
-                        <span class="eyebrow-caps text-[11px] font-semibold uppercase text-yellow-950/70" data-i18n="hero.badgeKicker">Specialization</span>
-                        <span class="text-base tablet:text-lg font-semibold text-yellow-950 tracking-tight truncate" data-i18n="hero.badgeTitle">Enterprise Platforms • SDLC • Scalable</span>
+                    <div class="reveal lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:pt-2 [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
+                        <p class="text-[18px] leading-[30px] text-pretty">
+                            <span class="font-medium text-primary" data-i18n="hero.lead">Full-Stack Development, Software Architecture &amp; Scalable Platforms.</span>
+                            <span class="text-secondary" data-i18n="hero.sub">Software Developer and IT System Designer: I manage the entire software development life cycle (SDLC) of complex web ecosystems in engineering contexts and build custom management platforms that combine structural robustness, scalability, interoperability and an excellent user experience.</span>
+                        </p>
+                    </div>
+                    <div class="reveal flex flex-wrap gap-2 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-8 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+                        <a href="#projects" class="btn btn-primary" data-i18n="hero.cta1">Projects</a>
+                        <a href="#contact" class="btn btn-ring" data-i18n="hero.cta2">Contact me</a>
                     </div>
                 </div>
             </div>
+        </header>
 
-            <!-- Right column: floating image collage. Each .glass-card is absolutely
-                 positioned with its own z-index; hover scales it and lifts it to z-[100].
-                 .glass-card/.glass-highlight (style.css) create the glassmorphism look. -->
-            <div
-                class="desktop:h-[650px] block [animation:animationIn_0.8s_ease-out_0.4s_both] animate-on-scroll animate w-full h-[500px] z-50 pointer-events-auto relative">
-                <!-- VR visor image card (z-61). -->
-                <div
-                    class="glass-card absolute top-[5%] left-[5%] w-40 desktop:w-48 aspect-square rotate-[-4deg] p-2 tablet:p-3 z-[61] transition-all duration-500 ease-out hover:scale-105 hover:z-[100]">
-                    <div
-                        class="relative w-full h-full rounded-xl overflow-hidden bg-zinc-900 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
-                        <img src="images/hero_vr_visor.png" alt="Futuristic VR visor with purple neon glow"
-                            class="absolute inset-0 w-full h-full object-cover opacity-95">
-                        <div
-                            class="bg-gradient-to-tr from-black/40 to-transparent absolute top-0 right-0 bottom-0 left-0">
+        <!-- ===== Projects Grid (#projects) ===== -->
+        <!-- Section rule, "Projects" label and 7 tall showcase cards (3 + 3 + 1 grid).
+             Each card keeps the interactive mock-up from the original portfolio, restyled
+             with the warm theme tokens (light/dark). Titles are the only links so the
+             mock-ups (QR, approval toggle, steppers, tickets, ESG bars) stay interactive. -->
+        <section id="projects" aria-label="Projects" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-8 lg:items-baseline">
+                    <p class="reveal col-span-2 mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="projects.eyebrow">Projects</p>
+                </div>
+                <div class="mt-2">
+                    <ul aria-label="Selected projects" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:gap-6">
+
+
+                        <!-- Card 1: Athena (interactive QR zoom) -->
+                        <li class="reveal [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll">
+                            <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="projects/athena/athena.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        Athena
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p2.desc">Multi-tenant platform for selling, managing and validating museum passes.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagMuseum">MUSEUM</span>
+
+                                <!-- Museum Pass mock-up with zoomable QR (old portfolio visual). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 flex-col items-center justify-center gap-3 overflow-hidden">
+                                    <div class="mock-card flex w-[92%] max-w-[280px] flex-col gap-3 rounded-2xl p-4">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[12.5px] font-medium text-primary" data-i18n="card.museumPass">Museum Pass</span>
+                                            <span class="font-mono text-[10.5px] text-secondary">#01842</span>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <!-- Card QR zoom button (script.js binds every .js-qr-zoom). -->
+                                            <button type="button" id="athenaQrBtnCard" class="athena-qr js-qr-zoom flex h-14 w-14 shrink-0 cursor-zoom-in items-center justify-center rounded-xl border border-border bg-primary/[0.03]" aria-pressed="false" aria-label="Zoom Museum Pass QR">
+                                                <i data-lucide="qr-code" class="h-8 w-8 text-primary pointer-events-none" stroke-width="1.5"></i>
+                                            </button>
+                                            <div class="flex flex-col gap-0.5">
+                                                <span class="text-[11.5px] font-medium text-primary" data-i18n="card.validAdult">Valid · Adult</span>
+                                                <span class="text-[11px] text-secondary" data-i18n="card.museumNetwork">City museums</span>
+                                                <span class="text-[10.5px] text-secondary/80" data-i18n="card.validTime">Today · 12:30</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700">
+                                        <i data-lucide="check" class="h-3.5 w-3.5" stroke-width="2"></i>
+                                        <span data-i18n="card.accessGranted">Access granted</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+
+                        <!-- Card 2: Easy Work (interactive approval toggle) -->
+                        <li class="reveal [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                            <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="projects/easywork/easywork.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        Easy Work
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p3.desc">All-in-one cloud platform for business process digitization, with web and native mobile apps.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">HR · WORKFLOW</span>
+
+                                <!-- Leave request mock-up with approval toggle (old portfolio visual). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                                    <div class="flex w-[92%] max-w-[300px] flex-col" data-approval-demo>
+                                        <div class="mock-card flex flex-col gap-3.5 rounded-2xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12.5px] font-medium text-primary" data-i18n="card.leaveRequest">Leave request</span>
+                                                <span data-status-pill class="rounded bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-700">Pending</span>
+                                            </div>
+                                            <div class="flex items-center gap-2.5 text-[11.5px] text-secondary">
+                                                <i data-lucide="calendar-days" class="h-4 w-4 text-secondary" stroke-width="1.6"></i>
+                                                <span data-i18n="card.leaveDates">3 days · 12–14 Jun</span>
+                                            </div>
+                                            <div class="flex flex-col gap-2.5">
+                                                <button type="button" class="approval-toggle is-approved flex min-h-[40px] w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-primary/[0.02] px-3 py-2 text-left" aria-pressed="true" aria-label="Toggle manager approval">
+                                                    <span class="approval-icon flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15 text-emerald-700 pointer-events-none">
+                                                        <i data-lucide="check" class="icon-approved h-3 w-3 pointer-events-none" stroke-width="2.5"></i>
+                                                        <i data-lucide="x" class="icon-denied h-3 w-3 pointer-events-none" stroke-width="2.5"></i>
+                                                    </span>
+                                                    <span class="flex flex-col pointer-events-none">
+                                                        <span class="approval-text text-[12px] font-medium text-primary">Manager approved</span>
+                                                        <span class="approval-sub text-[10.5px] text-secondary">09 Jun · 10:12</span>
+                                                    </span>
+                                                </button>
+                                                <div class="flex items-center gap-3 rounded-xl border border-border bg-primary/[0.02] px-3 py-2">
+                                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-primary/[0.03] text-secondary">
+                                                        <i data-lucide="clock" class="h-3 w-3" stroke-width="2"></i>
+                                                    </span>
+                                                    <span class="flex flex-col">
+                                                        <span class="text-[12px] text-secondary" data-i18n="card.hrReview">HR review pending</span>
+                                                        <span class="text-[10.5px] text-secondary/80" data-i18n="card.awaitingApproval">Awaiting approval</span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+
+                        <!-- Card 3: Kairos Tech Lab (Kairos website mock-up) -->
+                        <li class="reveal [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                            <div class="product-card kairos-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="projects/kairos/kairos.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        Kairos Tech Lab
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p6.desc">Corporate WordPress one-page website: identity, services, privacy policy, cookie consent and ISO 27001 letterhead.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">WORDPRESS</span>
+
+                                <!-- Live Kairos website mock-up (anonymised structure, brand palette). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                                    <div class="kairos-window mock-card w-[92%] max-w-[300px] overflow-hidden rounded-2xl">
+                                        <div class="flex items-center gap-1.5 border-b border-border bg-primary/[0.02] px-3 py-2">
+                                            <span class="h-2 w-2 rounded-full bg-red-400/70"></span>
+                                            <span class="h-2 w-2 rounded-full bg-amber-400/70"></span>
+                                            <span class="h-2 w-2 rounded-full bg-emerald-400/70"></span>
+                                            <span class="ml-2 flex h-5 flex-1 items-center justify-center rounded-full bg-background px-2 font-mono text-[9px] text-secondary">kairostechlab.it</span>
+                                        </div>
+                                        <div class="flex flex-col gap-3 p-4">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span class="flex items-center gap-1.5 text-[10.5px] font-medium text-primary">
+                                                    <svg class="kairos-logo h-4 w-4" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7">
+                                                        <rect x="14" y="14" width="72" height="72" rx="16"/>
+                                                        <path d="M27 67 L44 45 M50 61 L68 36 M50 61 L64 70" stroke-linecap="round"/>
+                                                        <circle cx="45" cy="43" r="6" fill="currentColor" stroke="none"/>
+                                                        <circle cx="70" cy="33" r="6" fill="currentColor" stroke="none"/>
+                                                        <circle cx="50" cy="61" r="6" fill="currentColor" stroke="none"/>
+                                                        <circle cx="67" cy="72" r="6" fill="currentColor" stroke="none"/>
+                                                    </svg>
+                                                    Kairos Tech Lab
+                                                </span>
+                                                <span class="font-mono text-[8px] uppercase tracking-[0.1em] text-secondary">Coding a new way</span>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-1.5">
+                                                <span class="kairos-tile flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="trending-up" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>AI per il Finance</span>
+                                                <span class="kairos-tile flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="layout-grid" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>Sistemi IT</span>
+                                                <span class="kairos-tile flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="users" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>Consulenza</span>
+                                                <span class="kairos-tile flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="landmark" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>PA</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+
+                        <!-- Card 4: Akerus (plant reading mock-up) -->
+                        <li class="reveal [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                            <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="projects/akerus/akerus.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        Akerus
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p4.desc">Software modules for digitizing operational logs and service requests in wastewater treatment.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagWater">WATER</span>
+
+                                <!-- Plant reading mock-up (old portfolio visual). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                                    <div class="mock-card flex w-[92%] max-w-[300px] flex-col gap-3 rounded-2xl p-4">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[12.5px] font-medium text-primary" data-i18n="card.plantReading">Plant reading #1042</span>
+                                            <span class="flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
+                                                <i data-lucide="lock" class="h-3 w-3" stroke-width="2"></i> <span data-i18n="card.signed">Signed</span>
+                                            </span>
+                                        </div>
+                                        <div class="flex items-end gap-2">
+                                            <span class="font-display text-[28px] font-[525] leading-none text-primary">7.4</span>
+                                            <span class="mb-0.5 text-[11.5px] text-secondary" data-i18n="card.phLine">pH · Line A</span>
+                                        </div>
+                                        <div class="h-px w-full bg-border"></div>
+                                        <div class="flex items-center justify-between text-[10.5px] text-secondary">
+                                            <span data-i18n="card.operator">Operator · Alex Di Paolo</span>
+                                            <span class="font-mono" data-i18n="card.dateTime">09 Jun 14:22</span>
+                                        </div>
+                                        <!-- "PDF report generated" row: decorative, hover effect only (no CV link). -->
+                                        <div tabindex="0" class="esg-row pdf-row flex min-h-[40px] w-full items-center gap-2 rounded-lg border border-border bg-primary/[0.02] px-2.5 py-1.5 text-left text-[11px] text-secondary" aria-label="PDF report generated">
+                                            <i data-lucide="file-text" class="pdf-icon h-3.5 w-3.5 shrink-0 text-secondary" stroke-width="1.6"></i>
+                                            <span class="pdf-label" data-i18n="card.pdfReport">PDF report generated</span>
+                                            <i data-lucide="maximize-2" class="pdf-icon ml-auto h-3 w-3 shrink-0 text-secondary" stroke-width="2"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+
+                        <!-- Card 5: AutoTriage NLP (wide card — interactive ticket triage + summary) -->
+                        <li class="reveal sm:col-span-2 [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
+                            <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="https://github.com/dipaoloalex-dev/AutoTriageNLP" target="_blank" rel="noopener noreferrer" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        AutoTriage NLP
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p1.desc">Intelligent system for ticket classification and prioritization for enterprise support.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">NLP</span>
+
+                                <!-- Live ticket-classification mock-up (old portfolio visual, theme-aware). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                                    <div class="triage-live grid w-full grid-cols-1 items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-7">
+                                        <div class="flex w-full flex-col gap-2.5">
+                                        <div class="flex items-center gap-2 px-1 text-[11.5px] text-secondary">
+                                            <span class="relative flex h-2 w-2">
+                                                <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 animate-ping"></span>
+                                                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+                                            </span>
+                                            <i data-lucide="sparkles" class="h-3.5 w-3.5 text-emerald-600" stroke-width="1.6"></i>
+                                            <span data-i18n="card.engine">AutoTriage engine</span>
+                                            <span class="ml-auto rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700">NLP</span>
+                                        </div>
+
+                                        <!-- Ticket rows are focusable so keyboard users get the hover expansion. -->
+                                        <div tabindex="0" role="button" aria-label="Ticket Printer not working, high priority" class="triage-ticket triage-high mock-card flex items-center gap-3 rounded-xl p-3">
+                                            <div class="triage-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-blue-500/20 bg-blue-500/10 text-blue-500">
+                                                <i data-lucide="printer" class="h-4 w-4" stroke-width="1.6"></i>
+                                            </div>
+                                            <div class="flex min-w-0 flex-1 flex-col">
+                                                <span class="truncate text-xs font-medium text-primary" data-i18n="card.t1title">Printer not working · Floor 3</span>
+                                                <span class="text-[10.5px] text-secondary" data-i18n="card.t1sub">Classified as Hardware</span>
+                                                <span class="triage-detail" data-i18n="card.t1detail">Auto-assign to Hardware queue · 98% confidence</span>
+                                            </div>
+                                            <span class="shrink-0 rounded bg-red-500/15 px-2 py-0.5 text-[10px] font-medium text-red-600" data-i18n="card.high">High</span>
+                                            <i data-lucide="chevron-right" class="triage-go h-4 w-4 shrink-0" stroke-width="2"></i>
+                                        </div>
+
+                                        <div tabindex="0" role="button" aria-label="Ticket VPN access request, medium priority" class="triage-ticket triage-medium mock-card flex items-center gap-3 rounded-xl p-3">
+                                            <div class="triage-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-violet-500/20 bg-violet-500/10 text-violet-500">
+                                                <i data-lucide="key-round" class="h-4 w-4" stroke-width="1.6"></i>
+                                            </div>
+                                            <div class="flex min-w-0 flex-1 flex-col">
+                                                <span class="truncate text-xs font-medium text-primary" data-i18n="card.t2title">VPN access request</span>
+                                                <span class="text-[10.5px] text-secondary" data-i18n="card.t2sub">Classified as IT / Access</span>
+                                                <span class="triage-detail" data-i18n="card.t2detail">Ready for auto-approval · 94% confidence</span>
+                                            </div>
+                                            <span class="shrink-0 rounded bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-700" data-i18n="card.medium">Medium</span>
+                                            <i data-lucide="chevron-right" class="triage-go h-4 w-4 shrink-0" stroke-width="2"></i>
+                                        </div>
+
+                                        <div tabindex="0" role="button" aria-label="Ticket Password reset, low priority" class="triage-ticket triage-low mock-card flex items-center gap-3 rounded-xl p-3">
+                                            <div class="triage-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-primary/[0.03] text-secondary">
+                                                <i data-lucide="mail" class="h-4 w-4" stroke-width="1.6"></i>
+                                            </div>
+                                            <div class="flex min-w-0 flex-1 flex-col">
+                                                <span class="truncate text-xs font-medium text-primary" data-i18n="card.t3title">Password reset</span>
+                                                <span class="text-[10.5px] text-secondary" data-i18n="card.t3sub">Classified as Account</span>
+                                                <span class="triage-detail" data-i18n="card.t3detail">All automated · self-service link sent</span>
+                                            </div>
+                                            <span class="shrink-0 rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-700" data-i18n="card.low">Low</span>
+                                            <i data-lucide="chevron-right" class="triage-go h-4 w-4 shrink-0" stroke-width="2"></i>
+                                        </div>
+                                        </div>
+                                        <div class="mock-card hidden flex-col gap-3 rounded-2xl p-4 sm:flex">
+                                            <div class="flex items-center justify-between">
+                                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="card.triageSummary">Triage summary</span>
+                                                <span class="flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="card.live">Live</span></span>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <div class="rounded-lg border border-border bg-primary/[0.02] p-2.5">
+                                                    <span class="block text-[10px] text-secondary" data-i18n="card.tickets">Tickets</span>
+                                                    <span class="mt-1 block font-display text-[24px] font-[525] leading-none text-primary">3</span>
+                                                </div>
+                                                <div class="rounded-lg border border-border bg-primary/[0.02] p-2.5">
+                                                    <span class="block text-[10px] text-secondary" data-i18n="card.autoResolved">Auto-resolved</span>
+                                                    <span class="mt-1 block font-display text-[24px] font-[525] leading-none text-emerald-700">100%</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-col gap-1.5 text-[11.5px]">
+                                                <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-secondary"><span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>Hardware</span><span class="font-medium text-primary">1</span></div>
+                                                <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-secondary"><span class="h-1.5 w-1.5 rounded-full bg-violet-500"></span><span data-i18n="card.catItAccess">IT / Access</span></span><span class="font-medium text-primary">1</span></div>
+                                                <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-secondary"><span class="h-1.5 w-1.5 rounded-full bg-[var(--secondary)]"></span>Account</span><span class="font-medium text-primary">1</span></div>
+                                            </div>
+                                            <p class="text-[11.5px] leading-5 text-secondary" data-i18n="card.avgConfidence">Avg. confidence 96% · every decision explained.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+
+                        <!-- Card 6: SkyFly (interactive LLP steppers) -->
+                        <li class="reveal [animation:animationIn_0.7s_ease-out_0.3s_both] animate-on-scroll">
+                            <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="projects/skyfly/skyfly.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        SkyFly
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p5.desc">Vertical ERP for the international trading of aeronautical spare parts.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagAviation">AVIATION</span>
+
+                                <!-- Life-Limited Part mock-up with editable counters (old portfolio visual). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                                    <div class="mock-card flex w-[92%] max-w-[300px] flex-col gap-3 rounded-2xl p-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-500/20 bg-sky-500/10 text-sky-600">
+                                                <i data-lucide="plane" class="h-4 w-4" stroke-width="1.6"></i>
+                                            </div>
+                                            <div class="flex flex-col">
+                                                <span class="text-[12.5px] font-medium text-primary" data-i18n="card.llp">Life-Limited Part</span>
+                                                <span class="font-mono text-[10px] text-secondary">P/N A320-32-11 · S/N 0042</span>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <div class="sky-metric rounded-lg border border-border bg-primary/[0.02] p-2.5" data-value="1240" data-step="10" data-min="0" data-max="9999" data-unit=" h">
+                                                <span class="block text-[10px] text-secondary" data-i18n="card.timeRemaining">Time remaining</span>
+                                                <div class="mt-1 flex items-center justify-between gap-1">
+                                                    <span class="sky-value text-[15px] font-semibold text-primary">1,240 h</span>
+                                                    <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                                        <button type="button" class="sky-btn" data-dir="1" aria-label="Increase time remaining"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                        <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease time remaining"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="sky-metric rounded-lg border border-border bg-primary/[0.02] p-2.5" data-value="860" data-step="1" data-min="0" data-max="9999" data-unit="">
+                                                <span class="block text-[10px] text-secondary" data-i18n="card.cyclesRemaining">Cycles remaining</span>
+                                                <div class="mt-1 flex items-center justify-between gap-1">
+                                                    <span class="sky-value text-[15px] font-semibold text-primary">860</span>
+                                                    <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                                        <button type="button" class="sky-btn" data-dir="1" aria-label="Increase cycles remaining"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                        <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease cycles remaining"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex w-fit items-center gap-1.5 rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 text-[10px] font-medium text-emerald-700">
+                                            <i data-lucide="shield-check" class="h-3 w-3" stroke-width="2"></i>
+                                            <span data-i18n="card.earItar">EAR / ITAR compliant</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+
+                        <!-- Card 7: ESGATE (interactive ESG bars) -->
+                        <li class="reveal [animation:animationIn_0.7s_ease-out_0.35s_both] animate-on-scroll">
+                            <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="projects/esgate/esgate.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        ESGATE
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p7.desc">Platform for collecting, assessing, and tracing ESG parameters with deterministic reproducibility.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">ESG · CSRD</span>
+
+                                <!-- ESG assessment mock-up with hoverable KPI bars (old portfolio visual). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                                    <div class="mock-card flex w-[92%] max-w-[300px] flex-col gap-3 rounded-2xl p-4">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[12.5px] font-medium text-primary" data-i18n="card.esgAssessment">ESG assessment</span>
+                                            <span class="rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary">CSRD · ESRS</span>
+                                        </div>
+                                        <div class="flex flex-col gap-2.5">
+                                            <div class="esg-row -mx-1 flex items-center gap-3 rounded-md px-1 py-0.5" tabindex="0">
+                                                <span class="w-16 text-[10.5px] text-secondary" data-i18n="card.environment">Environment</span>
+                                                <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-primary/[0.06]"><div class="esg-fill h-full rounded-full bg-emerald-600" style="width: 82%"></div></div>
+                                                <span class="esg-value w-7 text-right text-[10.5px] text-primary">82</span>
+                                            </div>
+                                            <div class="esg-row -mx-1 flex items-center gap-3 rounded-md px-1 py-0.5" tabindex="0">
+                                                <span class="w-16 text-[10.5px] text-secondary" data-i18n="card.social">Social</span>
+                                                <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-primary/[0.06]"><div class="esg-fill h-full rounded-full bg-brand" style="width: 74%"></div></div>
+                                                <span class="esg-value w-7 text-right text-[10.5px] text-primary">74</span>
+                                            </div>
+                                            <div class="esg-row -mx-1 flex items-center gap-3 rounded-md px-1 py-0.5" tabindex="0">
+                                                <span class="w-16 text-[10.5px] text-secondary">Governance</span>
+                                                <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-primary/[0.06]"><div class="esg-fill h-full rounded-full bg-violet-600" style="width: 91%"></div></div>
+                                                <span class="esg-value w-7 text-right text-[10.5px] text-primary">91</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-2 border-t border-border pt-2.5 text-[10.5px] text-secondary">
+                                            <i data-lucide="file-check" class="h-3.5 w-3.5 text-secondary" stroke-width="1.6"></i>
+                                            <span data-i18n="card.dossier">Technical dossier · versioned KPIs</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Management suite (#suite) — modular ERP showcase with tabs + app window ===== -->
+        <section id="suite" aria-labelledby="suite-title" class="mx-auto mt-24 w-full max-w-[1200px] px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-8 lg:items-baseline">
+                    <p class="reveal col-span-2 mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="suite.eyebrow">Management platform</p>
+                    <h2 id="suite-title" class="reveal col-start-1 max-w-[720px] font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="suite.title">One platform. Every process.</h2>
+                    <div class="col-start-2 row-start-2 hidden lg:block">
+                        <a href="#contact" class="arrow-link"><span data-i18n="suite.link">Talk about your project</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                    </div>
+                    <p class="reveal col-span-2 mt-4 max-w-[58ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="suite.desc">A modular management suite: registry, purchases &amp; sales, inventory, jobs, reports and many more modules in one place.</p>
+                    <div class="col-span-2 mt-4 lg:hidden">
+                        <a href="#contact" class="arrow-link"><span data-i18n="suite.link">Talk about your project</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                    </div>
+                </div>
+
+                <div class="mt-8 sm:mt-10" data-tabs>
+                    <div role="tablist" aria-label="Management suite modules" class="no-scrollbar -mx-6 flex flex-wrap items-center gap-x-0.5 gap-y-1 px-6 sm:mx-0 sm:flex-nowrap sm:overflow-x-auto sm:overflow-y-hidden sm:px-0">
+                        <button type="button" role="tab" aria-selected="true" data-tab="customers" class="tab-btn"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab1">Registry</span></button>
+                        <button type="button" role="tab" aria-selected="false" data-tab="sales" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab2">Purchases &amp; Sales</span></button>
+                        <button type="button" role="tab" aria-selected="false" data-tab="inventory" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab3">Inventory</span></button>
+                        <button type="button" role="tab" aria-selected="false" data-tab="workorders" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab4">Jobs</span></button>
+                        <button type="button" role="tab" aria-selected="false" data-tab="reports" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab5">Reports</span></button>
+                    </div>
+
+                    <div class="demo-window mt-4" role="tabpanel" aria-label="Management suite demo">
+                        <!-- Sidebar -->
+                        <aside aria-label="Suite sidebar" class="demo-sidebar hidden w-[220px] shrink-0 flex-col border-r border-[var(--app-border-soft)] bg-[var(--app-sidebar)] text-[14px] leading-[22px] md:flex">
+                            <div class="flex h-14 shrink-0 items-center gap-2 pl-5 pr-3">
+                                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-accent text-white"><i data-lucide="layout-grid" class="h-3.5 w-3.5" stroke-width="2"></i></span>
+                                <span class="text-[13px] font-medium text-[var(--app-fg)]">Dashboard</span>
+                            </div>
+                            <div class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-hidden px-2 pb-3">
+                                <button type="button" data-side="customers" aria-pressed="true" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="users" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideCustomers">Registry</span></button>
+                                <button type="button" data-side="sales" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="receipt" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideSales">Purchases &amp; Sales</span></button>
+                                <button type="button" data-side="inventory" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="package" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideInventory">Inventory</span></button>
+                                <button type="button" data-side="workorders" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="wrench" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideWorkorders">Jobs</span></button>
+                                <button type="button" data-side="reports" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="file-bar-chart" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideReports">Reports</span></button>
+                                <div class="mt-auto flex items-center gap-2.5 rounded-[12px] border border-[var(--app-border)] bg-[var(--app-bg)] px-3 py-2">
+                                    <img src="images/avatar-alex.png" alt="Alex Di Paolo" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover" loading="lazy">
+                                    <span class="flex min-w-0 flex-col leading-tight"><span class="truncate text-[12.5px] font-medium text-[var(--app-fg)]">Alex Di Paolo</span><span class="truncate text-[11px] text-[var(--app-fg-secondary)]" data-i18n="suite.userRole">Administrator</span></span>
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- Main -->
+                        <div class="demo-scroll min-w-0 flex-1 overflow-y-auto bg-[var(--app-bg)]">
+                            <div class="flex h-12 items-center justify-between border-b border-[var(--app-border-soft)] px-5 text-[12px] text-[var(--app-fg-secondary)] sm:px-6">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em]" data-i18n="suite.breadcrumb">Dashboard / Operations</span>
+                                <span class="flex items-center gap-1.5 text-[11px]"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="suite.synced">Synced 100%</span></span>
+                            </div>
+                            <div class="p-5 sm:p-6">
+
+                                <!-- Panel: Customers & CRM -->
+                                <div data-panel="customers" class="demo-panel">
+                                    <div class="flex flex-wrap items-start justify-between gap-3">
+                                        <div>
+                                            <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab1">Registry</h3>
+                                            <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.custDesc">Companies, contacts and history in one record.</p>
+                                        </div>
+                                        <span class="flex w-fit items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="suite.custActiveBadge">128 active</span></span>
+                                    </div>
+                                    <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                                        <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5">
+                                            <span class="block font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]" data-i18n="suite.kpiActive">Active customers</span>
+                                            <span class="mt-1 block font-display text-[24px] font-[525] leading-none text-[var(--app-fg)]">128</span>
+                                        </div>
+                                        <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5">
+                                            <span class="block font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]" data-i18n="suite.kpiOpp">Open opportunities</span>
+                                            <span class="mt-1 block font-display text-[24px] font-[525] leading-none text-[var(--app-fg)]">14</span>
+                                        </div>
+                                        <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5">
+                                            <span class="block font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]" data-i18n="suite.kpiResp">Avg. response</span>
+                                            <span class="mt-1 block font-display text-[24px] font-[525] leading-none text-[var(--app-fg)]">2h</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 overflow-hidden rounded-2xl border border-[var(--app-border)]">
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border)] bg-[var(--app-sidebar)] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]"><span data-i18n="suite.colCustomer">Customer</span><span data-i18n="suite.colCity">City</span><span data-i18n="suite.colContact">Contact</span><span data-i18n="suite.colStatus">Status</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-medium">Bianchi Meccanica</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityMilan">Milan (MI)</span><span class="text-[var(--app-fg-secondary)]">L. Bianchi</span><span class="text-emerald-700" data-i18n="suite.stActive">Active</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-medium">Verdi Costruzioni</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityRome">Rome (RM)</span><span class="text-[var(--app-fg-secondary)]">M. Verdi</span><span class="text-emerald-700" data-i18n="suite.stActive">Active</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-medium">Neri Logistica</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityTurin">Turin (TO)</span><span class="text-[var(--app-fg-secondary)]">A. Neri</span><span class="text-amber-700">Lead</span></div>
+                                        <div class="grid grid-cols-4 gap-2 px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-medium">Viola Impianti</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityNaples">Naples (NA)</span><span class="text-[var(--app-fg-secondary)]">S. Viola</span><span class="text-emerald-700" data-i18n="suite.stActive">Active</span></div>
+                                    </div>
+                                </div>
+
+                                <!-- Panel: Sales & Purchasing -->
+                                <div data-panel="sales" class="demo-panel" hidden>
+                                    <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab2">Purchases &amp; Sales</h3>
+                                    <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.salesDesc">From quote to invoice, one document flow.</p>
+                                    <div class="mt-4 flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5 text-[11.5px] font-medium text-[var(--app-fg)]">
+                                        <span class="rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-2.5 py-1.5" data-i18n="suite.flowQuote">Quote</span>
+                                        <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-[var(--app-fg-tertiary)]" stroke-width="2"></i>
+                                        <span class="rounded-lg border border-brand/30 bg-brand/10 px-2.5 py-1.5 text-brand" data-i18n="suite.flowOrder">Order</span>
+                                        <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-[var(--app-fg-tertiary)]" stroke-width="2"></i>
+                                        <span class="rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-2.5 py-1.5" data-i18n="suite.flowNote">Delivery note</span>
+                                        <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-[var(--app-fg-tertiary)]" stroke-width="2"></i>
+                                        <span class="rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-2.5 py-1.5" data-i18n="suite.flowInvoice">Invoice</span>
+                                    </div>
+                                    <div class="mt-4 overflow-hidden rounded-2xl border border-[var(--app-border)]">
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border)] bg-[var(--app-sidebar)] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]"><span data-i18n="suite.colDocument">Document</span><span data-i18n="suite.colCustomer">Customer</span><span data-i18n="suite.colAmount">Amount</span><span data-i18n="suite.colStatus">Status</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-mono text-[11px]">QUO-2026-118</span><span>Bianchi Meccanica</span><span class="font-medium">$4,800</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.stDraft">Draft</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-mono text-[11px]">ORD-2026-054</span><span>Verdi Costruzioni</span><span class="font-medium">$12,480</span><span class="text-brand" data-i18n="suite.stConfirmed">Confirmed</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-mono text-[11px]">DLV-2026-031</span><span>Viola Impianti</span><span class="font-medium">$7,150</span><span class="text-amber-700" data-i18n="suite.stShipped">Shipped</span></div>
+                                        <div class="grid grid-cols-4 gap-2 px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-mono text-[11px]">INV-2026-041</span><span>Neri Logistica</span><span class="font-medium">$21,900</span><span class="text-emerald-700" data-i18n="suite.stInvoiced">Invoiced</span></div>
+                                    </div>
+                                    <p class="mt-3 text-[12px] leading-5 text-[var(--app-fg-secondary)]" data-i18n="suite.salesNote">Linked documents: each step keeps prices, quantities and customer data in sync.</p>
+                                </div>
+
+                                <!-- Panel: Inventory & Assets (interactive steppers) -->
+                                <div data-panel="inventory" class="demo-panel" hidden>
+                                    <div class="flex flex-wrap items-start justify-between gap-3">
+                                        <div>
+                                            <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab3">Inventory</h3>
+                                            <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.invDesc">Stock, lots and serial numbers under control.</p>
+                                        </div>
+                                        <span class="flex w-fit items-center gap-1.5 rounded-full border border-[var(--app-border)] bg-[var(--app-sidebar)] px-2.5 py-1 text-[11px] font-medium text-[var(--app-fg-secondary)]"><i data-lucide="barcode" class="h-3.5 w-3.5" stroke-width="1.8"></i><span data-i18n="suite.invBadge">Serial · Lot · Expiry</span></span>
+                                    </div>
+                                    <div class="mt-4 flex items-center gap-3">
+                                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent"><i data-lucide="package" class="h-5 w-5" stroke-width="1.6"></i></span>
+                                        <div>
+                                            <h4 class="text-[13px] font-medium text-[var(--app-fg)]">Asset AX-2042</h4>
+                                            <p class="font-mono text-[10.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.invSerial">S/N 0042 · Warehouse A</p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                                        <div class="sky-metric rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-4" data-value="1240" data-step="10" data-min="0" data-max="9999" data-unit=" h">
+                                            <span class="block font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]" data-i18n="suite.invHours">Operating hours remaining</span>
+                                            <div class="mt-2 flex items-center justify-between gap-2">
+                                                <span class="sky-value font-display text-[28px] font-[525] leading-none text-[var(--app-fg)]">1,240 h</span>
+                                                <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                                    <button type="button" class="sky-btn" data-dir="1" aria-label="Increase operating hours remaining"><i data-lucide="chevron-up" class="h-4 w-4 pointer-events-none" stroke-width="2.5"></i></button>
+                                                    <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease operating hours remaining"><i data-lucide="chevron-down" class="h-4 w-4 pointer-events-none" stroke-width="2.5"></i></button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="sky-metric rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-4" data-value="860" data-step="1" data-min="0" data-max="9999" data-unit="">
+                                            <span class="block font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]" data-i18n="suite.invCycles">Cycles remaining</span>
+                                            <div class="mt-2 flex items-center justify-between gap-2">
+                                                <span class="sky-value font-display text-[28px] font-[525] leading-none text-[var(--app-fg)]">860</span>
+                                                <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                                    <button type="button" class="sky-btn" data-dir="1" aria-label="Increase cycles remaining"><i data-lucide="chevron-up" class="h-4 w-4 pointer-events-none" stroke-width="2.5"></i></button>
+                                                    <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease cycles remaining"><i data-lucide="chevron-down" class="h-4 w-4 pointer-events-none" stroke-width="2.5"></i></button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 overflow-hidden rounded-2xl border border-[var(--app-border)]">
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border)] bg-[var(--app-sidebar)] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]"><span data-i18n="suite.colItem">Item</span><span data-i18n="suite.colWarehouse">Warehouse</span><span data-i18n="suite.colOnHand">On hand</span><span data-i18n="suite.colReorder">Reorder</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span data-i18n="suite.itemSeal">Seal kit</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityNaples">Naples (NA)</span><span class="font-medium">42</span><span class="text-[var(--app-fg-secondary)]">10</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span data-i18n="suite.itemBearing">Bearing 6204</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityRome">Rome (RM)</span><span class="font-medium">8</span><span class="text-amber-700" data-i18n="suite.low">12 · Low</span></div>
+                                        <div class="grid grid-cols-4 gap-2 px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span data-i18n="suite.itemFilter">Filter cartridge</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityNaples">Naples (NA)</span><span class="font-medium">26</span><span class="text-[var(--app-fg-secondary)]">15</span></div>
+                                    </div>
+                                    <p class="mt-3 text-[12px] leading-5 text-[var(--app-fg-secondary)]" data-i18n="suite.invNote">Use the arrows to update remaining life — values flash blue on change.</p>
+                                </div>
+
+                                <!-- Panel: Work Orders -->
+                                <div data-panel="workorders" class="demo-panel" hidden>
+                                    <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab4">Jobs</h3>
+                                    <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.woDesc">Plan, assign and track every job.</p>
+                                    <ul class="mt-4 flex flex-col gap-2.5">
+                                        <li class="flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] px-4 py-3">
+                                            <span class="font-mono text-[11px] text-[var(--app-fg-secondary)]">WO-1042</span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="text-[13px] font-medium text-[var(--app-fg)]" data-i18n="suite.wo1">Line A · Preventive maintenance</span><span class="text-[11.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.wo1meta">M. Verdi · Today 14:00</span></span>
+                                            <span class="rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-700" data-i18n="suite.stScheduled">Scheduled</span>
+                                        </li>
+                                        <li class="flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] px-4 py-3">
+                                            <span class="font-mono text-[11px] text-[var(--app-fg-secondary)]">WO-1041</span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="text-[13px] font-medium text-[var(--app-fg)]" data-i18n="suite.wo2">Packaging · Line upgrade</span><span class="text-[11.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.wo2meta">L. Bianchi · Tomorrow 09:00</span></span>
+                                            <span class="rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-medium text-brand" data-i18n="suite.stInProgress">In progress</span>
+                                        </li>
+                                        <li class="flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] px-4 py-3">
+                                            <span class="font-mono text-[11px] text-[var(--app-fg-secondary)]">WO-1040</span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="text-[13px] font-medium text-[var(--app-fg)]" data-i18n="suite.wo3">Warehouse · Stock count</span><span class="text-[11.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.wo3meta">S. Viola · 09 Jun</span></span>
+                                            <span class="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700" data-i18n="suite.stDone">Done</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- Panel: Reports & Compliance -->
+                                <div data-panel="reports" class="demo-panel" hidden>
+                                    <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab5">Reports</h3>
+                                    <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.repDesc">KPIs, exports and audit trail.</p>
+                                    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                                        <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5">
+                                            <p class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]" data-i18n="suite.sideReports">Reports</p>
+                                            <ul class="mt-2.5 flex flex-col gap-2">
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="file-text" class="h-4 w-4 shrink-0 text-[var(--app-fg-secondary)]" stroke-width="1.7"></i><span class="flex-1" data-i18n="suite.repStock">Monthly stock report</span><span class="rounded bg-[var(--app-wash-strong)] px-2 py-0.5 font-mono text-[10px] text-[var(--app-fg-secondary)]">PDF</span></li>
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="file-text" class="h-4 w-4 shrink-0 text-[var(--app-fg-secondary)]" stroke-width="1.7"></i><span class="flex-1" data-i18n="suite.repStatement">Customer statement</span><span class="rounded bg-[var(--app-wash-strong)] px-2 py-0.5 font-mono text-[10px] text-[var(--app-fg-secondary)]">PDF</span></li>
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="table" class="h-4 w-4 shrink-0 text-[var(--app-fg-secondary)]" stroke-width="1.7"></i><span class="flex-1" data-i18n="suite.repSales">Sales by customer</span><span class="rounded bg-[var(--app-wash-strong)] px-2 py-0.5 font-mono text-[10px] text-[var(--app-fg-secondary)]">CSV</span></li>
+                                            </ul>
+                                        </div>
+                                        <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5">
+                                            <p class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]">Compliance</p>
+                                            <ul class="mt-2.5 flex flex-col gap-2">
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-600" stroke-width="2"></i><span class="flex-1" data-i18n="suite.compGdpr">GDPR audit log</span><span class="font-mono text-[10.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.stVerified">Verified</span></li>
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-600" stroke-width="2"></i><span class="flex-1" data-i18n="suite.compRbac">Role-based access</span><span class="font-mono text-[10.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.stEnabled">Enabled</span></li>
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-600" stroke-width="2"></i><span class="flex-1" data-i18n="suite.compRetention">Document retention</span><span class="font-mono text-[10.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.stOnFile">On file</span></li>
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-600" stroke-width="2"></i><span class="flex-1" data-i18n="suite.compBackup">Backup &amp; restore</span><span class="font-mono text-[10.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.stTested">Tested</span></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="glass-highlight"></div>
-                </div>
-                <!-- Neon box image card (z-62). -->
-                <div
-                    class="glass-card absolute top-[15%] right-[5%] w-48 desktop:w-56 aspect-[4/3] rotate-[3deg] p-2 tablet:p-3 z-[62] transition-all duration-500 ease-out hover:scale-105 hover:z-[100]">
-                    <div
-                        class="relative w-full h-full rounded-xl overflow-hidden bg-zinc-900 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
-                        <img src="images/hero_neon_box.png" alt="Black package with purple neon edge lighting"
-                            class="absolute inset-0 w-full h-full object-cover opacity-95">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-black/40 to-transparent"></div>
-                    </div>
-                    <div class="glass-highlight"></div>
-                </div>
-                <!-- Chrome spike image card (z-63). -->
-                <div
-                    class="glass-card desktop:w-44 aspect-[3/4] tablet:p-3 w-36 z-[63] pt-2 pr-2 pb-2 pl-2 absolute top-[40%] left-[0%] rotate-[-2deg] transition-all duration-500 ease-out hover:scale-105 hover:z-[100]">
-                    <div
-                        class="relative w-full h-full rounded-xl overflow-hidden bg-zinc-900 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
-                        <img src="images/hero_chrome_spike.png" alt="Abstract chrome metallic fin sculpture"
-                            class="absolute inset-0 w-full h-full object-cover opacity-95">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-black/40 to-transparent"></div>
-                    </div>
-                    <div class="glass-highlight"></div>
-                </div>
-                <!-- Neon ring image card (z-64). -->
-                <div
-                    class="glass-card absolute top-[35%] right-[15%] w-52 desktop:w-64 aspect-square rotate-[2deg] p-2 tablet:p-3 z-[64] transition-all duration-500 ease-out hover:scale-105 hover:z-[100]">
-                    <div
-                        class="relative w-full h-full rounded-xl overflow-hidden bg-zinc-900 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
-                        <img src="images/hero_neon_ring.png" alt="Rainbow neon eclipse ring on black"
-                            class="absolute inset-0 w-full h-full object-cover opacity-95">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-black/40 to-transparent"></div>
-                    </div>
-                    <div class="glass-highlight"></div>
-                </div>
-                <!-- Glass pebble image card (z-62). -->
-                <div
-                    class="glass-card absolute bottom-[5%] left-[20%] w-44 desktop:w-52 aspect-square rotate-[4deg] p-2 tablet:p-3 z-[62] transition-all duration-500 ease-out hover:scale-105 hover:z-[100]">
-                    <div
-                        class="relative w-full h-full rounded-xl overflow-hidden bg-zinc-900 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
-                        <img src="images/hero_glass_pebble.png" alt="Iridescent glass pebble on black background"
-                            class="absolute inset-0 w-full h-full object-cover opacity-95">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-black/40 to-transparent"></div>
-                    </div>
-                    <div class="glass-highlight"></div>
-                </div>
-                <!-- Particle hand image card (z-61). -->
-                <div
-                    class="glass-card absolute bottom-[0%] right-[10%] w-36 desktop:w-44 aspect-[4/3] rotate-[-3deg] p-2 tablet:p-3 z-[61] transition-all duration-500 ease-out hover:scale-105 hover:z-[100]">
-                    <div
-                        class="relative w-full h-full rounded-xl overflow-hidden bg-zinc-900 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
-                        <img src="images/hero_particle_hand.png" alt="Hand formed by white digital particles"
-                            class="absolute inset-0 w-full h-full object-cover opacity-95">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-black/40 to-transparent"></div>
-                    </div>
-                    <div class="glass-highlight"></div>
                 </div>
             </div>
-        </div>
+        </section>
+
+        <!-- ===== Method (#process) — 3 feature cards (Grok Bot style) ===== -->
+        <section id="process" aria-labelledby="process-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-8 lg:items-baseline">
+                    <p class="reveal col-span-2 mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="process.eyebrow">Method</p>
+                    <h2 id="process-title" class="reveal col-start-1 max-w-[720px] font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="process.title">A website is essential for your business.</h2>
+                    <div class="col-start-2 row-start-2 hidden lg:block">
+                        <a href="#contact" class="arrow-link"><span data-i18n="process.link">Start a project</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                    </div>
+                    <p class="reveal col-span-2 mt-4 max-w-[58ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="process.intro">It increases your chances of selling your products and services. Here are the main advantages of going online.</p>
+                    <div class="col-span-2 mt-4 lg:hidden">
+                        <a href="#contact" class="arrow-link"><span data-i18n="process.link">Start a project</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                    </div>
+                </div>
+
+                <div class="mt-8 sm:mt-10">
+                    <div class="grid gap-3 lg:grid-cols-3 xl:gap-6">
+
+                        <!-- Card 1: Benefits of going online -->
+                        <article class="group reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                            <h3 class="text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="process.s1title">Benefits of going online</h3>
+                            <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="process.s1tag">Why do you need a website?</p>
+                            <figure class="mt-auto pt-8">
+                                <div class="feature-stage">
+                                    <div class="method-panel rounded-2xl border border-border bg-background p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+                                        <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                            <span class="flex items-center gap-1.5 text-[12px] font-medium text-primary"><i data-lucide="monitor" class="h-3.5 w-3.5 text-accent" stroke-width="1.8"></i><span data-i18n="process.s1panel">Online presence</span></span>
+                                            <span class="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700" data-i18n="process.s1badge">7 benefits</span>
+                                        </div>
+                                        <ul class="mt-2.5 grid grid-cols-1 gap-2 text-[12.5px] leading-4 text-primary sm:grid-cols-2">
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:chart-2-bold-duotone" class="h-4 w-4 shrink-0 text-blue-500"></iconify-icon><span data-i18n="process.s1i1">Track your statistics</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:eye-bold-duotone" class="h-4 w-4 shrink-0 text-violet-500"></iconify-icon><span data-i18n="process.s1i2">Understand your website's impact</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:verified-check-bold-duotone" class="h-4 w-4 shrink-0 text-emerald-600"></iconify-icon><span data-i18n="process.s1i3">Give your business credibility</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:cloud-upload-bold-duotone" class="h-4 w-4 shrink-0 text-sky-500"></iconify-icon><span data-i18n="process.s1i4">Digitize your business</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:wallet-money-bold-duotone" class="h-4 w-4 shrink-0 text-teal-600"></iconify-icon><span data-i18n="process.s1i5">Monetize your website</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:magnifer-bold-duotone" class="h-4 w-4 shrink-0 text-orange-500"></iconify-icon><span data-i18n="process.s1i6">Rank on Google</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:rocket-bold-duotone" class="h-4 w-4 shrink-0 text-red-500"></iconify-icon><span data-i18n="process.s1i7">Support your project online</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </figure>
+                        </article>
+
+                        <!-- Card 2: Common problems -->
+                        <article class="group reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                            <h3 class="text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="process.s2title">Common problems</h3>
+                            <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="process.s2tag">Managing a service business?</p>
+                            <figure class="mt-auto pt-8">
+                                <div class="feature-stage">
+                                    <div class="method-panel rounded-2xl border border-border bg-background p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+                                        <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                            <span class="flex items-center gap-1.5 text-[12px] font-medium text-primary"><i data-lucide="alert-triangle" class="h-3.5 w-3.5 text-amber-600" stroke-width="1.8"></i><span data-i18n="process.s2panel">Manual work</span></span>
+                                            <span class="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-700" data-i18n="process.s2badge">5 issues</span>
+                                        </div>
+                                        <ul class="mt-2.5 flex flex-col gap-2 text-[12.5px] leading-4 text-primary">
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:danger-circle-bold-duotone" class="h-4 w-4 shrink-0 text-orange-500"></iconify-icon><span data-i18n="process.s2i1">Late product purchases</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:danger-circle-bold-duotone" class="h-4 w-4 shrink-0 text-orange-500"></iconify-icon><span data-i18n="process.s2i2">Last-minute cancellations</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:danger-circle-bold-duotone" class="h-4 w-4 shrink-0 text-orange-500"></iconify-icon><span data-i18n="process.s2i3">Overlapping staff availability</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:danger-circle-bold-duotone" class="h-4 w-4 shrink-0 text-orange-500"></iconify-icon><span data-i18n="process.s2i4">Messy appointment calendar</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:danger-circle-bold-duotone" class="h-4 w-4 shrink-0 text-orange-500"></iconify-icon><span data-i18n="process.s2i5">Bookings scattered across social media</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </figure>
+                        </article>
+
+                        <!-- Card 3: All automated -->
+                        <article class="group reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                            <h3 class="text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty"><span data-i18n="process.s3titleA">All</span> <span data-i18n="process.s3titleB">automated</span></h3>
+                            <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="process.s3tag">Ready to automate?</p>
+                            <figure class="mt-auto pt-8">
+                                <div class="feature-stage">
+                                    <div class="method-panel flex flex-col gap-2.5 rounded-2xl border border-border bg-background p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+                                        <div class="automation-row flex items-center gap-3 rounded-xl border border-border bg-primary/[0.02] p-3">
+                                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-white"><iconify-icon icon="solar:widget-5-bold-duotone" class="h-4 w-4"></iconify-icon></span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="truncate text-[13px] font-medium text-primary">Web App</span><span class="truncate text-[11.5px] text-secondary" data-i18n="process.s3webSub">Appointments &amp; purchases</span></span>
+                                            <span class="flex shrink-0 items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700">100% <i data-lucide="check-circle-2" class="h-3 w-3" stroke-width="2"></i></span>
+                                        </div>
+                                        <div class="automation-row flex items-center gap-3 rounded-xl border border-border bg-primary/[0.02] p-3">
+                                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-white"><iconify-icon icon="solar:sun-bold-duotone" class="h-4 w-4"></iconify-icon></span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="truncate text-[13px] font-medium text-primary" data-i18n="process.s3site">Website</span><span class="truncate text-[11.5px] text-secondary" data-i18n="process.s3siteSub">Customers from social, phone &amp; web</span></span>
+                                            <span class="flex shrink-0 items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700">100% <i data-lucide="check-circle-2" class="h-3 w-3" stroke-width="2"></i></span>
+                                        </div>
+                                        <div class="automation-row automation-row-muted flex items-center gap-3 rounded-xl border border-border bg-primary/[0.02] p-3 opacity-60">
+                                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><iconify-icon icon="solar:bolt-bold-duotone" class="h-4 w-4"></iconify-icon></span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="truncate text-[13px] font-medium text-primary" data-i18n="process.s3manual">Manual booking</span><span class="truncate text-[11.5px] text-secondary" data-i18n="process.s3manualSub">No more last-minute chaos</span></span>
+                                            <span class="flex shrink-0 items-center gap-1 rounded bg-primary/[0.05] px-2 py-0.5 text-[11px] font-medium text-secondary">0% <i data-lucide="x-circle" class="h-3 w-3" stroke-width="2"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </figure>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Contact CTA (#contact) — centered panel + composer + channels (Grok closing CTA style) ===== -->
+        <section id="contact" aria-labelledby="contact-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <p class="reveal mb-8 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty sm:mb-10 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="contact.eyebrow">Contact</p>
+            <div class="flex flex-col items-center rounded-[28px] border border-border bg-background px-6 py-16 text-center sm:py-20">
+                <h2 id="contact-title" class="reveal font-display text-[32px] font-[525] leading-[1.1] tracking-[-0.005em] text-primary text-balance sm:text-[40px] [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="contact.title">Let's build something together.</h2>
+                <p class="reveal mt-4 max-w-[52ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="contact.sub">Whether it's a project, a collaboration, or a proposal, I'd love to hear from you.</p>
+
+                <!-- Composer-style mailto link -->
+                <div class="reveal mt-8 w-full [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="composer mx-auto block w-full max-w-[684px] text-left" aria-label="Send me an email">
+                        <span class="flex min-h-[52px] items-center px-4 pb-2 pt-4 text-[15px] leading-6 text-primary/45">
+                            <span data-i18n="contact.placeholder">Tell me about your project</span><span aria-hidden="true" class="composer-caret"></span>
+                        </span>
+                        <span class="flex items-center justify-between p-3">
+                            <span class="flex items-center gap-0.5">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-full text-secondary"><i data-lucide="plus" class="h-[18px] w-[18px]" stroke-width="1.8"></i></span>
+                            </span>
+                            <span class="ml-auto flex items-center gap-1">
+                                <span class="flex h-8 items-center gap-2 rounded-full pl-3 pr-2 text-[15px] leading-6 text-secondary">Auto <i data-lucide="chevron-down" class="h-4 w-4" stroke-width="1.8"></i></span>
+                                <span class="flex h-8 w-8 items-center justify-center rounded-full text-secondary"><i data-lucide="mic" class="h-5 w-5" stroke-width="1.7"></i></span>
+                                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-ivory"><i data-lucide="arrow-up" class="h-4 w-4" stroke-width="2.2"></i></span>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Contact channels -->
+                <div class="reveal mt-8 grid w-full max-w-[760px] grid-cols-2 gap-3 lg:grid-cols-4 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                    <a href="https://wa.me/393314643804?text=Hi%20Alex!%20I%20visited%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener noreferrer" class="channel-card group">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-[#25D366]"><iconify-icon icon="simple-icons:whatsapp" class="h-5 w-5 text-[20px] leading-none"></iconify-icon></span>
+                        <span class="text-[14px] font-medium text-primary">WhatsApp</span>
+                    </a>
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="channel-card group">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-brand"><i data-lucide="mail" class="h-5 w-5" stroke-width="1.7"></i></span>
+                        <span class="text-[14px] font-medium text-primary">Email</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer" class="channel-card group">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-[#0a66c2]"><iconify-icon icon="simple-icons:linkedin" class="h-5 w-5 text-[20px] leading-none"></iconify-icon></span>
+                        <span class="text-[14px] font-medium text-primary">LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer" class="channel-card group">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><iconify-icon icon="simple-icons:github" class="h-5 w-5 text-[20px] leading-none"></iconify-icon></span>
+                        <span class="text-[14px] font-medium text-primary">GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- ===== Projects Section (#projects) ===== -->
-    <!-- Responsive project grid: 1 column on mobile, 2 on tablet, 3 on desktop.
-         Each .project-card has its own animation delay and hover styling (style.css). -->
-    <section id="projects" class="relative z-20 container mx-auto px-5 tablet:px-16 desktop:px-[120px] py-16 pointer-events-auto scroll-mt-24">
-        
-        <!-- Small uppercase section label. -->
-        <div class="flex justify-center mb-10 [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
-            <div
-                class="eyebrow-caps inline-flex items-center px-4 py-1.5 rounded-full border border-white/10 bg-black/40 backdrop-blur-sm text-sm font-medium text-white" data-i18n="projects.eyebrow">MY PROJECTS</div>
+    <!-- ===== Footer ===== -->
+    <footer class="mx-auto mt-20 w-full max-w-[1200px] px-6 pb-10 sm:mt-24 sm:px-8">
+        <div aria-hidden="true" class="section-rule mb-0"></div>
+
+        <!-- Top strip -->
+        <div class="flex flex-col gap-3 border-b border-border py-5 text-[14px] leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+            <p class="min-w-0 text-pretty"><span class="font-medium text-primary" data-i18n="footer.stripTitle">Have a project in mind?</span> <span class="text-secondary" data-i18n="footer.stripSub">Let's talk about your next platform.</span></p>
+            <div class="flex shrink-0 items-center gap-x-6">
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="arrow-link"><span data-i18n="footer.email">Email</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                <a href="cv/index.html" class="arrow-link"><span data-i18n="nav.cv">CV</span><i data-lucide="arrow-up-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+            </div>
         </div>
 
-        <!-- Project cards: hover/focus styles come from .project-card in style.css. -->
-        <div class="grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-3 gap-6">
-
-            <!-- Project 1: AutoTriage NLP. The mock-up below is built with HTML/CSS, not an image. -->
-            <div
-                class="project-card flex flex-col bg-[#0e0e11] border border-white/5 rounded-3xl p-1.5 relative group shadow-[0_20px_40px_rgba(0,0,0,0.3)] [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
-                <div
-                    class="project-media h-64 rounded-[1.25rem] relative overflow-hidden flex items-center justify-center bg-[#131316] border border-white/5">
-                    <div
-                        class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_0%,transparent_60%)] pointer-events-none">
-                    </div>
-
-                    <!-- Live ticket-classification mock-up. -->
-                    <div class="triage-live relative w-[90%] max-w-[300px] flex flex-col gap-2.5 z-10">
-                        <div class="flex items-center gap-2 text-xs text-zinc-500 px-1">
-                            <span class="relative flex w-2 h-2">
-                                <span
-                                    class="absolute inline-flex h-full w-full rounded-full bg-[#4ade80] opacity-60 animate-ping"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#4ade80]"></span>
-                            </span>
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#4ade80]" stroke-width="1.5"></i>
-                            <span>AutoTriage engine</span>
-                            <span
-                                class="ml-auto text-[10px] px-1.5 py-0.5 rounded bg-[#4ade80]/10 text-[#4ade80]">NLP</span>
-                        </div>
-
-                        <!-- Ticket rows are focusable (tabindex) so keyboard users get the same
-                             hover expansion; .triage-detail and .triage-go are revealed by style.css. -->
-                        <div tabindex="0" role="button" aria-label="Ticket Printer not working, priorità alta"
-                            class="triage-ticket triage-high bg-[#09090b] border border-white/10 rounded-xl p-3 shadow-lg flex items-center gap-3">
-                            <div
-                                class="triage-icon w-8 h-8 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
-                                <i data-lucide="printer" class="w-4 h-4" stroke-width="1.5"></i>
-                            </div>
-                            <div class="flex flex-col flex-1 min-w-0">
-                                <span class="text-xs font-medium text-zinc-200 truncate">Printer not working · Floor
-                                    3</span>
-                                <span class="text-[10px] text-zinc-500">Classified as Hardware</span>
-                                <span class="triage-detail">Auto-assign to Hardware queue · 98% confidence</span>
-                            </div>
-                            <span
-                                class="text-[10px] font-medium px-2 py-0.5 rounded bg-red-500/15 text-red-400 shrink-0">High</span>
-                            <i data-lucide="chevron-right" class="triage-go w-4 h-4 shrink-0"
-                                stroke-width="2"></i>
-                        </div>
-
-                        <div tabindex="0" role="button" aria-label="Ticket VPN access request, priorità media"
-                            class="triage-ticket triage-medium bg-[#09090b] border border-white/10 rounded-xl p-3 shadow-lg flex items-center gap-3">
-                            <div
-                                class="triage-icon w-8 h-8 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
-                                <i data-lucide="key-round" class="w-4 h-4" stroke-width="1.5"></i>
-                            </div>
-                            <div class="flex flex-col flex-1 min-w-0">
-                                <span class="text-xs font-medium text-zinc-200 truncate">VPN access request</span>
-                                <span class="text-[10px] text-zinc-500">Classified as IT / Access</span>
-                                <span class="triage-detail">Ready for auto-approval · 94% confidence</span>
-                            </div>
-                            <span
-                                class="text-[10px] font-medium px-2 py-0.5 rounded bg-yellow-500/15 text-yellow-400 shrink-0">Medium</span>
-                            <i data-lucide="chevron-right" class="triage-go w-4 h-4 shrink-0"
-                                stroke-width="2"></i>
-                        </div>
-
-                        <div tabindex="0" role="button" aria-label="Ticket Password reset, priorità bassa"
-                            class="triage-ticket triage-low bg-[#09090b] border border-white/10 rounded-xl p-3 shadow-lg flex items-center gap-3">
-                            <div
-                                class="triage-icon w-8 h-8 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center text-zinc-400 shrink-0">
-                                <i data-lucide="mail" class="w-4 h-4" stroke-width="1.5"></i>
-                            </div>
-                            <div class="flex flex-col flex-1 min-w-0">
-                                <span class="text-xs font-medium text-zinc-200 truncate">Password reset</span>
-                                <span class="text-[10px] text-zinc-500">Classified as Account</span>
-                                <span class="triage-detail">All automated · self-service link sent</span>
-                            </div>
-                            <span
-                                class="text-[10px] font-medium px-2 py-0.5 rounded bg-green-500/15 text-green-400 shrink-0">Low</span>
-                            <i data-lucide="chevron-right" class="triage-go w-4 h-4 shrink-0"
-                                stroke-width="2"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-body px-5 py-6 flex flex-col gap-2">
-                    <!-- External repository link: target=_blank opens a new tab; rel=noopener
-                         noreferrer protects this page from the opened tab. -->
-                    <a href="https://github.com/dipaoloalex-dev/AutoTriageNLP" target="_blank" rel="noopener noreferrer"
-                        class="group/link inline-flex items-center gap-1.5 text-xl font-medium text-white tracking-tight hover:text-zinc-300 transition-colors">AutoTriage
-                        NLP
-                        <iconify-icon icon="solar:arrow-right-up-linear"
-                            class="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                            style="stroke-width: 1.5;"></iconify-icon>
-                    </a>
-                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p1.desc">Intelligent system for ticket classification and prioritization for enterprise support.</p>
-                </div>
+        <!-- Main footer grid -->
+        <div class="grid gap-x-8 gap-y-10 pt-10 lg:grid-cols-[minmax(0,1.3fr)_1px_minmax(0,4fr)]">
+            <!-- Brand column -->
+            <div class="flex flex-col gap-6">
+                <a href="#home" aria-label="Alex Di Paolo — Home" class="inline-flex items-center gap-2.5 text-primary">
+                    <img src="images/avatar-alex.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                    <span class="font-mono text-[17px] uppercase leading-none tracking-[0.02em]">Alex Di Paolo</span>
+                </a>
+                <p class="max-w-[26ch] text-[14px] leading-6 text-secondary" data-i18n="footer.desc">Software Developer &amp; IT System Designer based in Naples, Italy.</p>
             </div>
 
-            <!-- Project 2: Athena museum platform. -->
-            <div
-                class="project-card flex flex-col bg-[#0e0e11] border border-white/5 rounded-3xl p-1.5 relative group shadow-[0_20px_40px_rgba(0,0,0,0.3)] [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
-                <div
-                    class="project-media h-64 rounded-[1.25rem] relative overflow-hidden flex items-center justify-center bg-[#131316] border border-white/5">
-                    <div
-                        class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_0%,transparent_60%)] pointer-events-none">
-                    </div>
+            <div aria-hidden="true" class="hidden bg-border lg:block"></div>
 
-                    <div class="relative w-[90%] max-w-[280px] flex flex-col items-center gap-3 z-10">
-                        <div
-                            class="w-full bg-[#09090b] border border-white/10 rounded-xl p-4 shadow-lg flex flex-col gap-3">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-medium text-zinc-200">Museum Pass</span>
-                                <span class="text-[10px] text-zinc-500 font-mono">#01842</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <!-- #athenaQrBtn: script.js -> bindZoom() toggles .qr-zoomed, aria-pressed
-                                     and the aria-label; style.css scales the QR icon. -->
-                                <button type="button" id="athenaQrBtn"
-                                    class="athena-qr w-14 h-14 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 cursor-zoom-in"
-                                    aria-pressed="false" aria-label="Ingrandisci QR Museum Pass">
-                                    <i data-lucide="qr-code" class="w-8 h-8 text-zinc-300 pointer-events-none"
-                                        stroke-width="1.5"></i>
-                                </button>
-                                <div class="flex flex-col gap-1">
-                                    <span class="text-[11px] text-zinc-300 font-medium">Valid · Adult</span>
-                                    <span class="text-[11px] text-zinc-400">Abbonamento Musei</span>
-                                    <span class="text-[10px] text-zinc-600">Turin · 12:30</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div
-                            class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#4ade80]/10 border border-[#4ade80]/20 text-[#4ade80] text-xs font-medium">
-                            <i data-lucide="check" class="w-3.5 h-3.5" stroke-width="2"></i>
-                            Access granted
-                        </div>
-                    </div>
+            <!-- Link columns -->
+            <div class="grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col1">Projects</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="https://github.com/dipaoloalex-dev/AutoTriageNLP" target="_blank" rel="noopener noreferrer" class="footer-link">AutoTriage NLP</a></li>
+                        <li><a href="projects/athena/athena.html" class="footer-link">Athena</a></li>
+                        <li><a href="projects/easywork/easywork.html" class="footer-link">Easy Work</a></li>
+                        <li><a href="projects/akerus/akerus.html" class="footer-link">Akerus</a></li>
+                        <li><a href="projects/skyfly/skyfly.html" class="footer-link">SkyFly</a></li>
+                        <li><a href="projects/esgate/esgate.html" class="footer-link">ESGATE</a></li>
+                        <li><a href="projects/kairos/kairos.html" class="footer-link">Kairos Tech Lab</a></li>
+                    </ul>
                 </div>
-                <div class="project-body px-5 py-6 flex flex-col gap-2">
-                    <h3 class="text-xl font-medium text-white tracking-tight">Athena</h3>
-                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p2.desc">Multi-level platform centralizing sales, management, and access control for museum services.</p>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col4">Contact</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="footer-link">Email</a></li>
+                        <li><a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a></li>
+                        <li><a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
+                        <li><a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col5">Site</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="#home" class="footer-link" data-i18n="nav.home">Home</a></li>
+                        <li><a href="#projects" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+                        <li><a href="#process" class="footer-link" data-i18n="nav.process">Method</a></li>
+                        <li><a href="#contact" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+                    </ul>
                 </div>
             </div>
-
-            <!-- Project 3: Easy Work HR/workflow platform. -->
-            <div
-                class="project-card flex flex-col bg-[#0e0e11] border border-white/5 rounded-3xl p-1.5 relative group shadow-[0_20px_40px_rgba(0,0,0,0.3)] [animation:animationIn_0.8s_ease-out_0.3s_both] animate-on-scroll">
-                <div
-                    class="project-media h-64 rounded-[1.25rem] relative overflow-hidden flex items-center justify-center bg-[#131316] border border-white/5">
-                    <div
-                        class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_0%,transparent_60%)] pointer-events-none">
-                    </div>
-
-                    <div
-                        class="relative w-[92%] max-w-[290px] bg-[#09090b] border border-white/10 rounded-xl p-4 shadow-lg flex flex-col gap-4 z-10">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-medium text-zinc-200">Leave request</span>
-                            <!-- #leaveStatusPill: its text and colours are updated by the approval
-                                 toggle handled in script.js. -->
-                            <span id="leaveStatusPill"
-                                class="text-[10px] px-2 py-0.5 rounded bg-yellow-500/15 text-yellow-400">Pending</span>
-                        </div>
-                        <div class="flex items-center gap-3 text-xs text-zinc-400">
-                            <i data-lucide="calendar-days" class="w-4 h-4 text-zinc-500" stroke-width="1.5"></i>
-                            <span>3 days · 12–14 Jun</span>
-                        </div>
-                        <div class="flex flex-col gap-3 mt-1">
-                            <!-- #managerApprovalBtn: starts with .is-approved. Clicking toggles
-                                 approved/denied, swaps the check/x icons via CSS and updates
-                                 aria-pressed and the status pill. -->
-                            <button type="button" id="managerApprovalBtn"
-                                class="approval-toggle is-approved flex items-center gap-3 text-left rounded-lg cursor-pointer"
-                                aria-pressed="true" aria-label="Toggle manager approval">
-                                <span
-                                    class="approval-icon w-6 h-6 rounded-full bg-[#4ade80]/15 border border-[#4ade80]/30 flex items-center justify-center text-[#4ade80] shrink-0 pointer-events-none">
-                                    <i data-lucide="check" class="icon-approved w-3 h-3 pointer-events-none"
-                                        stroke-width="2.5"></i>
-                                    <i data-lucide="x" class="icon-denied w-3 h-3 pointer-events-none"
-                                        stroke-width="2.5"></i>
-                                </span>
-                                <span class="flex flex-col pointer-events-none">
-                                    <span class="approval-text text-xs text-zinc-300">Manager approved</span>
-                                    <span class="approval-sub text-[10px] text-zinc-600">09 Jun · 10:12</span>
-                                </span>
-                            </button>
-                            <div class="flex items-center gap-3">
-                                <div
-                                    class="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-500 shrink-0">
-                                    <i data-lucide="clock" class="w-3 h-3" stroke-width="2"></i>
-                                </div>
-                                <div class="flex flex-col">
-                                    <span class="text-xs text-zinc-400">HR review pending</span>
-                                    <span class="text-[10px] text-zinc-600">Awaiting approval</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-body px-5 py-6 flex flex-col gap-2">
-                    <h3 class="text-xl font-medium text-white tracking-tight">Easy Work</h3>
-                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p3.desc">All-in-one cloud platform for business process digitization, with web and native mobile apps.</p>
-                </div>
-            </div>
-
-            <!-- Project 4: Akerus plant measurement system. -->
-            <div
-                class="project-card flex flex-col bg-[#0e0e11] border border-white/5 rounded-3xl p-1.5 relative group shadow-[0_20px_40px_rgba(0,0,0,0.3)] [animation:animationIn_0.8s_ease-out_0.4s_both] animate-on-scroll">
-                <div
-                    class="project-media h-64 rounded-[1.25rem] relative overflow-hidden flex items-center justify-center bg-[#131316] border border-white/5">
-                    <div
-                        class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_0%,transparent_60%)] pointer-events-none">
-                    </div>
-
-                    <div
-                        class="relative w-[92%] max-w-[300px] bg-[#09090b] border border-white/10 rounded-xl p-4 shadow-lg flex flex-col gap-3 z-10">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-medium text-zinc-200">Plant reading #1042</span>
-                            <span
-                                class="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-[#4ade80]/10 text-[#4ade80]">
-                                <i data-lucide="lock" class="w-3 h-3" stroke-width="2"></i> Signed
-                            </span>
-                        </div>
-                        <div class="flex items-end gap-2">
-                            <span class="text-2xl font-semibold tracking-tight text-white">7.4</span>
-                            <span class="text-xs text-zinc-500 mb-1">pH · Line A</span>
-                        </div>
-                        <div class="h-px w-full bg-white/5"></div>
-                        <div class="flex items-center justify-between text-[10px] text-zinc-500">
-                            <span>Operator · M. Rossi</span>
-                            <span class="font-mono">09 Jun 14:22</span>
-                        </div>
-                        <!-- #akerusPdfBtn: the "PDF report generated" row links to the full CV. -->
-                        <a href="cv/index.html" id="akerusPdfBtn"
-                            class="athena-qr flex items-center gap-2 text-[11px] text-zinc-400 bg-white/[0.02] border border-white/5 rounded-lg px-2.5 py-1.5 text-left w-full cursor-pointer"
-                            aria-label="Ingrandisci anteprima PDF report">
-                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-zinc-500 shrink-0 pointer-events-none"
-                                stroke-width="1.5"></i>
-                            <span class="pointer-events-none">PDF report generated</span>
-                            <i data-lucide="maximize-2"
-                                class="w-3 h-3 ml-auto text-zinc-600 shrink-0 pointer-events-none"
-                                stroke-width="2"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="project-body px-5 py-6 flex flex-col gap-2">
-                    <h3 class="text-xl font-medium text-white tracking-tight">Akerus</h3>
-                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p4.desc">Software modules for digitizing operational logs and service requests in wastewater treatment.</p>
-                </div>
-            </div>
-
-            <!-- Project 5: Sky Fly aviation parts management. -->
-            <div
-                class="project-card flex flex-col bg-[#0e0e11] border border-white/5 rounded-3xl p-1.5 relative group shadow-[0_20px_40px_rgba(0,0,0,0.3)] [animation:animationIn_0.8s_ease-out_0.5s_both] animate-on-scroll">
-                <div
-                    class="project-media h-64 rounded-[1.25rem] relative overflow-hidden flex items-center justify-center bg-[#131316] border border-white/5">
-                    <div
-                        class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_0%,transparent_60%)] pointer-events-none">
-                    </div>
-
-                    <div
-                        class="relative w-[92%] max-w-[300px] bg-[#09090b] border border-white/10 rounded-xl p-4 shadow-lg flex flex-col gap-3 z-10">
-                        <div class="flex items-center gap-3">
-                            <div
-                                class="w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shrink-0">
-                                <i data-lucide="plane" class="w-4 h-4" stroke-width="1.5"></i>
-                            </div>
-                            <div class="flex flex-col">
-                                <span class="text-xs font-medium text-zinc-200">Life-Limited Part</span>
-                                <span class="text-[10px] text-zinc-500 font-mono">P/N A320-32-11 · S/N 0042</span>
-                            </div>
-                        </div>
-                        <!-- Editable metrics: each .sky-metric stores its current value and limits
-                             in data-* attributes read by script.js. -->
-                        <div class="grid grid-cols-2 gap-2">
-                            <!-- script.js reads data-value/step/min/max/unit and updates the number
-                                 with the arrow buttons, clamping it inside min..max. -->
-                            <div class="sky-metric bg-white/[0.02] border border-white/5 rounded-lg p-2"
-                                data-value="1240" data-step="10" data-min="0" data-max="9999" data-unit=" h">
-                                <span class="block text-[10px] text-zinc-500">Time remaining</span>
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="sky-value text-sm font-semibold text-white">1,240 h</span>
-                                    <span class="sky-controls flex flex-col shrink-0">
-                                        <button type="button" class="sky-btn" data-dir="1"
-                                            aria-label="Aumenta time remaining">
-                                            <i data-lucide="chevron-up" class="w-3.5 h-3.5 pointer-events-none"
-                                                stroke-width="2.5"></i>
-                                        </button>
-                                        <button type="button" class="sky-btn" data-dir="-1"
-                                            aria-label="Diminuisci time remaining">
-                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 pointer-events-none"
-                                                stroke-width="2.5"></i>
-                                        </button>
-                                    </span>
-                                </div>
-                            </div>
-                            <!-- Second metric: cycles remaining, step 1 and no unit. -->
-                            <div class="sky-metric bg-white/[0.02] border border-white/5 rounded-lg p-2"
-                                data-value="860" data-step="1" data-min="0" data-max="9999" data-unit="">
-                                <span class="block text-[10px] text-zinc-500">Cycles remaining</span>
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="sky-value text-sm font-semibold text-white">860</span>
-                                    <span class="sky-controls flex flex-col shrink-0">
-                                        <button type="button" class="sky-btn" data-dir="1"
-                                            aria-label="Aumenta cycles remaining">
-                                            <i data-lucide="chevron-up" class="w-3.5 h-3.5 pointer-events-none"
-                                                stroke-width="2.5"></i>
-                                        </button>
-                                        <button type="button" class="sky-btn" data-dir="-1"
-                                            aria-label="Diminuisci cycles remaining">
-                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 pointer-events-none"
-                                                stroke-width="2.5"></i>
-                                        </button>
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div
-                            class="flex items-center gap-2 text-[10px] px-2 py-1 rounded bg-[#4ade80]/10 border border-[#4ade80]/20 text-[#4ade80] w-fit">
-                            <i data-lucide="shield-check" class="w-3 h-3" stroke-width="2"></i>
-                            EAR / ITAR compliant
-                        </div>
-                    </div>
-                </div>
-                <div class="project-body px-5 py-6 flex flex-col gap-2">
-                    <h3 class="text-xl font-medium text-white tracking-tight">Sky Fly</h3>
-                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p5.desc">End-to-end management system for the international trading of aeronautical spare parts.</p>
-                </div>
-            </div>
-
-            <!-- Project 6: Kairos Tech Lab WordPress site. -->
-            <div
-                class="project-card flex flex-col bg-[#0e0e11] border border-white/5 rounded-3xl p-1.5 relative group shadow-[0_20px_40px_rgba(0,0,0,0.3)] [animation:animationIn_0.8s_ease-out_0.6s_both] animate-on-scroll">
-                <div
-                    class="project-media h-64 rounded-[1.25rem] relative overflow-hidden flex items-center justify-center bg-[#131316] border border-white/5">
-                    <div
-                        class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_0%,transparent_60%)] pointer-events-none">
-                    </div>
-
-                    <div
-                        class="relative w-[90%] max-w-[300px] bg-[#09090b] border border-white/10 rounded-xl overflow-hidden shadow-2xl z-10">
-
-                        <div class="flex items-center gap-1.5 px-3 py-2 border-b border-white/5 bg-white/[0.02]">
-                            <span class="w-2 h-2 rounded-full bg-red-400/60"></span>
-                            <span class="w-2 h-2 rounded-full bg-yellow-400/60"></span>
-                            <span class="w-2 h-2 rounded-full bg-green-400/60"></span>
-                            <span class="ml-2 flex-1 h-2 rounded-full bg-white/5"></span>
-                        </div>
-                        <div class="p-4 flex flex-col gap-3">
-                            <div class="h-3 w-2/5 rounded-full bg-white/10"></div>
-                            <div class="h-2 w-3/5 rounded-full bg-white/5"></div>
-                            <div class="grid grid-cols-3 gap-2 mt-1">
-                                <div class="h-10 rounded-lg bg-white/[0.04] border border-white/5"></div>
-                                <div class="h-10 rounded-lg bg-white/[0.04] border border-white/5"></div>
-                                <div class="h-10 rounded-lg bg-white/[0.04] border border-white/5"></div>
-                            </div>
-                            <!-- Internal link to the contact section; smooth scrolling comes
-                                 from style.css. -->
-                            <a href="#contact"
-                                class="h-8 rounded-lg bg-[#4ade80]/20 border border-[#4ade80]/20 mt-1 flex items-center justify-center hover:bg-[#4ade80]/30 hover:border-[#4ade80]/40 transition-colors duration-300 cursor-pointer"
-                                aria-label="Vai alla sezione contatti">
-                                <span class="text-[10px] font-medium text-[#4ade80]" data-i18n="p6.btn">Contact</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-body px-5 py-6 flex flex-col gap-2">
-                    <h3 class="text-xl font-medium text-white tracking-tight">Kairos Tech Lab</h3>
-                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p6.desc">Corporate WordPress website with single-page navigation and a fully custom contact form.</p>
-                </div>
-            </div>
-
-            <!-- Project 7: ESGATE ESG reporting platform. -->
-            <div
-                class="project-card flex flex-col bg-[#0e0e11] border border-white/5 rounded-3xl p-1.5 relative group shadow-[0_20px_40px_rgba(0,0,0,0.3)] [animation:animationIn_0.8s_ease-out_0.7s_both] animate-on-scroll">
-                <div
-                    class="project-media h-64 rounded-[1.25rem] relative overflow-hidden flex items-center justify-center bg-[#131316] border border-white/5">
-                    <div
-                        class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_0%,transparent_60%)] pointer-events-none">
-                    </div>
-
-                    <div
-                        class="relative w-[92%] max-w-[290px] bg-[#09090b] border border-white/10 rounded-xl p-4 shadow-lg flex flex-col gap-3 z-10">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-medium text-zinc-200">ESG assessment</span>
-                            <span class="text-[10px] px-2 py-0.5 rounded bg-white/5 text-zinc-400">CSRD · ESRS</span>
-                        </div>
-                        <div class="flex flex-col gap-2.5 mt-1">
-                            <!-- ESG rows are focusable and highlighted on hover/focus; each bar width
-                                 is set inline, while style.css handles the brighten/scale effect. -->
-                            <div class="esg-row flex items-center gap-3 rounded-md px-1 -mx-1 py-0.5" tabindex="0">
-                                <span class="text-[10px] text-zinc-500 w-12">Environment</span>
-                                <div class="flex-1 h-1.5 rounded-full bg-white/5 overflow-hidden">
-                                    <div class="esg-fill h-full bg-[#4ade80] rounded-full" style="width: 82%"></div>
-                                </div>
-                                <span class="esg-value text-[10px] text-zinc-300 w-7 text-right">82</span>
-                            </div>
-                            <div class="esg-row flex items-center gap-3 rounded-md px-1 -mx-1 py-0.5" tabindex="0">
-                                <span class="text-[10px] text-zinc-500 w-12">Social</span>
-                                <div class="flex-1 h-1.5 rounded-full bg-white/5 overflow-hidden">
-                                    <div class="esg-fill h-full bg-blue-400 rounded-full" style="width: 74%"></div>
-                                </div>
-                                <span class="esg-value text-[10px] text-zinc-300 w-7 text-right">74</span>
-                            </div>
-                            <div class="esg-row flex items-center gap-3 rounded-md px-1 -mx-1 py-0.5" tabindex="0">
-                                <span class="text-[10px] text-zinc-500 w-12">Governance</span>
-                                <div class="flex-1 h-1.5 rounded-full bg-white/5 overflow-hidden">
-                                    <div class="esg-fill h-full bg-purple-400 rounded-full" style="width: 91%"></div>
-                                </div>
-                                <span class="esg-value text-[10px] text-zinc-300 w-7 text-right">91</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2 text-[10px] text-zinc-500 border-t border-white/5 pt-2">
-                            <i data-lucide="file-check" class="w-3 h-3 text-zinc-500" stroke-width="1.5"></i>
-                            Technical dossier · versioned KPIs
-                        </div>
-                    </div>
-                </div>
-                <div class="project-body px-5 py-6 flex flex-col gap-2">
-                    <h3 class="text-xl font-medium text-white tracking-tight">ESGATE</h3>
-                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p7.desc">Platform for collecting, assessing, and tracing ESG parameters with deterministic reproducibility.</p>
-                </div>
-            </div>
-
-            <!-- Project 8: MAGIS IoT platform.
-                 Temporarily commented out: remove the markers around the block below to restore it. -->
-            <!--
-            <div
-                class="project-card flex flex-col bg-[#0e0e11] border border-white/5 rounded-3xl p-1.5 relative group shadow-[0_20px_40px_rgba(0,0,0,0.3)] [animation:animationIn_0.8s_ease-out_0.8s_both] animate-on-scroll">
-                <div
-                    class="project-media h-64 rounded-[1.25rem] relative overflow-hidden flex items-center justify-center bg-[#131316] border border-white/5">
-                    <div
-                        class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_0%,transparent_60%)] pointer-events-none">
-                    </div>
-
-                    Decorative live-map mock-up: CSS grid lines, roads and pulsing status
-                    dots; no real map library is loaded for this preview.
-                    <div
-                        class="relative w-[92%] max-w-[290px] bg-[#09090b] border border-white/10 rounded-xl p-4 shadow-lg flex flex-col gap-3 z-10">
-                        <div class="flex items-center gap-2 text-xs text-zinc-500 px-1">
-                            <span class="relative flex w-2 h-2">
-                                <span
-                                    class="absolute inline-flex h-full w-full rounded-full bg-[#4ade80] opacity-60 animate-ping"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#4ade80]"></span>
-                            </span>
-                            <i data-lucide="map" class="w-3.5 h-3.5 text-[#4ade80]" stroke-width="1.5"></i>
-                            <span>MAGIS live map</span>
-                            <span
-                                class="ml-auto text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-400">MQTT</span>
-                        </div>
-                        <div
-                            class="relative h-28 rounded-lg overflow-hidden bg-[#0c0e12] border border-white/5">
-                            <div class="absolute inset-0 opacity-40"
-                                style="background-image: linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 18px 18px;">
-                            </div>
-                            <div class="absolute top-1/2 -left-4 w-[120%] h-px bg-white/10 rotate-[-8deg]"></div>
-                            <div class="absolute top-0 left-1/3 w-px h-[130%] bg-white/[0.07] rotate-[12deg]"></div>
-                            <div
-                                class="absolute top-[22%] left-[18%] flex items-center gap-1.5" tabindex="0"
-                                aria-label="Sensore temperatura online">
-                                <span class="relative flex w-2.5 h-2.5">
-                                    <span
-                                        class="absolute inline-flex h-full w-full rounded-full bg-[#4ade80] opacity-60 animate-ping"></span>
-                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#4ade80]"></span>
-                                </span>
-                            </div>
-                            <div
-                                class="absolute top-[55%] left-[52%] flex items-center gap-1.5" tabindex="0"
-                                aria-label="Gateway LoRaWAN online">
-                                <span class="relative flex w-2.5 h-2.5">
-                                    <span
-                                        class="absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-60 animate-ping"></span>
-                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
-                                </span>
-                            </div>
-                            <div
-                                class="absolute top-[30%] right-[14%] flex items-center gap-1.5" tabindex="0"
-                                aria-label="Sensore in allarme">
-                                <span class="relative flex w-2.5 h-2.5">
-                                    <span
-                                        class="absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-60 animate-ping"></span>
-                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-400"></span>
-                                </span>
-                            </div>
-                            <span
-                                class="absolute bottom-1.5 left-1.5 text-[10px] px-1.5 py-0.5 rounded bg-black/60 border border-white/10 text-zinc-400">GeoServer ·
-                                MapLibre</span>
-                        </div>
-                        Small KPI strip below the map.
-                        <div class="grid grid-cols-3 gap-2">
-                            <div class="bg-white/[0.02] border border-white/5 rounded-lg p-2">
-                                <span class="block text-[10px] text-zinc-500">Devices</span>
-                                <span class="text-sm font-semibold text-white">128</span>
-                            </div>
-                            <div class="bg-white/[0.02] border border-white/5 rounded-lg p-2">
-                                <span class="block text-[10px] text-zinc-500">Msg/s</span>
-                                <span class="text-sm font-semibold text-white">1.2k</span>
-                            </div>
-                            <div class="bg-white/[0.02] border border-white/5 rounded-lg p-2">
-                                <span class="block text-[10px] text-zinc-500">Alarms</span>
-                                <span class="text-sm font-semibold text-red-400">3</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-body px-5 py-6 flex flex-col gap-2">
-                    <h3 class="text-xl font-medium text-white tracking-tight">MAGIS</h3>
-                    <p class="type-body-lg font-normal text-zinc-400" data-i18n="p8.desc">Multi-tenant IoT platform for devices, telemetry, alarms and live geographic maps.</p>
-                </div>
-            </div>
-            -->
-
-        </div>
-    </section>
-
-    <!-- ===== Process Section (#process) ===== -->
-    <!-- Explains why a website matters and presents three steps. On desktop the
-         cards are absolutely positioned and connected by decorative arrows. -->
-    <section id="process"
-        class="relative z-20 container mx-auto px-5 tablet:px-16 desktop:px-[120px] py-20 tablet:py-20 desktop:py-[120px] pointer-events-auto flex flex-col items-center scroll-mt-24">
-
-        <!-- Section heading: badge, two-tone title and intro paragraph. -->
-        <div
-            class="flex flex-col items-center text-center max-w-3xl mx-auto mb-20 tablet:mb-28 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
-
-            <div
-                class="eyebrow-caps inline-flex items-center px-4 py-1.5 rounded-full border border-white/10 bg-black/40 backdrop-blur-sm text-sm font-medium text-white mb-8" data-i18n="process.eyebrow">FROM OFFLINE TO ONLINE</div>
-
-            <h2 class="type-h2 font-semibold tracking-tight mb-6">
-                <span class="text-white" data-i18n="process.titleA">A website is essential</span> <span class="text-zinc-500" data-i18n="process.titleB">for your business</span>
-            </h2>
-
-            <p class="type-body-lg font-normal text-zinc-400 leading-relaxed" data-i18n="process.intro">It increases your chances of selling your products and services. Here are the main advantages of going online.</p>
         </div>
 
-        <!-- Cards container: desktop uses absolute positioning; mobile stacks the cards
-             with flex + gap. -->
-        <div
-            class="relative w-full max-w-5xl mx-auto flex flex-col desktop:block gap-14 tablet:gap-16 desktop:gap-0 h-auto desktop:h-[650px] pt-10 desktop:pt-0">
-
-            <div
-                class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.02)_0%,transparent_70%)] pointer-events-none hidden desktop:block">
-            </div>
-
-            <!-- Decorative curved arrow (desktop only), drawn with inline SVG. -->
-            <div class="absolute top-[30%] left-[32%] w-16 h-16 hidden desktop:block z-0">
-                <div class="w-full h-full [animation:animationIn_0.8s_ease-out_0.5s_both] animate-on-scroll">
-                    <div class="w-full h-full text-zinc-700 -rotate-12">
-                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"
-                            class="w-full h-full stroke-current opacity-40" stroke-width="2.5" stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <path d="M10,10 Q50,0 80,60"></path>
-                            <path d="M65,55 L80,60 L75,45"></path>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Second decorative arrow, pointing to the next card. -->
-            <div class="absolute bottom-[20%] right-[32%] w-16 h-16 hidden desktop:block z-0">
-                <div class="w-full h-full [animation:animationIn_0.8s_ease-out_0.6s_both] animate-on-scroll">
-                    <div class="w-full h-full text-zinc-700 -rotate-[10deg]">
-                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"
-                            class="w-full h-full stroke-current opacity-40" stroke-width="2.5" stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <path d="M10,80 Q50,90 80,20"></path>
-                            <path d="M65,30 L80,20 L85,35"></path>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Step 1 card: "Benefits of going online" with an Iconify icon list. -->
-            <div
-                class="relative desktop:absolute desktop:left-[5%] desktop:top-[12%] w-full max-w-[340px] mx-auto z-10 hover:z-40">
-                <div class="w-full h-full [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
-                    <div
-                        class="w-full h-full group">
-                        <div class="absolute -top-10 left-4 flex items-center gap-3">
-                            <div
-                                class="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center text-white text-sm font-medium">
-                                1</div>
-                            <span class="text-white font-medium text-base" data-i18n="process.s1tag">Why do you need a website?</span>
-                        </div>
-
-                        <div
-                            class="bg-[#18181b] border border-white/5 rounded-2xl p-6 shadow-2xl flex flex-col gap-5 backdrop-blur-xl transition-colors group-hover:bg-[#1a1a1e]">
-                            <div class="flex items-center gap-3">
-                                <iconify-icon icon="solar:monitor-bold-duotone"
-                                    class="text-red-500 w-6 h-6 text-2xl flex items-center justify-center"></iconify-icon>
-                                <span class="type-h3 text-white font-semibold tracking-tight" data-i18n="process.s1title">Benefits of going online</span>
-                            </div>
-
-                            <div class="flex flex-col gap-3 mt-1">
-                                <div class="flex items-center gap-3">
-                                    <iconify-icon icon="solar:chart-2-bold-duotone"
-                                        class="text-blue-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i1">Track your statistics</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <iconify-icon icon="solar:eye-bold-duotone"
-                                        class="text-purple-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i2">Understand your website's impact</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <iconify-icon icon="solar:verified-check-bold-duotone"
-                                        class="text-green-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i3">Give your business credibility</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <iconify-icon icon="solar:cloud-upload-bold-duotone"
-                                        class="text-cyan-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i4">Digitize your business</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <iconify-icon icon="solar:wallet-money-bold-duotone"
-                                        class="text-emerald-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i5">Monetize your website</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <iconify-icon icon="solar:magnifer-bold-duotone"
-                                        class="text-orange-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i6">Rank on Google</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <iconify-icon icon="solar:rocket-bold-duotone"
-                                        class="text-red-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s1i7">Support your project online</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Step 2 card: "Common problems" that a website helps solve. -->
-            <div
-                class="relative desktop:absolute desktop:left-1/2 desktop:-translate-x-1/2 desktop:top-[55%] w-full max-w-[360px] mx-auto z-20 hover:z-40">
-                <div class="w-full h-full [animation:animationIn_0.8s_ease-out_0.3s_both] animate-on-scroll">
-                    <div class="w-full h-full group">
-                        <div
-                            class="absolute -top-10 desktop:top-auto desktop:-bottom-12 left-4 desktop:left-1/2 desktop:-translate-x-1/2 flex items-center gap-3 whitespace-nowrap">
-                            <div
-                                class="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center text-white text-sm font-medium">
-                                2</div>
-                            <span class="text-white font-medium text-base" data-i18n="process.s2tag">Managing a service business?</span>
-                        </div>
-
-                        <div
-                            class="bg-[#18181b] border border-white/5 rounded-2xl p-6 shadow-2xl flex flex-col gap-5 backdrop-blur-xl transition-colors group-hover:bg-[#1a1a1e]">
-                            <div class="flex items-center gap-3">
-                                <iconify-icon icon="solar:user-speak-bold-duotone"
-                                    class="text-red-500 w-6 h-6 text-2xl flex items-center justify-center"></iconify-icon>
-                                <span class="type-h3 text-white font-semibold tracking-tight" data-i18n="process.s2title">Common problems</span>
-                            </div>
-
-                            <div class="flex flex-col gap-3 mt-1">
-                                <div class="flex items-center gap-3">
-                                    <iconify-icon icon="solar:danger-circle-bold-duotone"
-                                        class="text-orange-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s2i1">Late product purchases</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <iconify-icon icon="solar:danger-circle-bold-duotone"
-                                        class="text-orange-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s2i2">Last-minute cancellations</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <iconify-icon icon="solar:danger-circle-bold-duotone"
-                                        class="text-orange-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s2i3">Overlapping staff availability</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <iconify-icon icon="solar:danger-circle-bold-duotone"
-                                        class="text-orange-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s2i4">Messy appointment calendar</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <iconify-icon icon="solar:danger-circle-bold-duotone"
-                                        class="text-orange-400 w-5 h-5 shrink-0"></iconify-icon>
-                                    <span class="text-zinc-300 font-normal text-sm" data-i18n="process.s2i5">Bookings scattered across social media</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Step 3 card: "All automated", showing Web App / Website / Manual booking rows. -->
-            <div
-                class="relative desktop:absolute desktop:right-[5%] desktop:top-[5%] w-full max-w-[380px] mx-auto z-30 hover:z-40">
-                <div class="w-full h-full [animation:animationIn_0.8s_ease-out_0.4s_both] animate-on-scroll">
-                    <div class="w-full h-full group">
-                        <div class="absolute -top-10 left-4 desktop:left-10 flex items-center gap-3">
-                            <div
-                                class="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center text-white text-sm font-medium">
-                                3</div>
-                            <span class="text-white font-medium text-base" data-i18n="process.s3tag">Ready to automate?</span>
-                        </div>
-
-                        <div
-                            class="bg-[#1f1f22] border border-white/10 rounded-2xl p-6 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] flex flex-col gap-6 backdrop-blur-2xl relative overflow-hidden transition-colors group-hover:bg-[#222226]">
-
-                            <h3 class="type-h3 font-semibold text-white flex items-center gap-2">
-                                <span class="text-red-500" data-i18n="process.s3titleA">All</span> <span data-i18n="process.s3titleB">automated</span>
-                            </h3>
-
-                            <div class="flex flex-col gap-3 relative z-10">
-                                <div
-                                    class="bg-white/5 border border-white/10 rounded-xl p-3.5 flex items-center gap-3 hover:bg-white/10 transition-colors cursor-pointer group/card">
-                                    <div
-                                        class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center shrink-0">
-                                        <iconify-icon icon="solar:widget-5-bold-duotone"
-                                            class="text-white text-base flex items-center justify-center"></iconify-icon>
-                                    </div>
-                                    <div class="flex flex-col flex-1 min-w-0">
-                                        <span class="text-white font-medium text-sm truncate">Web App</span>
-                                        <span class="text-zinc-500 font-normal text-xs truncate" data-i18n="process.s3webSub">Appointments &amp; purchases</span>
-                                    </div>
-                                    <div
-                                        class="bg-green-500/20 text-green-400 px-2 py-0.5 rounded text-xs font-medium flex items-center gap-0.5 shrink-0">
-                                        100% <iconify-icon icon="solar:check-circle-bold-duotone"
-                                            class="text-xs"></iconify-icon>
-                                    </div>
-                                </div>
-
-                                <div
-                                    class="bg-white/5 border border-white/10 rounded-xl p-3.5 flex items-center gap-3 hover:bg-white/10 transition-colors cursor-pointer group/card">
-                                    <div
-                                        class="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center shrink-0">
-                                        <iconify-icon icon="solar:sun-bold-duotone"
-                                            class="text-white text-base flex items-center justify-center"></iconify-icon>
-                                    </div>
-                                    <div class="flex flex-col flex-1 min-w-0">
-                                        <span class="text-white font-medium text-sm truncate" data-i18n="process.s3site">Website</span>
-                                        <span class="text-zinc-500 font-normal text-xs truncate" data-i18n="process.s3siteSub">Customers from social, phone &amp; web</span>
-                                    </div>
-                                    <div
-                                        class="bg-green-500/20 text-green-400 px-2 py-0.5 rounded text-xs font-medium flex items-center gap-0.5 shrink-0">
-                                        100% <iconify-icon icon="solar:check-circle-bold-duotone"
-                                            class="text-xs"></iconify-icon>
-                                    </div>
-                                </div>
-
-                                <div
-                                    class="bg-white/5 border border-white/10 rounded-xl p-3.5 flex items-center gap-3 opacity-50 hover:opacity-100 transition-opacity cursor-pointer group/card relative">
-                                    <div
-                                        class="w-8 h-8 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center shrink-0">
-                                        <iconify-icon icon="solar:bolt-bold-duotone"
-                                            class="text-white text-base flex items-center justify-center"></iconify-icon>
-                                    </div>
-                                    <div class="flex flex-col flex-1 min-w-0">
-                                        <span class="text-white font-medium text-sm truncate" data-i18n="process.s3manual">Manual booking</span>
-                                        <span class="text-zinc-500 font-normal text-xs truncate" data-i18n="process.s3manualSub">No more last-minute chaos</span>
-                                    </div>
-                                    <div
-                                        class="bg-white/5 text-zinc-400 px-2 py-0.5 rounded text-xs font-medium flex items-center gap-0.5 shrink-0">
-                                        0% <iconify-icon icon="solar:close-circle-bold-duotone"
-                                            class="text-xs"></iconify-icon>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div
-                                class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#1f1f22] to-transparent pointer-events-none group-hover:from-[#222226] transition-colors">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ===== Contact Footer (#contact) ===== -->
-    <!-- Also the contact section linked from the nav; scroll-mt-24 offsets the fixed navbar. -->
-    <footer id="contact" class="relative z-20 container mx-auto px-5 tablet:px-16 desktop:px-[120px] pt-5 tablet:pt-14 desktop:pt-20 pb-5 tablet:pb-14 desktop:pb-20 pointer-events-auto scroll-mt-24">
-        <div
-            class="bg-[#0e0e11] border border-white/5 rounded-3xl p-3 tablet:p-14 desktop:p-[80px] flex flex-col items-center text-center gap-6 tablet:gap-10 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
-            <div class="flex flex-col items-center gap-4">
-                <div
-                    class="eyebrow-caps inline-flex items-center px-4 py-1.5 rounded-full border border-white/10 bg-black/40 backdrop-blur-sm text-sm font-medium text-white" data-i18n="contact.eyebrow">CONTACT</div>
-                <h2 class="type-h2 font-semibold tracking-tight text-white" data-i18n="contact.title">Let's build something together</h2>
-                <p class="type-body-lg font-normal text-zinc-400 leading-relaxed" data-i18n="contact.sub">Whether it's a project, a collaboration, or just a hello, I'd love to hear from you.</p>
-            </div>
-
-            <!-- Contact methods: 2 columns on mobile (WhatsApp+Email / LinkedIn+GitHub), 4 on desktop. -->
-            <div class="grid grid-cols-2 desktop:grid-cols-4 gap-3 tablet:gap-4 w-full max-w-3xl">
-                
-                <!-- WhatsApp: opens a chat with a prefilled message in a new tab. -->
-                <a href="https://wa.me/393314643804?text=Hi%20Alex!%20I%20visited%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you."
-                    target="_blank" rel="noopener noreferrer"
-                    class="group flex flex-col items-center gap-2 tablet:gap-3 p-3 tablet:p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
-                    <span
-                        class="w-10 h-10 tablet:w-12 tablet:h-12 rounded-full bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center text-[#25D366] group-hover:scale-110 transition-transform duration-300">
-                        <iconify-icon icon="simple-icons:whatsapp"
-                            class="w-6 h-6 flex items-center justify-center"></iconify-icon>
-                    </span>
-                    <span class="text-sm font-medium text-zinc-200">WhatsApp</span>
-                </a>
-
-                <!-- Email: Gmail compose with prefilled recipient and subject. -->
-                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together"
-                    target="_blank" rel="noopener noreferrer"
-                    class="group flex flex-col items-center gap-2 tablet:gap-3 p-3 tablet:p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
-                    <span
-                        class="w-10 h-10 tablet:w-12 tablet:h-12 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform duration-300">
-                        <i data-lucide="mail" class="w-6 h-6" stroke-width="1.5"></i>
-                    </span>
-                    <span class="text-sm font-medium text-zinc-200">Email</span>
-                </a>
-
-                <!-- LinkedIn profile (external, new tab). -->
-                <a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer"
-                    class="group flex flex-col items-center gap-2 tablet:gap-3 p-3 tablet:p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
-                    <span
-                        class="w-10 h-10 tablet:w-12 tablet:h-12 rounded-full bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform duration-300">
-                        <iconify-icon icon="simple-icons:linkedin"
-                            class="w-5 h-5 flex items-center justify-center"></iconify-icon>
-                    </span>
-                    <span class="text-sm font-medium text-zinc-200">LinkedIn</span>
-                </a>
-
-                <!-- GitHub profile (external, new tab). -->
-                <a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer"
-                    class="group flex flex-col items-center gap-2 tablet:gap-3 p-3 tablet:p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-300">
-                    <span
-                        class="w-10 h-10 tablet:w-12 tablet:h-12 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-zinc-200 group-hover:scale-110 transition-transform duration-300">
-                        <iconify-icon icon="simple-icons:github"
-                            class="w-5 h-5 flex items-center justify-center"></iconify-icon>
-                    </span>
-                    <span class="text-sm font-medium text-zinc-200">GitHub</span>
-                </a>
-            </div>
-
-            <!-- Cookie preferences reopens the consent modal through the public API
-                 exposed by banner/cookie_banner.js. -->
-            <div class="flex flex-col items-center gap-2">
-                <button type="button"
-                    class="text-xs text-zinc-500 hover:text-zinc-300 underline underline-offset-2 transition-colors"
-                    onclick="window.CookieConsent && window.CookieConsent.openPreferences()" data-i18n="footer.cookies">Cookie preferences</button>
-                <p class="text-xs text-zinc-600 font-light" data-i18n="footer.rights">© 2026 Alex Di Paolo. All rights reserved.</p>
+        <!-- Bottom bar -->
+        <div class="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-[13px] leading-5 text-secondary sm:flex-row sm:items-center sm:justify-between">
+            <p data-i18n="footer.rights">© 2026 Alex Di Paolo. All rights reserved.</p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <button type="button" class="footer-link cursor-pointer underline underline-offset-2" onclick="window.CookieConsent && window.CookieConsent.openPreferences()" data-i18n="footer.cookies">Cookie preferences</button>
+                <a href="#home" class="footer-link inline-flex items-center gap-1" data-i18n="footer.top">Back to top</a>
             </div>
         </div>
     </footer>
 
     <!-- ===== Cookie Consent Banner ===== -->
-    <!-- Hidden by CSS until cookie_banner.js -> showBanner() adds .is-visible.
-         role/aria-live make the banner announce itself to assistive technology. -->
+    <!-- Hidden by CSS until cookie_banner.js -> showBanner() adds .is-visible. -->
     <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
         <h3 class="cookie-banner__title" data-i18n="cookie.title">Cookies &amp; Privacy</h3>
         <p class="cookie-banner__text" data-i18n="cookie.text">This portfolio uses anonymous analytics cookies (Google Analytics) to understand how visitors use the site. No personal data is stored or sold. When you decide to get in touch — with your phone number on <a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer">WhatsApp</a> or your email address — your details are used only to reply to you.</p>
-        <!-- IDs read by cookie_banner.js -> wireEvents(): accept all, necessary only,
-             open preferences. -->
         <div class="cookie-banner__actions">
             <button class="cookie-btn cookie-btn--primary" id="cookieBannerAcceptAll" data-i18n="cookie.accept">Accept all</button>
             <button class="cookie-btn cookie-btn--ghost" id="cookieBannerNecessary" data-i18n="cookie.necessary">Only necessary</button>
@@ -1189,13 +1032,10 @@
     </div>
 
     <!-- ===== Cookie Preferences Modal ===== -->
-    <!-- Shown by cookie_banner.js -> openPrefs(); the dark overlay closes on backdrop click.
-         #cookiePrefsAnalytics is the checkbox read when saving preferences. -->
     <div class="cookie-prefs" id="cookiePreferences" role="dialog" aria-modal="true" aria-label="Cookie preferences">
         <div class="cookie-prefs__modal">
             <div class="cookie-prefs__header">
                 <h3 class="cookie-prefs__title" data-i18n="cookie.prefsTitle">Cookie Preferences</h3>
-                <!-- #cookiePrefsClose: wired by cookie_banner.js -> closePrefs(). -->
                 <button class="cookie-prefs__close" id="cookiePrefsClose" aria-label="Close">&times;</button>
             </div>
             <p class="cookie-prefs__intro" data-i18n="cookie.prefsIntro">Choose which cookies you allow. Necessary cookies are always active because the site cannot work without them.</p>
@@ -1208,8 +1048,6 @@
                 <span class="cookie-prefs__badge" data-i18n="cookie.always">Always active</span>
             </div>
 
-            <!-- Analytics category: a native checkbox rendered as a toggle by .cookie-switch
-                 in banner/cookie_banner.css. -->
             <div class="cookie-prefs__item">
                 <div>
                     <p class="cookie-prefs__item-name" data-i18n="cookie.anaName">Analytics</p>
@@ -1221,7 +1059,6 @@
                 </label>
             </div>
 
-            <!-- #cookiePrefsSave saves the switch state; #cookiePrefsAcceptAll grants everything. -->
             <div class="cookie-prefs__footer">
                 <button class="cookie-btn cookie-btn--primary" id="cookiePrefsSave" data-i18n="cookie.save">Save preferences</button>
                 <button class="cookie-btn cookie-btn--ghost" id="cookiePrefsAcceptAll" data-i18n="cookie.accept">Accept all</button>
@@ -1235,3 +1072,4 @@
 </body>
 
 </html>
+
