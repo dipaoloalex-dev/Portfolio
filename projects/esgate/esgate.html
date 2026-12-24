@@ -113,10 +113,11 @@
             <nav aria-label="ESGATE sections" class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
                 <ul class="flex items-center">
                     <li><a href="#overview" data-nav="overview" class="site-nav-link nav-item is-active" data-i18n="esgate.nav.overview">Overview</a></li>
-                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link nav-item" data-i18n="esgate.nav.capabilities">Capabilities</a></li>
-                    <li><a href="#method" data-nav="method" class="site-nav-link nav-item" data-i18n="esgate.nav.method">Method</a></li>
-                    <li><a href="#tour" data-nav="tour" class="site-nav-link nav-item" data-i18n="esgate.nav.tour">Tour</a></li>
-                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="esgate.nav.stack">Stack</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link nav-item" data-i18n="esgate.nav.journey">Operational flow</a></li>
+                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link nav-item" data-i18n="esgate.nav.capabilities">Functional architecture</a></li>
+                    <li><a href="#method" data-nav="method" class="site-nav-link nav-item" data-i18n="esgate.nav.method">Operational scenarios</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="esgate.nav.stack">Technology infrastructure</a></li>
+                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link nav-item" data-i18n="esgate.nav.project">Insights</a></li>
                 </ul>
             </nav>
 
@@ -143,10 +144,11 @@
             <nav aria-label="Mobile sections" class="mx-auto w-full max-w-[1200px] px-6 pb-5 pt-1 sm:px-8">
                 <ul class="flex flex-col">
                     <li><a href="#overview" data-nav="overview" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.overview">Overview</a></li>
-                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.capabilities">Capabilities</a></li>
-                    <li><a href="#method" data-nav="method" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.method">Method</a></li>
-                    <li><a href="#tour" data-nav="tour" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.tour">Tour</a></li>
-                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.stack">Stack</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.journey">Operational flow</a></li>
+                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.capabilities">Functional architecture</a></li>
+                    <li><a href="#method" data-nav="method" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.method">Operational scenarios</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.stack">Technology infrastructure</a></li>
+                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.project">Insights</a></li>
                     <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.back">Back to portfolio</a></li>
                 </ul>
                 <a href="../../index.html#contact" class="btn btn-primary mt-4 w-full" data-i18n="esgate.nav.contact">Contact</a>
@@ -174,7 +176,7 @@
                 </div>
                 <div class="reveal flex flex-wrap gap-2 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-8 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
                     <a href="#capabilities" class="btn btn-primary" data-i18n="esgate.hero.cta1">See how it works</a>
-                    <a href="#method" class="btn btn-ring" data-i18n="esgate.hero.cta2">Explore the method</a>
+                    <a href="../../index.html#contact" class="btn btn-ring" data-i18n="esgate.hero.cta2">Talk about the project</a>
                 </div>
             </div>
 
@@ -182,111 +184,65 @@
             <div class="reveal mt-10 sm:mt-12 [animation:animationIn_0.8s_ease-out_0.25s_both] animate-on-scroll">
                 <div class="esgate-hero-stage relative overflow-hidden rounded-[32px] border border-border bg-surface p-3 sm:p-5 lg:p-6">
                     <div aria-hidden="true" class="esgate-glow"></div>
-                    <div class="relative grid items-stretch gap-3 lg:grid-cols-[minmax(0,1.42fr)_minmax(0,0.58fr)] lg:gap-4">
-                        <div class="esgate-hero-browser">
-                            <div aria-hidden="true" class="esgate-screen-chrome">
-                                <span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span>
-                                <span class="esgate-screen-url">esgate.example/dashboard</span>
-                            </div>
-                            <div class="esgate-screen-viewport" aria-hidden="true">
-                                <div class="esgate-ui">
-                                    <aside class="esgate-side">
-                                        <div class="esgate-logo"><svg class="esgate-mark"><use href="#esgate-mark-symbol"></use></svg><span>ESGATE</span></div>
-                                        <div class="esgate-side-user"><span class="esgate-user-dot">UD</span>utente.demo</div>
-                                        <div class="esgate-side-search">Cerca<b>⌕</b></div>
-                                        <div class="esgate-side-nav">
-                                            <span class="is-active">▦ Dashboard</span>
-                                            <span>◉ Anagrafica</span>
-                                            <span>▤ Catalogo KPI</span>
-                                            <span>⚙ Strumenti <em>›</em></span>
-                                        </div>
-                                    </aside>
-                                    <div class="esgate-main">
-                                        <div class="esgate-topbar"><span class="is-menu">☰</span><span class="esgate-topbar-date">01/01/2026 - 31/12/2026</span><span class="esgate-logout">⏻</span></div>
-                                        <div class="esgate-page">
-                                            <div class="esgate-page-head"><span class="esgate-page-title"><i data-lucide="gauge"></i>Dashboard</span><span class="esgate-breadcrumb">Home <b>/</b> Dashboard</span></div>
-                                            <div class="esgate-company-bar"><strong>Azienda Demo S.r.l.</strong><span>Report parziale: 1 prova essenziale mancante — bozza scaricabile senza voto finale.</span></div>
-                                            <div class="esgate-dash-top">
-                                                <div class="esgate-id-card">
-                                                    <div class="esgate-mini-title">Identità fiscale</div>
-                                                    <div class="esgate-id-row"><span>Ragione sociale</span><strong>Azienda Demo S.r.l.</strong></div>
-                                                    <div class="esgate-id-row"><span>Partita IVA</span><strong>00000000000</strong></div>
-                                                    <div class="esgate-id-row"><span>Forma giuridica</span><strong>Società di capitali</strong></div>
-                                                    <div class="esgate-mini-title">Dati generali</div>
-                                                    <div class="esgate-id-row"><span>Stato flusso</span><strong>In compilazione</strong></div>
-                                                    <div class="esgate-id-row"><span>Settore di riferimento</span><strong>Servizi informatici e consulenza</strong></div>
-                                                </div>
-                                                <div class="esgate-gauge-wrap">
-                                                    <div class="esgate-gauge-title">Punteggio ESGATE</div>
-                                                    <div class="esgate-gauge">
-                                                        <svg viewBox="0 0 130 86" aria-hidden="true">
-                                                            <path d="M17 76 A48 48 0 0 1 113 76" fill="none" stroke="#e9ecef" stroke-width="10" stroke-linecap="round"/>
-                                                            <path d="M17 76 A48 48 0 0 1 31 42" fill="none" stroke="#e05252" stroke-width="10" stroke-linecap="round"/>
-                                                            <path d="M31 42 A48 48 0 0 1 65 28" fill="none" stroke="#f29b38" stroke-width="10"/>
-                                                            <path d="M65 28 A48 48 0 0 1 99 42" fill="none" stroke="#f1c40f" stroke-width="10"/>
-                                                            <path d="M99 42 A48 48 0 0 1 113 76" fill="none" stroke="#2e9e5b" stroke-width="10" stroke-linecap="round"/>
-                                                            <line x1="65" y1="76" x2="95" y2="45" stroke="#e05252" stroke-width="2" stroke-linecap="round"/>
-                                                            <circle cx="65" cy="76" r="4" fill="#3c4045"/>
-                                                        </svg>
-                                                        <div class="esgate-gauge-value">100,0</div>
-                                                        <div class="esgate-gauge-caption">SU 100</div>
-                                                    </div>
-                                                    <span class="esgate-badge is-green">Avanzato</span>
-                                                    <div class="esgate-gauge-actions"><span class="esgate-btn is-green">Ricalcola e salva</span><span class="esgate-btn is-blue">Stampa</span></div>
-                                                </div>
-                                            </div>
-                                            <div class="esgate-bar esgate-bar-gap">Indici di Sintesi SOV</div>
-                                            <div class="esgate-index-grid">
-                                                <div class="esgate-index-card"><h4>Indice di Conformità</h4><div class="esgate-ring" style="--p:100"><span>100,0</span></div><p>Requisiti soddisfatti senza pesare la qualità delle prove.</p></div>
-                                                <div class="esgate-index-card"><h4>Indice di Prestazione</h4><div class="esgate-ring is-grey"><span>n.c.</span></div><p>Famiglie quantitative con criterio diretto o scala documentata.</p></div>
-                                                <div class="esgate-index-card"><h4>Indice di Affidabilità</h4><div class="esgate-ring" style="--p:100"><span>100,0</span></div><p>Solidità delle prove: dall'autocertificazione alla verifica terza.</p></div>
-                                                <div class="esgate-index-card"><h4>Copertura Evidenze</h4><div class="esgate-ring" style="--p:100"><span>100,0%</span></div><p>Requisiti applicabili documentati con prove sufficienti.</p></div>
-                                            </div>
-                                            <div class="esgate-bar esgate-bar-gap">Moduli di Punteggio</div>
-                                            <div class="esgate-module-wrap">
-                                                <div class="esgate-donut-wrap">
-                                                    <div class="esgate-donut"><div class="esgate-donut-text"><strong>100,0</strong><span>ESGATE</span></div></div>
-                                                </div>
-                                                <div class="esgate-module-cards">
-                                                    <div class="esgate-module-card"><h4>Base generale</h4><span class="sub">Modulo</span><span class="esgate-module-score">100,0</span><div class="esgate-mini-bar"><span style="width:100%"></span></div><p>Peso riallocato 100,0% · Contributo 100,0 p.ti</p></div>
-                                                    <div class="esgate-module-card"><h4>Settore principale</h4><span class="sub">Modulo</span><span class="esgate-module-score">0,0</span><div class="esgate-mini-bar"><span style="width:0%"></span></div><p>Peso riallocato 0,0% · Contributo 0,0 p.ti</p></div>
-                                                    <div class="esgate-module-card"><h4>Condizionati</h4><span class="sub">Modulo</span><span class="esgate-module-score">0,0</span><div class="esgate-mini-bar"><span style="width:0%"></span></div><p>Peso riallocato 0,0% · Contributo 0,0 p.ti</p></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                    <div class="relative grid gap-3 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] lg:gap-4">
+                        <div class="flex flex-col rounded-[24px] border border-border bg-background p-4 sm:p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span aria-hidden="true" class="esgate-hero-orb flex h-6 w-6 shrink-0 items-center justify-center rounded-full"><i data-lucide="scale" class="h-3.5 w-3.5" stroke-width="1.8"></i></span>
+                                    <span class="text-[13px] font-medium text-primary" data-i18n="esgate.hero.panelTitle">Dashboard</span>
                                 </div>
+                                <span class="flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[10.5px] font-medium text-emerald-700"><span class="relative flex h-1.5 w-1.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60"></span><span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"></span></span><span>Live</span></span>
+                            </div>
+                            <div class="mt-4 grid grid-cols-3 gap-2">
+                                <div class="esgate-hero-stat" data-esgate-metric data-value="1309" data-step="1" data-min="0" data-max="99999" data-decimals="0"><span class="esgate-hero-stat-label" data-i18n="esgate.hero.statKpi">KPIs in the catalogue</span><span class="flex items-center justify-between gap-1"><span class="esgate-hero-stat-value esgate-metric-value">1,309</span><span class="flex shrink-0 flex-col gap-px"><button type="button" class="esgate-step-btn" data-dir="1" aria-label="Increase kpis in the catalogue"><i data-lucide="chevron-up" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button><button type="button" class="esgate-step-btn" data-dir="-1" aria-label="Decrease kpis in the catalogue"><i data-lucide="chevron-down" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button></span></span></div>
+                                <div class="esgate-hero-stat" data-esgate-metric data-value="100" data-step="1" data-min="0" data-max="9999" data-decimals="0"><span class="esgate-hero-stat-label" data-i18n="esgate.hero.statRules">Active rules</span><span class="flex items-center justify-between gap-1"><span class="esgate-hero-stat-value esgate-metric-value">100</span><span class="flex shrink-0 flex-col gap-px"><button type="button" class="esgate-step-btn" data-dir="1" aria-label="Increase active rules"><i data-lucide="chevron-up" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button><button type="button" class="esgate-step-btn" data-dir="-1" aria-label="Decrease active rules"><i data-lucide="chevron-down" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button></span></span></div>
+                                <div class="esgate-hero-stat" data-esgate-metric data-value="19" data-step="1" data-min="0" data-max="999" data-decimals="0"><span class="esgate-hero-stat-label" data-i18n="esgate.hero.statBlocks">Profile blocks</span><span class="flex items-center justify-between gap-1"><span class="esgate-hero-stat-value esgate-metric-value">19</span><span class="flex shrink-0 flex-col gap-px"><button type="button" class="esgate-step-btn" data-dir="1" aria-label="Increase profile blocks"><i data-lucide="chevron-up" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button><button type="button" class="esgate-step-btn" data-dir="-1" aria-label="Decrease profile blocks"><i data-lucide="chevron-down" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button></span></span></div>
+                            </div>
+                            <div class="mt-4 flex flex-1 flex-col overflow-hidden rounded-2xl border border-border">
+                                <div class="flex items-center justify-between border-b border-border bg-surface/60 px-3.5 py-2.5">
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.hero.pathTitle">Assessment path</span>
+                                    <span class="font-mono text-[10px] text-secondary" data-i18n="esgate.hero.pathNote">From profile to snapshot</span>
+                                </div>
+                                <ol class="flex flex-1 flex-col divide-y divide-border text-[11.5px]">
+                                    <li class="esgate-hero-step is-active flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">01</span><span class="min-w-0 flex-1"><span class="block truncate font-medium text-primary" data-i18n="esgate.hero.step1title">Company profile</span><span class="block truncate text-[10px] text-secondary" data-i18n="esgate.hero.step1sub">Perimeter, NACE and regulatory triggers</span></span><span class="esgate-hero-tag" data-i18n="esgate.hero.step1tag">Profile</span></li>
+                                    <li class="esgate-hero-step flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">02</span><span class="min-w-0 flex-1"><span class="block truncate font-medium text-primary" data-i18n="esgate.hero.step2title">KPI catalogue</span><span class="block truncate text-[10px] text-secondary" data-i18n="esgate.hero.step2sub">1,309 versioned indicators</span></span><span class="esgate-hero-tag" data-i18n="esgate.hero.step2tag">KPI</span></li>
+                                    <li class="esgate-hero-step flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">03</span><span class="min-w-0 flex-1"><span class="block truncate font-medium text-primary" data-i18n="esgate.hero.step3title">Activation</span><span class="block truncate text-[10px] text-secondary" data-i18n="esgate.hero.step3sub">True, false or to verify</span></span><span class="esgate-hero-tag" data-i18n="esgate.hero.step3tag">Rules</span></li>
+                                    <li class="esgate-hero-step flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">04</span><span class="min-w-0 flex-1"><span class="block truncate font-medium text-primary" data-i18n="esgate.hero.step4title">Scoring</span><span class="block truncate text-[10px] text-secondary" data-i18n="esgate.hero.step4sub">Weights, modules and a single rounding</span></span><span class="esgate-hero-tag" data-i18n="esgate.hero.step4tag">Scoring</span></li>
+                                    <li class="esgate-hero-step flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">05</span><span class="min-w-0 flex-1"><span class="block truncate font-medium text-primary" data-i18n="esgate.hero.step5title">Report &amp; snapshot</span><span class="block truncate text-[10px] text-secondary" data-i18n="esgate.hero.step5sub">Emission gate and immutable versions</span></span><span class="esgate-hero-tag" data-i18n="esgate.hero.step5tag">Outcome</span></li>
+                                </ol>
                             </div>
                         </div>
                         <div class="flex flex-col gap-3 lg:gap-4">
-                            <div class="esgate-hero-side-card">
-                                <div class="esgate-mini-card" aria-hidden="true">
-                                    <h5>Report leggibile</h5>
-                                    <div class="esgate-mini-score"><strong>100,0</strong><span>Avanzato</span></div>
-                                    <div class="esgate-mini-rows">
-                                        <div><span>Copertura prove</span><strong>100%</strong></div>
-                                        <div><span>Dati da correggere</span><strong>0</strong></div>
-                                        <div><span>Stato report</span><strong>Parziale</strong></div>
-                                    </div>
-                                    <div class="esgate-mini-note">Lacune: prova essenziale mancante (1) — KPI-CAND-0042 · Scarico idrico totale.</div>
+                            <div class="flex flex-1 flex-col rounded-[24px] border border-border bg-background p-4 sm:p-5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.hero.rulesTitle">Versioned rules</span>
+                                    <span class="rounded-full bg-primary/[0.06] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.02em] text-secondary">SOV v2.8</span>
+                                </div>
+                                <div class="mt-3 flex flex-col gap-1.5">
+                                    <div class="esgate-hero-list-row flex items-center justify-between gap-2"><span data-i18n="esgate.hero.rule1">No threshold in code</span><span class="esgate-hero-tag">Config</span></div>
+                                    <div class="esgate-hero-list-row flex items-center justify-between gap-2"><span data-i18n="esgate.hero.rule2">Tri-state activation</span><span class="esgate-hero-tag" data-i18n="esgate.hero.rule2tag">Rules</span></div>
+                                    <div class="esgate-hero-list-row flex items-center justify-between gap-2"><span data-i18n="esgate.hero.rule3">Weights normalised per module</span><span class="esgate-hero-tag" data-i18n="esgate.hero.rule3tag">Weights</span></div>
+                                    <div class="esgate-hero-list-row flex items-center justify-between gap-2"><span data-i18n="esgate.hero.rule4">A single half-up rounding</span><span class="esgate-hero-tag" data-i18n="esgate.hero.rule4tag">Scoring</span></div>
                                 </div>
                             </div>
-                            <div class="esgate-hero-side-card flex-1">
-                                <div class="esgate-mini-version" aria-hidden="true">
-                                    <h5>Snapshot immutabile</h5>
-                                    <div class="row"><span>Standard SOV</span><strong>v2.8</strong></div>
-                                    <div class="row"><span>Libreria KPI</span><strong>v4.0</strong></div>
-                                    <div class="row"><span>Configurazione</span><strong>PS-0.3</strong></div>
-                                    <div class="row"><span>Formato</span><strong>JSON + HTML</strong></div>
-                                    <div class="tagline">profilo · regole · dizionari · formule · evidenze</div>
+                            <div class="rounded-[24px] border border-border bg-background p-4 sm:p-5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.hero.snapTitle">Immutable snapshot</span>
+                                    <span class="rounded-full bg-primary/[0.06] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.02em] text-secondary">JSON + HTML</span>
+                                </div>
+                                <div class="mt-3 flex flex-col gap-1.5 text-[11px]">
+                                    <div class="esgate-hero-kv"><span data-i18n="esgate.hero.snap1">Standard SOV</span><strong>v2.8</strong></div>
+                                    <div class="esgate-hero-kv"><span data-i18n="esgate.hero.snap2">KPI library</span><strong>v4.0</strong></div>
+                                    <div class="esgate-hero-kv"><span data-i18n="esgate.hero.snap3">Configuration</span><strong>PS-0.3</strong></div>
+                                    <div class="esgate-hero-kv"><span data-i18n="esgate.hero.snap4">Format</span><strong>JSON + HTML</strong></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <p class="mt-4 flex items-start gap-2 text-[12.5px] leading-5 text-secondary">
-                    <i data-lucide="scale" class="mt-0.5 h-3.5 w-3.5 shrink-0" stroke-width="1.8"></i>
-                    <span data-i18n="esgate.hero.trust">Versioned rules · Tri-state triggers · Decimal half-up scoring · Emission gate · Immutable snapshots.</span>
+                    <i data-lucide="landmark" class="mt-0.5 h-3.5 w-3.5 shrink-0" stroke-width="1.8"></i>
+                    <span data-i18n="esgate.hero.trust">Used by <a href="https://www.netcaring.it/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70">Netcaring</a>.</span>
                 </p>
             </div>
         </section>
@@ -294,13 +250,13 @@
         <!-- ===== Workflow (#journey) ===== -->
         <section id="journey" aria-labelledby="journey-title" class="mx-auto mt-24 w-full max-w-[1200px] px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
-            <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-                <div class="lg:col-span-7">
-                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.intro.eyebrow">The workflow</p>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.intro.eyebrow">Operational flow</p>
                     <h2 id="journey-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.intro.title">From company profile to verifiable report.</h2>
                 </div>
-                <div class="lg:col-span-5">
-                    <p class="reveal text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.intro.desc">ESGATE is a versioned rule engine: given the company profile, perimeter and period, it selects the applicable KPIs, qualifies evidence, applies parametric formulas and generates a reproducible dossier.</p>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.intro.desc">ESGATE is a versioned rule engine: given the company profile, perimeter and period, it selects the applicable KPIs, qualifies evidence, applies parametric formulas and generates a reproducible dossier.</p>
                     <button type="button" data-flow-play aria-pressed="false" class="btn btn-ring reveal mt-4 [animation:animationIn_0.7s_ease-out_0.12s_both] animate-on-scroll">
                         <i data-lucide="play" class="icon-play h-3.5 w-3.5" stroke-width="2"></i>
                         <i data-lucide="square" class="icon-stop h-3.5 w-3.5" stroke-width="2"></i>
@@ -348,13 +304,13 @@
         <!-- ===== Capabilities (#capabilities) ===== -->
         <section id="capabilities" aria-labelledby="capabilities-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
-            <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-                <div class="lg:col-span-7">
-                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.cap.eyebrow">What ESGATE does</p>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.cap.eyebrow">Functional architecture</p>
                     <h2 id="capabilities-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.cap.title">A rule engine, not a questionnaire.</h2>
                 </div>
-                <div class="lg:col-span-5">
-                    <p class="reveal text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.cap.desc">No number, threshold or rule lives in the source code: everything comes from versioned configuration. When a decision is still open, ESGATE says so instead of filling the gap.</p>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.cap.desc">No number, threshold or rule lives in the source code: everything comes from versioned configuration. When a decision is still open, ESGATE says so instead of filling the gap.</p>
                 </div>
             </div>
 
@@ -365,7 +321,7 @@
                         <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="building-2" class="h-4 w-4" stroke-width="1.7"></i></span>
                     </div>
                     <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.f1.title">ESG profile and perimeter</h3>
-                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f1.desc">Identity, NACE classification, regulatory triggers, geography, value chain and 19 Privacy &amp; AI blocks. The profile drives the questions: the same input is collected once.</p>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f1.desc">Every assessment begins with the company: identity, NACE classification, regulatory triggers, geography and value chain are collected once and guide the questions that follow. The same profile, from Privacy to AI, never asks for the same data twice.</p>
                     <div class="mt-5 flex flex-wrap gap-1.5">
                         <span class="esgate-chip" data-i18n="esgate.f1.k1">NACE Rev. 2.1</span>
                         <span class="esgate-chip" data-i18n="esgate.f1.k2">19 blocks</span>
@@ -378,7 +334,7 @@
                         <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="library" class="h-4 w-4" stroke-width="1.7"></i></span>
                     </div>
                     <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.f2.title">Versioned KPI catalogue</h3>
-                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f2.desc">1,309 KPIs from Library v4.0, organised in families, modules and evidence levels L1–L6. Descriptive measures stay visible without entering the score.</p>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f2.desc">The KPI catalogue is the backbone of the assessment: 1,309 indicators from Library v4.0, organised by family, module and evidence level. Descriptive measures remain visible to readers without ever weighing on the score.</p>
                     <div class="mt-5 flex flex-wrap gap-1.5">
                         <span class="esgate-chip" data-i18n="esgate.f2.k1">1,309 KPIs</span>
                         <span class="esgate-chip" data-i18n="esgate.f2.k2">Families</span>
@@ -391,7 +347,7 @@
                         <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="git-branch" class="h-4 w-4" stroke-width="1.7"></i></span>
                     </div>
                     <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.f3.title">Tri-state activation</h3>
-                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f3.desc">Every trigger returns True, False or To verify. An empty field never means “always active”: Not applicable only comes from an assessed False.</p>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f3.desc">Every activation rule answers with one of three states — True, False or To verify. An empty field is never read as “always active”: non-applicability only comes from an assessed False, and anything still open stays clearly flagged.</p>
                     <div class="mt-5 flex flex-wrap gap-1.5">
                         <span class="esgate-chip" data-i18n="esgate.f3.k1">True</span>
                         <span class="esgate-chip" data-i18n="esgate.f3.k2">False</span>
@@ -404,7 +360,7 @@
                         <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="calculator" class="h-4 w-4" stroke-width="1.7"></i></span>
                     </div>
                     <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.f4.title">Weights and ESGATE score</h3>
-                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f4.desc">N/G/C base weights, exposure factors, module normalisation (Base 50, Sector 30, Conditional 10), decimal arithmetic and a single half-up rounding on the final value.</p>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f4.desc">Weights come to life after activation: N/G/C base weights, exposure factors and module normalisation shape the score. All arithmetic is decimal and a single half-up rounding is applied to the final value, so the result is always reproducible.</p>
                     <div class="mt-5 flex flex-wrap gap-1.5">
                         <span class="esgate-chip" data-i18n="esgate.f4.k1">Base 50</span>
                         <span class="esgate-chip" data-i18n="esgate.f4.k2">Sector 30</span>
@@ -417,7 +373,7 @@
                         <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="shield-check" class="h-4 w-4" stroke-width="1.7"></i></span>
                     </div>
                     <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.f5.title">Evidence and emission gate</h3>
-                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f5.desc">Evidence is judged on relevance, period, perimeter and sufficiency. Blocking criticalities run in parallel to the score; six conditions must pass before a complete report can be issued.</p>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f5.desc">Evidence is assessed on relevance, period, perimeter and sufficiency, and blocking criticalities live alongside the score. A complete report is issued only when all six conditions are met, so a high score can never hide an open issue.</p>
                     <div class="mt-5 flex flex-wrap gap-1.5">
                         <span class="esgate-chip" data-i18n="esgate.f5.k1">Reviewer OK</span>
                         <span class="esgate-chip" data-i18n="esgate.f5.k2">Blocking issues</span>
@@ -430,7 +386,7 @@
                         <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="history" class="h-4 w-4" stroke-width="1.7"></i></span>
                     </div>
                     <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.f6.title">Report, snapshot and versions</h3>
-                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f6.desc">Four SOV indices, ESGATE classes, a readable report and a downloadable dossier. Each issued version keeps an immutable JSON + HTML snapshot; corrections create a new linked version.</p>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f6.desc">The outcome is a readable report with four SOV indices and ESGATE classes, paired with a downloadable dossier. Every issued version freezes an immutable JSON + HTML snapshot; corrections simply create a new linked version.</p>
                     <div class="mt-5 flex flex-wrap gap-1.5">
                         <span class="esgate-chip" data-i18n="esgate.f6.k1">4 SOV indices</span>
                         <span class="esgate-chip">Snapshot JSON</span>
@@ -450,13 +406,13 @@
         <!-- ===== Method (#method) — tabs with before/after ===== -->
         <section id="method" aria-labelledby="method-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
-            <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-                <div class="lg:col-span-7">
-                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.method.eyebrow">The method</p>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.method.eyebrow">Operational scenarios</p>
                     <h2 id="method-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.method.title">Rules outside the code, results inside a snapshot.</h2>
                 </div>
-                <div class="lg:col-span-5">
-                    <p class="reveal text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.method.desc">The methodology is still being ratified: every threshold, weight and rule lives in versioned configuration. Where a decision is open, ESGATE flags “incomplete configuration” instead of inventing a value.</p>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.method.desc">The methodology is still being ratified: every threshold, weight and rule lives in versioned configuration. Where a decision is open, ESGATE flags “incomplete configuration” instead of inventing a value.</p>
                 </div>
             </div>
 
@@ -483,9 +439,9 @@
                                 <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.method.p1cardTitle">Trigger evaluation</span>
                                 <span class="esgate-state is-unknown">Da verificare</span>
                             </div>
-                            <div class="esgate-method-row"><div><strong>TRG-ALL-001 · Attività svolta</strong><small>Azienda manifatturiera · NACE C</small></div><span class="esgate-state is-true">Vero</span></div>
-                            <div class="esgate-method-row"><div><strong>TRG-ENV-014 · Impianto ETS</strong><small>Dato non ancora confermato nel profilo</small></div><span class="esgate-state is-unknown">Da verificare</span></div>
-                            <div class="esgate-method-row"><div><strong>TRG-SOC-003 · Registro fornitori</strong><small>Nessun fornitore nella catena diretta</small></div><span class="esgate-state is-false">Falso</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-cycle><div><strong>TRG-ALL-001 · Attività svolta</strong><small>Azienda manifatturiera · NACE C</small></div><span class="esgate-state is-true">Vero</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-cycle><div><strong>TRG-ENV-014 · Impianto ETS</strong><small>Dato non ancora confermato nel profilo</small></div><span class="esgate-state is-unknown">Da verificare</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-cycle><div><strong>TRG-SOC-003 · Registro fornitori</strong><small>Nessun fornitore nella catena diretta</small></div><span class="esgate-state is-false">Falso</span></div>
                             <p class="text-[11px] leading-5 text-secondary" data-i18n="esgate.method.p1cardNote">A blank field does not equal yes: it stays “Da verificare” until the fact is confirmed.</p>
                         </div>
                     </div>
@@ -508,10 +464,10 @@
                                 <span class="esgate-state is-true">100,0 · Avanzato</span>
                             </div>
                             <div class="esgate-formula"><b>N 0.40</b><b>G 0.35</b><b>C 0.25</b><span>× exposure 0.85 / 1.00 / 1.15</span></div>
-                            <div class="esgate-method-row"><div><strong>Base generale</strong><small>Peso riallocato 100,0%</small></div><span class="font-mono text-[11px] text-primary">50 → 100</span></div>
-                            <div class="esgate-method-row"><div><strong>Settore principale</strong><small>Peso riallocato 0,0%</small></div><span class="font-mono text-[11px] text-secondary">30 → 0</span></div>
-                            <div class="esgate-method-row"><div><strong>Condizionati</strong><small>Peso riallocato 0,0%</small></div><span class="font-mono text-[11px] text-secondary">10 → 0</span></div>
-                            <div class="esgate-method-row is-highlight"><div><strong>Punteggio ESGATE</strong><small>Somma dei contributi di modulo</small></div><span class="esgate-state is-true">100,0</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-select><div><strong>Base generale</strong><small>Peso riallocato 100,0%</small></div><span class="font-mono text-[11px] text-primary">50 → 100</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-select><div><strong>Settore principale</strong><small>Peso riallocato 0,0%</small></div><span class="font-mono text-[11px] text-secondary">30 → 0</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-select><div><strong>Condizionati</strong><small>Peso riallocato 0,0%</small></div><span class="font-mono text-[11px] text-secondary">10 → 0</span></div>
+                            <div class="esgate-method-row is-highlight" tabindex="0" data-esgate-select><div><strong>Punteggio ESGATE</strong><small>Somma dei contributi di modulo</small></div><span class="esgate-state is-true">100,0</span></div>
                             <p class="text-[11px] leading-5 text-secondary" data-i18n="esgate.method.p2cardNote">One half-up rounding on the final value; displayed intermediates never re-enter a sum.</p>
                         </div>
                     </div>
@@ -531,14 +487,14 @@
                         <div class="esgate-method-card">
                             <div class="flex items-center justify-between border-b border-border pb-2.5">
                                 <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.method.p3cardTitle">Emission gate · SOV §10.2</span>
-                                <span class="esgate-state is-unknown">Parziale</span>
+                                <span class="esgate-state is-unknown" data-esgate-gate-status>Parziale</span>
                             </div>
-                            <div class="esgate-method-row"><div><strong>Copertura requisiti ≥ 90%</strong><small>Valore non arrotondato</small></div><span class="esgate-state is-true">OK</span></div>
-                            <div class="esgate-method-row"><div><strong>Prove essenziali pertinenti accettate</strong><small>1 prova essenziale mancante</small></div><span class="esgate-state is-false">NO</span></div>
-                            <div class="esgate-method-row"><div><strong>Nessun blocco aperto</strong><small>Criticità e blocchi manuali</small></div><span class="esgate-state is-true">OK</span></div>
-                            <div class="esgate-method-row"><div><strong>Revisore assegnato ha approvato</strong><small>Approvazione esplicita sulla versione</small></div><span class="esgate-state is-false">NO</span></div>
-                            <div class="esgate-method-row"><div><strong>Configurazione completa</strong><small>Regole, scale e fattori</small></div><span class="esgate-state is-false">NO</span></div>
-                            <div class="esgate-method-row"><div><strong>Azienda, sede e periodo identificati</strong><small>Perimetro del report</small></div><span class="esgate-state is-true">OK</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-gate><div><strong>Copertura requisiti ≥ 90%</strong><small>Valore non arrotondato</small></div><span class="esgate-state is-true">OK</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-gate><div><strong>Prove essenziali pertinenti accettate</strong><small>1 prova essenziale mancante</small></div><span class="esgate-state is-false">NO</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-gate><div><strong>Nessun blocco aperto</strong><small>Criticità e blocchi manuali</small></div><span class="esgate-state is-true">OK</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-gate><div><strong>Revisore assegnato ha approvato</strong><small>Approvazione esplicita sulla versione</small></div><span class="esgate-state is-false">NO</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-gate><div><strong>Configurazione completa</strong><small>Regole, scale e fattori</small></div><span class="esgate-state is-false">NO</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-gate><div><strong>Azienda, sede e periodo identificati</strong><small>Perimetro del report</small></div><span class="esgate-state is-true">OK</span></div>
                             <p class="text-[11px] leading-5 text-secondary" data-i18n="esgate.method.p3cardNote">Each issued version is immutable; a correction opens a new version linked to the previous one.</p>
                         </div>
                     </div>
@@ -546,747 +502,19 @@
             </div>
         </section>
 
-        <!-- ===== Product tour (#tour) — adapted ESGATE screens ===== -->
-        <section id="tour" aria-labelledby="tour-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
-            <div aria-hidden="true" class="section-rule"></div>
-            <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-                <div class="lg:col-span-7">
-                    <div class="reveal mb-4 flex flex-wrap items-center gap-2 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll">
-                        <p class="font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty" data-i18n="esgate.tour.eyebrow">Product tour</p>
-                        <span class="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.tour.badge">Sample data</span>
-                    </div>
-                    <h2 id="tour-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.tour.title">Inside the ESGATE back office.</h2>
-                </div>
-                <div class="lg:col-span-5">
-                    <p class="reveal text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.tour.desc">A selection of ESGATE screens, rebuilt in live HTML and CSS with demo data: no real companies, people, VAT numbers, emails or assessments.</p>
-                </div>
-            </div>
-
-            <div class="esgate-tour-grid mt-8 sm:mt-10">
-
-                <!-- Screen 1: Dashboard (wide tall) -->
-                <article class="esgate-screen-card esgate-tour-wide reveal [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
-                    <div class="esgate-screen" aria-hidden="true">
-                        <div class="esgate-screen-chrome"><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-url">esgate.example/dashboard</span></div>
-                        <div class="esgate-screen-viewport is-tall">
-                            <div class="esgate-ui">
-                                <aside class="esgate-side">
-                                    <div class="esgate-logo"><svg class="esgate-mark"><use href="#esgate-mark-symbol"></use></svg><span>ESGATE</span></div>
-                                    <div class="esgate-side-user"><span class="esgate-user-dot">UD</span>utente.demo</div>
-                                    <div class="esgate-side-search">Cerca<b>⌕</b></div>
-                                    <div class="esgate-side-nav">
-                                        <span class="is-active">▦ Dashboard</span>
-                                        <span>◉ Anagrafica</span>
-                                        <span>▤ Catalogo KPI</span>
-                                        <span>⚙ Strumenti <em>›</em></span>
-                                    </div>
-                                </aside>
-                                <div class="esgate-main">
-                                    <div class="esgate-topbar"><span class="is-menu">☰</span><span class="esgate-topbar-date">01/01/2026 - 31/12/2026</span><span class="esgate-logout">⏻</span></div>
-                                    <div class="esgate-page">
-                                        <div class="esgate-page-head"><span class="esgate-page-title"><i data-lucide="gauge"></i>Dashboard</span><span class="esgate-breadcrumb">Home <b>/</b> Dashboard</span></div>
-                                        <div class="esgate-company-bar"><strong>Azienda Demo S.r.l.</strong><span>Report parziale: 1 prova essenziale mancante — bozza scaricabile senza voto finale.</span></div>
-                                        <div class="esgate-dash-top">
-                                            <div class="esgate-id-card">
-                                                <div class="esgate-mini-title">Identità fiscale</div>
-                                                <div class="esgate-id-row"><span>Ragione sociale</span><strong>Azienda Demo S.r.l.</strong></div>
-                                                <div class="esgate-id-row"><span>Partita IVA</span><strong>00000000000</strong></div>
-                                                <div class="esgate-id-row"><span>Forma giuridica</span><strong>Società di capitali</strong></div>
-                                                <div class="esgate-mini-title">Dati generali</div>
-                                                <div class="esgate-id-row"><span>Stato flusso</span><strong>In compilazione</strong></div>
-                                                <div class="esgate-id-row"><span>Settore di riferimento</span><strong>Servizi informatici e consulenza</strong></div>
-                                            </div>
-                                            <div class="esgate-gauge-wrap">
-                                                <div class="esgate-gauge-title">Punteggio ESGATE</div>
-                                                <div class="esgate-gauge">
-                                                    <svg viewBox="0 0 130 86" aria-hidden="true">
-                                                        <path d="M17 76 A48 48 0 0 1 113 76" fill="none" stroke="#e9ecef" stroke-width="10" stroke-linecap="round"/>
-                                                        <path d="M17 76 A48 48 0 0 1 31 42" fill="none" stroke="#e05252" stroke-width="10" stroke-linecap="round"/>
-                                                        <path d="M31 42 A48 48 0 0 1 65 28" fill="none" stroke="#f29b38" stroke-width="10"/>
-                                                        <path d="M65 28 A48 48 0 0 1 99 42" fill="none" stroke="#f1c40f" stroke-width="10"/>
-                                                        <path d="M99 42 A48 48 0 0 1 113 76" fill="none" stroke="#2e9e5b" stroke-width="10" stroke-linecap="round"/>
-                                                        <line x1="65" y1="76" x2="95" y2="45" stroke="#e05252" stroke-width="2" stroke-linecap="round"/>
-                                                        <circle cx="65" cy="76" r="4" fill="#3c4045"/>
-                                                    </svg>
-                                                    <div class="esgate-gauge-value">100,0</div>
-                                                    <div class="esgate-gauge-caption">SU 100</div>
-                                                </div>
-                                                <span class="esgate-badge is-green">Avanzato</span>
-                                                <div class="esgate-gauge-actions"><span class="esgate-btn is-green">Ricalcola e salva</span><span class="esgate-btn is-blue">Stampa</span></div>
-                                            </div>
-                                        </div>
-                                        <div class="esgate-bar esgate-bar-gap">Indici di Sintesi SOV</div>
-                                        <div class="esgate-index-grid">
-                                            <div class="esgate-index-card"><h4>Indice di Conformità</h4><div class="esgate-ring" style="--p:100"><span>100,0</span></div><p>Quanto l'azienda rispetta i requisiti richiesti dai KPI attivi.</p></div>
-                                            <div class="esgate-index-card"><h4>Indice di Prestazione</h4><div class="esgate-ring is-grey"><span>n.c.</span></div><p>Famiglie quantitative con criterio diretto o scala documentata.</p></div>
-                                            <div class="esgate-index-card"><h4>Indice di Affidabilità</h4><div class="esgate-ring" style="--p:100"><span>100,0</span></div><p>Solidità delle prove: dall'autodichiarazione alla verifica terza.</p></div>
-                                            <div class="esgate-index-card"><h4>Copertura Evidenze</h4><div class="esgate-ring" style="--p:100"><span>100,0%</span></div><p>Quanta parte dei requisiti è documentata con prove sufficienti.</p></div>
-                                        </div>
-                                        <div class="esgate-bar esgate-bar-gap">Moduli di Punteggio</div>
-                                        <div class="esgate-module-wrap">
-                                            <div class="esgate-donut-wrap">
-                                                <div class="esgate-donut"><div class="esgate-donut-text"><strong>100,0</strong><span>ESGATE</span></div></div>
-                                            </div>
-                                            <div class="esgate-module-cards">
-                                                <div class="esgate-module-card"><h4>Base generale</h4><span class="sub">Modulo</span><span class="esgate-module-score">100,0</span><div class="esgate-mini-bar"><span style="width:100%"></span></div><p>Peso riallocato 100,0% · Contributo 100,0 p.ti</p></div>
-                                                <div class="esgate-module-card"><h4>Settore principale</h4><span class="sub">Modulo</span><span class="esgate-module-score">0,0</span><div class="esgate-mini-bar"><span style="width:0%"></span></div><p>Peso riallocato 0,0% · Contributo 0,0 p.ti</p></div>
-                                                <div class="esgate-module-card"><h4>Condizionati</h4><span class="sub">Modulo</span><span class="esgate-module-score">0,0</span><div class="esgate-mini-bar"><span style="width:0%"></span></div><p>Peso riallocato 0,0% · Contributo 0,0 p.ti</p></div>
-                                            </div>
-                                        </div>
-                                        <div class="esgate-score-path">
-                                            <strong>Come si arriva al punteggio finale</strong>
-                                            <div class="esgate-score-bar"></div>
-                                            <div class="esgate-score-scale"><span>0</span><span>100,0 · (100,0 + 0,0 + 0,0)</span><span>100</span></div>
-                                        </div>
-                                        <div class="esgate-bar esgate-bar-gap">Report leggibile</div>
-                                        <div class="esgate-report-line">
-                                            <div><strong>Voto ESGATE</strong>100 · Avanzato</div>
-                                            <div><strong>Copertura prove</strong>100%</div>
-                                            <div><strong>Dati da correggere</strong>0</div>
-                                            <div><strong>Periodo</strong>01/01/2026 – 31/12/2026</div>
-                                        </div>
-                                        <div class="esgate-alert is-amber esgate-report-lacuna"><span>▲</span><span><strong>Lacune</strong> — Prove essenziali mancanti (1): KPI-CAND-0042 · Scarico idrico totale.</span></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="esgate.tour.s1title">Dashboard</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.tour.s1desc">ESGATE score gauge, four SOV indices, scoring modules and the readable report with gaps.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 2: Anagrafica list (half) -->
-                <article class="esgate-screen-card reveal [animation:animationIn_0.7s_ease-out_0.13s_both] animate-on-scroll">
-                    <div class="esgate-screen" aria-hidden="true">
-                        <div class="esgate-screen-chrome"><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-url">esgate.example/anagrafica</span></div>
-                        <div class="esgate-screen-viewport">
-                            <div class="esgate-ui">
-                                <aside class="esgate-side">
-                                    <div class="esgate-logo"><svg class="esgate-mark"><use href="#esgate-mark-symbol"></use></svg><span>ESGATE</span></div>
-                                    <div class="esgate-side-user"><span class="esgate-user-dot">UD</span>utente.demo</div>
-                                    <div class="esgate-side-search">Cerca<b>⌕</b></div>
-                                    <div class="esgate-side-nav">
-                                        <span>▦ Dashboard</span>
-                                        <span class="is-active">◉ Anagrafica</span>
-                                        <span>▤ Catalogo KPI</span>
-                                        <span>⚙ Strumenti <em>›</em></span>
-                                    </div>
-                                </aside>
-                                <div class="esgate-main">
-                                    <div class="esgate-topbar"><span class="is-menu">☰</span><span class="esgate-logout">⏻</span></div>
-                                    <div class="esgate-page">
-                                        <div class="esgate-page-head"><span class="esgate-page-title"><i data-lucide="users"></i>Anagrafica <span class="esgate-add">+</span></span><span class="esgate-breadcrumb">Home <b>/</b> Anagrafica</span></div>
-                                        <div class="esgate-filter-card">
-                                            <span class="esgate-label">Ragione sociale</span>
-                                            <div class="esgate-input">Filtra...</div>
-                                        </div>
-                                        <div class="esgate-list">
-                                            <div class="esgate-list-row"><span class="esgate-check"></span>Azienda Demo S.r.l. 00000000001</div>
-                                            <div class="esgate-list-row"><span class="esgate-check"></span>Azienda Demo Due S.r.l. 00000000002</div>
-                                            <div class="esgate-list-row"><span class="esgate-check"></span>Azienda Flusso Completo 00000000003</div>
-                                            <div class="esgate-list-row"><span class="esgate-check"></span>Fornitore Demo S.r.l. 00000000004</div>
-                                            <div class="esgate-list-row"><span class="esgate-check"></span>Revisore Demo 00000000005</div>
-                                            <div class="esgate-list-row"><span class="esgate-check"></span>Sede Demo Nord 00000000006</div>
-                                            <div class="esgate-list-row"><span class="esgate-check"></span>Sede Demo Sud 00000000007</div>
-                                            <div class="esgate-list-row"><span class="esgate-check"></span>Studio Demo S.r.l.</div>
-                                            <div class="esgate-list-row"><span class="esgate-check"></span>Società Esempio S.r.l.</div>
-                                            <div class="esgate-list-row"><span class="esgate-check"></span>Test Demo S.r.l.</div>
-                                        </div>
-                                        <div class="mt-1.5 flex justify-end"><span class="esgate-btn is-ghost">Modifica colonne</span></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="esgate.tour.s2title">Company register</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.tour.s2desc">Role-scoped list of companies, sites, reviewers and suppliers with quick filter and column settings.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 3: Users & permissions (half) -->
-                <article class="esgate-screen-card reveal [animation:animationIn_0.7s_ease-out_0.16s_both] animate-on-scroll">
-                    <div class="esgate-screen" aria-hidden="true">
-                        <div class="esgate-screen-chrome"><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-url">esgate.example/utenti-permessi</span></div>
-                        <div class="esgate-screen-viewport">
-                            <div class="esgate-ui">
-                                <aside class="esgate-side">
-                                    <div class="esgate-logo"><svg class="esgate-mark"><use href="#esgate-mark-symbol"></use></svg><span>ESGATE</span></div>
-                                    <div class="esgate-side-user"><span class="esgate-user-dot">UD</span>utente.demo</div>
-                                    <div class="esgate-side-search">Cerca<b>⌕</b></div>
-                                    <div class="esgate-side-nav">
-                                        <span>▦ Dashboard</span>
-                                        <span>◉ Anagrafica</span>
-                                        <span>▤ Catalogo KPI</span>
-                                        <span class="is-open">⚙ Strumenti <em>⌄</em></span>
-                                        <span class="sub">Aggiornamenti</span>
-                                        <span class="sub is-active">Utenti e permessi</span>
-                                        <span class="sub">Backup</span>
-                                        <span class="sub">Impostazioni</span>
-                                    </div>
-                                </aside>
-                                <div class="esgate-main">
-                                    <div class="esgate-topbar"><span class="is-menu">☰</span><span class="esgate-topbar-date">01/01/2026 - 31/12/2026</span><span class="esgate-logout">⏻</span></div>
-                                    <div class="esgate-page">
-                                        <div class="esgate-page-head"><span class="esgate-page-title"><i data-lucide="lock"></i>Utenti e permessi <span class="esgate-add">+</span></span><span class="esgate-breadcrumb">Home <b>/</b> Utenti e permessi</span></div>
-                                        <div class="esgate-card">
-                                            <div class="esgate-card-body p-0">
-                                                <table class="esgate-table">
-                                                    <thead><tr><th>Gruppo</th><th>N. utenti</th><th>Abilitati</th><th>API</th><th>Tema</th><th>Modulo iniziale</th></tr></thead>
-                                                    <tbody>
-                                                        <tr><td>Super Amministratore</td><td>1</td><td>1</td><td>1</td><td></td><td></td></tr>
-                                                        <tr><td>Azienda</td><td>14</td><td>12</td><td>2</td><td>z</td><td></td></tr>
-                                                        <tr><td>Sede</td><td>2</td><td>2</td><td>2</td><td>z</td><td>Dashboard</td></tr>
-                                                        <tr><td>Certificatore/Revisore</td><td>1</td><td>1</td><td>1</td><td>z</td><td>Dashboard</td></tr>
-                                                        <tr><td>Fornitore</td><td>1</td><td>1</td><td>1</td><td>z</td><td>Dashboard</td></tr>
-                                                        <tr><td>Lettore</td><td>1</td><td>1</td><td>1</td><td>z</td><td>Dashboard</td></tr>
-                                                        <tr><td>Compilatore</td><td>1</td><td>1</td><td>1</td><td>z</td><td>Dashboard</td></tr>
-                                                        <tr><td>Amministratore</td><td>1</td><td>1</td><td>1</td><td>z</td><td>Dashboard</td></tr>
-                                                        <tr><td>Responsabile metodologico</td><td>1</td><td>1</td><td>1</td><td>z</td><td>Dashboard</td></tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                        <div class="mt-2 flex items-center justify-between gap-2"><span class="esgate-btn is-blue">Seleziona tutto</span><span class="flex gap-1"><span class="esgate-btn is-blue">Esporta</span><span class="esgate-btn is-ghost">Copia</span><span class="esgate-btn is-ghost">Stampa</span></span></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="esgate.tour.s3title">Users &amp; permissions</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.tour.s3desc">Role groups with user counts, enabled accounts, API permissions, theme and initial module.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 4: KPI catalogue (wide tall) -->
-                <article class="esgate-screen-card esgate-tour-wide reveal [animation:animationIn_0.7s_ease-out_0.19s_both] animate-on-scroll">
-                    <div class="esgate-screen" aria-hidden="true">
-                        <div class="esgate-screen-chrome"><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-url">esgate.example/catalogo-kpi</span></div>
-                        <div class="esgate-screen-viewport is-tall is-kpi">
-                            <div class="esgate-ui">
-                                <aside class="esgate-side">
-                                    <div class="esgate-logo"><svg class="esgate-mark"><use href="#esgate-mark-symbol"></use></svg><span>ESGATE</span></div>
-                                    <div class="esgate-side-user"><span class="esgate-user-dot">UD</span>utente.demo</div>
-                                    <div class="esgate-side-search">Cerca<b>⌕</b></div>
-                                    <div class="esgate-side-nav">
-                                        <span>▦ Dashboard</span>
-                                        <span>◉ Anagrafica</span>
-                                        <span class="is-active">▤ Catalogo KPI</span>
-                                        <span>⚙ Strumenti <em>›</em></span>
-                                    </div>
-                                </aside>
-                                <div class="esgate-main">
-                                    <div class="esgate-topbar"><span class="is-menu">☰</span><span class="esgate-topbar-date">01/01/2026 - 31/12/2026</span><span class="esgate-logout">⏻</span></div>
-                                    <div class="esgate-page">
-                                        <div class="esgate-page-head"><span class="esgate-page-title"><i data-lucide="list"></i>Catalogo KPI</span><span class="esgate-breadcrumb">Home <b>/</b> Catalogo KPI</span></div>
-                                        <div class="esgate-card">
-                                            <div class="esgate-card-body flex flex-wrap items-center justify-between gap-2">
-                                                <div class="flex flex-wrap gap-5"><span class="esgate-label">Azienda<br><span class="esgate-input">Azienda Demo S.r.l.</span></span><span class="esgate-label">Sede<br><span class="esgate-input">—</span></span><span class="esgate-label">Periodo<br><span class="esgate-input">01/01/2026 – 31/12/2026</span></span></div>
-                                                <span class="esgate-btn is-soft">Vai al report</span>
-                                            </div>
-                                        </div>
-                                        <div class="esgate-why-box">
-                                            <strong>Perché vedi queste domande</strong>
-                                            <ul>
-                                                <li><span class="is-flag">BASE</span> vale per tutte le aziende</li>
-                                                <li><span class="is-flag is-flag-blue">SETTORIALE</span> dalla tua attività: Telecomunicazioni, programmazione informatica, consulenza, infrastrutture informatiche e altri servizi di informazione</li>
-                                            </ul>
-                                            <strong class="mt-1">Da verificare nel profilo: manca un pezzo per decidere, non è un No</strong>
-                                            <ul>
-                                                <li>Gestore di impianto EU ETS (PROF-057)</li>
-                                                <li>Operatore aereo o società di navigazione soggetta EU ETS/MRV (PROF-058)</li>
-                                                <li>Entità regolamentata ETS2 (PROF-059)</li>
-                                                <li>Dichiarante autorizzato CBAM/importatore di merci CBAM (PROF-060)</li>
-                                                <li>Consumo medio annuo &gt; 10 TJ ai fini EED (PROF-061)</li>
-                                                <li>e altre 37 domande del profilo senza risposta</li>
-                                            </ul>
-                                        </div>
-                                        <div class="esgate-alert is-red esgate-kpi-alert"><span>●</span><div><strong>Configurazione incompleta — 753 KPI mostrati restano visibili ma non entrano nel calcolo finché ESGATE non configura criteri e fonti</strong>
-                                            <ul>
-                                                <li>KPI-CAND-0228 Prelievo idrico totale: Regola di obbligo_kpi per il KPI 0228 non configurata da ESGATE per paese, attività e periodo</li>
-                                                <li>KPI-CAND-0229 Prelievo idrico totale — intensità: Regola di obbligo_kpi per il KPI 0229 non configurata da ESGATE per paese, attività e periodo</li>
-                                                <li>KPI-CAND-0230 Prelievo da acquedotto: Regola di obbligo_kpi per il KPI 0230 non configurata da ESGATE per paese, attività e periodo</li>
-                                                <li>e altri 747 KPI in configurazione incompleta</li>
-                                            </ul></div></div>
-                                        <div class="esgate-alert is-amber mt-1"><span>●</span><span>Da verificare (trigger): 33 KPI hanno una formula esplicita con un fatto ancora da accertare: restano visibili, non sono un No.</span></div>
-                                        <div class="esgate-bar mt-1.5">Environment <span>−</span></div>
-                                        <div class="esgate-bar is-teal mt-1">Acqua - Bilancio idrico <span>−</span></div>
-                                        <div class="esgate-kpi-columns">
-                                            <div class="esgate-kpi-card">
-                                                <h4>Prelievo idrico totale</h4>
-                                                <div class="esgate-kpi-availability"><span class="esgate-check"></span>Non disponibile <span class="esgate-input">m³</span></div>
-                                                <div class="mt-1.5 text-[5.4px] text-[#495057]">▸ Provenienza, valore originale e verifica</div>
-                                                <div class="esgate-kpi-block"><strong>Cosa deve dimostrare il file</strong>Quando si attiva: Raccolgere una volta sola se richiesto da un risultato attivo o da un obbligo standard applicabile; riutilizzare o importare i dati disponibili. Si attiva se la misura è richiesta da una norma, da un obbligo standard scelto o da un impegno applicabile oppure l'acqua è usata nei processi, oppure esiste un rischio idrico documentato o un obbligo di misura. Contatori, bollette, permessi, bilancio idrico. Prova minima: registro operativo (L3). Non indicata come essenziale per il report completo.
-                                                <ul><li>Escludere duplicati e dati di altri sedi, periodi o popolazioni non inclusi nel perimetro della riga.</li><li>Le prove centrali si possono riusare solo se coprono la sede.</li></ul>
-                                                <span class="is-tag">Non blocca da solo</span> Se manca, resta visibile la lacuna.</div>
-                                                <div class="esgate-alert is-red mt-1.5"><span>●</span><div><strong>Configurazione incompleta</strong> Regola di obbligo_kpi per il KPI 0228 non configurata da ESGATE per paese, attività e periodo. Il KPI resta visibile ma non entra nel calcolo.</div></div>
-                                            </div>
-                                            <div class="esgate-kpi-card">
-                                                <h4>Prelievo idrico totale — intensità</h4>
-                                                <div class="esgate-kpi-availability"><span class="esgate-check"></span>Non disponibile <span class="esgate-input">m³ / milione EUR ricavi</span></div>
-                                                <div class="esgate-kpi-base">
-                                                    <span class="esgate-label">Base di confronto / intensità <span class="esgate-badge is-amber">Configurazione incompleta</span></span>
-                                                    <div class="esgate-select">Base (priorità SOV §4.2)</div>
-                                                    <div class="esgate-field-row mt-1"><div><span class="esgate-label">ID KPI dato principale</span><div class="esgate-input">vuoto = questo KPI</div></div><div><span class="esgate-label">Fattore conversione</span><div class="esgate-input">1</div></div></div>
-                                                    <div class="esgate-field-row"><div><span class="esgate-label">Descrizione base</span><div class="esgate-input">es. tonnellate prodotte</div></div></div>
-                                                    <div class="esgate-field-row is-3"><div><span class="esgate-label">Valore base</span><div class="esgate-input"></div></div><div><span class="esgate-label">Unità base</span><div class="esgate-input">t, ore, FTE, €</div></div><div><span class="esgate-label">Motivo scelta</span><div class="esgate-input">obbligatorio per ricavi</div></div></div>
-                                                </div>
-                                                <div class="esgate-kpi-block"><strong>Cosa deve dimostrare il file</strong>Quando si attiva: si attiva se è richiesto l'indicatore «Prelievo idrico totale» oppure l'acqua è usata nei processi, oppure esiste un rischio idrico documentato. Contatori, bollette, permessi, bilancio idrico. Prova minima: registro operativo (L3).</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="esgate.tour.s4title">KPI catalogue</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.tour.s4desc">Why each question appears, incomplete-configuration warnings, evidence requirements and intensity base.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 5: Company profile (half tall) -->
-                <article class="esgate-screen-card reveal [animation:animationIn_0.7s_ease-out_0.22s_both] animate-on-scroll">
-                    <div class="esgate-screen" aria-hidden="true">
-                        <div class="esgate-screen-chrome"><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-url">esgate.example/anagrafica/1</span></div>
-                        <div class="esgate-screen-viewport is-tall">
-                            <div class="esgate-ui">
-                                <aside class="esgate-side">
-                                    <div class="esgate-logo"><svg class="esgate-mark"><use href="#esgate-mark-symbol"></use></svg><span>ESGATE</span></div>
-                                    <div class="esgate-side-user"><span class="esgate-user-dot">UD</span>utente.demo</div>
-                                    <div class="esgate-side-search">Cerca<b>⌕</b></div>
-                                    <div class="esgate-side-nav">
-                                        <span>▦ Dashboard</span>
-                                        <span class="is-active">◉ Anagrafica</span>
-                                        <span>▤ Catalogo KPI</span>
-                                        <span>⚙ Strumenti <em>›</em></span>
-                                    </div>
-                                </aside>
-                                <div class="esgate-main">
-                                    <div class="esgate-topbar"><span class="is-menu">☰</span><span class="esgate-logout">⏻</span></div>
-                                    <div class="esgate-page">
-                                        <div class="esgate-page-head"><span class="esgate-page-title"><i data-lucide="users"></i>Anagrafica <span class="esgate-add">+</span></span><span class="esgate-breadcrumb">Home <b>/</b> Anagrafica</span></div>
-                                        <div class="esgate-toolbar"><span class="esgate-btn is-ghost">‹ Torna all'elenco</span><span class="ml-auto esgate-btn is-green">✓ Salva</span></div>
-                                        <div class="esgate-bar">Identità e perimetro <span>−</span></div>
-                                        <div class="esgate-card">
-                                            <div class="esgate-card-body">
-                                                <div class="esgate-field-row">
-                                                    <div class="esgate-field"><span class="esgate-label">Ragione sociale e denominazione legale *</span><div class="esgate-input">Azienda Demo S.r.l.</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Identificativo nazionale / partita IVA / LEI *</span><div class="esgate-inline"><div class="esgate-input">00000000000</div><div class="esgate-input">LEI demo</div></div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Forma giuridica *</span><div class="esgate-select">Società di capitali</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Stato di costituzione e sede legale *</span><div class="esgate-select">IT - Italia</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Sede operativa principale</span><div class="esgate-input">Via Demo 1, Città Demo</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Data di costituzione</span><div class="esgate-input">gg/mm/aaaa</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Stato attività</span><div class="esgate-select">Attiva</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Società quotata</span><div class="esgate-select">No</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Emittente su mercato regolamentato UE</span><div class="esgate-select">No</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Ente di interesse pubblico</span><div class="esgate-select">No</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Impresa pubblica o a controllo pubblico</span><div class="esgate-select">No</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Società benefit / impresa sociale / cooperativa</span><div class="esgate-input">Status giuridici nazionali</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Capogruppo</span><div class="esgate-input">Gruppo Demo S.r.l.</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Ruolo nel gruppo</span><div class="esgate-select">Capogruppo</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Percentuale di controllo e diritti di voto</span><div class="esgate-inline"><div class="esgate-input">50</div><span class="esgate-unit">%</span><div class="esgate-input">50</div><span class="esgate-unit">%</span></div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Beneficiari effettivi identificati</span><div class="esgate-select">Sì</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Numero di controllate consolidate</span><div class="esgate-inline"><div class="esgate-input">2</div><span class="esgate-unit">n.</span></div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Numero di joint venture e collegate</span><div class="esgate-inline"><div class="esgate-input">1</div><span class="esgate-unit">n.</span></div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Perimetro ESG coincide con perimetro finanziario</span><div class="esgate-select">Sì</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Periodo di rendicontazione</span><div class="esgate-inline"><div class="esgate-input">01/01/2026</div><div class="esgate-input">31/12/2026</div></div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Anno base per serie storiche</span><div class="esgate-inline"><div class="esgate-input">2026</div><span class="esgate-unit">anno</span></div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Metodo di consolidamento ESG</span><div class="esgate-select">Controllo operativo</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Numero totale di sedi/siti</span><div class="esgate-inline"><div class="esgate-input">4</div><span class="esgate-unit">n.</span></div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Numero di siti produttivi</span><div class="esgate-inline"><div class="esgate-input">1</div><span class="esgate-unit">n.</span></div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Paesi con attività operative</span><div class="esgate-inline"><div class="esgate-select">IT - Italia</div><div class="esgate-input">60</div><span class="esgate-unit">%</span></div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Paesi con ricavi significativi</span><div class="esgate-inline"><div class="esgate-select">IT - Italia</div><div class="esgate-input">55</div><span class="esgate-unit">%</span></div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Paesi con asset significativi</span><div class="esgate-inline"><div class="esgate-select">IT - Italia</div><div class="esgate-input">70</div><span class="esgate-unit">%</span></div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Valuta funzionale e valuta di reporting</span><div class="esgate-select">Euro (EUR)</div></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="esgate.tour.s5title">Company profile</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.tour.s5desc">Identity and perimeter: legal form, group role, reporting period, sites, countries and functional currency.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 6: Group permissions (half tall) -->
-                <article class="esgate-screen-card reveal [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
-                    <div class="esgate-screen" aria-hidden="true">
-                        <div class="esgate-screen-chrome"><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-url">esgate.example/utenti-permessi/3</span></div>
-                        <div class="esgate-screen-viewport is-tall">
-                            <div class="esgate-ui">
-                                <aside class="esgate-side">
-                                    <div class="esgate-logo"><svg class="esgate-mark"><use href="#esgate-mark-symbol"></use></svg><span>ESGATE</span></div>
-                                    <div class="esgate-side-user"><span class="esgate-user-dot">UD</span>utente.demo</div>
-                                    <div class="esgate-side-search">Cerca<b>⌕</b></div>
-                                    <div class="esgate-side-nav">
-                                        <span>▦ Dashboard</span>
-                                        <span>◉ Anagrafica</span>
-                                        <span>▤ Catalogo KPI</span>
-                                        <span class="is-open">⚙ Strumenti <em>⌄</em></span>
-                                        <span class="sub">Aggiornamenti</span>
-                                        <span class="sub is-active">Utenti e permessi</span>
-                                        <span class="sub">Backup</span>
-                                        <span class="sub">Impostazioni</span>
-                                    </div>
-                                </aside>
-                                <div class="esgate-main">
-                                    <div class="esgate-topbar"><span class="is-menu">☰</span><span class="esgate-topbar-date">01/01/2026 - 31/12/2026</span><span class="esgate-logout">⏻</span></div>
-                                    <div class="esgate-page">
-                                        <div class="esgate-page-head"><span class="esgate-page-title"><i data-lucide="lock"></i>Utenti e permessi <span class="esgate-add">+</span></span><span class="esgate-breadcrumb">Home <b>/</b> Utenti e permessi</span></div>
-                                        <div class="esgate-toolbar"><span class="esgate-btn is-ghost">‹ Torna all'elenco</span></div>
-                                        <div class="esgate-bar">Utenti del gruppo: Certificatore/Revisore <span class="esgate-btn is-blue">+ Aggiungi utente</span></div>
-                                        <div class="esgate-card">
-                                            <div class="esgate-card-body">
-                                                <div class="esgate-field-row">
-                                                    <div class="esgate-field"><span class="esgate-label">Modulo iniziale</span><div class="esgate-select">Dashboard</div></div>
-                                                    <div class="esgate-field"><span class="esgate-label">Tema</span><div class="esgate-select">Predefinito</div></div>
-                                                </div>
-                                                <table class="esgate-table mt-2">
-                                                    <thead><tr><th>Nome utente</th><th>Email</th><th>Ragione sociale</th><th>Sedi</th><th>Opzioni</th></tr></thead>
-                                                    <tbody><tr><td>rev_demo</td><td>rev_demo@example.test</td><td>Revisore Demo</td><td>—</td><td><span class="esgate-badge is-red">×</span> <span class="esgate-badge is-amber">●</span> <span class="esgate-badge is-blue">●</span> <span class="esgate-badge is-green">●</span></td></tr></tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                        <div class="esgate-bar mt-2">Permessi del gruppo: Certificatore/Revisore <span>−</span></div>
-                                        <div class="esgate-perm-table-wrap">
-                                            <table class="esgate-perm-table">
-                                                <thead><tr><th>Modulo</th><th>Permessi</th></tr></thead>
-                                                <tbody>
-                                                    <tr><td>Dashboard</td><td><span class="esgate-perm-select">Sola lettura</span></td></tr>
-                                                    <tr><td>Anagrafica</td><td><span class="esgate-perm-select is-green">Lettura e scrittura</span></td></tr>
-                                                    <tr><td>Catalogo KPI</td><td><span class="esgate-perm-select is-green">Lettura e scrittura</span></td></tr>
-                                                    <tr><td>Strumenti</td><td><span class="esgate-perm-select is-red">Nessun permesso</span></td></tr>
-                                                    <tr><td>Aggiornamenti</td><td><span class="esgate-perm-select is-red">Nessun permesso</span></td></tr>
-                                                    <tr><td>Utenti e permessi</td><td><span class="esgate-perm-select is-red">Nessun permesso</span></td></tr>
-                                                    <tr><td>Backup</td><td><span class="esgate-perm-select is-red">Nessun permesso</span></td></tr>
-                                                    <tr><td>Impostazioni</td><td><span class="esgate-perm-select is-red">Nessun permesso</span></td></tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                        <div class="mt-2 flex justify-end"><span class="esgate-btn is-red">Elimina</span></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="esgate.tour.s6title">Group permissions</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.tour.s6desc">Users in the reviewer group and the module-by-module permission matrix.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 7: Company dashboard (wide tall) -->
-                <article class="esgate-screen-card esgate-tour-wide reveal [animation:animationIn_0.7s_ease-out_0.28s_both] animate-on-scroll">
-                    <div class="esgate-screen" aria-hidden="true">
-                        <div class="esgate-screen-chrome"><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-url">esgate.example/dashboard/azienda</span></div>
-                        <div class="esgate-screen-viewport is-tall is-long">
-                            <div class="esgate-ui">
-                                <aside class="esgate-side">
-                                    <div class="esgate-logo"><svg class="esgate-mark"><use href="#esgate-mark-symbol"></use></svg><span>ESGATE</span></div>
-                                    <div class="esgate-side-user"><span class="esgate-user-dot">UD</span>utente.demo</div>
-                                    <div class="esgate-side-search">Cerca<b>⌕</b></div>
-                                    <div class="esgate-side-nav">
-                                        <span class="is-active">▦ Dashboard</span>
-                                        <span>◉ Anagrafica</span>
-                                        <span>▤ Catalogo KPI</span>
-                                        <span>⚙ Strumenti <em>›</em></span>
-                                    </div>
-                                </aside>
-                                <div class="esgate-main">
-                                    <div class="esgate-topbar"><span class="is-menu">☰</span><span class="esgate-topbar-date">01/01/2026 - 31/12/2026</span><span class="esgate-logout">⏻</span></div>
-                                    <div class="esgate-page">
-                                        <div class="esgate-company-stack">
-                                            <div>
-                                                <div class="esgate-bar">Sedi collegate</div>
-                                                <div class="esgate-card"><div class="esgate-card-body text-[5.6px] text-[#495057]">Il collegamento di una sede diventa operativo solo dopo l'autorizzazione dell'azienda.<br><span class="text-[#6c757d]">Nessuna richiesta di collegamento da sedi.</span></div></div>
-                                            </div>
-                                            <div>
-                                                <div class="esgate-bar">Revisori</div>
-                                                <div class="esgate-card"><div class="esgate-card-body">
-                                                    <div class="esgate-inline"><div class="esgate-select max-w-[150px]">Seleziona revisore attivo...</div><span class="esgate-btn is-blue">+ Autorizza revisore</span></div>
-                                                    <table class="esgate-table mt-1.5">
-                                                        <thead><tr><th>Revisore</th><th>Email</th><th>Stato autorizzazione</th><th>Responsabilità</th><th>Azioni</th></tr></thead>
-                                                        <tbody><tr><td>Revisore Demo (Attivo)</td><td>rev_demo@example.test</td><td><span class="esgate-badge is-green">Autorizzato</span></td><td><span class="esgate-badge is-amber">In attesa</span></td><td><span class="esgate-badge is-red">Revoca</span></td></tr></tbody>
-                                                    </table>
-                                                </div></div>
-                                            </div>
-                                            <div>
-                                                <div class="esgate-bar">Fornitori</div>
-                                                <div class="esgate-card"><div class="esgate-card-body">
-                                                    <p class="text-[5.5px] leading-[1.45] text-[#495057]">Il link invito permette al fornitore di registrarsi autonomamente. Il link non dà accesso ai report: il fornitore decide se autorizzare la condivisione dei propri dati.</p>
-                                                    <div class="mt-1.5 flex items-center gap-2"><span class="esgate-btn is-blue">Copia link invito fornitore</span><span class="text-[5.2px] text-[#6c757d]">Nessun fornitore collegato.</span></div>
-                                                    <div class="mt-2 border-t border-[#eef1f4] pt-1.5"><strong class="text-[6px] text-[#1f2937]">Fornitori principali e scheda U/N</strong><p class="mt-0.5 text-[5.1px] text-[#6c757d]">La scheda comune e le tipologie FOR-01..09 sono obbligatorie per contare in U. Il fornitore non deve iscriversi a ESGATE: valgono anche documenti esterni equivalenti. Il link invito è facoltativo e non dà accesso ai report.</p>
-                                                        <div class="esgate-inline-fields is-3 mt-1.5"><div><span class="esgate-label">Paese fornitore (ISO2)</span><div class="esgate-input">IT / BG / MK</div></div><div><span class="esgate-label">Identificativo fiscale / P.IVA</span><div class="esgate-input"></div></div><span class="esgate-btn is-soft">⌕ Cerca fornitore registrato</span></div>
-                                                        <div class="esgate-alert is-amber mt-1.5">Elenco fornitori principali incompleto: rapporto U/N non definitivo, contributo zero e punto disponibile resta previsto</div>
-                                                        <div class="esgate-supplier-tags"><span>N/D</span><span class="is-zero">U/N 0,00%</span><span>Contributo 0,000 / 1 paese</span><span class="is-amber">Report non definitivo</span></div>
-                                                        <div class="esgate-inline-fields mt-1.5"><div><span class="esgate-label">Stato elenco fornitori principali</span><div class="esgate-select">Da confermare</div></div><div><span class="esgate-label">Versione criteri</span><div class="esgate-input"></div></div><div><span class="esgate-label">Note elenco</span><div class="esgate-input"></div></div><span class="esgate-btn is-blue">Salva stato elenco</span></div>
-                                                        <div class="mt-1.5"><span class="esgate-btn is-soft">+ Aggiungi fornitore principale / scheda</span></div>
-                                                    </div>
-                                                </div></div>
-                                            </div>
-                                            <div>
-                                                <div class="esgate-bar">Utenti della mia azienda</div>
-                                                <div class="esgate-card"><div class="esgate-card-body">
-                                                    <p class="text-[5.3px] text-[#6c757d]">Puoi creare e gestire solo gli utenti della tua azienda nei gruppi Azienda e Compilatore. Non puoi assegnare ruoli interni, Lettore, Certificatore/Revisore o Fornitore.</p>
-                                                    <div class="esgate-inline-fields mt-1.5"><div><span class="esgate-label">Username</span><div class="esgate-input"></div></div><div><span class="esgate-label">Email</span><div class="esgate-input"></div></div><div><span class="esgate-label">Password</span><div class="esgate-input"></div></div><div><span class="esgate-label">Gruppo</span><div class="esgate-select">Azienda</div></div></div>
-                                                    <div class="mt-1.5 flex justify-end"><span class="esgate-btn is-blue">+ Crea utente</span></div>
-                                                    <div class="esgate-user-row mt-1.5">
-                                                        <div><span class="esgate-label">Username</span><div class="esgate-input">utente.demo</div></div>
-                                                        <div><span class="esgate-label">Email</span><div class="esgate-input">utente.demo@example.test</div></div>
-                                                        <div><span class="esgate-label">Gruppo</span><div class="esgate-select">Azienda</div></div>
-                                                        <div><span class="esgate-label">Nuova password</span><div class="esgate-inline"><div class="esgate-input">Facoltativa</div><span class="esgate-btn is-soft">Salva</span></div></div>
-                                                    </div>
-                                                </div></div>
-                                            </div>
-                                            <div>
-                                                <div class="esgate-bar">Deroghe al metodo</div>
-                                                <div class="esgate-card"><div class="esgate-card-body">
-                                                    <p class="text-[5.4px] text-[#495057]">Una deroga al metodo richiede motivo, prova e autorizzazione del Responsabile metodologico; tutto viene registrato e conservato nello storico.</p>
-                                                    <div class="esgate-field-row mt-1.5"><div class="esgate-field"><span class="esgate-label">Oggetto della deroga</span><div class="esgate-input"></div></div><div><span class="esgate-label">Motivo</span><div class="esgate-input"></div></div></div>
-                                                    <div class="mt-1.5 flex items-center justify-between gap-3"><span class="text-[5.2px] text-[#6c757d]">Nessuna deroga richiesta per questa azienda.</span><span class="esgate-btn is-blue">Richiedi deroga</span></div>
-                                                </div></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="esgate.tour.s7title">Company dashboard</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.tour.s7desc">Connected sites, reviewers, main suppliers, company users and method waivers in one place.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 8: Settings (half) -->
-                <article class="esgate-screen-card reveal [animation:animationIn_0.7s_ease-out_0.31s_both] animate-on-scroll">
-                    <div class="esgate-screen" aria-hidden="true">
-                        <div class="esgate-screen-chrome"><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-url">esgate.example/impostazioni</span></div>
-                        <div class="esgate-screen-viewport">
-                            <div class="esgate-ui">
-                                <aside class="esgate-side">
-                                    <div class="esgate-logo"><svg class="esgate-mark"><use href="#esgate-mark-symbol"></use></svg><span>ESGATE</span></div>
-                                    <div class="esgate-side-user"><span class="esgate-user-dot">UD</span>utente.demo</div>
-                                    <div class="esgate-side-search">Cerca<b>⌕</b></div>
-                                    <div class="esgate-side-nav">
-                                        <span>▦ Dashboard</span>
-                                        <span>◉ Anagrafica</span>
-                                        <span>▤ Catalogo KPI</span>
-                                        <span class="is-open">⚙ Strumenti <em>⌄</em></span>
-                                        <span class="sub">Aggiornamenti</span>
-                                        <span class="sub">Utenti e permessi</span>
-                                        <span class="sub">Backup</span>
-                                        <span class="sub is-active">Impostazioni</span>
-                                    </div>
-                                </aside>
-                                <div class="esgate-main">
-                                    <div class="esgate-topbar"><span class="is-menu">☰</span><span class="esgate-topbar-date">01/01/2026 - 31/12/2026</span><span class="esgate-logout">⏻</span></div>
-                                    <div class="esgate-page">
-                                        <div class="esgate-page-head"><span class="esgate-page-title"><i data-lucide="list"></i>Impostazioni</span><span class="esgate-breadcrumb">Home <b>/</b> Impostazioni</span></div>
-                                        <div class="esgate-settings-search"><span class="search-icon">⌕</span><div class="esgate-input">Cerca impostazioni...</div><span class="search-icon">⌕</span></div>
-                                        <div class="esgate-accordion">
-                                            <div class="esgate-accordion-head">Aggiornamenti <span>2</span></div>
-                                            <div class="esgate-accordion-body">
-                                                <div><span class="esgate-label">Attiva aggiornamenti</span><div class="esgate-accordion-toggle is-on">✓ <span>Attivato</span></div></div>
-                                                <div><span class="esgate-label">Abilita canale pre-release per aggiornamenti</span><div class="esgate-accordion-toggle is-off">× <span>Disattivato</span></div></div>
-                                            </div>
-                                        </div>
-                                        <div class="esgate-accordion">
-                                            <div class="esgate-accordion-head">Anagrafiche <span>2</span></div>
-                                            <div class="esgate-accordion-body">
-                                                <div><span class="esgate-label">Formato codice anagrafica</span><div class="esgate-input">########</div></div>
-                                                <div><span class="esgate-label">Geolocalizzazione automatica</span><div class="esgate-accordion-toggle is-off">× <span>Disattivato</span></div></div>
-                                            </div>
-                                        </div>
-                                        <div class="esgate-accordion-bar">API <small>8</small></div>
-                                        <div class="esgate-accordion-bar">Applicazione <small>10</small></div>
-                                        <div class="esgate-accordion-bar">Attività <small>21</small></div>
-                                        <div class="esgate-accordion-bar">Backup <small>5</small></div>
-                                        <div class="esgate-accordion-bar">Dashboard <small>8</small></div>
-                                        <div class="esgate-accordion-bar">ESGATE <small>1</small></div>
-                                        <div class="esgate-accordion-bar">Generali <small>49</small></div>
-                                        <div class="esgate-accordion-bar">Sicurezza <small>1</small></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="esgate.tour.s8title">Settings</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.tour.s8desc">Searchable settings with accordion sections, from updates and registry formats to modules and security.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 9: Password recovery (half) -->
-                <article class="esgate-screen-card reveal [animation:animationIn_0.7s_ease-out_0.34s_both] animate-on-scroll">
-                    <div class="esgate-screen" aria-hidden="true">
-                        <div class="esgate-screen-chrome"><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-url">esgate.example/recupero-password</span></div>
-                        <div class="esgate-screen-viewport">
-                            <div class="esgate-ui">
-                                <div class="esgate-main">
-                                    <div class="esgate-auth">
-                                        <div class="esgate-auth-card">
-                                            <div class="esgate-auth-logo"><svg class="esgate-mark"><use href="#esgate-mark-symbol"></use></svg><span>ESGATE</span></div>
-                                            <div class="esgate-auth-title">⌕ Recupero password</div>
-                                            <div class="esgate-alert is-teal"><span>●</span><span>Per recuperare l'accesso al tuo account, inserisci:<br>• Il tuo nome utente (username)<br>• L'indirizzo email registrato nel sistema</span></div>
-                                            <p>Se le informazioni inserite sono corrette, riceverai un'email con un link per reimpostare la password.</p>
-                                            <p class="is-note">● Nota: l'email deve corrispondere esattamente a quella associata al tuo account.</p>
-                                            <div class="esgate-input">Username</div>
-                                            <div class="esgate-input">Email</div>
-                                            <span class="esgate-btn is-blue">Invia richiesta di recupero</span>
-                                            <span class="auth-back">Torna alla pagina di accesso</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="esgate.tour.s9title">Password recovery</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.tour.s9desc">Self-service recovery card: username and registered email with clear instructions and notes.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 10: Registration (half tall) -->
-                <article class="esgate-screen-card reveal [animation:animationIn_0.7s_ease-out_0.37s_both] animate-on-scroll">
-                    <div class="esgate-screen" aria-hidden="true">
-                        <div class="esgate-screen-chrome"><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-url">esgate.example/registrazione</span></div>
-                        <div class="esgate-screen-viewport is-tall">
-                            <div class="esgate-ui">
-                                <div class="esgate-main">
-                                    <div class="esgate-page">
-                                        <div class="esgate-register-wrap">
-                                            <div class="esgate-bar">Creazione utenza</div>
-                                            <div class="esgate-card">
-                                                <div class="esgate-card-body">
-                                                    <div class="esgate-field-row">
-                                                        <div class="esgate-field"><span class="esgate-label">Username *</span><div class="esgate-input">Username</div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Password *</span><div class="esgate-input">Password</div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Email *</span><div class="esgate-input">casella@dominio.ext</div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Tipo profilo *</span><div class="esgate-select">Azienda</div></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <p class="esgate-register-note">Compila il profilo aziendale. I campi non obbligatori possono essere completati anche dopo la registrazione.</p>
-                                            <div class="esgate-bar">Identità e perimetro</div>
-                                            <div class="esgate-card">
-                                                <div class="esgate-card-body">
-                                                    <div class="esgate-field-row">
-                                                        <div class="esgate-field"><span class="esgate-label">Ragione sociale e denominazione legale *</span><div class="esgate-input"></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Identificativo nazionale / partita IVA / LEI *</span><div class="esgate-inline"><div class="esgate-input">Codice Fiscale</div><div class="esgate-input">Partita IVA</div><div class="esgate-input">LEI</div></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Forma giuridica *</span><div class="esgate-select"></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Stato di costituzione e sede legale *</span><div class="esgate-select"></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Sede operativa principale</span><div class="esgate-input">Indirizzo</div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Data di costituzione</span><div class="esgate-input">gg/mm/aaaa</div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Stato attività</span><div class="esgate-select"></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Società quotata</span><div class="esgate-select"></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Emittente su mercato regolamentato UE</span><div class="esgate-select"></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Ente di interesse pubblico</span><div class="esgate-select"></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Impresa pubblica o a controllo pubblico</span><div class="esgate-select"></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Società benefit / impresa sociale / cooperativa</span><div class="esgate-input">Status giuridici nazionali</div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Capogruppo</span><div class="esgate-input">Ragione sociale capogruppo</div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Ruolo nel gruppo</span><div class="esgate-select"></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Percentuale di controllo e diritti di voto</span><div class="esgate-inline"><div class="esgate-input">Percentuale di controllo</div><span class="esgate-unit">%</span><div class="esgate-input">Diritti di voto</div><span class="esgate-unit">%</span></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Beneficiari effettivi identificati</span><div class="esgate-select"></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Perimetro ESG coincide con perimetro finanziario</span><div class="esgate-select"></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Periodo di rendicontazione</span><div class="esgate-inline"><div class="esgate-input">gg/mm/aaaa</div><div class="esgate-input">gg/mm/aaaa</div></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Anno base per serie storiche</span><div class="esgate-inline"><div class="esgate-select"></div><span class="esgate-unit">anno</span></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Metodo di consolidamento ESG</span><div class="esgate-select"></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Numero totale di sedi/siti</span><div class="esgate-inline"><div class="esgate-input"></div><span class="esgate-unit">n.</span></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Numero di siti produttivi</span><div class="esgate-inline"><div class="esgate-input"></div><span class="esgate-unit">n.</span></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Paesi con attività operative</span><div class="esgate-inline"><div class="esgate-select">Paese</div><div class="esgate-input">Quota</div><span class="esgate-unit">%</span><span class="esgate-remove">×</span></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Paesi con ricavi significativi</span><div class="esgate-inline"><div class="esgate-select">Paese</div><div class="esgate-input">Quota</div><span class="esgate-unit">%</span><span class="esgate-remove">×</span></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Paesi con asset significativi</span><div class="esgate-inline"><div class="esgate-select">Paese</div><div class="esgate-input">Quota</div><span class="esgate-unit">%</span><span class="esgate-remove">×</span></div></div>
-                                                        <div class="esgate-field"><span class="esgate-label">Valuta funzionale e valuta di reporting</span><div class="esgate-select"></div></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="esgate-bar">Classificazione attività e dimensione</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="esgate.tour.s10title">Registration</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.tour.s10desc">Public account creation with profile type and the mandatory identity and perimeter fields.</p>
-                    </div>
-                </article>
-
-                <!-- Screen 11: Report & validation (half tall) -->
-                <article class="esgate-screen-card reveal [animation:animationIn_0.7s_ease-out_0.4s_both] animate-on-scroll">
-                    <div class="esgate-screen" aria-hidden="true">
-                        <div class="esgate-screen-chrome"><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-dot"></span><span class="esgate-screen-url">esgate.example/catalogo-kpi/report</span></div>
-                        <div class="esgate-screen-viewport is-tall">
-                            <div class="esgate-ui">
-                                <aside class="esgate-side">
-                                    <div class="esgate-logo"><svg class="esgate-mark"><use href="#esgate-mark-symbol"></use></svg><span>ESGATE</span></div>
-                                    <div class="esgate-side-user"><span class="esgate-user-dot">UD</span>utente.demo</div>
-                                    <div class="esgate-side-search">Cerca<b>⌕</b></div>
-                                    <div class="esgate-side-nav">
-                                        <span>▦ Dashboard</span>
-                                        <span>◉ Anagrafica</span>
-                                        <span class="is-active">▤ Catalogo KPI</span>
-                                        <span>⚙ Strumenti <em>›</em></span>
-                                    </div>
-                                </aside>
-                                <div class="esgate-main">
-                                    <div class="esgate-topbar"><span class="is-menu">☰</span><span class="esgate-topbar-date">01/01/2026 - 31/12/2026</span><span class="esgate-logout">⏻</span></div>
-                                    <div class="esgate-page">
-                                        <div class="esgate-page-head"><span class="esgate-page-title"><i data-lucide="list"></i>Catalogo KPI</span><span class="esgate-breadcrumb">Home <b>/</b> Catalogo KPI</span></div>
-                                        <div class="esgate-bar">Report e validazione (SOV §10.2) <span>−</span></div>
-                                        <div class="esgate-report-card mt-1.5">
-                                            <div class="esgate-section-mini-head"><strong>Stato report: <span class="esgate-badge is-amber">Parziale</span></strong><span>Versioni: SOV 2.8 · Libreria 4.0 · Configurazione PS-0.3</span></div>
-                                            <div class="esgate-check-row"><span>Copertura dei requisiti valutati almeno al 90% (valore non arrotondato)</span><b class="is-ok">OK</b></div>
-                                            <div class="esgate-check-row"><span>Prove essenziali pertinenti accettate</span><b class="is-no">NO · 1 lacuna</b></div>
-                                            <div class="esgate-check-row"><span>Nessun blocco aperto</span><b class="is-ok">OK</b></div>
-                                            <div class="esgate-check-row"><span>Revisore abilitato e assegnato che ha approvato questa versione</span><b class="is-no">NO</b></div>
-                                            <div class="esgate-check-row"><span>Configurazione completa (regole, scale e fattori)</span><b class="is-no">NO</b></div>
-                                            <div class="esgate-check-row"><span>Azienda, sede e periodo identificati</span><b class="is-ok">OK</b></div>
-                                            <div class="mt-2 flex flex-wrap gap-1.5"><span class="esgate-btn is-blue">Scarica report parziale</span><span class="esgate-btn is-soft">Approva questa versione</span><span class="esgate-btn is-ghost">Emetti report completo</span><span class="esgate-btn is-ghost">Avvia rettifica</span></div>
-                                        </div>
-                                        <div class="esgate-bar mt-2">Versioni report emesse <span>3</span></div>
-                                        <div class="esgate-report-card mt-1.5">
-                                            <div class="esgate-version-row"><span><strong>v3</strong> · 13/10/2026 · Bozza</span><span class="esgate-badge is-amber">Parziale</span></div>
-                                            <div class="esgate-version-row"><span><strong>v2</strong> · 02/10/2026 · Rettifica</span><span class="esgate-badge is-grey">Storica</span></div>
-                                            <div class="esgate-version-row"><span><strong>v1</strong> · 18/09/2026 · Emissione</span><span class="esgate-badge is-green">Completa</span></div>
-                                        </div>
-                                        <div class="esgate-alert is-amber mt-2"><span>▲</span><span><strong>Criticità e rimedi</strong> — Solo una criticità pertinente, confermata e ancora aperta blocca il report completo; il parziale resta scaricabile.</span></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-4 px-1 pb-1">
-                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="esgate.tour.s11title">Report &amp; validation</h3>
-                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.tour.s11desc">The six emission conditions, partial and complete report actions, issued versions and criticalities.</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
         <!-- ===== Full back office (#backoffice) ===== -->
         <section id="backoffice" aria-labelledby="backoffice-title" class="mx-auto mt-24 w-full max-w-[1200px] px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
-            <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-                <div class="lg:col-span-7">
+            <div>
+                <div>
                     <div class="reveal mb-4 flex flex-wrap items-center gap-2 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll">
                         <p class="font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty" data-i18n="esgate.menu.eyebrow">Full back office</p>
                         <span class="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.menu.badge">8 areas · 40+ functions</span>
                     </div>
                     <h2 id="backoffice-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.menu.title">Eight areas, one assessment flow.</h2>
                 </div>
-                <div class="lg:col-span-5">
-                    <p class="reveal text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.menu.desc">From the company profile to the issued snapshot, every area shares the same versioned rules, roles and audit trail.</p>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.menu.desc">From the company profile to the issued snapshot, every area shares the same versioned rules, roles and audit trail.</p>
                 </div>
             </div>
 
@@ -1401,71 +629,139 @@
             </div>
         </section>
 
-        <!-- ===== Stack & security (#stack) ===== -->
+        <!-- ===== Technology infrastructure (#stack) ===== -->
         <section id="stack" aria-labelledby="stack-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
-            <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-                <div class="lg:col-span-7">
-                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.sec.eyebrow">Security &amp; stack</p>
-                    <h2 id="stack-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.sec.title">Rules outside the code, evidence inside the dossier.</h2>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.stack.eyebrow">Technology infrastructure</p>
+                    <h2 id="stack-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.stack.title">Proven technologies, layer by layer.</h2>
                 </div>
-                <div class="lg:col-span-5">
-                    <p class="reveal text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.sec.desc">ESGATE extends OpenSTAManager with dedicated ESGATE modules, idempotent migrations and versioned configuration. Every output is reproducible, limited and traceable.</p>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.stack.desc">From the database to the verifiable report: every layer of ESGATE is built on established, documented technologies.</p>
                 </div>
             </div>
 
-            <div class="mt-8 grid gap-3 sm:mt-10 lg:grid-cols-3 xl:gap-6">
-                <article class="product-card reveal flex flex-col rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="sliders-horizontal" class="h-4 w-4" stroke-width="1.7"></i></span>
-                    <h3 class="mt-4 text-[20px] font-medium leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.sec.s1title">Rules outside the code</h3>
-                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.sec.s1desc">No threshold, weight, allowed value or formula lives in the source code: all of it comes from versioned configuration. When a decision is still open, ESGATE flags “incomplete configuration” instead of choosing a default.</p>
-                </article>
-                <article class="product-card reveal flex flex-col rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="calculator" class="h-4 w-4" stroke-width="1.7"></i></span>
-                    <h3 class="mt-4 text-[20px] font-medium leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.sec.s2title">Decimal arithmetic &amp; immutability</h3>
-                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.sec.s2desc">No binary floating point: controlled decimal math, no intermediate rounding, one half-up rounding on the final value. Published libraries are read-only and each assessment stores a frozen snapshot of profile, rules, dictionaries and formulas.</p>
-                </article>
-                <article class="product-card reveal flex flex-col rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="shield-check" class="h-4 w-4" stroke-width="1.7"></i></span>
-                    <h3 class="mt-4 text-[20px] font-medium leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.sec.s3title">Roles, logs and emission gate</h3>
-                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.sec.s3desc">Nine role groups with module-level permissions, two separate logs (business operations and technical access), blocking criticalities independent of the score and an emission gate that releases a complete report only when all six conditions are OK.</p>
-                </article>
-            </div>
-
-            <div class="reveal mt-8 rounded-[28px] border border-border bg-surface p-6 sm:mt-10 sm:p-8 [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
-                <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
-                    <div class="lg:col-span-7">
-                        <h3 class="font-display text-[24px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[28px]" data-i18n="esgate.sec.stackTitle">Built on OpenSTAManager, designed for ESGATE</h3>
-                        <p class="mt-3 max-w-[64ch] text-[14px] leading-6 text-secondary text-pretty" data-i18n="esgate.sec.stackDesc">Dedicated esgate_* tables and custom modules for KPI catalogue and company profile, idempotent migrations, PHP 8.3 and MySQL/MariaDB in Docker behind Apache. The scoring library, configuration and SOV documents are versioned together with the assessment. ESGATE is a technical evaluation tool: it is not a certification body, a public rating or a substitute for legal reporting.</p>
-                    </div>
-                    <div class="flex lg:col-span-5 lg:justify-end">
-                        <a href="../../index.html#contact" class="btn btn-ring">
-                            <span data-i18n="esgate.sec.link">Let's talk about the project</span>
-                            <i data-lucide="arrow-right" class="h-3.5 w-3.5" stroke-width="2"></i>
-                        </a>
-                    </div>
+            <div class="mt-8 flex flex-col gap-8 sm:mt-10">
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="esgate.stack.catBackend">Backend &amp; data</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
                 </div>
-                <ul class="mt-6 flex flex-wrap gap-2">
-                    <li class="esgate-chip">OpenSTAManager</li>
-                    <li class="esgate-chip">PHP 8.3</li>
-                    <li class="esgate-chip">MySQL / MariaDB</li>
-                    <li class="esgate-chip">Apache</li>
-                    <li class="esgate-chip">Docker</li>
-                    <li class="esgate-chip">esgate_* tables</li>
-                    <li class="esgate-chip">Versioned config</li>
-                    <li class="esgate-chip">Decimal math</li>
-                    <li class="esgate-chip">RBAC</li>
-                    <li class="esgate-chip">Snapshot JSON + HTML</li>
-                    <li class="esgate-chip">SOV 2.8</li>
-                    <li class="esgate-chip">KPI Library 4.0</li>
-                </ul>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:php" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#777BB4"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">PHP</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.rolePhp">Server language</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="database" class="tech-logo h-9 w-9" style="color:#FF2D20" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Eloquent ORM</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleEloquent">Models &amp; data access</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:mysql" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#4479A1"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">MySQL</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleMysql">Relational database</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:apache" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#D22128"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Apache</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleApache">Web server</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="esgate.stack.catFrontend">Frontend &amp; UI</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:bootstrap" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#7952B3"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Bootstrap</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleBootstrap">Interface components</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="layout-dashboard" class="tech-logo h-9 w-9" style="color:#3b82f6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">AdminLTE</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleAdminlte">Back office theme</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:jquery" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#0769AD"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">jQuery</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleJquery">DOM &amp; Ajax</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="table-2" class="tech-logo h-9 w-9" style="color:#1084fe" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">DataTables</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleDatatables">Interactive tables</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="esgate.stack.catDocuments">Documents &amp; planning</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="calendar-days" class="tech-logo h-9 w-9" style="color:#e11d48" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">FullCalendar</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleFullcalendar">Shifts &amp; scheduling</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="trending-up" class="tech-logo h-9 w-9" style="color:#f59e0b" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Chart.js</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleChartjs">Dashboards &amp; charts</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="file-text" class="tech-logo h-9 w-9" style="color:#dc2626" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">mPDF</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleMpdf">PDF reports &amp; documents</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="pen-line" class="tech-logo h-9 w-9" style="color:#8b5cf6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">CKEditor</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleCkeditor">Rich text editor</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="esgate.stack.catDelivery">Delivery &amp; security</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:docker" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#2496ED"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Docker</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleDocker">Containers &amp; runtime</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:openapiinitiative" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#6BA539"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">OpenAPI</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleOpenapi">Documented REST API</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="key-round" class="tech-logo h-9 w-9" style="color:#6366f1" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">OAuth2</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleOauth">Provider login</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="shield-check" class="tech-logo h-9 w-9" style="color:#10b981" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">CodeQL</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleCodeql">JS static analysis</span>
+                            </div>
+                </div>
+            </div>
             </div>
         </section>
 
         <!-- ===== Closing CTA (#get-started) ===== -->
         <section id="get-started" aria-labelledby="get-started-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
-            <p class="reveal mb-8 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty sm:mb-10 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.cta.eyebrow">The project</p>
+            <p class="reveal mb-8 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty sm:mb-10 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.cta.eyebrow">Insights</p>
             <div class="flex flex-col items-center rounded-[28px] border border-border bg-background px-6 py-16 text-center sm:py-20">
                 <h2 id="get-started-title" class="reveal font-display text-[32px] font-[525] leading-[1.1] tracking-[-0.005em] text-primary text-balance sm:text-[40px] [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.cta.title">Want to dive into ESGATE?</h2>
                 <p class="reveal mt-4 max-w-[56ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.cta.desc">ESGATE is a versioned ESG rule engine: company profile, KPI catalogue, tri-state activation, parametric scoring, evidence evaluation, emission gate and immutable report snapshots. I'm happy to talk about architecture, the rule engine and the versioning model.</p>

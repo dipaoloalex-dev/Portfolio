@@ -302,17 +302,207 @@ lucide.createIcons();
         });
     });
 
-    document.querySelectorAll("[data-easywork-order-status]").forEach((btn) => {
+
+
+    // SkyFly dashboard and cards: metric steppers, status toggles, selectable rows,
+    // calendar days, workflow steps and connected tools.
+    document.querySelectorAll("[data-skyfly-metric]").forEach((metric) => {
+        const valueEl = metric.querySelector(".skyfly-metric-value");
+        if (!valueEl) return;
+        const step = parseFloat(metric.dataset.step || "1");
+        const min = parseFloat(metric.dataset.min || "0");
+        const max = parseFloat(metric.dataset.max || "9999");
+        const decimals = parseInt(metric.dataset.decimals || "0", 10);
+        const prefix = metric.dataset.prefix || "";
+        const unit = metric.dataset.unit || "";
+        let current = parseFloat(metric.dataset.value || "0");
+        metric.querySelectorAll(".skyfly-step-btn").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const dir = parseInt(btn.dataset.dir || "1", 10);
+                current = Number(Math.min(max, Math.max(min, current + dir * step)).toFixed(decimals));
+                metric.dataset.value = String(current);
+                valueEl.textContent = prefix + current.toFixed(decimals) + unit;
+                valueEl.classList.remove("bump");
+                void valueEl.offsetWidth;
+                valueEl.classList.add("bump");
+                window.setTimeout(() => valueEl.classList.remove("bump"), window.__CONFIG.bumpMs);
+            });
+        });
+    });
+
+    document.querySelectorAll("[data-skyfly-toggle]").forEach((btn) => {
         btn.addEventListener("click", () => {
-            const done = btn.getAttribute("aria-pressed") !== "true";
-            btn.setAttribute("aria-pressed", String(done));
-            btn.classList.toggle("is-green", done);
-            btn.classList.toggle("is-amber", !done);
+            const on = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(on));
+            btn.classList.toggle("is-green", on);
+            btn.classList.toggle("is-amber", !on);
             const spans = btn.querySelectorAll("[data-i18n]");
             if (spans.length >= 2) {
-                spans[0].hidden = done;
-                spans[1].hidden = !done;
+                spans[0].hidden = on;
+                spans[1].hidden = !on;
             }
+        });
+    });
+
+    document.querySelectorAll("[data-skyfly-pick]").forEach((row) => {
+        const toggle = () => {
+            const on = row.getAttribute("aria-pressed") !== "true";
+            row.setAttribute("aria-pressed", String(on));
+            row.classList.toggle("is-picked", on);
+            const box = row.querySelector(".skyfly-check");
+            if (box) box.textContent = on ? "☑" : "☐";
+        };
+        row.addEventListener("click", toggle);
+        row.addEventListener("keydown", (e) => {
+            if (e.key === " " || e.key === "Enter") {
+                e.preventDefault();
+                toggle();
+            }
+        });
+    });
+
+    document.querySelectorAll("[data-skyfly-tag]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const on = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(on));
+            btn.classList.toggle("is-blue", on);
+        });
+    });
+
+    document.querySelectorAll(".skyfly-cal-grid").forEach((grid) => {
+        const days = Array.from(grid.querySelectorAll("[data-skyfly-day]"));
+        days.forEach((day) => {
+            day.addEventListener("click", () => {
+                const was = day.classList.contains("is-selected");
+                days.forEach((d) => {
+                    d.classList.remove("is-selected");
+                    d.setAttribute("aria-pressed", "false");
+                });
+                if (!was) {
+                    day.classList.add("is-selected");
+                    day.setAttribute("aria-pressed", "true");
+                }
+            });
+        });
+    });
+
+    document.querySelectorAll("[data-skyfly-step]").forEach((step) => {
+        step.addEventListener("click", () => {
+            const group = step.closest("ol") || document;
+            group.querySelectorAll("[data-skyfly-step]").forEach((s) => {
+                const on = s === step;
+                s.classList.toggle("is-active", on);
+                s.setAttribute("aria-current", on ? "step" : "false");
+            });
+        });
+    });
+
+    document.querySelectorAll("[data-skyfly-tool]").forEach((row) => {
+        row.addEventListener("click", () => {
+            const on = row.getAttribute("aria-pressed") !== "true";
+            row.setAttribute("aria-pressed", String(on));
+            row.classList.toggle("is-active", on);
+        });
+    });
+
+    // ESGATE method cards: trigger state cycling, selectable scoring rows and
+    // a six-condition emission gate that updates the card status.
+    document.querySelectorAll("[data-esgate-cycle]").forEach((row) => {
+        const state = row.querySelector(".esgate-state");
+        if (!state) return;
+        const states = [
+            ["is-true", "Vero"],
+            ["is-false", "Falso"],
+            ["is-unknown", "Da verificare"],
+        ];
+        const cycle = () => {
+            let idx = states.findIndex(([cls]) => state.classList.contains(cls));
+            idx = (idx + 1) % states.length;
+            states.forEach(([cls]) => state.classList.remove(cls));
+            state.classList.add(states[idx][0]);
+            state.textContent = states[idx][1];
+        };
+        const onKey = (e) => {
+            if (e.key === " " || e.key === "Enter") {
+                e.preventDefault();
+                cycle();
+            }
+        };
+        row.addEventListener("click", cycle);
+        row.addEventListener("keydown", onKey);
+    });
+
+    document.querySelectorAll("[data-esgate-select]").forEach((row) => {
+        const toggle = () => {
+            const on = row.getAttribute("aria-pressed") !== "true";
+            row.setAttribute("aria-pressed", String(on));
+            row.classList.toggle("is-selected", on);
+        };
+        row.addEventListener("click", toggle);
+        row.addEventListener("keydown", (e) => {
+            if (e.key === " " || e.key === "Enter") {
+                e.preventDefault();
+                toggle();
+            }
+        });
+    });
+
+    document.querySelectorAll("[data-esgate-gate]").forEach((row) => {
+        const state = row.querySelector(".esgate-state");
+        const card = row.closest(".esgate-method-card");
+        const status = card && card.querySelector("[data-esgate-gate-status]");
+        if (!state) return;
+        const toggle = () => {
+            const ok = !state.classList.contains("is-true");
+            state.classList.toggle("is-true", ok);
+            state.classList.toggle("is-false", !ok);
+            state.textContent = ok ? "OK" : "NO";
+            if (status && card) {
+                const allOk = Array.from(card.querySelectorAll("[data-esgate-gate] .esgate-state"))
+                    .every((s) => s.classList.contains("is-true"));
+                status.classList.toggle("is-true", allOk);
+                status.classList.toggle("is-unknown", !allOk);
+                status.classList.remove("is-false");
+                status.textContent = allOk ? "Completo" : "Parziale";
+            }
+        };
+        row.addEventListener("click", toggle);
+        row.addEventListener("keydown", (e) => {
+            if (e.key === " " || e.key === "Enter") {
+                e.preventDefault();
+                toggle();
+            }
+        });
+    });
+
+    // ESGATE dashboard counters: up/down steppers with thousands formatting.
+    document.querySelectorAll("[data-esgate-metric]").forEach((metric) => {
+        const valueEl = metric.querySelector(".esgate-metric-value");
+        if (!valueEl) return;
+        const step = parseFloat(metric.dataset.step || "1");
+        const min = parseFloat(metric.dataset.min || "0");
+        const max = parseFloat(metric.dataset.max || "9999");
+        const decimals = parseInt(metric.dataset.decimals || "0", 10);
+        let current = parseFloat(metric.dataset.value || "0");
+        const render = () => {
+            valueEl.textContent = current.toLocaleString("en-US", {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals,
+            });
+        };
+        metric.querySelectorAll(".esgate-step-btn").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const dir = parseInt(btn.dataset.dir || "1", 10);
+                current = Math.min(max, Math.max(min, current + dir * step));
+                metric.dataset.value = String(current);
+                render();
+                valueEl.classList.remove("bump");
+                void valueEl.offsetWidth;
+                valueEl.classList.add("bump");
+                window.setTimeout(() => valueEl.classList.remove("bump"), window.__CONFIG.bumpMs);
+            });
         });
     });
 })();
@@ -966,12 +1156,37 @@ lucide.createIcons();
 
 
 
-        "skyfly.nav.overview": "Panoramica",
-        "skyfly.nav.capabilities": "Funzionalità",
-        "skyfly.nav.operations": "In pratica",
-        "skyfly.nav.security": "Sicurezza e stack",
+        "skyfly.nav.overview": "Presentazione",
+        "skyfly.nav.journey": "Flusso operativo",
+        "skyfly.nav.capabilities": "Architettura funzionale",
+        "skyfly.nav.operations": "Scenari operativi",
+        "skyfly.nav.stack": "Infrastruttura tecnologica",
+        "skyfly.nav.project": "Approfondimenti",
         "skyfly.nav.contact": "Contattami",
         "skyfly.nav.back": "Torna al portfolio",
+        "skyfly.stack.eyebrow": "Infrastruttura tecnologica",
+        "skyfly.stack.title": "Tecnologie consolidate, strato per strato.",
+        "skyfly.stack.desc": "Dal database ai documenti di trasporto: ogni livello di SkyFly è costruito su tecnologie consolidate e documentate.",
+        "skyfly.stack.catBackend": "Backend &amp; dati",
+        "skyfly.stack.rolePhp": "Linguaggio server",
+        "skyfly.stack.roleEloquent": "Modelli e accesso ai dati",
+        "skyfly.stack.roleMysql": "Database relazionale",
+        "skyfly.stack.roleApache": "Web server",
+        "skyfly.stack.catFrontend": "Frontend &amp; interfaccia",
+        "skyfly.stack.roleBootstrap": "Componenti interfaccia",
+        "skyfly.stack.roleAdminlte": "Tema back office",
+        "skyfly.stack.roleJquery": "DOM &amp; Ajax",
+        "skyfly.stack.roleDatatables": "Tabelle interattive",
+        "skyfly.stack.catDocuments": "Documenti &amp; pianificazione",
+        "skyfly.stack.roleFullcalendar": "Turni e pianificazione",
+        "skyfly.stack.roleChartjs": "Dashboard e grafici",
+        "skyfly.stack.roleMpdf": "Report e documenti PDF",
+        "skyfly.stack.roleCkeditor": "Editor di testo",
+        "skyfly.stack.catDelivery": "Rilascio &amp; sicurezza",
+        "skyfly.stack.roleDocker": "Container e runtime",
+        "skyfly.stack.roleOpenapi": "API REST documentate",
+        "skyfly.stack.roleOauth": "Accesso con provider",
+        "skyfly.stack.roleCsfixer": "Stile del codice",
 
         "skyfly.hero.eyebrowRole": "Gestionale verticale per ricambi aeronautici",
         "skyfly.hero.title": "Il tuo trading di ricambi aeronautici,<br class=\"hidden lg:block\"> in un unico gestionale.",
@@ -979,7 +1194,7 @@ lucide.createIcons();
         "skyfly.hero.sub": "SkyFly è il gestionale verticale per il commercio internazionale di ricambi aeronautici. Personalizzato per SkyFly, riunisce anagrafiche, articoli, DDT, preventivi, ordini, fatture e documenti in un unico flusso di lavoro.",
         "skyfly.hero.cta1": "Scopri come funziona",
         "skyfly.hero.cta2": "Parliamo del progetto",
-        "skyfly.hero.panelTitle": "Dashboard operativa",
+        "skyfly.hero.panelTitle": "Dashboard",
         "skyfly.hero.panelLive": "Live",
         "skyfly.hero.statDdtOut": "DDT in uscita",
         "skyfly.hero.statDdtIn": "DDT in entrata",
@@ -1007,9 +1222,9 @@ lucide.createIcons();
         "skyfly.hero.docCurrency": "Valuta · USD",
         "skyfly.hero.docWeight": "Peso · 0,00 kg",
         "skyfly.hero.docTotal": "Totale documento",
-        "skyfly.hero.trust": "Costruito su misura per il trading di ricambi aeronautici di SkyFly.",
+        "skyfly.hero.trust": "Utilizzato da <a href=\"https://www.sky-fly.it/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70\">SkyFly</a>.",
 
-        "skyfly.intro.eyebrow": "Il flusso documentale",
+        "skyfly.intro.eyebrow": "Flusso operativo",
         "skyfly.intro.title": "Dal preventivo alla fattura.",
         "skyfly.intro.desc": "SkyFly segue ogni lavoro dall'inizio alla fine: anagrafiche clienti e fornitori, articoli, DDT, ordini e fatture, tutti collegati tra loro.",
         "skyfly.intro.watch": "Guarda il flusso",
@@ -1026,12 +1241,12 @@ lucide.createIcons();
         "skyfly.flow.s4sub": "Vendita, acquisto, valute",
         "skyfly.flow.note": "I documenti si collegano tra loro: da un preventivo nasce un ordine, da un DDT una fattura, e le quantità evase restano aggiornate.",
 
-        "skyfly.cap.eyebrow": "Cosa fa SkyFly",
+        "skyfly.cap.eyebrow": "Architettura funzionale",
         "skyfly.cap.title": "Tutto il ciclo del trading, in un unico sistema.",
         "skyfly.cap.desc": "Moduli verticali che condividono le stesse anagrafiche, gli stessi articoli e gli stessi documenti: nessun dato duplicato, nessun reinserimento, ogni passaggio collegato al successivo.",
         "skyfly.f1.tag": "Vendite e preventivi",
         "skyfly.f1.title": "Preventivi, ordini cliente e fatture di vendita",
-        "skyfly.f1.desc": "Crea preventivi con righe, sconti e IVA, monitorane lo stato e trasformali in ordini cliente, DDT e fatture. Filtri, azioni di gruppo, esportazione, copia e stampa sono integrate.",
+        "skyfly.f1.desc": "Preventivi, ordini cliente e fatture di vendita vivono in un flusso unico: componi il preventivo con righe, sconti e IVA, seguine lo stato e trasformalo in ordine, DDT e infine fattura. Filtri, azioni di gruppo, esportazione e stampa restano sempre a portata di mano.",
         "skyfly.f1.panel": "Preventivi",
         "skyfly.f1.count": "6 elementi",
         "skyfly.f1.colNumber": "Numero",
@@ -1050,8 +1265,9 @@ lucide.createIcons();
         "skyfly.f1.actionExport": "Esporta",
         "skyfly.f2.tag": "Acquisti e ordini fornitore",
         "skyfly.f2.title": "Ordini fornitore, richieste di acquisto e fatture di acquisto",
-        "skyfly.f2.desc": "Emetti ordini fornitore con dati fornitore, condizioni di spedizione, Incoterms, valuta, condizioni generali di fornitura e note interne. Gestisci righe, sconti, IVA e quantità evase tra fatture e DDT.",
+        "skyfly.f2.desc": "Ogni ordine fornitore parte dal fornitore e cresce attorno a lui: condizioni di spedizione, Incoterms, valuta, condizioni generali di fornitura e note interne. Righe, sconti, IVA e quantità evase restano allineate a fatture di acquisto e DDT man mano che la merce si muove.",
         "skyfly.f2.panel": "Ordine fornitore · Bozza",
+        "skyfly.f2.statusConfirmed": "Confermato",
         "skyfly.f2.supplierLabel": "Fornitore",
         "skyfly.f2.supplier": "Fornitore Demo S.R.L.",
         "skyfly.f2.rdaLabel": "Richiesta di acquisto",
@@ -1069,8 +1285,9 @@ lucide.createIcons();
         "skyfly.f2.fulfilled": "Quantità evasa: Fattura · DDT · Attività",
         "skyfly.f3.tag": "Magazzino e DDT",
         "skyfly.f3.title": "DDT in uscita e in entrata",
-        "skyfly.f3.desc": "Gestisci i movimenti di merce con i dettagli di trasporto: aspetto beni, causale trasporto, tipo spedizione, porto, Incoterms, vettore, data trasporto, peso, volume e valuta. Righe, totali e allegati restano collegati al documento.",
+        "skyfly.f3.desc": "DDT in uscita e in entrata raccontano l'intero viaggio della merce: aspetto dei beni, causale di trasporto, tipo di spedizione, porto, Incoterms, vettore, data, peso, volume e valuta. Righe, totali e allegati non si separano mai dal documento.",
         "skyfly.f3.panel": "DDT in uscita · Bozza",
+        "skyfly.f3.statusShipped": "Spedito",
         "skyfly.f3.warning": "Verifica numerazione e dati destinatario prima della stampa.",
         "skyfly.f3.carrierLabel": "Vettore",
         "skyfly.f3.carrier": "Vettore Demo",
@@ -1081,12 +1298,13 @@ lucide.createIcons();
         "skyfly.f3.total": "Totale documento",
         "skyfly.f4.tag": "Articoli e ricambi",
         "skyfly.f4.title": "Part number, condizioni e serial number",
-        "skyfly.f4.desc": "Ogni articolo porta Part Number, categoria, marca, modello, condizione (es. NEW o Overhauled), serial number, ubicazione, garanzia, peso lordo, volume e unità di misura. Prezzi di acquisto e vendita, listino fornitore, sconti e ultimi 20 prezzi completano la scheda.",
+        "skyfly.f4.desc": "Ogni Part Number ha la propria identità: categoria, marca, modello, condizione, serial number, ubicazione, garanzia, peso, volume e unità di misura. Prezzi di acquisto e vendita, listino fornitore, sconti e ultimi 20 prezzi ne costruiscono lo storico completo.",
         "skyfly.f4.panel": "Articolo · PN-DEMO-001",
         "skyfly.f4.active": "Attivo",
         "skyfly.f4.brandModel": "Marca Demo · Modello Demo",
         "skyfly.f4.category": "Aviation",
         "skyfly.f4.condition": "Overhauled",
+        "skyfly.f4.conditionNew": "Nuovo",
         "skyfly.f4.serial": "Serial number",
         "skyfly.f4.grossWeight": "Peso lordo",
         "skyfly.f4.volume": "Volume",
@@ -1096,7 +1314,7 @@ lucide.createIcons();
         "skyfly.f4.lastPrices": "Ultimi 20 prezzi di acquisto e vendita",
         "skyfly.f5.tag": "Anagrafiche e documenti",
         "skyfly.f5.title": "Un'unica scheda per clienti, fornitori e documenti",
-        "skyfly.f5.desc": "Le anagrafiche possono essere clienti, fornitori, entrambi o tecnici, con dati fiscali, sede legale, condizioni di pagamento, banca, IVA, conti e informazioni aggiuntive. L'archivio documentale conserva categorie, descrizioni rich text e allegati PDF.",
+        "skyfly.f5.desc": "La stessa anagrafica può essere cliente, fornitore, entrambi o tecnico, con dati fiscali, sede legale, condizioni di pagamento, banca, IVA, conti e informazioni aggiuntive. E ogni file trova posto nell'archivio documentale, con categorie, descrizioni rich text e allegati PDF.",
         "skyfly.f5.panel": "Scheda anagrafica",
         "skyfly.f5.typeCustomer": "Cliente",
         "skyfly.f5.typeSupplier": "Fornitore",
@@ -1107,14 +1325,14 @@ lucide.createIcons();
         "skyfly.f5.archive": "Gestione documentale",
         "skyfly.f6.tag": "Dashboard e strumenti",
         "skyfly.f6.title": "Dashboard, calendario, promemoria e import",
-        "skyfly.f6.desc": "La dashboard riassume i documenti aperti e mette DDT, preventivi, ordini e fatture su un calendario condiviso. Aggiungi promemoria, trascina i documenti per riprogrammarli, importa dati per modulo e gestisci tabelle come Incoterms, condizioni, spedizioni e valute.",
+        "skyfly.f6.desc": "La dashboard raccoglie i documenti aperti e dispone DDT, preventivi, ordini e fatture su un calendario condiviso. I promemoria tengono d'occhio le scadenze, gli import portano i dati per modulo e le tabelle di configurazione mantengono Incoterms, condizioni, spedizioni e valute a un clic.",
         "skyfly.f6.panel": "Dicembre 2026",
         "skyfly.f6.reminder": "Note · Chiama fornitore",
         "skyfly.f6.import": "Import · Articoli",
         "skyfly.f6.tables": "Tabelle · Incoterms · Conditions · Valute",
         "skyfly.f6.holiday": "Natale",
 
-        "skyfly.ops.eyebrow": "In pratica",
+        "skyfly.ops.eyebrow": "Scenari operativi",
         "skyfly.ops.title": "Come cambia il lavoro, area per area.",
         "skyfly.ops.desc": "Dalle vendite agli acquisti, al magazzino e ai documenti: ogni ufficio lavora sugli stessi dati, con i propri permessi.",
         "skyfly.ops.tab1": "Vendite",
@@ -1123,7 +1341,7 @@ lucide.createIcons();
         "skyfly.ops.before": "Prima",
         "skyfly.ops.after": "Dopo",
         "skyfly.ops.p1title": "Dal preventivo alla fattura, senza reinserire dati.",
-        "skyfly.ops.p1desc": "Crea il preventivo con articoli, quantità, prezzi, sconti e IVA, monitora lo stato e convertilo in ordine cliente, DDT e fattura. Le quantità evase si aggiornano automaticamente.",
+        "skyfly.ops.p1desc": "Un preventivo diventa ordine, l'ordine diventa DDT e infine fattura, senza mai ricopiare gli stessi dati. Quantità, totali e stati si aggiornano lungo il percorso, così ogni ufficio guarda la stessa fotografia.",
         "skyfly.ops.p1before": "Preventivi, ordini e fatture su file e fogli di calcolo separati.",
         "skyfly.ops.p1after": "Un unico flusso collegato con stati e totali condivisi.",
         "skyfly.ops.salesPanel": "Preventivo → ordine → fattura",
@@ -1135,7 +1353,7 @@ lucide.createIcons();
         "skyfly.ops.stepActive": "In corso",
         "skyfly.ops.salesNote": "Stati, totali e quantità evase sono condivisi tra i documenti.",
         "skyfly.ops.p2title": "Ordini, movimenti di merce e giacenze sotto controllo.",
-        "skyfly.ops.p2desc": "Gli ordini fornitore includono dati fornitore, condizioni di spedizione, Incoterms, valuta, condizioni generali di fornitura e note interne. I DDT tracciano i dettagli di trasporto e si collegano alle fatture; la scheda articolo conserva pesi, volumi e prezzi.",
+        "skyfly.ops.p2desc": "Ordini fornitore, movimenti di merce e schede articolo lavorano come un'unica catena: dati fornitore, condizioni di spedizione, Incoterms e valuta seguono l'ordine, i DDT tracciano il trasporto e si collegano alle fatture, mentre ogni articolo conserva pesi, volumi e prezzi.",
         "skyfly.ops.p2before": "Movimenti di merce su carta e prezzi aggiornati a mano.",
         "skyfly.ops.p2after": "Ordini fornitore, DDT e fatture collegati agli stessi articoli.",
         "skyfly.ops.gatePanel": "Flusso documenti",
@@ -1143,7 +1361,7 @@ lucide.createIcons();
         "skyfly.ops.pass2": "Quantità evasa tracciata su ogni riga",
         "skyfly.ops.gateNote": "Pesi, volumi e Incoterms viaggiano con ogni documento.",
         "skyfly.ops.p3title": "Tutta l'attività in un'unica dashboard.",
-        "skyfly.ops.p3desc": "La dashboard conta DDT, preventivi, ordini e fatture aperti e li mostra su un calendario. Note e promemoria tengono visibili le scadenze; archivio documentale e strumenti di import completano il back office.",
+        "skyfly.ops.p3desc": "Un'unica dashboard mostra DDT, preventivi, ordini e fatture aperti e li colloca su un calendario. Note e promemoria mettono in evidenza le scadenze, mentre l'archivio documentale e gli strumenti di import completano il back office attorno agli stessi dati.",
         "skyfly.ops.p3before": "Scadenze e documenti sparsi tra email e cartelle.",
         "skyfly.ops.p3after": "Dashboard, calendario, promemoria e archivio in un unico posto.",
         "skyfly.ops.integrationPanel": "Strumenti collegati",
@@ -1152,89 +1370,12 @@ lucide.createIcons();
         "skyfly.ops.nodePartners": "Import e tabelle",
         "skyfly.ops.integrationNote": "Ogni strumento lavora sugli stessi documenti e anagrafiche.",
 
-        "skyfly.tour.eyebrow": "Tour del prodotto",
-        "skyfly.tour.badge": "Dati di esempio",
-        "skyfly.tour.title": "Uno sguardo dentro SkyFly.",
-        "skyfly.tour.desc": "Una selezione di schermate del gestionale, riadattata con lo stile del portfolio e popolata con dati di esempio: nessuna informazione reale di SkyFly o dei suoi clienti.",
-        "skyfly.tour.s1title": "Dashboard e calendario",
-        "skyfly.tour.s1desc": "Contatori dei documenti aperti, calendario mensile, documenti sulle date e promemoria.",
-        "skyfly.tour.s2title": "Anagrafiche",
-        "skyfly.tour.s2desc": "Scheda cliente, fornitore e tecnico con dati fiscali, sedi, condizioni e informazioni aggiuntive.",
-        "skyfly.tour.s3title": "Articoli",
-        "skyfly.tour.s3desc": "Part number, condizioni, serial number, pesi, volumi, prezzi di acquisto e vendita.",
-        "skyfly.tour.s4title": "DDT in uscita",
-        "skyfly.tour.s4desc": "Dettagli trasporto, Incoterms, vettore, pesi, volumi, righe, totali e allegati.",
-        "skyfly.tour.s5title": "Ordine fornitore",
-        "skyfly.tour.s5desc": "Dati fornitore, stampa RDA, condizioni di fornitura, valuta, righe e quantità evase.",
-        "skyfly.tour.s6title": "Gestione documentale",
-        "skyfly.tour.s6desc": "Schede file con categoria, data, descrizione rich text e allegati PDF.",
-        "skyfly.tour.s7title": "Preventivi",
-        "skyfly.tour.s7desc": "Lista filtrabile con stati colorati, azioni di gruppo, esportazione, copia e stampa.",
-        "skyfly.tour.s8title": "Promemoria",
-        "skyfly.tour.s8desc": "Aggiungi note con titolo, testo e data/ora, poi visualizzale sul calendario.",
-        "skyfly.tour.s9title": "Import",
-        "skyfly.tour.s9desc": "Carica un file, scegli il modulo di destinazione e importa dati in massa.",
 
-        "skyfly.menu.eyebrow": "Tutto il gestionale",
-        "skyfly.menu.badge": "Gestionale verticale",
-        "skyfly.menu.title": "Sette aree, un unico flusso.",
-        "skyfly.menu.desc": "Dalla dashboard alle tabelle di configurazione, ogni area di SkyFly lavora sulle stesse anagrafiche, sugli stessi articoli e sugli stessi documenti.",
-        "skyfly.menu.g1title": "Dashboard",
-        "skyfly.menu.g1desc": "Documenti aperti, calendario e promemoria.",
-        "skyfly.menu.g2title": "Anagrafiche",
-        "skyfly.menu.g2desc": "Clienti, fornitori, agenti, referenti e sedi.",
-        "skyfly.menu.g3title": "Gestione documentale",
-        "skyfly.menu.g3desc": "Schede file, categorie e allegati.",
-        "skyfly.menu.g4title": "Magazzino",
-        "skyfly.menu.g4desc": "DDT e schede articolo.",
-        "skyfly.menu.g5title": "Vendite",
-        "skyfly.menu.g5desc": "Preventivi, ordini cliente e fatture di vendita.",
-        "skyfly.menu.g6title": "Acquisti",
-        "skyfly.menu.g6desc": "Ordini fornitore e fatture di acquisto.",
-        "skyfly.menu.g7title": "Strumenti",
-        "skyfly.menu.g7desc": "Import e tabelle di configurazione.",
-        "skyfly.menu.i1": "Dashboard",
-        "skyfly.menu.i2": "Calendario",
-        "skyfly.menu.i3": "Promemoria e note",
-        "skyfly.menu.i4": "Anagrafiche",
-        "skyfly.menu.i5": "Agenti",
-        "skyfly.menu.i6": "Referenti",
-        "skyfly.menu.i7": "Sedi",
-        "skyfly.menu.i8": "Gestione documentale",
-        "skyfly.menu.i9": "Categorie documenti",
-        "skyfly.menu.i10": "DDT in uscita",
-        "skyfly.menu.i11": "DDT in entrata",
-        "skyfly.menu.i12": "Articoli",
-        "skyfly.menu.i13": "Preventivi",
-        "skyfly.menu.i14": "Ordini cliente",
-        "skyfly.menu.i15": "Fatture di vendita",
-        "skyfly.menu.i16": "Ordini fornitore",
-        "skyfly.menu.i17": "Fatture di acquisto",
-        "skyfly.menu.i18": "Import",
-        "skyfly.menu.i19": "Incoterms",
-        "skyfly.menu.i20": "Conditions",
-        "skyfly.menu.i21": "Aspetto beni",
-        "skyfly.menu.i22": "Causali trasporto",
-        "skyfly.menu.i23": "Porto",
-        "skyfly.menu.i24": "Spedizioni",
-        "skyfly.menu.i25": "Valute",
 
-        "skyfly.sec.eyebrow": "Sicurezza e stack",
-        "skyfly.sec.title": "Un back office solido, pensato per evolvere.",
-        "skyfly.sec.desc": "SkyFly è un gestionale personalizzato: permessi granulari per modulo, log delle operazioni, backup e un processo di aggiornamento controllato mantengono la piattaforma affidabile mentre cresce.",
-        "skyfly.sec.s1title": "Permessi e audit",
-        "skyfly.sec.s1desc": "Utenti e gruppi con permessi per modulo, log delle operazioni e storico dei documenti.",
-        "skyfly.sec.s2title": "Deploy containerizzato",
-        "skyfly.sec.s2desc": "Build Docker multi-stage con PHP 8.3 e Apache, configurazione separata e volumi persistenti per file, log, backup e sessioni.",
-        "skyfly.sec.s3title": "Aggiornamenti controllati",
-        "skyfly.sec.s3desc": "Moduli personalizzati e modifiche al database sono tracciati separatamente dal core, con controlli di compatibilità prima di ogni aggiornamento.",
-        "skyfly.sec.stackTitle": "Su misura per SkyFly, modulo per modulo",
-        "skyfly.sec.stackDesc": "PHP 8.2+ (runtime 8.3), componenti Laravel 12, MySQL, Apache in Docker, Bootstrap/AdminLTE, FullCalendar, CKEditor e API Platform. I moduli personalizzati aggiungono Incoterms, condizioni articolo, agenti, promemoria in dashboard e gestione valute.",
-        "skyfly.sec.link": "Parliamo del progetto",
 
-        "skyfly.cta.eyebrow": "Il progetto",
+        "skyfly.cta.eyebrow": "Approfondimenti",
         "skyfly.cta.title": "Vuoi approfondire SkyFly?",
-        "skyfly.cta.desc": "SkyFly nasce in NETCaring per il commercio internazionale di ricambi aeronautici. Racconto volentieri architettura, moduli personalizzati e scelte tecniche.",
+        "skyfly.cta.desc": "SkyFly nasce in Netcaring per il commercio internazionale di ricambi aeronautici. Racconto volentieri architettura, moduli personalizzati e scelte tecniche.",
         "skyfly.cta.btn1": "Contattami",
         "skyfly.cta.btn2": "Torna al portfolio",
 
@@ -1725,11 +1866,12 @@ lucide.createIcons();
         "kairos.cta.btn1": "Contattami",
         "kairos.cta.btn2": "Torna al portfolio",
 
-        "esgate.nav.overview": "Panoramica",
-        "esgate.nav.capabilities": "Funzionalità",
-        "esgate.nav.method": "Metodo",
-        "esgate.nav.tour": "Tour",
-        "esgate.nav.stack": "Stack",
+        "esgate.nav.overview": "Presentazione",
+        "esgate.nav.journey": "Flusso operativo",
+        "esgate.nav.capabilities": "Architettura funzionale",
+        "esgate.nav.method": "Scenari operativi",
+        "esgate.nav.stack": "Infrastruttura tecnologica",
+        "esgate.nav.project": "Approfondimenti",
         "esgate.nav.contact": "Contattami",
         "esgate.nav.back": "Torna al portfolio",
 
@@ -1738,10 +1880,44 @@ lucide.createIcons();
         "esgate.hero.lead": "Regole versionate, formule parametriche e snapshot immutabili: dal profilo aziendale a un fascicolo tecnico verificabile.",
         "esgate.hero.sub": "ESGATE profila l'azienda, seleziona i KPI ESG applicabili, qualifica le evidenze a supporto e produce un report scaricabile e riproducibile. Non è una certificazione, un rating pubblico né un sostituto della rendicontazione ESRS/CSRD: ogni output dichiara i propri limiti.",
         "esgate.hero.cta1": "Scopri come funziona",
-        "esgate.hero.cta2": "Esplora il metodo",
-        "esgate.hero.trust": "Regole versionate · Trigger tri-stato · Punteggio decimale half-up · Gate di emissione · Snapshot immutabili.",
+        "esgate.hero.cta2": "Parliamo del progetto",
+        "esgate.hero.trust": "Utilizzata da <a href=\"https://www.netcaring.it/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70\">Netcaring</a>.",
+        "esgate.hero.panelTitle": "Dashboard",
+        "esgate.hero.statKpi": "KPI nel catalogo",
+        "esgate.hero.statRules": "Regole attive",
+        "esgate.hero.statBlocks": "Blocchi del profilo",
+        "esgate.hero.pathTitle": "Percorso di valutazione",
+        "esgate.hero.pathNote": "Dal profilo allo snapshot",
+        "esgate.hero.step1title": "Profilo aziendale",
+        "esgate.hero.step1sub": "Perimetro, NACE e trigger regolatori",
+        "esgate.hero.step1tag": "Profilo",
+        "esgate.hero.step2title": "Catalogo KPI",
+        "esgate.hero.step2sub": "1.309 indicatori versionati",
+        "esgate.hero.step2tag": "KPI",
+        "esgate.hero.step3title": "Attivazione",
+        "esgate.hero.step3sub": "Vero, falso o da verificare",
+        "esgate.hero.step3tag": "Regole",
+        "esgate.hero.step4title": "Punteggio",
+        "esgate.hero.step4sub": "Pesi, moduli e un solo arrotondamento",
+        "esgate.hero.step4tag": "Calcolo",
+        "esgate.hero.step5title": "Report e snapshot",
+        "esgate.hero.step5sub": "Gate di emissione e versioni immutabili",
+        "esgate.hero.step5tag": "Esito",
+        "esgate.hero.rulesTitle": "Regole versionate",
+        "esgate.hero.rule1": "Nessuna soglia nel codice",
+        "esgate.hero.rule2": "Attivazione tri-stato",
+        "esgate.hero.rule2tag": "Regole",
+        "esgate.hero.rule3": "Pesi normalizzati per modulo",
+        "esgate.hero.rule3tag": "Pesi",
+        "esgate.hero.rule4": "Un solo arrotondamento half-up",
+        "esgate.hero.rule4tag": "Calcolo",
+        "esgate.hero.snapTitle": "Snapshot immutabile",
+        "esgate.hero.snap1": "Standard SOV",
+        "esgate.hero.snap2": "Libreria KPI",
+        "esgate.hero.snap3": "Configurazione",
+        "esgate.hero.snap4": "Formato",
 
-        "esgate.intro.eyebrow": "Il flusso",
+        "esgate.intro.eyebrow": "Flusso operativo",
         "esgate.intro.title": "Dal profilo aziendale al report verificabile.",
         "esgate.intro.desc": "ESGATE è un motore di regole versionato: dato il profilo dell'impresa, il perimetro e il periodo, seleziona i KPI applicabili, qualifica le evidenze, applica formule parametriche e genera un fascicolo riproducibile.",
         "esgate.intro.watch": "Guarda il flusso",
@@ -1758,41 +1934,41 @@ lucide.createIcons();
         "esgate.flow.s4sub": "Indici SOV, classi, versioni immutabili",
         "esgate.flow.note": "Stessa azienda, perimetro, periodo, dati, evidenze, regole e configurazione: verificatori diversi devono produrre lo stesso risultato tecnico. Ogni valutazione conserva uno snapshot immutabile di ciò che è stato usato.",
 
-        "esgate.cap.eyebrow": "Cosa fa ESGATE",
+        "esgate.cap.eyebrow": "Architettura funzionale",
         "esgate.cap.title": "Un motore di regole, non un questionario.",
         "esgate.cap.desc": "Nessun numero, soglia o regola vive nel codice sorgente: tutto arriva da configurazione versionata. Quando una decisione è ancora aperta, ESGATE lo dichiara invece di colmare il vuoto.",
         "esgate.f1.tag": "Profilo e perimetro",
         "esgate.f1.title": "Profilo ESG e perimetro",
-        "esgate.f1.desc": "Identità, classificazione NACE, trigger regolatori, geografia, catena del valore e 19 blocchi Privacy e IA. Il profilo guida le domande: lo stesso input viene raccolto una sola volta.",
+        "esgate.f1.desc": "Ogni valutazione parte dall'azienda: identità, classificazione NACE, trigger regolatori, geografia e catena del valore vengono raccolti una volta sola e guidano le domande successive. Lo stesso profilo, dalla Privacy all'IA, non chiede mai due volte gli stessi dati.",
         "esgate.f1.k1": "NACE Rev. 2.1",
         "esgate.f1.k2": "19 blocchi",
         "esgate.f1.k3": "Multi-sede",
         "esgate.f2.tag": "Catalogo KPI",
         "esgate.f2.title": "Catalogo KPI versionato",
-        "esgate.f2.desc": "1.309 KPI dalla Libreria v4.0, organizzati in famiglie, moduli e livelli di evidenza L1–L6. Le misure descrittive restano visibili senza entrare nel punteggio.",
+        "esgate.f2.desc": "Il catalogo KPI è la spina dorsale della valutazione: 1.309 indicatori dalla Libreria v4.0, organizzati per famiglia, modulo e livello di evidenza. Le misure descrittive restano visibili a chi legge senza mai pesare sul punteggio.",
         "esgate.f2.k1": "1.309 KPI",
         "esgate.f2.k2": "Famiglie",
         "esgate.f3.tag": "Applicabilità",
         "esgate.f3.title": "Attivazione tri-stato",
-        "esgate.f3.desc": "Ogni trigger restituisce Vero, Falso o Da verificare. Un campo vuoto non equivale mai a “sempre attivo”: il Non applicabile deriva solo da un Falso accertato.",
+        "esgate.f3.desc": "Ogni regola di attivazione risponde con uno di tre stati — Vero, Falso o Da verificare. Un campo vuoto non viene mai letto come «sempre attivo»: il Non applicabile nasce solo da un Falso accertato, e ciò che resta aperto rimane segnalato con chiarezza.",
         "esgate.f3.k1": "Vero",
         "esgate.f3.k2": "Falso",
         "esgate.f3.k3": "Da verificare",
         "esgate.f4.tag": "Punteggio",
         "esgate.f4.title": "Pesi e punteggio ESGATE",
-        "esgate.f4.desc": "Pesi base N/G/C, fattori di esposizione, normalizzazione per modulo (Base 50, Settoriale 30, Condizionati 10), aritmetica decimale e un solo arrotondamento half-up sul valore finale.",
+        "esgate.f4.desc": "I pesi prendono forma dopo l'attivazione: pesi base N/G/C, fattori di esposizione e normalizzazione per modulo costruiscono il punteggio. Tutta l'aritmetica è decimale e sul valore finale viene applicato un solo arrotondamento half-up, così il risultato è sempre riproducibile.",
         "esgate.f4.k1": "Base 50",
         "esgate.f4.k2": "Settoriale 30",
         "esgate.f4.k3": "Condizionati 10",
         "esgate.f5.tag": "Evidenze e gate",
         "esgate.f5.title": "Evidenze e gate di emissione",
-        "esgate.f5.desc": "Le prove si valutano su pertinenza, periodo, perimetro e sufficienza. Le criticità bloccanti operano in parallelo al punteggio; sei condizioni devono essere superate prima di emettere un report completo.",
+        "esgate.f5.desc": "Le evidenze sono valutate su pertinenza, periodo, perimetro e sufficienza, e le criticità bloccanti convivono con il punteggio. Il report completo si emette solo quando tutte e sei le condizioni sono soddisfatte, così un punteggio alto non può mai nascondere un problema aperto.",
         "esgate.f5.k1": "Revisore OK",
         "esgate.f5.k2": "Criticità bloccanti",
         "esgate.f5.k3": "6 condizioni",
         "esgate.f6.tag": "Report e storico",
         "esgate.f6.title": "Report, snapshot e versioni",
-        "esgate.f6.desc": "Quattro indici SOV, classi ESGATE, report leggibile e fascicolo scaricabile. Ogni versione emessa conserva uno snapshot immutabile JSON + HTML; le rettifiche creano una nuova versione collegata.",
+        "esgate.f6.desc": "Il risultato è un report leggibile con quattro indici SOV e classi ESGATE, accompagnato da un fascicolo scaricabile. Ogni versione emessa congela uno snapshot immutabile JSON + HTML; le rettifiche creano semplicemente una nuova versione collegata.",
         "esgate.f6.k1": "4 indici SOV",
         "esgate.f6.k3": "Nessuna sovrascrittura",
 
@@ -1801,7 +1977,7 @@ lucide.createIcons();
         "esgate.facts.f3": "Blocchi del profilo Privacy e IA",
         "esgate.facts.f4": "Condizioni per un report completo",
 
-        "esgate.method.eyebrow": "Il metodo",
+        "esgate.method.eyebrow": "Scenari operativi",
         "esgate.method.title": "Regole fuori dal codice, risultati dentro uno snapshot.",
         "esgate.method.desc": "La metodologia è ancora in corso di ratifica: ogni soglia, peso e regola vive in configurazione versionata. Dove una decisione è aperta, ESGATE segnala “configurazione incompleta” invece di inventare un valore.",
         "esgate.method.tab1": "Applicabilità tri-stato",
@@ -1828,32 +2004,6 @@ lucide.createIcons();
         "esgate.method.p3cardTitle": "Gate di emissione · SOV §10.2",
         "esgate.method.p3cardNote": "Ogni versione emessa è immutabile; una rettifica apre una nuova versione collegata alla precedente.",
 
-        "esgate.tour.eyebrow": "Tour del prodotto",
-        "esgate.tour.badge": "Dati di esempio",
-        "esgate.tour.title": "Dentro il back office ESGATE.",
-        "esgate.tour.desc": "Una selezione di schermate ESGATE, ricostruite in HTML e CSS dal vivo con dati demo: nessuna azienda, persona, partita IVA, email o valutazione reale.",
-        "esgate.tour.s1title": "Dashboard",
-        "esgate.tour.s1desc": "Gauge Punteggio ESGATE, quattro indici SOV, moduli di punteggio e report leggibile con le lacune.",
-        "esgate.tour.s2title": "Anagrafica",
-        "esgate.tour.s2desc": "Elenco di aziende, sedi, revisori e fornitori filtrato per ruolo, con filtro rapido e colonne configurabili.",
-        "esgate.tour.s3title": "Utenti e permessi",
-        "esgate.tour.s3desc": "Gruppi di ruoli con conteggi utenti, account abilitati, permessi API, tema e modulo iniziale.",
-        "esgate.tour.s4title": "Catalogo KPI",
-        "esgate.tour.s4desc": "Perché compare ogni domanda, avvisi di configurazione incompleta, requisiti di evidenza e base di intensità.",
-        "esgate.tour.s5title": "Profilo aziendale",
-        "esgate.tour.s5desc": "Identità e perimetro: forma giuridica, ruolo nel gruppo, periodo di rendicontazione, sedi, paesi e valuta funzionale.",
-        "esgate.tour.s6title": "Permessi del gruppo",
-        "esgate.tour.s6desc": "Utenti del gruppo revisore e matrice dei permessi modulo per modulo.",
-        "esgate.tour.s7title": "Dashboard azienda",
-        "esgate.tour.s7desc": "Sedi collegate, revisori, fornitori principali, utenti aziendali e deroghe al metodo in un'unica vista.",
-        "esgate.tour.s8title": "Impostazioni",
-        "esgate.tour.s8desc": "Impostazioni ricercabili con sezioni ad accordion: aggiornamenti, formati anagrafica, moduli e sicurezza.",
-        "esgate.tour.s9title": "Recupero password",
-        "esgate.tour.s9desc": "Scheda di recupero self-service: username ed email registrata con istruzioni e note chiare.",
-        "esgate.tour.s10title": "Registrazione",
-        "esgate.tour.s10desc": "Creazione utenza pubblica con tipo profilo e campi obbligatori di identità e perimetro.",
-        "esgate.tour.s11title": "Report e validazione",
-        "esgate.tour.s11desc": "Le sei condizioni di emissione, azioni per report parziale e completo, versioni emesse e criticità.",
 
         "esgate.menu.eyebrow": "Mappa completa del back office",
         "esgate.menu.badge": "8 aree · 40+ funzioni",
@@ -1919,20 +2069,31 @@ lucide.createIcons();
         "esgate.menu.i42": "Impostazioni API",
         "esgate.menu.i43": "Registrazione e recupero password",
 
-        "esgate.sec.eyebrow": "Sicurezza e stack",
-        "esgate.sec.title": "Regole fuori dal codice, evidenze dentro il fascicolo.",
-        "esgate.sec.desc": "ESGATE estende OpenSTAManager con moduli dedicati, migrazioni idempotenti e configurazione versionata. Ogni output è riproducibile, limitato e tracciabile.",
-        "esgate.sec.s1title": "Regole fuori dal codice",
-        "esgate.sec.s1desc": "Nessuna soglia, peso, valore ammesso o formula vive nel codice sorgente: tutto arriva da configurazione versionata. Quando una decisione è aperta, ESGATE segnala “configurazione incompleta” invece di scegliere un valore predefinito.",
-        "esgate.sec.s2title": "Aritmetica decimale e immutabilità",
-        "esgate.sec.s2desc": "Nessun numero in virgola mobile: aritmetica decimale controllata, nessun arrotondamento intermedio, un solo arrotondamento half-up sul valore finale. Le librerie pubblicate sono in sola lettura e ogni valutazione conserva uno snapshot congelato di profilo, regole, dizionari e formule.",
-        "esgate.sec.s3title": "Ruoli, log e gate di emissione",
-        "esgate.sec.s3desc": "Nove gruppi di ruoli con permessi per modulo, due registri separati (operazioni di merito e accessi tecnici), criticità bloccanti indipendenti dal punteggio e un gate che rilascia il report completo solo con tutte e sei le condizioni OK.",
-        "esgate.sec.stackTitle": "Costruito su OpenSTAManager, disegnato per ESGATE",
-        "esgate.sec.stackDesc": "Tabelle dedicate esgate_* e moduli personalizzati per catalogo KPI e profilo aziendale, migrazioni idempotenti, PHP 8.3 e MySQL/MariaDB in Docker dietro Apache. Libreria di punteggio, configurazione e documenti SOV sono versionati insieme alla valutazione. ESGATE è uno strumento di valutazione tecnica: non è un ente di certificazione, un rating pubblico né un sostituto della rendicontazione legale.",
-        "esgate.sec.link": "Parliamo del progetto",
 
-        "esgate.cta.eyebrow": "Il progetto",
+        "esgate.stack.eyebrow": "Infrastruttura tecnologica",
+        "esgate.stack.title": "Tecnologie consolidate, strato per strato.",
+        "esgate.stack.desc": "Dal database al report verificabile: ogni livello di ESGATE è costruito su tecnologie consolidate e documentate.",
+        "esgate.stack.catBackend": "Backend &amp; dati",
+        "esgate.stack.rolePhp": "Linguaggio server",
+        "esgate.stack.roleEloquent": "Modelli e accesso ai dati",
+        "esgate.stack.roleMysql": "Database relazionale",
+        "esgate.stack.roleApache": "Web server",
+        "esgate.stack.catFrontend": "Frontend &amp; interfaccia",
+        "esgate.stack.roleBootstrap": "Componenti interfaccia",
+        "esgate.stack.roleAdminlte": "Tema back office",
+        "esgate.stack.roleJquery": "DOM &amp; Ajax",
+        "esgate.stack.roleDatatables": "Tabelle interattive",
+        "esgate.stack.catDocuments": "Documenti &amp; pianificazione",
+        "esgate.stack.roleFullcalendar": "Turni e pianificazione",
+        "esgate.stack.roleChartjs": "Dashboard e grafici",
+        "esgate.stack.roleMpdf": "Report e documenti PDF",
+        "esgate.stack.roleCkeditor": "Editor di testo",
+        "esgate.stack.catDelivery": "Rilascio &amp; sicurezza",
+        "esgate.stack.roleDocker": "Container e runtime",
+        "esgate.stack.roleOpenapi": "API REST documentate",
+        "esgate.stack.roleOauth": "Accesso con provider",
+        "esgate.stack.roleCodeql": "Analisi statica JS",
+        "esgate.cta.eyebrow": "Approfondimenti",
         "esgate.cta.title": "Vuoi approfondire ESGATE?",
         "esgate.cta.desc": "ESGATE è un motore di regole ESG versionato: profilo aziendale, catalogo KPI, attivazione tri-stato, punteggio parametrico, valutazione delle evidenze, gate di emissione e snapshot immutabili del report. Racconto volentieri architettura, motore di regole e modello di versionamento.",
         "esgate.cta.btn1": "Contattami",
