@@ -772,11 +772,13 @@ lucide.createIcons();
         "card.social": "Sociale",
         "card.dossier": "Dossier tecnico · KPI versionati",
 
-        "athena.nav.overview": "Panoramica",
-        "athena.nav.capabilities": "Funzionalità",
-        "athena.nav.operations": "Sul campo",
-        "athena.nav.stack": "Tecnologie",
-        "athena.stack.eyebrow": "Stack tecnologico",
+        "athena.nav.overview": "Presentazione",
+        "athena.nav.journey": "Flusso operativo",
+        "athena.nav.capabilities": "Architettura funzionale",
+        "athena.nav.operations": "Scenari operativi",
+        "athena.nav.stack": "Infrastruttura tecnologica",
+        "athena.nav.project": "Approfondimenti",
+        "athena.stack.eyebrow": "Infrastruttura tecnologica",
         "athena.stack.title": "Tecnologie consolidate, strato per strato.",
         "athena.stack.desc": "Dal database ai tablet nei musei: ogni livello di Athena è costruito su tecnologie consolidate e documentate.",
         "athena.stack.catBackend": "Backend &amp; dati",
@@ -828,7 +830,7 @@ lucide.createIcons();
         "athena.hero.trust": "Utilizzata da <a href=\"https://abbonamentomusei.it/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70\">Associazione Abbonamento Musei</a> e <a href=\"https://turismotorino.org/it\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70\">Torino Turismo e Provincia</a>.",
         "athena.pass.title": "Abbonamento Musei",
 
-        "athena.intro.eyebrow": "Il ciclo completo",
+        "athena.intro.eyebrow": "Flusso operativo",
         "athena.intro.title": "Dal catalogo all'ingresso in museo.",
         "athena.intro.desc": "Athena accompagna ogni abbonamento lungo tutto il suo ciclo di vita: configurazione di prodotti e tariffe, vendita o rinnovo, emissione della card, registrazione degli ingressi e reportistica.",
         "athena.intro.watch": "Guarda il flusso",
@@ -845,7 +847,7 @@ lucide.createIcons();
         "athena.flow.s4sub": "Tablet, regole e report",
         "athena.flow.note": "Le API collegano backoffice, e-commerce, app e partner B2B; i tablet nei musei sincronizzano gli ingressi anche dopo un turno offline.",
 
-        "athena.cap.eyebrow": "Cosa fa Athena",
+        "athena.cap.eyebrow": "Architettura funzionale",
         "athena.cap.title": "Tutti i processi del network museale, in un unico sistema.",
         "athena.cap.desc": "Moduli collegati tra loro, configurabili per organizzazione e accessibili in base al ruolo: ogni area lavora sugli stessi dati, senza doppioni né passaggi manuali.",
         "athena.f1.tag": "Vendite",
@@ -916,7 +918,7 @@ lucide.createIcons();
 
 
 
-        "athena.ops.eyebrow": "Sul campo",
+        "athena.ops.eyebrow": "Scenari operativi",
         "athena.ops.title": "Come cambia il lavoro, area per area.",
         "athena.ops.desc": "Dai punti vendita ai musei fino ai partner tecnici: ogni ruolo vede solo ciò che gli serve e lavora sugli stessi dati.",
         "athena.ops.tab1": "Punti vendita",
@@ -956,7 +958,7 @@ lucide.createIcons();
 
 
 
-        "athena.cta.eyebrow": "Il progetto",
+        "athena.cta.eyebrow": "Approfondimenti",
         "athena.cta.title": "Vuoi approfondire Athena?",
         "athena.cta.desc": "Athena nasce in Netcaring come piattaforma multi-tenant per il settore museale. Possiamo parlare di architettura, integrazioni e scelte tecniche: contattami o sfoglia il resto del portfolio.",
         "athena.cta.btn1": "Contattami",
@@ -1237,11 +1239,13 @@ lucide.createIcons();
         "skyfly.cta.btn2": "Torna al portfolio",
 
 
-        "easywork.nav.overview": "Panoramica",
-        "easywork.nav.capabilities": "Funzionalità",
-        "easywork.nav.operations": "Sul campo",
-        "easywork.nav.flow": "Flusso",
-        "easywork.nav.stack": "Tecnologie",
+        "easywork.nav.overview": "Presentazione",
+        "easywork.nav.journey": "Flusso operativo",
+        "easywork.nav.capabilities": "Architettura funzionale",
+        "easywork.nav.operations": "Scenari operativi",
+        "easywork.nav.flow": "Processo di rilascio",
+        "easywork.nav.stack": "Infrastruttura tecnologica",
+        "easywork.nav.project": "Approfondimenti",
         "easywork.nav.contact": "Contattami",
         "easywork.nav.back": "Torna al portfolio",
 
@@ -1272,7 +1276,7 @@ lucide.createIcons();
         "easywork.hero.projectBudget": "Budget",
         "easywork.hero.trust": "Utilizzata da <a href=\"https://www.netcaring.it/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70\">Netcaring</a>.",
 
-        "easywork.intro.eyebrow": "Il flusso di lavoro",
+        "easywork.intro.eyebrow": "Flusso operativo",
         "easywork.intro.title": "Dalle timbrature al rilascio.",
         "easywork.intro.desc": "Easy Work collega persone, commesse, ticket e rilasci: ogni ora registrata alimenta una commessa, ogni ticket collega branch e pull request, ogni release segue lo stesso percorso controllato.",
         "easywork.intro.watch": "Guarda il flusso",
@@ -1289,7 +1293,7 @@ lucide.createIcons();
         "easywork.flow.s4sub": "Rilascio versionato, deploy controllato",
         "easywork.flow.note": "I dati scorrono senza reinserimenti: le timbrature alimentano le commesse, i ticket collegano branch e pull request, le release tracciano ciò che va online.",
 
-        "easywork.cap.eyebrow": "Cosa fa Easy Work",
+        "easywork.cap.eyebrow": "Architettura funzionale",
         "easywork.cap.title": "Tutto il flusso aziendale, in un unico sistema.",
         "easywork.cap.desc": "Moduli verticali che condividono le stesse persone, commesse e documenti: le timbrature alimentano le commesse, i ticket collegano codice e release, ordini e asset restano collegati.",
         "easywork.f1.tag": "Presenze e turni",
@@ -1378,7 +1382,7 @@ lucide.createIcons();
         "easywork.f6.jenkins": "Controlli → build e deploy",
         "easywork.f6.manifest": "Configurazione istanza · moduli, impostazioni, permessi",
 
-        "easywork.ops.eyebrow": "Sul campo",
+        "easywork.ops.eyebrow": "Scenari operativi",
         "easywork.ops.title": "Come cambia il lavoro, area per area.",
         "easywork.ops.desc": "Dalle persone alle commesse, dai ticket agli ordini fino alle release: ogni area condivide gli stessi dati e alimenta il passo successivo.",
         "easywork.ops.tab1": "Persone e presenze",
@@ -1416,7 +1420,7 @@ lucide.createIcons();
         "easywork.ops.nodePartners": "Bandi e commesse",
         "easywork.ops.integrationNote": "Ogni area aggiorna le stesse commesse, contatti e documenti.",
 
-        "easywork.devops.eyebrow": "Flusso di rilascio",
+        "easywork.devops.eyebrow": "Processo di rilascio",
         "easywork.devops.title": "Dal ticket al rilascio, in modo ripetibile.",
         "easywork.devops.desc": "Ogni modifica segue lo stesso percorso: ticket, branch, revisione, controlli, versione e rilascio controllato. Ogni passo è tracciabile e reversibile.",
         "easywork.devops.p1title": "Sviluppo e rilascio",
@@ -1429,7 +1433,7 @@ lucide.createIcons();
 
 
 
-        "easywork.stack.eyebrow": "Stack tecnologico",
+        "easywork.stack.eyebrow": "Infrastruttura tecnologica",
         "easywork.stack.title": "Tecnologie consolidate, strato per strato.",
         "easywork.stack.desc": "Dal database al back office: ogni livello di Easy Work è costruito su tecnologie consolidate e documentate.",
         "easywork.stack.catBackend": "Backend &amp; dati",
@@ -1452,16 +1456,19 @@ lucide.createIcons();
         "easywork.stack.roleOpenapi": "API REST documentate",
         "easywork.stack.roleCsfixer": "Stile del codice",
         "easywork.stack.roleCodeql": "Analisi statica JS",
-        "easywork.cta.eyebrow": "Il progetto",
+        "easywork.cta.eyebrow": "Approfondimenti",
         "easywork.cta.title": "Vuoi approfondire Easy Work?",
         "easywork.cta.desc": "Easy Work è la piattaforma gestionale: commesse, ticket, timbrature, acquisti, asset, bandi e un flusso di rilascio controllato in un unico sistema. Possiamo parlare di architettura, moduli personalizzati e scelte tecniche.",
         "easywork.cta.btn1": "Contattami",
         "easywork.cta.btn2": "Torna al portfolio",
 
 
-        "kairos.nav.overview": "Panoramica",
-        "kairos.nav.tour": "Sul campo",
-        "kairos.nav.stack": "Tecnologie",
+        "kairos.nav.overview": "Presentazione",
+        "kairos.nav.journey": "Flusso operativo",
+        "kairos.nav.tour": "Scenari operativi",
+        "kairos.nav.delivery": "Progetto esecutivo",
+        "kairos.nav.stack": "Infrastruttura tecnologica",
+        "kairos.nav.project": "Approfondimenti",
         "kairos.nav.contact": "Contattami",
         "kairos.nav.back": "Torna al portfolio",
 
@@ -1497,7 +1504,7 @@ lucide.createIcons();
         "kairos.hero.docTitle": "Carta intestata",
         "kairos.hero.trust": "Utilizzato da <a href=\"https://kairostechlab.it/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70\">Kairos Tech Lab</a>.",
 
-        "kairos.intro.eyebrow": "Il percorso",
+        "kairos.intro.eyebrow": "Flusso operativo",
         "kairos.intro.title": "Dal primo scroll alla richiesta di contatto.",
         "kairos.intro.desc": "Ogni sezione del sito ha un compito preciso: attirare l'attenzione, costruire fiducia, dimostrare competenza e rendere semplice il contatto.",
         "kairos.intro.watch": "Guarda il flusso",
@@ -1575,7 +1582,7 @@ lucide.createIcons();
         "kairos.mission.s3": "AI per il Finance",
         "kairos.mission.s4": "Soluzioni per la PA e aziende private",
 
-        "kairos.tour.eyebrow": "Sul campo",
+        "kairos.tour.eyebrow": "Scenari operativi",
         "kairos.tour.badge": "Schermate adattate",
         "kairos.tour.title": "Il sito, schermata per schermata.",
         "kairos.tour.desc": "Una selezione delle pagine di Kairos Tech Lab, ricostruita in HTML e CSS dal vivo con lo stesso linguaggio visivo: bianco, blu notte e dettagli azzurri. Nessuno screenshot originale: tutto è disegnato nel browser.",
@@ -1681,7 +1688,7 @@ lucide.createIcons();
         "kairos.doc.tab1": "Pagina 1",
         "kairos.doc.tab2": "Pagina 6",
 
-        "kairos.stack.eyebrow": "Stack tecnologico",
+        "kairos.stack.eyebrow": "Infrastruttura tecnologica",
         "kairos.stack.title": "Tecnologie consolidate, strato per strato.",
         "kairos.stack.desc": "Dal CMS ai plugin di privacy e form: ogni livello del sito Kairos Tech Lab è costruito su strumenti consolidati e documentati.",
         "kairos.stack.catPlatform": "Piattaforma",
@@ -1699,7 +1706,7 @@ lucide.createIcons();
         "kairos.stack.rolePrivacy": "Pagina dedicata",
         "kairos.stack.roleBeyondseo": "SEO e dati strutturati",
         "kairos.stack.roleIso": "Documento e carta intestata",
-        "kairos.sec.eyebrow": "Stack e realizzazione",
+        "kairos.sec.eyebrow": "Progetto esecutivo",
         "kairos.sec.title": "WordPress, su misura.",
         "kairos.sec.desc": "Il sito è costruito su WordPress con un tema personalizzato, tipografia Jost, navigazione single-page e sezioni disegnate per misura. Privacy, cookie e documento PDF completano l'esperienza.",
         "kairos.sec.s1title": "Sito single-page WordPress",
@@ -1707,12 +1714,12 @@ lucide.createIcons();
         "kairos.sec.s2title": "Privacy e consenso",
         "kairos.sec.s2desc": "Privacy e consenso fanno parte del progetto, non sono un'aggiunta: un'informativa chiara spiega come vengono trattati i dati, le preferenze sui cookie si gestiscono in qualsiasi momento e il documento ISO 27001 resta a un clic di distanza.",
         "kairos.sec.s3title": "Identità e carta intestata",
-        "kairos.sec.s3desc": "Web e carta parlano la stessa lingua: logo, palette e tono di voce passano sulla carta intestata A4 della politica ISO/IEC 27001, dove intestazione, testo e dati societari seguono un'impaginazione pulita e leggibile.",
+        "kairos.sec.s3desc": "Web e carta parlano la stessa lingua: logo, palette e tono di voce passano sulla carta intestata della politica ISO/IEC 27001, dove intestazione, testo e dati societari seguono un'impaginazione pulita e leggibile.",
         "kairos.sec.stackTitle": "Costruito su WordPress, disegnato per Kairos Tech Lab",
         "kairos.sec.stackDesc": "Tema WordPress personalizzato con tipografia Jost, ancore single-page, layout responsive, form di contatto, cookie consent, pagina privacy dedicata e PDF ISO/IEC 27001 scaricabile. La carta intestata condivide logo, palette e voce tipografica con il sito.",
         "kairos.sec.link": "Parliamo del progetto",
 
-        "kairos.cta.eyebrow": "Il progetto",
+        "kairos.cta.eyebrow": "Approfondimenti",
         "kairos.cta.title": "Vuoi vedere il sito o parlarne?",
         "kairos.cta.desc": "Kairos Tech Lab è un sito corporate con layout single-page, pagina privacy dedicata, cookie consent e carta intestata per la politica ISO/IEC 27001. Racconto volentieri design, realizzazione WordPress e impaginazione del documento.",
         "kairos.cta.btn1": "Contattami",
@@ -1931,13 +1938,15 @@ lucide.createIcons();
         "esgate.cta.btn1": "Contattami",
         "esgate.cta.btn2": "Torna al portfolio",
 
-        "akerus.nav.overview": "Panoramica",
-        "akerus.nav.capabilities": "Funzionalità",
-        "akerus.nav.method": "Sul campo",
-        "akerus.nav.stack": "Tecnologie",
+        "akerus.nav.overview": "Presentazione",
+        "akerus.nav.journey": "Flusso operativo",
+        "akerus.nav.capabilities": "Architettura funzionale",
+        "akerus.nav.method": "Scenari operativi",
+        "akerus.nav.stack": "Infrastruttura tecnologica",
+        "akerus.nav.project": "Approfondimenti",
         "akerus.nav.contact": "Contattami",
         "akerus.nav.back": "Torna al portfolio",
-        "akerus.stack.eyebrow": "Stack tecnologico",
+        "akerus.stack.eyebrow": "Infrastruttura tecnologica",
         "akerus.stack.title": "Tecnologie consolidate, strato per strato.",
         "akerus.stack.desc": "Dal database alle firme in campo: ogni livello di Akerus è costruito su tecnologie consolidate e documentate.",
         "akerus.stack.catBackend": "Backend &amp; dati",
@@ -1969,7 +1978,7 @@ lucide.createIcons();
         "akerus.hero.cta2": "Parliamo del progetto",
         "akerus.hero.trust": "Utilizzata da <span class=\"font-medium text-primary\">Akerus S.c.a.r.l.</span>",
 
-        "akerus.intro.eyebrow": "Il flusso operativo",
+        "akerus.intro.eyebrow": "Flusso operativo",
         "akerus.intro.title": "Dalla lettura oraria al report firmato.",
         "akerus.intro.desc": "Il registro è il centro del flusso: operatori, letture e note alimentano la firma, la firma congela i dati e tutto ciò che richiede un'azione diventa un intervento tracciato.",
         "akerus.intro.watch": "Guarda il flusso",
@@ -1986,7 +1995,7 @@ lucide.createIcons();
         "akerus.flow.s4sub": "PDF, recap mensile, intervento straordinario",
         "akerus.flow.note": "Ogni lettura resta legata all'operatore, all'ora e all'impianto. Quando un valore è fuori soglia o serve un intervento, la richiesta nasce dalla scheda con un riferimento diretto al registro di origine.",
 
-        "akerus.cap.eyebrow": "Cosa fa Akerus",
+        "akerus.cap.eyebrow": "Architettura funzionale",
         "akerus.cap.title": "Registro di conduzione, piano di manutenzione e lavoro sul campo nello stesso posto.",
         "akerus.cap.desc": "Sei aree costruite attorno al vero ciclo operativo di un impianto di depurazione: registro, firma, intervento, manutenzione, asset e collaudi.",
         "akerus.f1.tag": "Registri di conduzione",
@@ -2012,7 +2021,7 @@ lucide.createIcons();
         "akerus.facts.f3": "Snapshot immutabile per ogni firma",
         "akerus.facts.f4": "Report PDF generati automaticamente",
 
-        "akerus.method.eyebrow": "Sul campo",
+        "akerus.method.eyebrow": "Scenari operativi",
         "akerus.method.title": "La logica della carta, senza la carta.",
         "akerus.method.desc": "Il registro mantiene la struttura del modulo cartaceo — modelli, gruppi, righe e colonne — e aggiunge quello che la carta non può fare: turni condivisi, validazione in tempo reale, firme con snapshot e report automatici.",
         "akerus.method.tab1": "Compilazione condivisa",
@@ -2143,7 +2152,7 @@ lucide.createIcons();
         "akerus.sec.stackDesc": "PHP e MySQL/MariaDB su Bootstrap/AdminLTE, esteso con moduli dedicati, tabelle storiche per campi, totalizzatori e contatori, script di programmazione automatica, template PDF e permessi granulari per gruppo. Impianti, contratti, articoli, fatture e interventi restano nello stesso gestionale.",
         "akerus.sec.link": "Parliamo del progetto",
 
-        "akerus.cta.eyebrow": "Il progetto",
+        "akerus.cta.eyebrow": "Approfondimenti",
         "akerus.cta.title": "Vuoi approfondire Akerus?",
         "akerus.cta.desc": "Akerus digitalizza registri di conduzione, firme, piani di manutenzione, presidi e richieste di intervento di un impianto di depurazione. Racconto volentieri architettura, registri condivisi, snapshot e flusso di manutenzione.",
         "akerus.cta.btn1": "Contattami",

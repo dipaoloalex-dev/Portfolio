@@ -1583,3 +1583,41 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
         transition: none;
     }
 }
+
+/* Project headers with many sections: slightly tighter nav on 1024–1279px
+   so the centred links never touch the logo or the right-side controls. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .nav-item {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+}
+
+/* Long section names: below 1280px the header switches to the mobile menu,
+   and between 1280–1439px the desktop links use a slightly tighter scale. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    header nav[aria-label$="sections"] {
+        display: none !important;
+    }
+
+    #mobileMenuBtn {
+        display: inline-flex !important;
+    }
+
+    #mobileMenu {
+        display: block;
+    }
+
+    #mobileMenu[hidden] {
+        display: none;
+    }
+}
+
+@media (min-width: 1280px) and (max-width: 1439px) {
+    .nav-item {
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+        font-size: 13px;
+        letter-spacing: -0.3px;
+    }
+}
