@@ -1621,3 +1621,12 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
         letter-spacing: -0.3px;
     }
 }
+
+/* Management suite tabs: keep them on two rows down to 320px (IT labels included). */
+@media (max-width: 379px) {
+    #suite [role="tablist"] .tab-btn {
+        padding-left: 0.625rem;
+        padding-right: 0.625rem;
+        font-size: 13px;
+    }
+}
