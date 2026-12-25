@@ -219,11 +219,21 @@ body {
 }
 
 /* ============================================================
-   5. CV TOOLBAR (round icon controls like the portfolio navbar)
-   Right-aligned pair of round buttons: single flag language switch
-   and icon-only print button. #cvNav hides on scroll down and
-   reappears on scroll up via .nav-hidden toggled by script.js.
+   5. CV TOOLBAR (Liquid Glass floating controls)
+   Right-aligned pair of round glass buttons: single flag language
+   switch and icon-only print button. #cvNav hides on scroll down
+   and reappears on scroll up via .nav-hidden toggled by script.js.
    ============================================================ */
+
+/* Subtle ambient colour behind the toolbar so the glass has light to sample. */
+@media screen {
+    body.bg-slate-100 {
+        background:
+            radial-gradient(30rem 24rem at 96% 0%, rgba(56, 189, 248, 0.22), transparent 68%),
+            radial-gradient(26rem 22rem at 0% 8%, rgba(99, 102, 241, 0.13), transparent 70%),
+            #eef2f7;
+    }
+}
 
 /* Right-aligned: stays at top-right like the old toolbar.
    Only top/opacity animate when .nav-hidden is toggled. */
@@ -246,40 +256,58 @@ body {
     gap: 0.5rem;
 }
 
-/* Round icon buttons shared by language flag and print control. */
+/* Round glass controls shared by language flag and print button. */
 .cv-nav-flag,
 .cv-nav-print {
     display: inline-flex;
-    height: 40px;
-    width: 40px;
+    height: 44px;
+    width: 44px;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border: 0;
+    border: 1px solid rgba(255, 255, 255, 0.72);
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.92);
+    background:
+        linear-gradient(150deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.28) 48%, rgba(219, 234, 254, 0.42) 100%);
     color: #0f172a;
     cursor: pointer;
     text-decoration: none;
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    backdrop-filter: blur(20px) saturate(190%);
     box-shadow:
-        inset 0 0 0 1px rgba(15, 23, 42, 0.12),
-        0 8px 22px rgba(15, 23, 42, 0.12);
-    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.06),
+        0 0 0 1px rgba(15, 23, 42, 0.07),
+        0 2px 4px rgba(15, 23, 42, 0.06),
+        0 10px 26px -10px rgba(15, 23, 42, 0.3);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .cv-nav-flag:hover,
 .cv-nav-print:hover {
-    background: #ffffff;
+    background:
+        linear-gradient(150deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.44) 48%, rgba(219, 234, 254, 0.58) 100%);
     box-shadow:
-        inset 0 0 0 1px rgba(15, 23, 42, 0.18),
-        0 10px 24px rgba(15, 23, 42, 0.14);
+        inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(15, 23, 42, 0.05),
+        0 0 0 1px rgba(15, 23, 42, 0.1),
+        0 2px 4px rgba(15, 23, 42, 0.06),
+        0 14px 30px -10px rgba(15, 23, 42, 0.36);
+    transform: translateY(-1px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .cv-nav-flag,
+    .cv-nav-print {
+        background: #ffffff;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
 }
 
 .cv-nav-flag:active,
 .cv-nav-print:active {
-    transform: scale(0.92);
+    transform: scale(0.94);
 }
 
 .cv-nav-flag:focus-visible,
@@ -289,7 +317,7 @@ body {
 }
 
 .cv-flag {
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1;
 }
 
@@ -297,8 +325,8 @@ body {
 @media (max-width: 420px) {
     .cv-nav-flag,
     .cv-nav-print {
-        height: 38px;
-        width: 38px;
+        height: 40px;
+        width: 40px;
     }
 }
 

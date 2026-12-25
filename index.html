@@ -103,10 +103,10 @@
     <link rel="stylesheet" href="fonts/inter.css">
     <link rel="stylesheet" href="fonts/display.css">
     <!-- Custom design system and cookie banner styles (cache-busted). -->
-    <link rel="stylesheet" href="style.css?v=28">
+    <link rel="stylesheet" href="style.css?v=32">
     <link rel="stylesheet" href="banner/cookie_banner.css?v=6">
     <!-- Main script (deferred): reveal animations, tabs, gallery, nav, language switch. -->
-    <script src="script.js?v=25" defer></script>
+    <script src="script.js?v=27" defer></script>
 </head>
 
 <!-- ===== Body: warm ivory page, near-black text, Inter as base font ===== -->
@@ -118,7 +118,7 @@
         <div class="relative flex h-14 items-center justify-between gap-2 px-3">
             <!-- Brand: avatar + uppercase wordmark. -->
             <a href="#home" aria-label="Alex Di Paolo — Home" class="header-logo flex shrink-0 items-center gap-2.5 px-2 text-primary">
-                <img src="images/avatar-alex.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                <img src="images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
                 <span class="font-mono text-[13px] uppercase leading-none tracking-[0.02em] hidden sm:inline">Alex Di Paolo</span>
             </a>
 
@@ -592,12 +592,15 @@
 
                                 <!-- Live Kairos website mock-up (anonymised structure, brand palette). -->
                                 <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
-                                    <div class="kairos-window mock-card w-[92%] max-w-[300px] overflow-hidden rounded-2xl">
+                                    <div class="kairos-window mock-card w-[92%] max-w-[300px] overflow-hidden rounded-2xl" data-kairos-card>
                                         <div class="flex items-center gap-1.5 border-b border-border bg-primary/[0.02] px-3 py-2">
                                             <span class="h-2 w-2 rounded-full bg-red-400/70"></span>
                                             <span class="h-2 w-2 rounded-full bg-amber-400/70"></span>
                                             <span class="h-2 w-2 rounded-full bg-emerald-400/70"></span>
-                                            <span class="ml-2 flex h-5 flex-1 items-center justify-center rounded-full bg-background px-2 font-mono text-[9px] text-secondary">kairostechlab.it</span>
+                                            <a href="https://kairostechlab.it/" target="_blank" rel="noopener noreferrer" class="kairos-url ml-2 flex h-5 flex-1 items-center justify-center gap-1 rounded-full bg-background px-2 font-mono text-[9px] text-secondary" aria-label="Open kairostechlab.it in a new tab" title="Open kairostechlab.it">
+                                                <span>kairostechlab.it</span>
+                                                <i data-lucide="arrow-up-right" class="h-2.5 w-2.5 shrink-0" stroke-width="2"></i>
+                                            </a>
                                         </div>
                                         <div class="flex flex-col gap-3 p-4">
                                             <div class="flex items-center justify-between gap-2">
@@ -615,10 +618,17 @@
                                                 <span class="font-mono text-[8px] uppercase tracking-[0.1em] text-secondary">Coding a new way</span>
                                             </div>
                                             <div class="grid grid-cols-2 gap-1.5">
-                                                <span class="kairos-tile flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="trending-up" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>AI per il Finance</span>
-                                                <span class="kairos-tile flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="layout-grid" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>Sistemi IT</span>
-                                                <span class="kairos-tile flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="users" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>Consulenza</span>
-                                                <span class="kairos-tile flex items-center gap-1.5 rounded-lg border border-border bg-primary/[0.02] px-2 py-1.5 text-[9.5px] font-medium text-primary"><i data-lucide="landmark" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>PA</span>
+                                                <button type="button" class="kairos-tile flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[9.5px] font-medium text-primary" data-kairos-service="finance" aria-pressed="true"><i data-lucide="trending-up" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>AI per il Finance</button>
+                                                <button type="button" class="kairos-tile flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[9.5px] font-medium text-primary" data-kairos-service="systems" aria-pressed="false"><i data-lucide="layout-grid" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>Sistemi IT</button>
+                                                <button type="button" class="kairos-tile flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[9.5px] font-medium text-primary" data-kairos-service="consulting" aria-pressed="false"><i data-lucide="users" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>Consulenza</button>
+                                                <button type="button" class="kairos-tile flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[9.5px] font-medium text-primary" data-kairos-service="pa" aria-pressed="false"><i data-lucide="landmark" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>PA</button>
+                                            </div>
+                                            <div class="kairos-note flex min-h-[26px] items-start gap-1.5 border-t border-border pt-2.5 text-[9.5px] leading-[1.35] text-secondary" aria-live="polite">
+                                                <span class="mt-[4px] h-1 w-1 shrink-0 rounded-full bg-[#0e7490]"></span>
+                                                <span data-kairos-note="finance" data-i18n="kairos.card.noteFinance">AI models and data platforms for finance.</span>
+                                                <span data-kairos-note="systems" data-i18n="kairos.card.noteSystems" hidden>IT systems built to integrate and scale.</span>
+                                                <span data-kairos-note="consulting" data-i18n="kairos.card.noteConsulting" hidden>Consulting that turns needs into working solutions.</span>
+                                                <span data-kairos-note="pa" data-i18n="kairos.card.notePa" hidden>Digital services for public administration.</span>
                                             </div>
                                         </div>
                                     </div>
@@ -671,7 +681,7 @@
                                 <button type="button" data-side="workorders" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="wrench" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideWorkorders">Jobs</span></button>
                                 <button type="button" data-side="reports" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="file-bar-chart" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideReports">Reports</span></button>
                                 <div class="mt-auto flex items-center gap-2.5 rounded-[12px] border border-[var(--app-border)] bg-[var(--app-bg)] px-3 py-2">
-                                    <img src="images/avatar-alex.png" alt="Alex Di Paolo" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover" loading="lazy">
+                                    <img src="images/avatar.png" alt="Alex Di Paolo" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover" loading="lazy">
                                     <span class="flex min-w-0 flex-col leading-tight"><span class="truncate text-[12.5px] font-medium text-[var(--app-fg)]">Alex Di Paolo</span><span class="truncate text-[11px] text-[var(--app-fg-secondary)]" data-i18n="suite.userRole">Administrator</span></span>
                                 </div>
                             </div>
@@ -1007,7 +1017,7 @@
             <!-- Brand column -->
             <div class="flex flex-col gap-6">
                 <a href="#home" aria-label="Alex Di Paolo — Home" class="inline-flex items-center gap-2.5 text-primary">
-                    <img src="images/avatar-alex.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                    <img src="images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
                     <span class="font-mono text-[17px] uppercase leading-none tracking-[0.02em]">Alex Di Paolo</span>
                 </a>
                 <p class="max-w-[26ch] text-[14px] leading-6 text-secondary" data-i18n="footer.desc">Software Developer &amp; IT System Designer based in Naples, Italy.</p>

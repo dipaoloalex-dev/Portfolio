@@ -617,6 +617,27 @@ lucide.createIcons();
             });
         });
     });
+
+    // Kairos home card: selectable service tiles update the note in the mock-up.
+    document.querySelectorAll("[data-kairos-card]").forEach((card) => {
+        const tiles = Array.from(card.querySelectorAll("[data-kairos-service]"));
+        const notes = Array.from(card.querySelectorAll("[data-kairos-note]"));
+        if (!tiles.length || !notes.length) return;
+        const select = (key) => {
+            tiles.forEach((tile) => {
+                const on = tile.dataset.kairosService === key;
+                tile.setAttribute("aria-pressed", String(on));
+            });
+            notes.forEach((note) => {
+                note.hidden = note.dataset.kairosNote !== key;
+            });
+        };
+        tiles.forEach((tile) => {
+            tile.addEventListener("click", () => select(tile.dataset.kairosService));
+        });
+        const initial = tiles.find((tile) => tile.getAttribute("aria-pressed") === "true") || tiles[0];
+        if (initial) select(initial.dataset.kairosService);
+    });
 })();
 
 /* ============================================================
@@ -658,17 +679,42 @@ lucide.createIcons();
 })();
 
 /* ============================================================
-   5. HEADER SCROLL BORDER + MOBILE MENU
-   The fixed header always stays visible; once the page is
-   scrolled it gains a hairline bottom border (.is-scrolled).
+   5. HEADER SCROLL BORDER + HIDE ON SCROLL + MOBILE MENU
+   The fixed header gains .is-scrolled after 8px, hides while
+   scrolling down past 120px (like the CV toolbar) and comes
+   back on any upward scroll, while the mobile menu is open,
+   or when keyboard focus lands inside it.
    ============================================================ */
 (function () {
     const header = document.getElementById("siteHeader");
+    const btn = document.getElementById("mobileMenuBtn");
+    const menu = document.getElementById("mobileMenu");
+    const HIDE_AFTER = 120;
+
     if (header) {
+        let lastY = window.scrollY || 0;
         let ticking = false;
         const update = () => {
             ticking = false;
-            header.classList.toggle("is-scrolled", (window.scrollY || 0) > 8);
+            const y = window.scrollY || 0;
+            const goingDown = y > lastY;
+            const menuOpen = menu && !menu.hidden;
+            const active = document.activeElement;
+            let keyboardFocus = false;
+            if (active && active !== document.body && header.contains(active)) {
+                try {
+                    keyboardFocus = active.matches(":focus-visible");
+                } catch (e) {
+                    keyboardFocus = true;
+                }
+            }
+            header.classList.toggle("is-scrolled", y > 8);
+            if (y > HIDE_AFTER && goingDown && !menuOpen && !keyboardFocus) {
+                header.classList.add("nav-hidden");
+            } else {
+                header.classList.remove("nav-hidden");
+            }
+            lastY = y;
         };
         window.addEventListener(
             "scroll",
@@ -680,12 +726,12 @@ lucide.createIcons();
             },
             { passive: true }
         );
+        // Reveal the bar when keyboard navigation enters it.
+        header.addEventListener("focusin", () => header.classList.remove("nav-hidden"));
         update();
     }
 
     // Mobile menu toggle.
-    const btn = document.getElementById("mobileMenuBtn");
-    const menu = document.getElementById("mobileMenu");
     if (!btn || !menu) return;
 
     function setMenu(open) {
@@ -1181,6 +1227,10 @@ lucide.createIcons();
         "p4.desc": "Dai registri cartacei a un registro condiviso: letture, firme e interventi di manutenzione per gli impianti di depurazione, con ogni passaggio chiaro e semplice da seguire.",
         "p5.desc": "Un gestionale su misura per il commercio internazionale di ricambi aeronautici: preventivi, ordini e spedizioni in un unico percorso, fino alla consegna.",
         "p6.desc": "Un sito istituzionale chiaro e curato: identità, servizi e recapiti, con attenzione alla riservatezza e un'immagine coordinata anche nella carta intestata.",
+        "kairos.card.noteFinance": "Modelli di AI e piattaforme dati per il finance.",
+        "kairos.card.noteSystems": "Sistemi IT pensati per integrarsi e scalare.",
+        "kairos.card.noteConsulting": "Consulenza che trasforma le esigenze in soluzioni concrete.",
+        "kairos.card.notePa": "Servizi digitali per la pubblica amministrazione.",
         "p6.btn": "Contatti",
         "p7.desc": "Un percorso chiaro per valutare la sostenibilità dell'azienda: raccoglie i dati, li verifica con criteri condivisi e produce un report trasparente e verificabile.",
         "card.tagMuseum": "Abbonamenti",
@@ -2815,6 +2865,10 @@ lucide.createIcons();
         "p4.desc": "De los registros en papel a un registro compartido: lecturas, firmas y trabajos de mantenimiento para plantas depuradoras, con cada paso claro y fácil de seguir.",
         "p5.desc": "Un sistema de gestión a medida para el comercio internacional de repuestos aeronáuticos: presupuestos, pedidos y envíos en un único recorrido, hasta la entrega.",
         "p6.desc": "Un sitio corporativo claro y cuidado: identidad, servicios y datos de contacto, con atención a la privacidad y una imagen coordinada que se extiende al membrete.",
+        "kairos.card.noteFinance": "Modelos de IA y plataformas de datos para el sector financiero.",
+        "kairos.card.noteSystems": "Sistemas IT pensados para integrarse y escalar.",
+        "kairos.card.noteConsulting": "Consultoría que convierte necesidades en soluciones concretas.",
+        "kairos.card.notePa": "Servicios digitales para la administración pública.",
         "p6.btn": "Contactos",
         "p7.desc": "Un camino claro para evaluar la sostenibilidad de la empresa: recoge los datos, los contrasta con criterios compartidos y genera un informe transparente y verificable.",
         "card.tagMuseum": "Abonos",
