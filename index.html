@@ -429,7 +429,8 @@
 
                                 <!-- Life-Limited Part mock-up with editable counters (old portfolio visual). -->
                                 <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
-                                    <div class="mock-card flex w-[92%] max-w-[520px] flex-col gap-3 rounded-2xl p-4">
+                                    <div class="grid w-full grid-cols-1 items-stretch gap-4 sm:grid-cols-2">
+                                    <div class="mock-card flex w-full flex-col gap-3 rounded-2xl p-4">
                                         <div class="flex items-center gap-3">
                                             <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-500/20 bg-sky-500/10 text-sky-600">
                                                 <i data-lucide="plane" class="h-4 w-4" stroke-width="1.6"></i>
@@ -466,6 +467,40 @@
                                             <span data-i18n="card.earItar">EAR / ITAR compliant</span>
                                         </div>
                                     </div>
+                                    <!-- Transport document side panel (fills the wide card on larger screens). -->
+                                    <div class="mock-card hidden w-full flex-col gap-3 rounded-2xl p-4 sm:flex">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[12.5px] font-medium text-primary" data-i18n="skyfly.hero.docTitle">Transport document</span>
+                                            <span class="rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary">DDT</span>
+                                        </div>
+                                        <button type="button" class="sky-doc-toggle flex w-fit items-center gap-2 rounded-md border border-border bg-primary/[0.02] px-2 py-1 text-[11.5px] font-medium text-secondary" data-skyfly-toggle aria-pressed="false">
+                                            <i data-lucide="file-text" class="h-3.5 w-3.5 shrink-0" stroke-width="1.6"></i>
+                                            <span data-i18n="skyfly.hero.docType">Outbound DDT · Draft</span>
+                                            <span data-i18n="skyfly.hero.docTypeConfirmed" hidden>Outbound DDT · Confirmed</span>
+                                        </button>
+                                        <div class="h-px w-full bg-border"></div>
+                                        <div class="flex flex-col gap-1 text-[11px]">
+                                            <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-1" tabindex="0">
+                                                <span class="text-secondary" data-i18n="skyfly.hero.docIncoterms">Incoterms · DAP</span>
+                                                <span class="font-medium text-primary" data-i18n="skyfly.hero.docCurrency">Currency · USD</span>
+                                            </div>
+                                            <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-1" tabindex="0">
+                                                <span class="text-secondary" data-i18n="skyfly.hero.docWeight">Weight · 0.00 kg</span>
+                                                <span class="font-mono text-[10px] text-primary">P/N A320-32-11</span>
+                                            </div>
+                                        </div>
+                                        <div class="esg-row -mx-1 mt-auto flex items-center justify-between gap-2 rounded-md border-t border-border px-1 pt-2.5" tabindex="0">
+                                            <span class="text-[10.5px] text-secondary" data-i18n="skyfly.hero.docTotal">Document total</span>
+                                            <div class="flex items-center gap-1" data-sky-doc-total data-value="12480" data-step="100" data-min="0" data-max="999999">
+                                                <span class="sky-doc-total-value sky-value font-display text-[18px] font-[525] leading-none text-primary">$ 12,480.00</span>
+                                                <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                                    <button type="button" class="sky-btn" data-dir="1" aria-label="Increase document total"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                    <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease document total"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
                                 </div>
                             </div>
                         </li>
@@ -485,7 +520,8 @@
 
                                 <!-- ESG assessment mock-up with hoverable KPI bars (old portfolio visual). -->
                                 <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
-                                    <div class="mock-card flex w-[92%] max-w-[520px] flex-col gap-3 rounded-2xl p-4">
+                                    <div class="grid w-full grid-cols-1 items-stretch gap-4 sm:grid-cols-2">
+                                    <div class="mock-card flex w-full flex-col gap-3 rounded-2xl p-4">
                                         <div class="flex items-center justify-between">
                                             <span class="text-[12.5px] font-medium text-primary" data-i18n="card.esgAssessment">ESG assessment</span>
                                             <span class="rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary">CSRD · ESRS</span>
@@ -511,6 +547,33 @@
                                             <i data-lucide="file-check" class="h-3.5 w-3.5 text-secondary" stroke-width="1.6"></i>
                                             <span data-i18n="card.dossier">Technical dossier · versioned KPIs</span>
                                         </div>
+                                    </div>
+                                    <!-- Immutable snapshot side panel (fills the wide card on larger screens). -->
+                                    <div class="mock-card hidden w-full flex-col gap-3 rounded-2xl p-4 sm:flex">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[12.5px] font-medium text-primary" data-i18n="esgate.hero.snapTitle">Immutable snapshot</span>
+                                            <span class="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700">v2.8</span>
+                                        </div>
+                                        <div class="flex flex-col gap-1 text-[11px]">
+                                            <div class="esg-row -mx-1 flex items-center justify-between rounded-md px-1 py-1" tabindex="0">
+                                                <span class="text-secondary" data-i18n="esgate.hero.snap1">Standard SOV</span>
+                                                <strong class="font-mono text-[10px] font-medium text-primary">v2.8</strong>
+                                            </div>
+                                            <div class="esg-row -mx-1 flex items-center justify-between rounded-md px-1 py-1" tabindex="0">
+                                                <span class="text-secondary" data-i18n="esgate.hero.snap2">KPI library</span>
+                                                <strong class="font-mono text-[10px] font-medium text-primary">v4.0</strong>
+                                            </div>
+                                            <div class="esg-row -mx-1 flex items-center justify-between rounded-md px-1 py-1" tabindex="0">
+                                                <span class="text-secondary" data-i18n="esgate.hero.snap3">Configuration</span>
+                                                <strong class="font-mono text-[10px] font-medium text-primary">PS-0.3</strong>
+                                            </div>
+                                            <div class="esg-row -mx-1 flex items-center justify-between rounded-md px-1 py-1" tabindex="0">
+                                                <span class="text-secondary" data-i18n="esgate.hero.snap4">Format</span>
+                                                <strong class="font-mono text-[10px] font-medium text-primary">JSON + HTML</strong>
+                                            </div>
+                                        </div>
+                                        <p class="mt-auto border-t border-border pt-2.5 text-[10px] leading-4 text-secondary" data-i18n="esgate.method.p3cardNote">Each issued version is immutable; a correction opens a new version linked to the previous one.</p>
+                                    </div>
                                     </div>
                                 </div>
                             </div>

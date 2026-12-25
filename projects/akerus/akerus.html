@@ -314,11 +314,28 @@
                     </div>
                     <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="akerus.f1.title">Modelled operating registers</h3>
                     <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="akerus.f1.desc">Every plant starts from a ready-made register: digestors, centrifuge, drying line or intervention request. Groups, technical codes, units, thresholds and counters can be tailored to the plant without rebuilding the model.</p>
-                    <div class="mt-5 flex flex-wrap gap-1.5">
-                        <span class="akerus-chip">4 models</span>
-                        <span class="akerus-chip">Line A / B</span>
-                        <span class="akerus-chip">Min / Max</span>
-                    </div>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card akerus-cap-mock is-blue rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f1.mockTitle">Operating register</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary akerus-cap-badge">4</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i3">Groups, technical codes and units</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-blue">A/B</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i4">Min/Max thresholds per field</span></span>
+                                            <span class="shrink-0 flex items-center gap-1"><span class="akerus-cap-pill is-green">Min</span><span class="akerus-cap-pill is-red">Max</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i5">Hours, readings, daily counters</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-amber">24 h</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
                 </article>
                 <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.14s_both] animate-on-scroll">
                     <div class="flex items-center justify-between gap-3">
@@ -327,11 +344,33 @@
                     </div>
                     <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="akerus.f2.title">Collaborative shift entry</h3>
                     <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="akerus.f2.desc">The whole team works on the same daily sheet, across all 24 hours. Each row belongs to whoever saves it first, cells filled by others open in read-only mode, and values stay locked while waiting for the signature.</p>
-                    <div class="mt-5 flex flex-wrap gap-1.5">
-                        <span class="akerus-chip">24 h shifts</span>
-                        <span class="akerus-chip">Row lock</span>
-                        <span class="akerus-chip">Read-only cells</span>
-                    </div>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card akerus-cap-mock is-amber rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f2.mockTitle">Shared shifts</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary akerus-cap-badge">24 h</span>
+                                        </div>
+                                        <div class="akerus-shift-grid mt-2.5">
+                                            <button type="button" class="akerus-shift-cell is-mine is-selected" data-akerus-shift aria-pressed="true"><span>06:00</span><strong>A · 4/4</strong></button>
+                                            <button type="button" class="akerus-shift-cell is-locked is-amber" data-akerus-shift aria-pressed="false"><span>08:00</span><strong>B · 4/4</strong></button>
+                                            <button type="button" class="akerus-shift-cell is-green" data-akerus-shift aria-pressed="false"><span>10:00</span><strong>—</strong></button>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i7">Shared hourly entry</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-blue">24 h</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i8">Row assignment and locks</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-green">✓</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i9">Pre-signature values</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-amber">RO</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
                 </article>
                 <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.18s_both] animate-on-scroll">
                     <div class="flex items-center justify-between gap-3">
@@ -340,11 +379,28 @@
                     </div>
                     <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="akerus.f3.title">Signature with immutable snapshot</h3>
                     <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="akerus.f3.desc">One or more operators can sign the sheet, and every signature freezes readings, shifts and thresholds in its own snapshot. Once signed, rows can no longer be changed and reports only draw on signed values.</p>
-                    <div class="mt-5 flex flex-wrap gap-1.5">
-                        <span class="akerus-chip">Snapshot JSON</span>
-                        <span class="akerus-chip">Locked rows</span>
-                        <span class="akerus-chip">Signed values only</span>
-                    </div>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card akerus-cap-mock is-violet rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.method.p2cardTitle">Signatures &amp; snapshot</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary akerus-cap-badge">JSON</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i10">Multiple signatures and snapshots</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-green">✓</span></span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i11">Sheets and PDF printouts</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-blue">PDF</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i8">Row assignment and locks</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-amber">RO</span></span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
                 </article>
                 <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.22s_both] animate-on-scroll">
                     <div class="flex items-center justify-between gap-3">
@@ -353,11 +409,28 @@
                     </div>
                     <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="akerus.f4.title">From register to intervention</h3>
                     <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="akerus.f4.desc">A request opened in the register grows into an extraordinary intervention, still tied to its original sheet. Hours, materials, costs, CIG/CUP, priority, session and the manager's signature follow the work step by step.</p>
-                    <div class="mt-5 flex flex-wrap gap-1.5">
-                        <span class="akerus-chip">Extraordinary</span>
-                        <span class="akerus-chip">Linked sheet</span>
-                        <span class="akerus-chip">Manager sign-off</span>
-                    </div>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card akerus-cap-mock is-green rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.method.p3cardTitle">From register to intervention</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary akerus-cap-badge">→</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i14">Extraordinary interventions from registers</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-blue">1</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i15">Hours, materials and expenses</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-green">✓</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i17">Manager signature and date</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-green">✓</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
                 </article>
                 <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.26s_both] animate-on-scroll">
                     <div class="flex items-center justify-between gap-3">
@@ -366,11 +439,28 @@
                     </div>
                     <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="akerus.f5.title">Plants, components and site presences</h3>
                     <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="akerus.f5.desc">Plants, components and site presences live together with their full history: serial numbers, clients, sites, technicians and locations stay linked to maintenance sheets, frequencies and spare parts.</p>
-                    <div class="mt-5 flex flex-wrap gap-1.5">
-                        <span class="akerus-chip">Plants</span>
-                        <span class="akerus-chip">Components</span>
-                        <span class="akerus-chip">Presences</span>
-                    </div>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card akerus-cap-mock is-teal rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f5.mockTitle">Plants &amp; components</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary akerus-cap-badge">3</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i24">Plant registry</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-blue">1</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i26">Plant components and history</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-violet">12</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i22">Site presences and technicians</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-teal">3</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
                 </article>
                 <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.3s_both] animate-on-scroll">
                     <div class="flex items-center justify-between gap-3">
@@ -379,20 +469,31 @@
                     </div>
                     <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="akerus.f6.title">Maintenance plans, inspections and PDF</h3>
                     <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="akerus.f6.desc">Planned work is generated automatically from contracts, plants, preferred monthly days and holidays, while regulatory and invasive-work inspections keep upcoming deadlines in view. The system then produces the PDF reports and monthly summaries on its own.</p>
-                    <div class="mt-5 flex flex-wrap gap-1.5">
-                        <span class="akerus-chip">Scheduling</span>
-                        <span class="akerus-chip">Inspections</span>
-                        <span class="akerus-chip">PDF</span>
-                    </div>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card akerus-cap-mock is-red rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f6.mockTitle">Planned maintenance</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary akerus-cap-badge">PDF</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i20">Maintenance schedules</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-blue">12</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i29">Biennial regulatory inspections</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-amber">24/01</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i30">Inspections for invasive works</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-green">✓</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
                 </article>
             </div>
 
-            <div class="mt-8 grid grid-cols-2 gap-3 sm:mt-10 lg:grid-cols-4">
-                <div class="akerus-fact reveal [animation:animationIn_0.7s_ease-out_0.12s_both] animate-on-scroll"><span class="akerus-fact-value">4</span><span class="akerus-fact-label" data-i18n="akerus.facts.f1">Register models: digestors, centrifuge, drying, request</span></div>
-                <div class="akerus-fact reveal [animation:animationIn_0.7s_ease-out_0.16s_both] animate-on-scroll"><span class="akerus-fact-value">24 h</span><span class="akerus-fact-label" data-i18n="akerus.facts.f2">Shared shifts with Line A / B readings</span></div>
-                <div class="akerus-fact reveal [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll"><span class="akerus-fact-value">1</span><span class="akerus-fact-label" data-i18n="akerus.facts.f3">Immutable snapshot for every signature</span></div>
-                <div class="akerus-fact reveal [animation:animationIn_0.7s_ease-out_0.24s_both] animate-on-scroll"><span class="akerus-fact-value">PDF</span><span class="akerus-fact-label" data-i18n="akerus.facts.f4">PDF reports generated automatically</span></div>
-            </div>
         </section>
 
         <!-- ===== Method (#method) — tabs with before/after ===== -->

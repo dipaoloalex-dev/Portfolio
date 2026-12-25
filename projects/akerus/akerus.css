@@ -2383,7 +2383,6 @@ button.akerus-shift-cell:focus-visible {
         border-color: var(--ring-strong);
         color: var(--primary);
         box-shadow: var(--elevation);
-        transform: translateY(-1px);
     }
 }
 
@@ -2392,3 +2391,138 @@ button.akerus-shift-cell:focus-visible {
         transition: none;
     }
 }
+
+
+/* ============================================================
+   10. CAPABILITY MOCK CARDS (motion & interaction)
+   ============================================================ */
+#capabilities .mock-card.akerus-cap-mock {
+    position: relative;
+    overflow: hidden;
+}
+
+
+
+
+
+.akerus-cap-row {
+    cursor: default;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.akerus-cap-row:hover {
+    background-color: var(--wash-2);
+    color: var(--primary);
+}
+
+.akerus-cap-row:hover > span:first-child {
+    color: var(--primary);
+}
+
+.akerus-cap-row:hover > span:last-child {
+    color: var(--brand);
+}
+
+.akerus-cap-row .akerus-state {
+    display: inline-block;
+}
+
+.akerus-cap-badge {
+    animation: akerusCapBadgePulse 3s ease-in-out infinite;
+}
+
+@keyframes akerusCapBadgePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(16, 132, 254, 0); }
+    50% { box-shadow: 0 0 0 3px rgba(16, 132, 254, 0.1); }
+}
+
+.akerus-cap-mock .akerus-shift-cell {
+    cursor: pointer;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .akerus-cap-mock .akerus-shift-cell:hover {
+        background-color: var(--wash-2);
+        border-color: var(--ring-strong);
+    }
+}
+
+.akerus-cap-mock .akerus-shift-cell.is-selected {
+    background-color: var(--wash-2);
+    border-color: rgba(16, 132, 254, 0.45);
+    box-shadow: 0 0 0 2px rgba(16, 132, 254, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .akerus-cap-row,
+    .akerus-cap-badge,
+    .akerus-cap-mock .akerus-shift-cell {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* Colored badges and data pills inside Akerus capability mock cards. */
+.akerus-cap-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 1px 6px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.akerus-cap-pill.is-green { color: #047857; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.28); }
+.akerus-cap-pill.is-red { color: #dc2626; background: rgba(239, 68, 68, 0.10); border-color: rgba(239, 68, 68, 0.26); }
+.akerus-cap-pill.is-blue { color: #0b6bcb; background: rgba(16, 132, 254, 0.11); border-color: rgba(16, 132, 254, 0.26); }
+.akerus-cap-pill.is-violet { color: #6d28d9; background: rgba(124, 58, 237, 0.10); border-color: rgba(124, 58, 237, 0.24); }
+.akerus-cap-pill.is-amber { color: #b45309; background: rgba(245, 158, 11, 0.13); border-color: rgba(245, 158, 11, 0.28); }
+.akerus-cap-pill.is-teal { color: #0f766e; background: rgba(13, 148, 136, 0.11); border-color: rgba(13, 148, 136, 0.26); }
+
+.akerus-cap-mock.is-blue .akerus-cap-badge { color: #0b6bcb; background: rgba(16, 132, 254, 0.12); }
+.akerus-cap-mock.is-amber .akerus-cap-badge { color: #b45309; background: rgba(245, 158, 11, 0.14); }
+.akerus-cap-mock.is-violet .akerus-cap-badge { color: #6d28d9; background: rgba(124, 58, 237, 0.12); }
+.akerus-cap-mock.is-green .akerus-cap-badge { color: #047857; background: rgba(16, 185, 129, 0.13); }
+.akerus-cap-mock.is-teal .akerus-cap-badge { color: #0f766e; background: rgba(13, 148, 136, 0.13); }
+.akerus-cap-mock.is-red .akerus-cap-badge { color: #dc2626; background: rgba(239, 68, 68, 0.11); }
+
+.akerus-cap-mock .akerus-shift-cell.is-amber {
+    border-color: rgba(245, 158, 11, 0.32);
+    background: rgba(245, 158, 11, 0.07);
+}
+.akerus-cap-mock .akerus-shift-cell.is-amber span { color: #b45309; }
+.akerus-cap-mock .akerus-shift-cell.is-amber strong { color: var(--primary); }
+.akerus-cap-mock .akerus-shift-cell.is-green {
+    border-color: rgba(16, 185, 129, 0.30);
+    background: rgba(16, 185, 129, 0.07);
+}
+.akerus-cap-mock .akerus-shift-cell.is-green span { color: #047857; }
+.akerus-cap-mock .akerus-shift-cell.is-green strong { color: var(--primary); }
+
+html[data-theme="dark"] .akerus-cap-pill.is-green { color: #6ee7a8; }
+html[data-theme="dark"] .akerus-cap-pill.is-red { color: #ff8c99; }
+html[data-theme="dark"] .akerus-cap-pill.is-blue { color: #7cc4ff; }
+html[data-theme="dark"] .akerus-cap-pill.is-violet { color: #c4b5fd; }
+html[data-theme="dark"] .akerus-cap-pill.is-amber { color: #facc15; }
+html[data-theme="dark"] .akerus-cap-pill.is-teal { color: #5eead4; }
+html[data-theme="dark"] .akerus-cap-mock.is-blue .akerus-cap-badge { color: #7cc4ff; background: rgba(16, 132, 254, 0.18); }
+html[data-theme="dark"] .akerus-cap-mock.is-amber .akerus-cap-badge { color: #facc15; background: rgba(245, 158, 11, 0.18); }
+html[data-theme="dark"] .akerus-cap-mock.is-violet .akerus-cap-badge { color: #c4b5fd; background: rgba(124, 58, 237, 0.18); }
+html[data-theme="dark"] .akerus-cap-mock.is-green .akerus-cap-badge { color: #6ee7a8; background: rgba(16, 185, 129, 0.18); }
+html[data-theme="dark"] .akerus-cap-mock.is-teal .akerus-cap-badge { color: #5eead4; background: rgba(13, 148, 136, 0.18); }
+html[data-theme="dark"] .akerus-cap-mock.is-red .akerus-cap-badge { color: #ff8c99; background: rgba(239, 68, 68, 0.18); }
+html[data-theme="dark"] .akerus-cap-mock .akerus-shift-cell.is-amber span { color: #facc15; }
+html[data-theme="dark"] .akerus-cap-mock .akerus-shift-cell.is-green span { color: #6ee7a8; }

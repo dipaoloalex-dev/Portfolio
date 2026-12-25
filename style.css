@@ -531,43 +531,6 @@ html[data-theme="light"] #themeBtn .icon-sun {
     transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
-/* Kairos Tech Lab card: hover animation on the browser mock-up. */
-.kairos-card .kairos-window {
-    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out), border-color 0.3s ease;
-}
-
-.kairos-card .kairos-logo {
-    transform-origin: center;
-    transition: transform 0.5s var(--ease-out);
-}
-
-.kairos-card .kairos-tile {
-    transition: transform 0.45s var(--ease-out), border-color 0.3s ease, background-color 0.3s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .kairos-card:hover .kairos-window {
-        transform: translateY(-6px) scale(1.02);
-        border-color: var(--ring-strong);
-        box-shadow: var(--elevation-strong);
-    }
-
-    .kairos-card:hover .kairos-logo {
-        transform: rotate(-8deg) scale(1.08);
-    }
-
-    .kairos-card:hover .kairos-tile {
-        transform: translateY(-3px);
-        border-color: var(--ring-strong);
-        background-color: var(--wash-1);
-    }
-
-    .kairos-card:hover .kairos-tile:nth-child(1) { transition-delay: 0ms; }
-    .kairos-card:hover .kairos-tile:nth-child(2) { transition-delay: 40ms; }
-    .kairos-card:hover .kairos-tile:nth-child(3) { transition-delay: 80ms; }
-    .kairos-card:hover .kairos-tile:nth-child(4) { transition-delay: 120ms; }
-}
-
 /* ============================================================
    6. TABS & DEMO WINDOWS
    Pill tabs with a soft dark wash on the selected one; large
@@ -720,17 +683,6 @@ html[data-theme="light"] #themeBtn .icon-sun {
     width: 100%;
 }
 
-/* Method inner panels: subtle lift/border effect on card hover. */
-.method-panel {
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .group:hover .method-panel {
-        border-color: var(--ring-strong);
-        box-shadow: var(--elevation-strong);
-    }
-}
 
 /* "All automated" rows: hover highlight (muted row returns to full opacity). */
 .automation-row {
@@ -1184,10 +1136,6 @@ html[data-theme="light"] #themeBtn .icon-sun {
     transition: transform 0.7s var(--ease-out);
 }
 
-.gallery-side .gallery-tile:hover > div:first-child {
-    transform: scale(1.02);
-}
-
 .gallery-tile:focus-visible {
     box-shadow: 0 0 0 2px var(--ring-focus);
 }
@@ -1282,14 +1230,6 @@ html[data-theme="light"] #themeBtn .icon-sun {
 }
 
 /* Capability cards. */
-.plan-card {
-    transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.plan-card:hover {
-    border-color: var(--ring-strong);
-    box-shadow: var(--elevation);
-}
 
 /* Closing CTA composer. */
 .composer {
@@ -1359,11 +1299,6 @@ html[data-theme="light"] #themeBtn .icon-sun {
     height: 20px;
     font-size: 20px;
     line-height: 1;
-}
-
-.channel-card:hover {
-    background: var(--surface);
-    border-color: var(--ring-strong);
 }
 
 .channel-card:focus-visible {
@@ -1557,32 +1492,6 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
    TECHNOLOGY STACK TILES
    Shared across project pages (#stack / #techstack).
    ============================================================ */
-.tech-card {
-    transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-}
-
-.tech-logo {
-    transition: transform 0.35s var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .tech-card:hover {
-        transform: translateY(-3px);
-        border-color: var(--ring-strong);
-        box-shadow: var(--elevation-strong);
-    }
-
-    .tech-card:hover .tech-logo {
-        transform: scale(1.08);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .tech-card,
-    .tech-logo {
-        transition: none;
-    }
-}
 
 /* Project headers with many sections: slightly tighter nav on 1024–1279px
    so the centred links never touch the logo or the right-side controls. */
@@ -1629,4 +1538,32 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
         padding-right: 0.625rem;
         font-size: 13px;
     }
+}
+
+
+/* SkyFly home card: document status toggle in the wide transport panel. */
+.sky-doc-toggle {
+    cursor: pointer;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.sky-doc-toggle:hover {
+    background-color: var(--wash-1);
+    border-color: var(--ring-strong);
+    color: var(--primary);
+}
+
+.sky-doc-toggle:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 1px;
+}
+
+.sky-doc-toggle.is-green {
+    background-color: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #047857;
 }

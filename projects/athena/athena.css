@@ -170,24 +170,6 @@ html[data-theme="dark"] .athena-glow {
 /* ============================================================
    6. HOVER EFFECTS (fine pointers only)
    ============================================================ */
-@media (hover: hover) and (pointer: fine) {
-    .touch-tile:hover {
-        border-color: var(--ring-strong);
-        background: var(--background);
-        transform: translateY(-1px);
-    }
-
-    .module-card:hover {
-        border-color: var(--ring-strong);
-        background: var(--background);
-        box-shadow: var(--elevation);
-    }
-
-    .module-card:hover .module-arrow {
-        color: var(--primary);
-        transform: translate(2px, -2px);
-    }
-}
 
 /* ============================================================
    6b. PRODUCT TOUR SCREENS (portfolio-styled Athena UI)

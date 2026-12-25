@@ -386,6 +386,35 @@ lucide.createIcons();
         });
     });
 
+    // SkyFly home card: editable document total stepper in the transport panel.
+    document.querySelectorAll("[data-sky-doc-total]").forEach((box) => {
+        const valueEl = box.querySelector(".sky-doc-total-value");
+        if (!valueEl) return;
+        const step = parseFloat(box.dataset.step || "100");
+        const min = parseFloat(box.dataset.min || "0");
+        const max = parseFloat(box.dataset.max || "999999");
+        let current = parseFloat(box.dataset.value || "12480");
+        const render = () => {
+            valueEl.textContent = "$ " + current.toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+            });
+        };
+        box.querySelectorAll(".sky-btn").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const dir = parseInt(btn.dataset.dir || "1", 10);
+                current = Math.min(max, Math.max(min, current + dir * step));
+                box.dataset.value = String(current);
+                render();
+                valueEl.classList.remove("bump");
+                void valueEl.offsetWidth;
+                valueEl.classList.add("bump");
+                window.setTimeout(() => valueEl.classList.remove("bump"), window.__CONFIG.bumpMs);
+            });
+        });
+    });
+
     document.querySelectorAll("[data-skyfly-toggle]").forEach((btn) => {
         btn.addEventListener("click", () => {
             const on = btn.getAttribute("aria-pressed") !== "true";
@@ -1301,6 +1330,7 @@ lucide.createIcons();
         "skyfly.hero.itemVolume": "Volume",
         "skyfly.hero.docTitle": "Documento di trasporto",
         "skyfly.hero.docType": "DDT in uscita · Bozza",
+        "skyfly.hero.docTypeConfirmed": "DDT in uscita · Confermato",
         "skyfly.hero.docIncoterms": "Incoterms · DAP",
         "skyfly.hero.docCurrency": "Valuta · USD",
         "skyfly.hero.docWeight": "Peso · 0,00 kg",
@@ -2045,11 +2075,6 @@ lucide.createIcons();
         "esgate.f6.k1": "4 indici SOV",
         "esgate.f6.k3": "Nessuna sovrascrittura",
 
-        "esgate.facts.f1": "KPI nel catalogo versionato",
-        "esgate.facts.f2": "Regole di attivazione, tutte eseguibili",
-        "esgate.facts.f3": "Blocchi del profilo Privacy e IA",
-        "esgate.facts.f4": "Condizioni per un report completo",
-
         "esgate.method.eyebrow": "Scenari operativi",
         "esgate.method.title": "Regole fuori dal codice, risultati dentro uno snapshot.",
         "esgate.method.desc": "La metodologia è ancora in corso di ratifica: ogni soglia, peso e regola vive in configurazione versionata. Dove una decisione è aperta, ESGATE segnala “configurazione incompleta” invece di inventare un valore.",
@@ -2187,10 +2212,10 @@ lucide.createIcons();
         "akerus.f6.tag": "Manutenzione e report",
         "akerus.f6.title": "Piani di manutenzione, collaudi e PDF",
         "akerus.f6.desc": "Gli interventi programmati nascono automaticamente da contratti, impianti, giorno mensile preferito e festivi, mentre i collaudi normativi e per interventi invasivi tengono d'occhio le prossime scadenze. A chiusura arrivano da soli i report PDF e i recap mensili.",
-        "akerus.facts.f1": "Modelli di registro: digestori, centrifuga, essiccamento, richiesta",
-        "akerus.facts.f2": "Turni condivisi con letture Linea A / B",
-        "akerus.facts.f3": "Snapshot immutabile per ogni firma",
-        "akerus.facts.f4": "Report PDF generati automaticamente",
+        "akerus.f1.mockTitle": "Registro di conduzione",
+        "akerus.f2.mockTitle": "Turni condivisi",
+        "akerus.f5.mockTitle": "Impianti e componenti",
+        "akerus.f6.mockTitle": "Manutenzione programmata",
 
         "akerus.method.eyebrow": "Scenari operativi",
         "akerus.method.title": "La logica della carta, senza la carta.",
@@ -2790,6 +2815,7 @@ lucide.createIcons();
         "skyfly.hero.itemVolume": "Volumen",
         "skyfly.hero.docTitle": "Documento de transporte",
         "skyfly.hero.docType": "DDT saliente · Borrador",
+        "skyfly.hero.docTypeConfirmed": "DDT saliente · Confirmado",
         "skyfly.hero.docIncoterms": "Incoterms · DAP",
         "skyfly.hero.docCurrency": "Moneda · USD",
         "skyfly.hero.docWeight": "Peso · 0,00 kg",
@@ -3498,10 +3524,6 @@ lucide.createIcons();
         "esgate.f6.desc": "El resultado es un informe legible con cuatro índices SOV y clases ESGATE, acompañado de un archivo descargable. Cada versión emitida congela una instantánea JSON + HTML inmutable; Los ajustes simplemente crean una nueva versión vinculada.",
         "esgate.f6.k1": "4 índices SOV",
         "esgate.f6.k3": "Sin sobrescribir",
-        "esgate.facts.f1": "KPI en catálogo versionado",
-        "esgate.facts.f2": "Reglas de activación, todas ejecutables",
-        "esgate.facts.f3": "El perfil bloquea la privacidad y la IA",
-        "esgate.facts.f4": "Condiciones para un informe completo",
         "esgate.method.eyebrow": "Escenarios operativos",
         "esgate.method.title": "Reglas fuera del código, resultados dentro de una instantánea.",
         "esgate.method.desc": "La metodología aún está siendo ratificada: cada umbral, peso y regla vive en una configuración versionada. Cuando una decisión está abierta, ESGATE indica \"configuración incompleta\" en lugar de inventar un valor.",
@@ -3631,10 +3653,10 @@ lucide.createIcons();
         "akerus.f6.tag": "Mantenimiento e informes",
         "akerus.f6.title": "Planes de mantenimiento y pruebas y PDF",
         "akerus.f6.desc": "Las intervenciones programadas surgen automáticamente de los contratos, sistemas, días mensuales preferidos y días festivos, mientras que las pruebas de intervención regulatorias e invasivas vigilan los próximos plazos. Al final, los informes en PDF y los resúmenes mensuales llegan solos.",
-        "akerus.facts.f1": "Modelos de registro: digestores, centrífugas, secado, solicitud.",
-        "akerus.facts.f2": "Turnos compartidos con lecturas Línea A/B",
-        "akerus.facts.f3": "Instantánea inmutable para cada firma",
-        "akerus.facts.f4": "Informes en PDF generados automáticamente",
+        "akerus.f1.mockTitle": "Registro de operación",
+        "akerus.f2.mockTitle": "Turnos compartidos",
+        "akerus.f5.mockTitle": "Plantas y componentes",
+        "akerus.f6.mockTitle": "Mantenimiento programado",
         "akerus.method.eyebrow": "Escenarios operativos",
         "akerus.method.title": "La lógica del papel, sin papel.",
         "akerus.method.desc": "El registro mantiene la estructura del formulario en papel (plantillas, grupos, filas y columnas) y agrega lo que el papel no puede: turnos compartidos, validación en tiempo real, firmas con instantáneas e informes automáticos.",
