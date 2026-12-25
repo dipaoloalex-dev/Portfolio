@@ -692,6 +692,16 @@ html[data-theme="light"] #themeBtn .icon-sun {
     outline-offset: 2px;
 }
 
+/* Single-column phones: let project cards grow with their mock-up so the
+   content is never clipped on 320–390px screens. */
+@media (max-width: 639px) {
+    #projects .product-card {
+        height: auto;
+        min-height: 460px;
+        padding-bottom: 1.5rem;
+    }
+}
+
 /* Card titles are the only links inside the project cards, so the
    interactive mock-ups (tickets, QR, approval, steppers, ESG bars) stay usable. */
 .card-title-link {
