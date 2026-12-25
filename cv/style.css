@@ -219,10 +219,10 @@ body {
 }
 
 /* ============================================================
-   5. CV TOOLBAR (pill like the portfolio navbar, right-aligned)
-   Right-side pill with flag language switch + print button.
-   #cvNav hides on scroll down and reappears on scroll up
-   via .nav-hidden toggled by script.js (same as portfolio).
+   5. CV TOOLBAR (round icon controls like the portfolio navbar)
+   Right-aligned pair of round buttons: single flag language switch
+   and icon-only print button. #cvNav hides on scroll down and
+   reappears on scroll up via .nav-hidden toggled by script.js.
    ============================================================ */
 
 /* Right-aligned: stays at top-right like the old toolbar.
@@ -239,54 +239,51 @@ body {
     pointer-events: none;
 }
 
-/* Pill shell: white like the portfolio light theme. */
+/* Toolbar wrapper: just the two round controls. */
 .cv-nav-shell {
     display: flex;
     align-items: center;
-    gap: 0.3rem;
-    border-radius: 999px;
-    padding: 0.3rem 0.45rem;
-    border: 1px solid rgba(15, 23, 42, 0.1);
-    background: rgba(255, 255, 255, 0.9);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
-    max-width: calc(100vw - 3rem);
+    gap: 0.5rem;
 }
 
-/* Thin separator between flag and print button. */
-.cv-nav-divider {
-    width: 1px;
-    height: 20px;
-    flex-shrink: 0;
-    background-color: rgba(15, 23, 42, 0.12);
-}
-
-/* Round flag button (language switch). */
-.cv-nav-flag {
-    width: 40px;
-    height: 40px;
-    border-radius: 999px;
+/* Round icon buttons shared by language flag and print control. */
+.cv-nav-flag,
+.cv-nav-print {
     display: inline-flex;
+    height: 40px;
+    width: 40px;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border: 1px solid transparent;
-    background: transparent;
+    border: 0;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #0f172a;
     cursor: pointer;
     text-decoration: none;
-    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow:
+        inset 0 0 0 1px rgba(15, 23, 42, 0.12),
+        0 8px 22px rgba(15, 23, 42, 0.12);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.cv-nav-flag:hover {
-    background-color: #f1f5f9;
-    border-color: rgba(15, 23, 42, 0.1);
+.cv-nav-flag:hover,
+.cv-nav-print:hover {
+    background: #ffffff;
+    box-shadow:
+        inset 0 0 0 1px rgba(15, 23, 42, 0.18),
+        0 10px 24px rgba(15, 23, 42, 0.14);
 }
 
-.cv-nav-flag:active {
+.cv-nav-flag:active,
+.cv-nav-print:active {
     transform: scale(0.92);
 }
 
-.cv-nav-flag:focus-visible {
+.cv-nav-flag:focus-visible,
+.cv-nav-print:focus-visible {
     outline: 2px solid rgba(37, 99, 235, 0.6);
     outline-offset: 2px;
 }
@@ -296,47 +293,12 @@ body {
     line-height: 1;
 }
 
-/* Print button: dark pill with icon + label. */
-.cv-nav-print {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 40px;
-    padding: 0 1rem;
-    border-radius: 999px;
-    background: #0f172a;
-    color: #fff;
-    font-size: 13.5px;
-    font-weight: 500;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    cursor: pointer;
-    text-decoration: none;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-.cv-nav-print:hover {
-    background: #1e293b;
-}
-
-.cv-nav-print:active {
-    transform: scale(0.96);
-}
-
-.cv-nav-print:focus-visible {
-    outline: 2px solid rgba(37, 99, 235, 0.6);
-    outline-offset: 2px;
-}
-
-/* Smaller hit areas on very narrow screens so the pill stays on one row. */
+/* Smaller hit areas on very narrow screens. */
 @media (max-width: 420px) {
-    .cv-nav-flag {
-        width: 36px;
-        height: 38px;
-    }
+    .cv-nav-flag,
     .cv-nav-print {
-        min-height: 38px;
-        font-size: 12px;
-        padding: 0 0.8rem;
+        height: 38px;
+        width: 38px;
     }
 }
 
@@ -351,15 +313,4 @@ body {
    instead, so this class is kept as an optional utility for other pages. */
 .timeline-dot {
     left: -33px;
-}
-
-/* Active language flag: shows which CV translation is currently open. */
-.cv-nav-flag.is-current {
-    background-color: #f1f5f9;
-    border-color: rgba(15, 23, 42, 0.12);
-    cursor: default;
-}
-
-.cv-nav-flag.is-current:active {
-    transform: none;
 }

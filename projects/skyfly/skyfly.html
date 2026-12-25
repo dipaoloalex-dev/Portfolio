@@ -11,7 +11,7 @@
                 fonts/inter.css, fonts/display.css, vendor/lucide.min.js
 -->
 
-<html lang="en" data-theme="dark" data-page="skyfly" class="antialiased">
+<html lang="en" data-theme="light" data-page="skyfly" class="antialiased">
 
 <head>
     <meta charset="UTF-8">
@@ -19,11 +19,11 @@
     <title>SkyFly — Vertical ERP for Aeronautical Spare Parts | Alex Di Paolo</title>
     <meta name="description"
         content="SkyFly is the vertical ERP for the international trading of aeronautical spare parts: contacts, items, delivery notes, quotes, orders, invoices, documents and reminders.">
-    <meta name="theme-color" content="#131211">
+    <meta name="theme-color" content="#f8f8f6">
     <!-- Early theme + language boot (same keys as index.html). -->
     <script>
-        try { window.__portfolioTheme = localStorage.getItem("portfolio-theme") || "dark"; }
-        catch (e) { window.__portfolioTheme = "dark"; }
+        try { window.__portfolioTheme = localStorage.getItem("portfolio-theme-v2") || "light"; }
+        catch (e) { window.__portfolioTheme = "light"; }
         document.documentElement.setAttribute("data-theme", window.__portfolioTheme);
         try { window.__portfolioLang = localStorage.getItem("portfolio-lang") || "en"; }
         catch (e) { window.__portfolioLang = "en"; }
@@ -141,7 +141,7 @@
                     <li><a href="#operations" data-nav="operations" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.operations">Operational scenarios</a></li>
                     <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.stack">Technology infrastructure</a></li>
                     <li><a href="#get-started" data-nav="get-started" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.project">Insights</a></li>
-                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.back">Back to portfolio</a></li>
+                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.back">Back to home</a></li>
                 </ul>
                 <a href="../../index.html#contact" class="btn btn-primary mt-4 w-full" data-i18n="skyfly.nav.contact">Contact</a>
             </nav>
@@ -336,7 +336,7 @@
                             <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="shopping-bag" class="h-4 w-4" stroke-width="1.7"></i></span>
                         </div>
                         <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="skyfly.f1.title">Quotes, customer orders and sales invoices</h3>
-                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f1.desc">Quotes, customer orders and sales invoices live in one continuous flow: build a quote with rows, discounts and VAT, follow its status and turn it into an order, a delivery note and finally an invoice. Filters, bulk actions, export and print are always close at hand.</p>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f1.desc">Quotes, customer orders and sales invoices in one smooth path: prepare a quote, follow its status and turn it into an order, delivery note and invoice without re-entering data. Search, filters, export and print are always close at hand.</p>
                     </div>
                     <div class="relative z-[1] mt-auto pt-7">
                         <div class="mock-card rounded-2xl p-4">
@@ -378,7 +378,7 @@
                             <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="shopping-bag" class="h-4 w-4" stroke-width="1.7"></i></span>
                         </div>
                         <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="skyfly.f2.title">Supplier orders, purchase requests and purchase invoices</h3>
-                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f2.desc">Every supplier order starts from the supplier and grows around it: shipping terms, Incoterms, currency, general supply conditions and internal notes. Rows, discounts, VAT and fulfilled quantities stay aligned with purchase invoices and delivery notes as the goods move.</p>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f2.desc">Every supplier order starts with the supplier and grows around them: shipping terms, Incoterms, currency, supply agreements and internal notes stay together. Lines, discounts, VAT and delivered quantities stay in step with purchase invoices and delivery notes as goods move.</p>
                     </div>
                     <div class="relative z-[1] mt-auto pt-7">
                         <div class="mock-card rounded-2xl p-4">
@@ -419,7 +419,7 @@
                             <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="file-text" class="h-4 w-4" stroke-width="1.7"></i></span>
                         </div>
                         <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="skyfly.f3.title">Outbound and inbound delivery notes</h3>
-                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f3.desc">Outbound and inbound delivery notes carry the whole story of a shipment: goods appearance, transport reason, shipping type, carriage, Incoterms, carrier, date, weight, volume and currency. Rows, totals and attachments never leave the document.</p>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f3.desc">Outbound and inbound delivery notes follow the goods through the whole journey: condition of the goods, transport reason, shipping type, Incoterms, carrier, date, weight, volume and currency. Lines, totals and attachments always stay with the document.</p>
                     </div>
                     <div class="relative z-[1] mt-auto pt-7">
                         <div class="mock-card rounded-2xl p-4">
@@ -453,7 +453,7 @@
                             <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="plane" class="h-4 w-4" stroke-width="1.7"></i></span>
                         </div>
                         <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="skyfly.f4.title">Part numbers, conditions and serial numbers</h3>
-                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f4.desc">Each part number has its own identity: category, brand, model, condition, serial number, location, warranty, weight, volume and unit of measure. Purchase and sale prices, supplier list price, discounts and the latest 20 prices build its complete history.</p>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f4.desc">Every part number has its own complete record: category, brand, model, condition, serial number, location, warranty, weight, volume and unit of measure. Purchase and sale prices, supplier price lists, discounts and the latest 20 prices build a history that is always easy to consult.</p>
                     </div>
                     <div class="relative z-[1] mt-auto pt-7">
                         <div class="mock-card rounded-2xl p-4">
@@ -492,7 +492,7 @@
                             <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="users" class="h-4 w-4" stroke-width="1.7"></i></span>
                         </div>
                         <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="skyfly.f5.title">One record for every customer, supplier and document</h3>
-                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f5.desc">The same contact can be a customer, a supplier, both or a technician, with tax data, legal address, payment terms, bank details, VAT, accounts and extra information. And every file finds its place in the document archive, with categories, rich descriptions and PDF attachments.</p>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f5.desc">One contact record can be a customer, supplier, both or technician, with tax details, registered office, payment terms, bank details, VAT, accounts and extra notes. Every file then finds its place in the document archive, with categories, descriptions and PDF attachments.</p>
                     </div>
                     <div class="relative z-[1] mt-auto pt-7">
                         <div class="mock-card rounded-2xl p-4">
@@ -531,7 +531,7 @@
                             <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="calendar-days" class="h-4 w-4" stroke-width="1.7"></i></span>
                         </div>
                         <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="skyfly.f6.title">Dashboard, calendar, reminders and imports</h3>
-                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f6.desc">The dashboard gathers open documents and lays delivery notes, quotes, orders and invoices on a shared calendar. Reminders keep deadlines in view, imports bring data in by module and lookup tables keep Incoterms, conditions, shipments and currencies one click away.</p>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f6.desc">The dashboard gathers open documents and places delivery notes, quotes, orders and invoices on a shared calendar. Reminders highlight deadlines, imports bring data into each module and configuration tables keep Incoterms, terms, shipments and currencies one click away.</p>
                     </div>
                     <div class="relative z-[1] mt-auto pt-7">
                         <div class="mock-card rounded-2xl p-4">
@@ -821,7 +821,7 @@
                 <p class="reveal mt-4 max-w-[54ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="skyfly.cta.desc">SkyFly is built at Netcaring for the international trading of aeronautical spare parts. I'm happy to talk about architecture, custom modules and technical choices.</p>
                 <div class="reveal mt-8 flex flex-wrap justify-center gap-2 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
                     <a href="../../index.html#contact" class="btn btn-primary" data-i18n="skyfly.cta.btn1">Talk to me</a>
-                    <a href="../../index.html" class="btn btn-ring" data-i18n="skyfly.cta.btn2">Back to portfolio</a>
+                    <a href="../../index.html" class="btn btn-ring" data-i18n="skyfly.cta.btn2">Back to home</a>
                 </div>
             </div>
         </section>
@@ -857,7 +857,7 @@
                         <li><a href="https://github.com/dipaoloalex-dev/AutoTriageNLP" target="_blank" rel="noopener noreferrer" class="footer-link">AutoTriage NLP</a></li>
                         <li><a href="../athena/athena.html" class="footer-link">Athena</a></li>
                         <li><a href="../easywork/easywork.html" class="footer-link">Easy Work</a></li>
-                        <li><a href="../akerus/akerus.html" class="footer-link">Akerus</a></li>
+                        <li><a href="../akerus/akerus.html" class="footer-link">Akerus S.C.A.R.L.</a></li>
                         <li><a href="../skyfly/skyfly.html" class="footer-link">SkyFly</a></li>
                         <li><a href="../esgate/esgate.html" class="footer-link">ESGATE</a></li>
                         <li><a href="../kairos/kairos.html" class="footer-link">Kairos Tech Lab</a></li>

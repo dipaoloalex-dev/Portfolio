@@ -12,7 +12,7 @@
                 ../../fonts/inter.css, ../../fonts/display.css, ../../vendor/lucide.min.js
 -->
 
-<html lang="en" data-theme="dark" data-page="esgate" class="antialiased">
+<html lang="en" data-theme="light" data-page="esgate" class="antialiased">
 
 <head>
     <meta charset="UTF-8">
@@ -20,10 +20,10 @@
     <title>ESGATE — ESG Rule Engine &amp; Verifiable Assessment | Alex Di Paolo</title>
     <meta name="description"
         content="ESGATE is a versioned ESG rule engine: company profile, 1,309 KPI catalogue, tri-state applicability, parametric scoring, evidence gate and immutable report snapshots.">
-    <meta name="theme-color" content="#131211">
+    <meta name="theme-color" content="#f8f8f6">
     <script>
-        try { window.__portfolioTheme = localStorage.getItem("portfolio-theme") || "dark"; }
-        catch (e) { window.__portfolioTheme = "dark"; }
+        try { window.__portfolioTheme = localStorage.getItem("portfolio-theme-v2") || "light"; }
+        catch (e) { window.__portfolioTheme = "light"; }
         document.documentElement.setAttribute("data-theme", window.__portfolioTheme);
         try { window.__portfolioLang = localStorage.getItem("portfolio-lang") || "en"; }
         catch (e) { window.__portfolioLang = "en"; }
@@ -149,7 +149,7 @@
                     <li><a href="#method" data-nav="method" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.method">Operational scenarios</a></li>
                     <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.stack">Technology infrastructure</a></li>
                     <li><a href="#get-started" data-nav="get-started" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.project">Insights</a></li>
-                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.back">Back to portfolio</a></li>
+                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.back">Back to home</a></li>
                 </ul>
                 <a href="../../index.html#contact" class="btn btn-primary mt-4 w-full" data-i18n="esgate.nav.contact">Contact</a>
             </nav>
@@ -502,133 +502,6 @@
             </div>
         </section>
 
-        <!-- ===== Full back office (#backoffice) ===== -->
-        <section id="backoffice" aria-labelledby="backoffice-title" class="mx-auto mt-24 w-full max-w-[1200px] px-6 sm:mt-32 sm:px-8">
-            <div aria-hidden="true" class="section-rule"></div>
-            <div>
-                <div>
-                    <div class="reveal mb-4 flex flex-wrap items-center gap-2 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll">
-                        <p class="font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty" data-i18n="esgate.menu.eyebrow">Full back office</p>
-                        <span class="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.menu.badge">8 areas · 40+ functions</span>
-                    </div>
-                    <h2 id="backoffice-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.menu.title">Eight areas, one assessment flow.</h2>
-                </div>
-                <div class="mt-4">
-                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.menu.desc">From the company profile to the issued snapshot, every area shares the same versioned rules, roles and audit trail.</p>
-                </div>
-            </div>
-
-            <div class="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-6">
-                <!-- Group 1 -->
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="gauge" class="h-4 w-4" stroke-width="1.7"></i></span><span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">5</span></div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="esgate.menu.g1title">Dashboard</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.menu.g1desc">The assessment at a glance, from score to gaps.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i1">ESGATE score gauge</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i2">SOV summary indices</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i3">Scoring modules</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i4">Readable report and gaps</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i5">Connected sites</span></li>
-                    </ul>
-                </article>
-                <!-- Group 2 -->
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.13s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="building-2" class="h-4 w-4" stroke-width="1.7"></i></span><span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">6</span></div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="esgate.menu.g2title">Company profile</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.menu.g2desc">Identity, perimeter and the facts that drive the questions.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i6">Company register</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i7">Identity and perimeter</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i8">NACE classification and size</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i9">Regulatory triggers</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i10">Geography and sites</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i11">Value chain and Privacy &amp; AI blocks</span></li>
-                    </ul>
-                </article>
-                <!-- Group 3 -->
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.16s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="library" class="h-4 w-4" stroke-width="1.7"></i></span><span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">6</span></div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="esgate.menu.g3title">KPI catalogue</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.menu.g3desc">Versioned indicators, applicability and evidence requirements.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i12">KPI report by company and period</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i13">“Why you see these questions”</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i14">Applicable KPIs and families</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i15">Evidence L1–L6 and reviewer checks</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i16">Measures, intensity and comparison bands</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i17">Incomplete configuration warnings</span></li>
-                    </ul>
-                </article>
-                <!-- Group 4 -->
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.19s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="calculator" class="h-4 w-4" stroke-width="1.7"></i></span><span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">6</span></div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="esgate.menu.g4title">Calculation &amp; report</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.menu.g4desc">From weights to the issued, immutable version.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i18">Normalised weights</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i19">Module scores and reallocation</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i20">Four SOV indices</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i21">ESGATE classes</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i22">Report versions and corrections</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i23">Immutable JSON + HTML snapshot</span></li>
-                    </ul>
-                </article>
-                <!-- Group 5 -->
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.22s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="lock" class="h-4 w-4" stroke-width="1.7"></i></span><span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">6</span></div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="esgate.menu.g5title">Roles &amp; permissions</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.menu.g5desc">Nine groups, explicit authorisations and module-level access.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i24">Company and site</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i25">Certifier / reviewer</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i26">Supplier (invite only)</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i27">Reader and compiler</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i28">Administrator and methodology lead</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i29">Module permission matrix</span></li>
-                    </ul>
-                </article>
-                <!-- Group 6 -->
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="users" class="h-4 w-4" stroke-width="1.7"></i></span><span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">5</span></div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="esgate.menu.g6title">Partners &amp; authorisations</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.menu.g6desc">Sites, reviewers, suppliers and company users.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i30">Connected sites and approvals</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i31">Reviewer authorisation and assignment</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i32">Main suppliers and U/N form</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i33">Supplier invite link and sharing</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i34">Company users</span></li>
-                    </ul>
-                </article>
-                <!-- Group 7 -->
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.28s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="scale" class="h-4 w-4" stroke-width="1.7"></i></span><span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">4</span></div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="esgate.menu.g7title">Method &amp; waivers</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.menu.g7desc">Requests, approvals and the full audit trail.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i35">Method waiver requests</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i36">Authorise, reject, revoke</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i37">Waiver history</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i38">Operations and technical logs</span></li>
-                    </ul>
-                </article>
-                <!-- Group 8 -->
-                <article class="reveal flex flex-col rounded-[24px] border border-border bg-surface p-5 [animation:animationIn_0.7s_ease-out_0.31s_both] animate-on-scroll">
-                    <div class="flex items-start justify-between gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="settings" class="h-4 w-4" stroke-width="1.7"></i></span><span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-secondary">5</span></div>
-                    <h3 class="mt-4 text-[17px] font-medium leading-6 text-primary" data-i18n="esgate.menu.g8title">Administration</h3>
-                    <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="esgate.menu.g8desc">Platform settings, updates, backups and global search.</p>
-                    <ul class="mt-3 grid gap-1.5">
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i39">Searchable settings</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i40">Updates and pre-release channel</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i41">Backup</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i42">API settings</span></li>
-                        <li class="flex items-start gap-2 text-[13px] leading-5 text-secondary"><i data-lucide="check" class="mt-1 h-3 w-3 shrink-0 text-primary" stroke-width="2"></i><span data-i18n="esgate.menu.i43">Registration and password recovery</span></li>
-                    </ul>
-                </article>
-            </div>
-        </section>
-
         <!-- ===== Technology infrastructure (#stack) ===== -->
         <section id="stack" aria-labelledby="stack-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
@@ -767,7 +640,7 @@
                 <p class="reveal mt-4 max-w-[56ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.cta.desc">ESGATE is a versioned ESG rule engine: company profile, KPI catalogue, tri-state activation, parametric scoring, evidence evaluation, emission gate and immutable report snapshots. I'm happy to talk about architecture, the rule engine and the versioning model.</p>
                 <div class="reveal mt-8 flex flex-wrap justify-center gap-2 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
                     <a href="../../index.html#contact" class="btn btn-primary" data-i18n="esgate.cta.btn1">Talk to me</a>
-                    <a href="../../index.html" class="btn btn-ring" data-i18n="esgate.cta.btn2">Back to portfolio</a>
+                    <a href="../../index.html" class="btn btn-ring" data-i18n="esgate.cta.btn2">Back to home</a>
                 </div>
             </div>
         </section>
@@ -803,7 +676,7 @@
                         <li><a href="https://github.com/dipaoloalex-dev/AutoTriageNLP" target="_blank" rel="noopener noreferrer" class="footer-link">AutoTriage NLP</a></li>
                         <li><a href="../athena/athena.html" class="footer-link">Athena</a></li>
                         <li><a href="../easywork/easywork.html" class="footer-link">Easy Work</a></li>
-                        <li><a href="../akerus/akerus.html" class="footer-link">Akerus</a></li>
+                        <li><a href="../akerus/akerus.html" class="footer-link">Akerus S.C.A.R.L.</a></li>
                         <li><a href="../skyfly/skyfly.html" class="footer-link">SkyFly</a></li>
                         <li><a href="../esgate/esgate.html" class="footer-link">ESGATE</a></li>
                         <li><a href="../kairos/kairos.html" class="footer-link">Kairos Tech Lab</a></li>

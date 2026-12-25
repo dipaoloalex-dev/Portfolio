@@ -20,6 +20,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Title shown in the browser tab, search results and print headers. -->
     <title>Alex Di Paolo - CV ATS</title>
+    <!-- Favicons and web app manifest (same icons as the portfolio). -->
+    <link rel="icon" href="../images/favicons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicons/favicon_32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../images/favicons/favicon_16x16.png">
+    <link rel="apple-touch-icon" href="../images/favicons/apple_touch_icon.png">
+    <link rel="manifest" href="../images/favicons/site.webmanifest">
 
     <!-- Tailwind CSS (CDN): supplies every utility class used in this page
          (spacing, colours, flexbox, responsive prefixes such as md:). -->
@@ -43,30 +49,20 @@
 
 <body class="bg-slate-100 text-slate-600 antialiased selection:bg-blue-100 selection:text-blue-700 py-10 px-4 md:px-0">
 
-    <!-- ===== Fixed Toolbar: flag language switch + print button (pill like portfolio) ===== -->
+    <!-- ===== Fixed Toolbar: single flag language switch + icon-only print button (round, like portfolio) ===== -->
     <!-- #cvNav hides on scroll down and reappears on scroll up via script.js;
          .print-hidden is hidden by style.css when printing. -->
     <header id="cvNav" class="fixed top-4 z-50 print-hidden">
         <nav class="cv-nav-shell" aria-label="CV toolbar">
-            <!-- Language switch: Italian, English and Spanish versions of this CV. -->
-            <span class="cv-nav-flag is-current" aria-label="English" aria-current="true" title="English">
+            <!-- Language switch: one flag showing the current language; click to cycle
+                 English -> Italian -> Spanish -> English (same behaviour as the portfolio). -->
+            <a href="index_it.html" class="cv-nav-flag" aria-label="Switch to Italian" title="Switch to Italian">
                 <span class="cv-flag" aria-hidden="true">🇬🇧</span>
-            </span>
-            <a href="index_it.html" class="cv-nav-flag" aria-label="Switch to Italian" title="Italiano">
-                <span class="cv-flag" aria-hidden="true">🇮🇹</span>
-            </a>
-            <a href="index_es.html" class="cv-nav-flag" aria-label="Switch to Spanish" title="Español">
-                <span class="cv-flag" aria-hidden="true">🇪🇸</span>
             </a>
 
-            <span class="cv-nav-divider" aria-hidden="true"></span>
-
-            <!-- Print button: window.print() opens the browser print dialog. The print
-                 stylesheet then hides this toolbar and removes sheet shadow/margins. -->
-            <button type="button" onclick="window.print()" class="cv-nav-print">
-                <!-- Icon placeholder handled by script.js -> lucide.createIcons(). -->
+            <!-- Print button: round icon-only control, matching the portfolio toolbar. -->
+            <button type="button" onclick="window.print()" class="cv-nav-print" aria-label="Print CV" title="Print CV">
                 <i data-lucide="arrow-down-to-line" class="w-4 h-4"></i>
-                <span>Print</span>
             </button>
         </nav>
     </header>
@@ -232,9 +228,9 @@
                             </ul>
                         </div>
 
-                        <!-- Project: EasyWork - all-in-one cloud platform for HR and company workflows. -->
+                        <!-- Project: Easy Work - all-in-one cloud platform for HR and company workflows. -->
                         <div class="relative group mb-6">
-                            <div class="text-sm font-medium text-slate-700 mb-2">Project - EasyWork</div>
+                            <div class="text-sm font-medium text-slate-700 mb-2">Project - Easy Work</div>
                             <ul
                                 class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
                                 <li class="pl-1">Design and development of an all-in-one cloud solution for business
@@ -256,11 +252,11 @@
 
                         <!-- Project: Akerus - digital operational logs for a wastewater treatment plant. -->
                         <div class="relative group mb-6">
-                            <div class="text-sm font-medium text-slate-700 mb-2">Project - Akerus S.C.A.R.L</div>
+                            <div class="text-sm font-medium text-slate-700 mb-2">Project - Akerus S.C.A.R.L.</div>
                             <ul
                                 class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
                                 <li class="pl-1">Design and development of software modules for the digitization of
-                                    operational logs and service requests within the EasyWork management system,
+                                    operational logs and service requests within the Easy Work management system,
                                     designed
                                     for a wastewater treatment plant.</li>
                                 <li class="pl-1">Built an interface that faithfully replicates the original paper layout
@@ -281,7 +277,7 @@
                             <ul
                                 class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
                                 <li class="pl-1">Design and development of a specialized web-based management system
-                                    built on the EasyWork platform for the end-to-end international trading of
+                                    built on the Easy Work platform for the end-to-end international trading of
                                     aeronautical spare parts, cloud-hosted on a Linux virtual machine with a MySQL
                                     database, HTTPS communication, and RBAC authentication.</li>
                                 <li class="pl-1">Engineered component traceability (Part Number and Serial Number) with

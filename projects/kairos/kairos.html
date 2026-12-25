@@ -11,7 +11,7 @@
                 fonts/inter.css, fonts/display.css, vendor/lucide.min.js
 -->
 
-<html lang="en" data-theme="dark" data-page="kairos" class="antialiased">
+<html lang="en" data-theme="light" data-page="kairos" class="antialiased">
 
 <head>
     <meta charset="UTF-8">
@@ -19,10 +19,10 @@
     <title>Kairos Tech Lab — Corporate Website, Privacy &amp; ISO 27001 Letterhead | Alex Di Paolo</title>
     <meta name="description"
         content="Kairos Tech Lab: corporate WordPress website with single-page navigation, privacy policy, cookie consent and a custom ISO/IEC 27001 letterhead, rebuilt as live HTML/CSS mock-ups.">
-    <meta name="theme-color" content="#131211">
+    <meta name="theme-color" content="#f8f8f6">
     <script>
-        try { window.__portfolioTheme = localStorage.getItem("portfolio-theme") || "dark"; }
-        catch (e) { window.__portfolioTheme = "dark"; }
+        try { window.__portfolioTheme = localStorage.getItem("portfolio-theme-v2") || "light"; }
+        catch (e) { window.__portfolioTheme = "light"; }
         document.documentElement.setAttribute("data-theme", window.__portfolioTheme);
         try { window.__portfolioLang = localStorage.getItem("portfolio-lang") || "en"; }
         catch (e) { window.__portfolioLang = "en"; }
@@ -118,8 +118,8 @@
                 <ul class="flex items-center">
                     <li><a href="#overview" data-nav="overview" class="site-nav-link nav-item is-active" data-i18n="kairos.nav.overview">Overview</a></li>
                     <li><a href="#journey" data-nav="journey" class="site-nav-link nav-item" data-i18n="kairos.nav.journey">Operational flow</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="kairos.nav.delivery">Functional architecture</a></li>
                     <li><a href="#tour" data-nav="tour" class="site-nav-link nav-item" data-i18n="kairos.nav.tour">Operational scenarios</a></li>
-                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="kairos.nav.delivery">Implementation</a></li>
                     <li><a href="#techstack" data-nav="techstack" class="site-nav-link nav-item" data-i18n="kairos.nav.stack">Technology infrastructure</a></li>
                     <li><a href="#get-started" data-nav="get-started" class="site-nav-link nav-item" data-i18n="kairos.nav.project">Insights</a></li>
                 </ul>
@@ -149,11 +149,11 @@
                 <ul class="flex flex-col">
                     <li><a href="#overview" data-nav="overview" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.overview">Overview</a></li>
                     <li><a href="#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.journey">Operational flow</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.delivery">Functional architecture</a></li>
                     <li><a href="#tour" data-nav="tour" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.tour">Operational scenarios</a></li>
-                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.delivery">Implementation</a></li>
                     <li><a href="#techstack" data-nav="techstack" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.stack">Technology infrastructure</a></li>
                     <li><a href="#get-started" data-nav="get-started" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.project">Insights</a></li>
-                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.back">Back to portfolio</a></li>
+                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.back">Back to home</a></li>
                 </ul>
                 <a href="../../index.html#contact" class="btn btn-primary mt-4 w-full" data-i18n="kairos.nav.contact">Contact</a>
             </nav>
@@ -317,6 +317,38 @@
                 </div>
             </div>
         </section>
+
+        <!-- ===== Functional architecture (#stack) ===== -->
+        <section id="stack" aria-labelledby="stack-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="kairos.sec.eyebrow">Functional architecture</p>
+                    <h2 id="stack-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="kairos.sec.title">WordPress, tailored.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="kairos.sec.desc">The site runs on WordPress with a custom theme, Jost typography, single-page navigation and sections designed to measure. Privacy, cookie consent and the PDF document complete the experience.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 grid gap-3 sm:mt-10 lg:grid-cols-3 xl:gap-6">
+                <article class="product-card reveal flex flex-col rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="layout-template" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    <h3 class="mt-4 text-[20px] font-medium leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="kairos.sec.s1title">Single-page WordPress site</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="kairos.sec.s1desc">The site lives on a single smooth page, where each section flows into the next. A fixed header and a simple mobile menu keep navigation light, while typography and colours stay consistent from top to bottom.</p>
+                </article>
+                <article class="product-card reveal flex flex-col rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="shield-check" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    <h3 class="mt-4 text-[20px] font-medium leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="kairos.sec.s2title">Privacy &amp; consent</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="kairos.sec.s2desc">Privacy and consent are part of the design, not an afterthought: a clear policy explains how data is handled, cookie preferences can be adjusted at any time, and the ISO 27001 document is always one click away.</p>
+                </article>
+                <article class="product-card reveal flex flex-col rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="file-text" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    <h3 class="mt-4 text-[20px] font-medium leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="kairos.sec.s3title">Identity &amp; letterhead</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="kairos.sec.s3desc">Web and paper speak the same language: logo, palette and voice carry over to the letterhead for the ISO/IEC 27001 policy, where header, body and company details follow a clean, readable layout.</p>
+                </article>
+            </div>
+</section>
 
         <!-- ===== Product tour (#tour) — adapted Kairos Tech Lab screens ===== -->
         <section id="tour" aria-labelledby="tour-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
@@ -645,38 +677,6 @@ return explain(risk);</code></div>
             </div>
         </section>
 
-        <!-- ===== Stack & delivery (#stack) ===== -->
-        <section id="stack" aria-labelledby="stack-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
-            <div aria-hidden="true" class="section-rule"></div>
-            <div>
-                <div>
-                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="kairos.sec.eyebrow">Implementation</p>
-                    <h2 id="stack-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="kairos.sec.title">WordPress, tailored.</h2>
-                </div>
-                <div class="mt-4">
-                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="kairos.sec.desc">The site runs on WordPress with a custom theme, Jost typography, single-page navigation and sections designed to measure. Privacy, cookie consent and the PDF document complete the experience.</p>
-                </div>
-            </div>
-
-            <div class="mt-8 grid gap-3 sm:mt-10 lg:grid-cols-3 xl:gap-6">
-                <article class="product-card reveal flex flex-col rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="layout-template" class="h-4 w-4" stroke-width="1.7"></i></span>
-                    <h3 class="mt-4 text-[20px] font-medium leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="kairos.sec.s1title">Single-page WordPress site</h3>
-                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="kairos.sec.s1desc">The site lives on a single smooth page, where each section flows into the next. A fixed header and a simple mobile menu keep navigation light, while typography and colours stay consistent from top to bottom.</p>
-                </article>
-                <article class="product-card reveal flex flex-col rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="shield-check" class="h-4 w-4" stroke-width="1.7"></i></span>
-                    <h3 class="mt-4 text-[20px] font-medium leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="kairos.sec.s2title">Privacy &amp; consent</h3>
-                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="kairos.sec.s2desc">Privacy and consent are part of the design, not an afterthought: a clear policy explains how data is handled, cookie preferences can be adjusted at any time, and the ISO 27001 document is always one click away.</p>
-                </article>
-                <article class="product-card reveal flex flex-col rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="file-text" class="h-4 w-4" stroke-width="1.7"></i></span>
-                    <h3 class="mt-4 text-[20px] font-medium leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="kairos.sec.s3title">Identity &amp; letterhead</h3>
-                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="kairos.sec.s3desc">Web and paper speak the same language: logo, palette and voice carry over to the letterhead for the ISO/IEC 27001 policy, where header, body and company details follow a clean, readable layout.</p>
-                </article>
-            </div>
-</section>
-
         <!-- ===== Technology stack (#techstack) ===== -->
         <section id="techstack" aria-labelledby="techstack-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
@@ -787,7 +787,7 @@ return explain(risk);</code></div>
                 <p class="reveal mt-4 max-w-[54ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="kairos.cta.desc">Kairos Tech Lab is a corporate website with a single-page layout, dedicated privacy page, cookie consent and a custom letterhead for the ISO/IEC 27001 policy. I'm happy to talk about the design, the WordPress build and the document layout.</p>
                 <div class="reveal mt-8 flex flex-wrap justify-center gap-2 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
                     <a href="../../index.html#contact" class="btn btn-primary" data-i18n="kairos.cta.btn1">Talk to me</a>
-                    <a href="../../index.html" class="btn btn-ring" data-i18n="kairos.cta.btn2">Back to portfolio</a>
+                    <a href="../../index.html" class="btn btn-ring" data-i18n="kairos.cta.btn2">Back to home</a>
                 </div>
             </div>
         </section>
@@ -823,7 +823,7 @@ return explain(risk);</code></div>
                         <li><a href="https://github.com/dipaoloalex-dev/AutoTriageNLP" target="_blank" rel="noopener noreferrer" class="footer-link">AutoTriage NLP</a></li>
                         <li><a href="../athena/athena.html" class="footer-link">Athena</a></li>
                         <li><a href="../easywork/easywork.html" class="footer-link">Easy Work</a></li>
-                        <li><a href="../akerus/akerus.html" class="footer-link">Akerus</a></li>
+                        <li><a href="../akerus/akerus.html" class="footer-link">Akerus S.C.A.R.L.</a></li>
                         <li><a href="../skyfly/skyfly.html" class="footer-link">SkyFly</a></li>
                         <li><a href="../esgate/esgate.html" class="footer-link">ESGATE</a></li>
                         <li><a href="../kairos/kairos.html" class="footer-link">Kairos Tech Lab</a></li>

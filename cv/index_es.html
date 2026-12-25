@@ -20,6 +20,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Title shown in the browser tab, search results and print headers. -->
     <title>Alex Di Paolo - CV ATS</title>
+    <!-- Favicons and web app manifest (same icons as the portfolio). -->
+    <link rel="icon" href="../images/favicons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicons/favicon_32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../images/favicons/favicon_16x16.png">
+    <link rel="apple-touch-icon" href="../images/favicons/apple_touch_icon.png">
+    <link rel="manifest" href="../images/favicons/site.webmanifest">
 
     <!-- Tailwind CSS (CDN): supplies every utility class used in this page
          (spacing, colours, flexbox, responsive prefixes such as md:). -->
@@ -43,30 +49,20 @@
 
 <body class="bg-slate-100 text-slate-600 antialiased selection:bg-blue-100 selection:text-blue-700 py-10 px-4 md:px-0">
 
-    <!-- ===== Fixed Toolbar: flag language switch + print button (pill like portfolio) ===== -->
+    <!-- ===== Fixed Toolbar: single flag language switch + icon-only print button (round, like portfolio) ===== -->
     <!-- #cvNav hides on scroll down and reappears on scroll up via script.js;
          .print-hidden is hidden by style.css when printing. -->
     <header id="cvNav" class="fixed top-4 z-50 print-hidden">
         <nav class="cv-nav-shell" aria-label="Barra de herramientas del CV">
-            <!-- Language switch: Italian, English and Spanish versions of this CV. -->
-            <a href="index.html" class="cv-nav-flag" aria-label="Cambiar a inglés" title="English">
-                <span class="cv-flag" aria-hidden="true">🇬🇧</span>
-            </a>
-            <a href="index_it.html" class="cv-nav-flag" aria-label="Cambiar a italiano" title="Italiano">
-                <span class="cv-flag" aria-hidden="true">🇮🇹</span>
-            </a>
-            <span class="cv-nav-flag is-current" aria-label="Español" aria-current="true" title="Español">
+            <!-- Language switch: one flag showing the current language; click to cycle
+                 English -> Italian -> Spanish -> English (same behaviour as the portfolio). -->
+            <a href="index.html" class="cv-nav-flag" aria-label="Cambiar a inglés" title="Cambiar a inglés">
                 <span class="cv-flag" aria-hidden="true">🇪🇸</span>
-            </span>
+            </a>
 
-            <span class="cv-nav-divider" aria-hidden="true"></span>
-
-            <!-- Print button: window.print() opens the browser print dialog. The print
-                 stylesheet then hides this toolbar and removes sheet shadow/margins. -->
-            <button type="button" onclick="window.print()" class="cv-nav-print">
-                <!-- Icon placeholder handled by script.js -> lucide.createIcons(). -->
+            <!-- Print button: round icon-only control, matching the portfolio toolbar. -->
+            <button type="button" onclick="window.print()" class="cv-nav-print" aria-label="Imprimir CV" title="Imprimir CV">
                 <i data-lucide="arrow-down-to-line" class="w-4 h-4"></i>
-                <span>Imprimir</span>
             </button>
         </nav>
     </header>
@@ -218,9 +214,9 @@
                             </ul>
                         </div>
 
-                        <!-- Project: EasyWork - all-in-one cloud platform for HR and company workflows. -->
+                        <!-- Project: Easy Work - all-in-one cloud platform for HR and company workflows. -->
                         <div class="relative group mb-6">
-                            <div class="text-sm font-medium text-slate-700 mb-2">Proyecto - EasyWork</div>
+                            <div class="text-sm font-medium text-slate-700 mb-2">Proyecto - Easy Work</div>
                             <ul
                                 class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
                                 <li class="pl-1">Diseño y desarrollo de una solución en la nube todo en uno para la digitalización de procesos de negocio, con infraestructura web distribuida y aplicaciones móviles nativas (iOS y Android) para notificaciones push en tiempo real y acceso seguro a comunicaciones y nóminas corporativas.</li>
@@ -231,10 +227,10 @@
 
                         <!-- Project: Akerus - digital operational logs for a wastewater treatment plant. -->
                         <div class="relative group mb-6">
-                            <div class="text-sm font-medium text-slate-700 mb-2">Proyecto - Akerus S.C.A.R.L</div>
+                            <div class="text-sm font-medium text-slate-700 mb-2">Proyecto - Akerus S.C.A.R.L.</div>
                             <ul
                                 class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
-                                <li class="pl-1">Diseño y desarrollo de módulos de software para la digitalización de registros operativos y solicitudes de servicios dentro del sistema de gestión EasyWork, diseñado para una planta de tratamiento de aguas residuales.</li>
+                                <li class="pl-1">Diseño y desarrollo de módulos de software para la digitalización de registros operativos y solicitudes de servicios dentro del sistema de gestión Easy Work, diseñado para una planta de tratamiento de aguas residuales.</li>
                                 <li class="pl-1">Construí una interfaz que replica fielmente el formato original en papel para la introducción colaborativa y sincronizada de datos por equipos en varios turnos, con validación en tiempo real, alertas visuales por colores y gestión dinámica de umbrales configurables.</li>
                                 <li class="pl-1">Desarrollé un sistema de "firma" irreversible para las mediciones de la planta (estado de solo lectura, marca temporal e ID del operador) con permisos granulares, archivo histórico y generación automática de informes PDF, incluidas plantillas en blanco para el soporte de la instalación.</li>
                             </ul>
@@ -245,7 +241,7 @@
                             <div class="text-sm font-medium text-slate-700 mb-2">Proyecto - SkyFly</div>
                             <ul
                                 class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
-                                <li class="pl-1">Diseño y desarrollo de un sistema de gestión especializado basado en web construido sobre la plataforma EasyWork para el comercio internacional de repuestos aeronáuticos de extremo a extremo, alojado en la nube en una máquina virtual Linux con base de datos MySQL, comunicación HTTPS y autenticación RBAC.</li>
+                                <li class="pl-1">Diseño y desarrollo de un sistema de gestión especializado basado en web construido sobre la plataforma Easy Work para el comercio internacional de repuestos aeronáuticos de extremo a extremo, alojado en la nube en una máquina virtual Linux con base de datos MySQL, comunicación HTTPS y autenticación RBAC.</li>
                                 <li class="pl-1">Desarrollé la trazabilidad de componentes (Part Number y Serial Number) con cálculo automático de la vida útil restante (tiempo/ciclos restantes) para Life-Limited Parts (LLP) y seguimiento histórico unificado de valoraciones y condiciones físicas de los componentes.</li>
                                 <li class="pl-1">Módulos integrados para el cumplimiento de exportaciones internacionales (alertas sobre clasificaciones aduaneras, regulaciones EAR/ITAR y certificados de usuario final) y un motor del lado del servidor para la generación automatizada de documentación PDF (formularios ATA 106, listas de empaque aeronáutico y facturas en USD), con gestión de documentos mecanografiados y entrega SMTP automatizada.</li>
                             </ul>

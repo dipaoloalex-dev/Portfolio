@@ -2365,3 +2365,30 @@ button.akerus-shift-cell:focus-visible {
         transition: none;
     }
 }
+
+
+/* Capability chips behave like pill buttons on hover. */
+.akerus-chip {
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .akerus-chip:hover {
+        background-color: var(--wash-2);
+        border-color: var(--ring-strong);
+        color: var(--primary);
+        box-shadow: var(--elevation);
+        transform: translateY(-1px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .akerus-chip {
+        transition: none;
+    }
+}
