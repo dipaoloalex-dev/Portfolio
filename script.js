@@ -945,6 +945,156 @@ lucide.createIcons();
 })();
 
 /* ============================================================
+   7c. AUTOTRIAGE NLP PAGE (hero classifier demo + screenshot gallery)
+   Only runs on autotriage.html where these elements exist.
+   ============================================================ */
+(function () {
+    var demo = document.querySelector("[data-at-demo]");
+    var fallback = {
+        "autotriage.cat.tech": "Technical", "autotriage.cat.admin": "Administrative", "autotriage.cat.sales": "Commercial",
+        "autotriage.prio.high": "High", "autotriage.prio.medium": "Medium", "autotriage.prio.low": "Low"
+    };
+    function atText(key) {
+        if (window.__i18n && window.__i18n.t) {
+            var value = window.__i18n.t(key);
+            if (value && value !== key) return value;
+        }
+        return fallback[key] || key;
+    }
+    function esc(value) {
+        return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    var prioLevels = [
+        { key: "autotriage.prio.low", cls: "is-low" },
+        { key: "autotriage.prio.medium", cls: "is-medium" },
+        { key: "autotriage.prio.high", cls: "is-high" }
+    ];
+    function syncPrioLevel(box) {
+        var level = parseInt(box.dataset.value || "0", 10);
+        if (isNaN(level)) level = 0;
+        level = Math.max(0, Math.min(2, level));
+        box.dataset.value = String(level);
+        var label = box.querySelector("[data-at-prio-label]");
+        if (!label) return;
+        label.textContent = atText(prioLevels[level].key);
+        label.className = "at-prio " + prioLevels[level].cls;
+    }
+    var prioBoxes = Array.prototype.slice.call(document.querySelectorAll("[data-at-prio-level]"));
+    prioBoxes.forEach(function (box) {
+        box.querySelectorAll(".sky-btn").forEach(function (btn) {
+            btn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                var dir = parseInt(btn.dataset.dir || "1", 10);
+                var current = parseInt(box.dataset.value || "0", 10);
+                box.dataset.value = String(Math.max(0, Math.min(2, current + dir)));
+                syncPrioLevel(box);
+            });
+        });
+        syncPrioLevel(box);
+    });
+
+    if (demo) {
+        var samples = [
+            { text: "Il server è down e non funzionano i servizi, urgenza!", cat: "tech", prio: "high", confidence: 60.1, probs: { high: 60.1, medium: 21.5, low: 18.3 }, keywords: ["server", "servizi", "down", "urgenza", "funzionano"] },
+            { text: "Vorrei informazioni generiche sui vostri prodotti, senza urgenza.", cat: "sales", prio: "low", confidence: 78.0, probs: { high: 6.0, medium: 16.0, low: 78.0 }, keywords: ["informazioni", "prodotti", "senza", "urgenza"] },
+            { text: "Ho problemi con il sistema fatturazione per emettere le fatture.", cat: "admin", prio: "medium", confidence: 65.0, probs: { high: 12.0, medium: 65.0, low: 23.0 }, keywords: ["fatturazione", "fatture", "problemi", "sistema"] },
+            { text: "La connessione VPN è lenta e non riesco a lavorare da casa.", cat: "tech", prio: "medium", confidence: 58.4, probs: { high: 20.0, medium: 58.4, low: 21.6 }, keywords: ["VPN", "connessione", "lenta", "lavorare"] },
+            { text: "Cliente importante che vuole annullare il contratto, gestire subito!", cat: "sales", prio: "high", confidence: 72.0, probs: { high: 72.0, medium: 20.0, low: 8.0 }, keywords: ["cliente", "contratto", "annullare", "subito"] }
+        ];
+        var current = 0;
+        var ticketEl = demo.querySelector("[data-at-ticket-text]");
+        var categoryEl = demo.querySelector("[data-at-category]");
+        var priorityEl = demo.querySelector("[data-at-priority]");
+        var confidenceEl = demo.querySelector("[data-at-confidence]");
+        var confidenceBar = demo.querySelector("[data-at-confidence-bar]");
+        var keywordsEl = demo.querySelector("[data-at-keywords]");
+        var sampleBtns = Array.prototype.slice.call(demo.querySelectorAll("[data-at-sample]"));
+        var resultTiles = Array.prototype.slice.call(demo.querySelectorAll(".at-result-tile"));
+        function renderSample(index, animate) {
+            var s = samples[index];
+            if (!s) return;
+            current = index;
+            if (ticketEl) ticketEl.textContent = s.text;
+            if (categoryEl) categoryEl.textContent = atText("autotriage.cat." + s.cat);
+            if (priorityEl) {
+                priorityEl.textContent = atText("autotriage.prio." + s.prio);
+                priorityEl.className = "at-prio is-" + s.prio;
+            }
+            if (confidenceEl) confidenceEl.textContent = s.confidence.toFixed(1) + "%";
+            if (confidenceBar) confidenceBar.style.width = s.confidence.toFixed(1) + "%";
+            ["high", "medium", "low"].forEach(function (level) {
+                var bar = demo.querySelector("[data-at-prob-" + level + "]");
+                var val = demo.querySelector("[data-at-prob-" + level + "-val]");
+                if (bar) bar.style.width = s.probs[level].toFixed(1) + "%";
+                if (val) val.textContent = s.probs[level].toFixed(1) + "%";
+            });
+            if (keywordsEl) {
+                keywordsEl.innerHTML = s.keywords.map(function (word) {
+                    return '<span class="at-keyword">' + esc(word) + "</span>";
+                }).join("");
+            }
+            sampleBtns.forEach(function (btn) {
+                btn.classList.toggle("is-active", parseInt(btn.dataset.atSample, 10) === index);
+                btn.setAttribute("aria-pressed", String(parseInt(btn.dataset.atSample, 10) === index));
+            });
+            if (animate) {
+                if (ticketEl) {
+                    ticketEl.classList.remove("is-refreshing");
+                    void ticketEl.offsetWidth;
+                    ticketEl.classList.add("is-refreshing");
+                    window.setTimeout(function () { ticketEl.classList.remove("is-refreshing"); }, 550);
+                }
+                resultTiles.forEach(function (tile) {
+                    tile.classList.remove("at-bump");
+                    void tile.offsetWidth;
+                    tile.classList.add("at-bump");
+                    window.setTimeout(function () { tile.classList.remove("at-bump"); }, 600);
+                });
+            }
+        }
+
+        sampleBtns.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                renderSample(parseInt(btn.dataset.atSample, 10), true);
+            });
+        });
+        var replayBtn = demo.querySelector("[data-at-replay]");
+        if (replayBtn) replayBtn.addEventListener("click", function () { renderSample(current, true); });
+        renderSample(0, false);
+        window.__refreshAutoTriage = function () {
+            renderSample(current, false);
+            prioBoxes.forEach(syncPrioLevel);
+        };
+    }
+
+    // Unified-classification card: priority pill toggles High <-> Low.
+    document.querySelectorAll("[data-at-f3-priority]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            var low = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(low));
+            btn.classList.toggle("is-high", !low);
+            btn.classList.toggle("is-low", low);
+            var spans = btn.querySelectorAll("[data-i18n]");
+            if (spans.length >= 2) {
+                spans[0].hidden = low;
+                spans[1].hidden = !low;
+            }
+        });
+    });
+
+    // Hybrid-priority token buttons in the capability card.
+    document.querySelectorAll("[data-at-token]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            var on = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(on));
+            btn.classList.toggle("is-active", on);
+        });
+    });
+
+
+})();
+
+/* ============================================================
    8. THEME TOGGLE (dark / light)
    Uses Grok's light and dark palettes via <html data-theme="...">.
    Light is the default; the choice is persisted in localStorage
@@ -2503,7 +2653,142 @@ lucide.createIcons();
         "cookie.save": "Salva preferenze",
         "theme.toLight": "Passa al tema chiaro",
         "theme.toDark": "Passa al tema scuro",
-        "lang.action": "Passa allo spagnolo"
+        "lang.action": "Passa allo spagnolo",
+        "autotriage.nav.overview": "Presentazione",
+        "autotriage.nav.journey": "Flusso operativo",
+        "autotriage.nav.capabilities": "Architettura funzionale",
+        "autotriage.nav.operations": "Scenari operativi",
+        "autotriage.nav.stack": "Infrastruttura tecnologica",
+        "autotriage.nav.project": "Approfondimenti",
+        "autotriage.nav.contact": "Contattami",
+        "autotriage.nav.back": "Torna alla home",
+        "autotriage.hero.eyebrowRole": "Progetto universitario · Informatica per le Aziende Digitali (L-31)",
+        "autotriage.hero.title": "Ticket di assistenza,<br class=\"hidden lg:block\"> letti e smistati in pochi secondi.",
+        "autotriage.hero.trust": "Codice sorgente pubblico su <a href=\"https://github.com/dipaoloalex-dev/AutoTriageNLP\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70\">GitHub</a>.",
+        "autotriage.hero.lead": "Un assistente intelligente per classificare e prioritizzare i ticket di assistenza.",
+        "autotriage.hero.sub": "AutoTriage NLP legge ogni richiesta, suggerisce il team e l'urgenza corretti e mostra quali parole hanno guidato la decisione. Addestrato su ticket reali, con spiegazioni chiare per ogni risultato.",
+        "autotriage.hero.cta1": "Scopri come funziona",
+        "autotriage.hero.cta2": "Parliamo del progetto",
+        "autotriage.hero.panelTitle": "Classificazione ticket",
+        "autotriage.hero.panelLive": "Demo live",
+        "autotriage.hero.inputLabel": "Testo del ticket",
+        "autotriage.hero.samples": "Esempi di ticket",
+        "autotriage.hero.analyze": "Analizza ticket",
+        "autotriage.hero.resultTitle": "Risultato analisi",
+        "autotriage.hero.category": "Categoria",
+        "autotriage.hero.priority": "Priorità",
+        "autotriage.hero.confidence": "Confidenza",
+        "autotriage.hero.probabilities": "Probabilità priorità",
+        "autotriage.hero.why": "Perché questo risultato?",
+        "autotriage.hero.keywords": "Parole chiave che hanno influenzato la classificazione",
+        "autotriage.cat.tech": "Tecnico",
+        "autotriage.cat.admin": "Amministrativo",
+        "autotriage.cat.sales": "Commerciale",
+        "autotriage.prio.high": "Alta",
+        "autotriage.prio.medium": "Media",
+        "autotriage.prio.low": "Bassa",
+        "autotriage.intro.eyebrow": "Flusso operativo",
+        "autotriage.intro.title": "Dalla richiesta alla decisione, in quattro passi.",
+        "autotriage.intro.desc": "Inserisci un ticket o carica un CSV: il modello assegna categoria e priorità, le regole ibride proteggono i casi urgenti e LIME mostra il perché.",
+        "autotriage.intro.watch": "Guarda il flusso",
+        "autotriage.intro.stop": "Ferma il flusso",
+        "autotriage.flow.panel": "AutoTriage NLP · percorso di analisi",
+        "autotriage.flow.live": "Flusso pronto",
+        "autotriage.flow.s1title": "Inserisci il ticket",
+        "autotriage.flow.s1sub": "Testo libero, esempio pronto o file CSV",
+        "autotriage.flow.s2title": "Analisi NLP",
+        "autotriage.flow.s2sub": "TF-IDF e modello multi-output leggono il testo",
+        "autotriage.flow.s3title": "Priorità ibrida",
+        "autotriage.flow.s3sub": "Il modello propone, le regole critiche correggono",
+        "autotriage.flow.s4title": "Risultato spiegato",
+        "autotriage.flow.s4sub": "Categoria, priorità, confidenza e parole chiave LIME",
+        "autotriage.flow.note": "Ogni risposta mostra confidenza, probabilità per priorità e le parole che hanno pesato di più: l'operatore può controllare e correggere in qualsiasi momento.",
+        "autotriage.cap.eyebrow": "Architettura funzionale",
+        "autotriage.cap.title": "Sei aree, una sola logica.",
+        "autotriage.cap.desc": "Dall'inserimento manuale all'importazione CSV, dalla classificazione unificata alla priorità ibrida fino a LIME e alle metriche: ogni parte lavora sullo stesso modello.",
+        "autotriage.f1.tag": "Inserimento manuale",
+        "autotriage.f1.title": "Un ticket alla volta, con risposta immediata.",
+        "autotriage.f1.desc": "Scrivi il testo del ticket o scegli un esempio: il modello restituisce categoria, priorità e confidenza in pochi istanti, pronto per la verifica dell'operatore.",
+        "autotriage.f1.mockTitle": "Nuovo ticket",
+        "autotriage.f1.mockClear": "Cancella",
+        "autotriage.f2.tag": "Importazione CSV",
+        "autotriage.f2.title": "Interi gruppi di ticket, in un unico passaggio.",
+        "autotriage.f2.desc": "Trascina un file CSV con la colonna del testo: il sistema classifica ogni riga, riepiloga le priorità e mostra i risultati in una tabella ordinata.",
+        "autotriage.f2.mockDrop": "Trascina qui il file CSV",
+        "autotriage.f2.mockBrowse": "Sfoglia file",
+        "autotriage.f2.mockSummary": "100 ticket analizzati",
+        "autotriage.f2.high": "Alta 24",
+        "autotriage.f2.medium": "Media 41",
+        "autotriage.f2.low": "Bassa 35",
+        "autotriage.f3.tag": "Classificazione unificata",
+        "autotriage.f3.title": "Due risposte da un solo modello.",
+        "autotriage.f3.desc": "Un unico MultiOutputClassifier stima insieme la categoria di destinazione e la priorità del ticket, riducendo passaggi e incoerenze tra i due risultati.",
+        "autotriage.f3.mockOne": "Un solo modello, due risposte.",
+        "autotriage.f3.mockHint": "Clicca la priorità per passare da Alta a Bassa.",
+        "autotriage.f4.tag": "Priorità ibrida",
+        "autotriage.f4.title": "Il modello propone, le regole proteggono.",
+        "autotriage.f4.desc": "La previsione statistica incontra parole chiave critiche, attenuanti e di feedback positivo: i casi urgenti non sfuggono e quelli banali non vengono gonfiati.",
+        "autotriage.f4.mockTitle": "Priorità ibrida",
+        "autotriage.f4.mockHint": "Clicca le parole per evidenziarle.",
+        "autotriage.f4.mockTrigger": "Trigger rilevato",
+        "autotriage.f5.tag": "Spiegazioni LIME",
+        "autotriage.f5.title": "Ogni decisione ha le sue parole.",
+        "autotriage.f5.desc": "LIME mostra quali termini hanno spinto il modello verso una categoria o priorità: l'operatore vede il perché, non solo il risultato.",
+        "autotriage.f5.mockBasis": "Parole chiave LIME",
+        "autotriage.f6.tag": "Metriche e confronto",
+        "autotriage.f6.title": "Numeri chiari, scelte motivate.",
+        "autotriage.f6.desc": "Metriche sul test set e confronto tra modello addestrato su dati sintetici e su ticket reali: una scelta motivata dai fatti, non dalle sensazioni.",
+        "autotriage.f6.mockComparison": "Reali vs sintetici",
+        "autotriage.f6.mockReal": "Reali 59%",
+        "autotriage.f6.mockSynthetic": "Sintetici 51%",
+        "autotriage.ops.eyebrow": "Scenari operativi",
+        "autotriage.ops.title": "Tre richieste, tre risposte immediate.",
+        "autotriage.ops.desc": "Dal guasto tecnico alla richiesta amministrativa fino al cliente da non perdere: ecco come cambia il lavoro quotidiano del supporto.",
+        "autotriage.ops.tab1": "Supporto tecnico",
+        "autotriage.ops.tab2": "Amministrazione",
+        "autotriage.ops.tab3": "Commerciale",
+        "autotriage.ops.before": "Prima",
+        "autotriage.ops.after": "Dopo",
+        "autotriage.ops.panel": "Risultato del modello",
+        "autotriage.ops.ticket": "Ticket",
+        "autotriage.ops.trigger": "Parole chiave",
+        "autotriage.ops.p1title": "Il server è down? Subito al team giusto.",
+        "autotriage.ops.p1before": "La segnalazione finisce in una coda generica e l'urgenza emerge tardi.",
+        "autotriage.ops.p1after": "Il ticket viene classificato come Tecnico con priorità Alta: le parole server, down e urgenza spiegano il perché.",
+        "autotriage.ops.p2title": "Fatture senza passaggi manuali.",
+        "autotriage.ops.p2before": "Fatture e richieste amministrative si mescolano agli altri ticket e cambiano mano più volte.",
+        "autotriage.ops.p2after": "Il team Amministrativo riceve subito la richiesta con priorità Media, pronta da lavorare.",
+        "autotriage.ops.p3title": "Un cliente importante non resta in coda.",
+        "autotriage.ops.p3before": "Una richiesta di disdetta rischia di aspettare dietro ticket di routine.",
+        "autotriage.ops.p3after": "La priorità ibrida riconosce subito e porta il ticket in cima alla coda Commerciale.",
+        "autotriage.stack.eyebrow": "Infrastruttura tecnologica",
+        "autotriage.stack.title": "Tecnologie consolidate, strato per strato.",
+        "autotriage.stack.desc": "Dal modello al frontend: strumenti solidi e leggibili, scelti per rendere il progetto facile da addestrare, eseguire e spiegare.",
+        "autotriage.stack.catBackend": "Backend e API",
+        "autotriage.stack.catMl": "Machine learning e NLP",
+        "autotriage.stack.catFrontend": "Frontend e grafici",
+        "autotriage.stack.catDelivery": "Dati e rilascio",
+        "autotriage.stack.rolePython": "Linguaggio del modello e dell'API",
+        "autotriage.stack.roleFastapi": "Framework API REST",
+        "autotriage.stack.roleUvicorn": "Server ASGI",
+        "autotriage.stack.rolePydantic": "Validazione dei dati",
+        "autotriage.stack.roleSklearn": "Pipeline di machine learning",
+        "autotriage.stack.roleTfidf": "Vettorizzazione del testo",
+        "autotriage.stack.roleMulti": "Predizione categoria e priorità",
+        "autotriage.stack.roleLime": "Spiegazioni delle decisioni",
+        "autotriage.stack.roleNext": "Framework React full-stack",
+        "autotriage.stack.roleReact": "Interfaccia utente",
+        "autotriage.stack.roleTypescript": "Tipi nel frontend",
+        "autotriage.stack.roleChart": "Grafici interattivi",
+        "autotriage.stack.rolePandas": "Preparazione dei dati",
+        "autotriage.stack.roleJoblib": "Persistenza del modello",
+        "autotriage.stack.roleDocker": "Contenitori riproducibili",
+        "autotriage.stack.roleCompose": "Ambiente multi-servizio",
+        "autotriage.cta.eyebrow": "Approfondimenti",
+        "autotriage.cta.panelTitle": "Vuoi vedere il codice o parlarne?",
+        "autotriage.cta.panelDesc": "AutoTriage NLP nasce come Project Work universitario: nel repository pubblico trovi training, backend, frontend e test. Posso raccontarti architettura, priorità ibrida e spiegabilità LIME.",
+        "autotriage.cta.btn1": "Vedi su GitHub",
+        "autotriage.cta.btn2": "Torna alla home",
     };
 
     /**
@@ -3929,7 +4214,142 @@ lucide.createIcons();
         "cookie.save": "Guardar preferencias",
         "theme.toLight": "Cambiar al tema claro",
         "theme.toDark": "Cambiar al tema oscuro",
-        "lang.action": "Cambiar a inglés"
+        "lang.action": "Cambiar a inglés",
+        "autotriage.nav.overview": "Presentación",
+        "autotriage.nav.journey": "Flujo operativo",
+        "autotriage.nav.capabilities": "Arquitectura funcional",
+        "autotriage.nav.operations": "Escenarios operativos",
+        "autotriage.nav.stack": "Infraestructura tecnológica",
+        "autotriage.nav.project": "Perspectivas",
+        "autotriage.nav.contact": "Contáctame",
+        "autotriage.nav.back": "Volver al inicio",
+        "autotriage.hero.eyebrowRole": "Proyecto universitario · Informática para Empresas Digitales (L-31)",
+        "autotriage.hero.title": "Tickets de soporte,<br class=\"hidden lg:block\"> leídos y clasificados en segundos.",
+        "autotriage.hero.trust": "Código fuente abierto en <a href=\"https://github.com/dipaoloalex-dev/AutoTriageNLP\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70\">GitHub</a>.",
+        "autotriage.hero.lead": "Un asistente inteligente para clasificar y priorizar tickets de soporte.",
+        "autotriage.hero.sub": "AutoTriage NLP lee cada solicitud, sugiere el equipo y la urgencia adecuados y muestra qué palabras guiaron la decisión. Entrenado con tickets reales, con explicaciones claras para cada resultado.",
+        "autotriage.hero.cta1": "Descubre cómo funciona",
+        "autotriage.hero.cta2": "Hablemos del proyecto",
+        "autotriage.hero.panelTitle": "Clasificación de tickets",
+        "autotriage.hero.panelLive": "Demo en vivo",
+        "autotriage.hero.inputLabel": "Texto del ticket",
+        "autotriage.hero.samples": "Tickets de ejemplo",
+        "autotriage.hero.analyze": "Analizar ticket",
+        "autotriage.hero.resultTitle": "Resultado del análisis",
+        "autotriage.hero.category": "Categoría",
+        "autotriage.hero.priority": "Prioridad",
+        "autotriage.hero.confidence": "Confianza",
+        "autotriage.hero.probabilities": "Probabilidad de prioridad",
+        "autotriage.hero.why": "¿Por qué este resultado?",
+        "autotriage.hero.keywords": "Palabras clave que influyeron en la clasificación",
+        "autotriage.cat.tech": "Técnico",
+        "autotriage.cat.admin": "Administrativo",
+        "autotriage.cat.sales": "Comercial",
+        "autotriage.prio.high": "Alta",
+        "autotriage.prio.medium": "Media",
+        "autotriage.prio.low": "Baja",
+        "autotriage.intro.eyebrow": "Flujo operativo",
+        "autotriage.intro.title": "De la solicitud a la decisión, en cuatro pasos.",
+        "autotriage.intro.desc": "Introduce un ticket o sube un CSV: el modelo asigna categoría y prioridad, las reglas híbridas protegen los casos urgentes y LIME muestra el porqué.",
+        "autotriage.intro.watch": "Ver el flujo",
+        "autotriage.intro.stop": "Detener el flujo",
+        "autotriage.flow.panel": "AutoTriage NLP · flujo de análisis",
+        "autotriage.flow.live": "Flujo listo",
+        "autotriage.flow.s1title": "Introduce el ticket",
+        "autotriage.flow.s1sub": "Texto libre, ejemplo listo o archivo CSV",
+        "autotriage.flow.s2title": "Análisis NLP",
+        "autotriage.flow.s2sub": "TF-IDF y el modelo multi-output leen el texto",
+        "autotriage.flow.s3title": "Prioridad híbrida",
+        "autotriage.flow.s3sub": "El modelo propone, las reglas críticas corrigen",
+        "autotriage.flow.s4title": "Resultado explicado",
+        "autotriage.flow.s4sub": "Categoría, prioridad, confianza y palabras clave LIME",
+        "autotriage.flow.note": "Cada respuesta muestra confianza, probabilidades por prioridad y las palabras que más pesaron: el operador puede revisar y corregir en cualquier momento.",
+        "autotriage.cap.eyebrow": "Arquitectura funcional",
+        "autotriage.cap.title": "Seis áreas, una sola lógica.",
+        "autotriage.cap.desc": "De la introducción manual a la importación CSV, la clasificación unificada, la prioridad híbrida, LIME y las métricas: cada parte trabaja sobre el mismo modelo.",
+        "autotriage.f1.tag": "Introducción manual",
+        "autotriage.f1.title": "Un ticket cada vez, con respuesta inmediata.",
+        "autotriage.f1.desc": "Escribe el texto del ticket o elige un ejemplo: el modelo devuelve categoría, prioridad y confianza en segundos, listo para que el operador lo revise.",
+        "autotriage.f1.mockTitle": "Nuevo ticket",
+        "autotriage.f1.mockClear": "Borrar",
+        "autotriage.f2.tag": "Importación CSV",
+        "autotriage.f2.title": "Grupos completos de tickets, en una sola pasada.",
+        "autotriage.f2.desc": "Arrastra un archivo CSV con la columna de texto: el sistema clasifica cada fila, resume las prioridades y muestra los resultados en una tabla ordenada.",
+        "autotriage.f2.mockDrop": "Arrastra aquí el archivo CSV",
+        "autotriage.f2.mockBrowse": "Elegir archivo",
+        "autotriage.f2.mockSummary": "100 tickets analizados",
+        "autotriage.f2.high": "Alta 24",
+        "autotriage.f2.medium": "Media 41",
+        "autotriage.f2.low": "Baja 35",
+        "autotriage.f3.tag": "Clasificación unificada",
+        "autotriage.f3.title": "Dos respuestas de un solo modelo.",
+        "autotriage.f3.desc": "Un único MultiOutputClassifier estima a la vez la categoría de destino y la prioridad del ticket, reduciendo pasos e incoherencias entre ambos resultados.",
+        "autotriage.f3.mockOne": "Un solo modelo, dos respuestas.",
+        "autotriage.f3.mockHint": "Haz clic en la prioridad para cambiar de Alta a Baja.",
+        "autotriage.f4.tag": "Prioridad híbrida",
+        "autotriage.f4.title": "El modelo propone, las reglas protegen.",
+        "autotriage.f4.desc": "La predicción estadística se cruza con palabras clave críticas, atenuantes y de opinión positiva: los casos urgentes no se escapan y los triviales no se inflan.",
+        "autotriage.f4.mockTitle": "Prioridad híbrida",
+        "autotriage.f4.mockHint": "Haz clic en las palabras para resaltarlas.",
+        "autotriage.f4.mockTrigger": "Disparador detectado",
+        "autotriage.f5.tag": "Explicaciones LIME",
+        "autotriage.f5.title": "Cada decisión tiene sus palabras.",
+        "autotriage.f5.desc": "LIME muestra qué términos empujaron al modelo hacia una categoría o prioridad: el operador ve el porqué, no solo el resultado.",
+        "autotriage.f5.mockBasis": "Palabras clave LIME",
+        "autotriage.f6.tag": "Métricas y comparación",
+        "autotriage.f6.title": "Números claros, decisiones motivadas.",
+        "autotriage.f6.desc": "Métricas sobre el conjunto de prueba y comparación entre un modelo entrenado con datos sintéticos y con tickets reales: una decisión basada en hechos, no en intuiciones.",
+        "autotriage.f6.mockComparison": "Reales vs sintéticos",
+        "autotriage.f6.mockReal": "Reales 59%",
+        "autotriage.f6.mockSynthetic": "Sintéticos 51%",
+        "autotriage.ops.eyebrow": "Escenarios operativos",
+        "autotriage.ops.title": "Tres solicitudes, tres respuestas inmediatas.",
+        "autotriage.ops.desc": "De la avería técnica a la solicitud administrativa y al cliente que no puedes perder: así cambia el trabajo diario del soporte.",
+        "autotriage.ops.tab1": "Soporte técnico",
+        "autotriage.ops.tab2": "Administración",
+        "autotriage.ops.tab3": "Comercial",
+        "autotriage.ops.before": "Antes",
+        "autotriage.ops.after": "Después",
+        "autotriage.ops.panel": "Resultado del modelo",
+        "autotriage.ops.ticket": "Ticket",
+        "autotriage.ops.trigger": "Palabras clave",
+        "autotriage.ops.p1title": "¿Servidor caído? Directo al equipo correcto.",
+        "autotriage.ops.p1before": "El aviso cae en una cola genérica y la urgencia aparece tarde.",
+        "autotriage.ops.p1after": "El ticket se clasifica como Técnico con prioridad Alta: las palabras servidor, caída y urgencia explican el porqué.",
+        "autotriage.ops.p2title": "Facturas sin traspasos manuales.",
+        "autotriage.ops.p2before": "Facturas y solicitudes administrativas se mezclan con otros tickets y pasan por varias manos.",
+        "autotriage.ops.p2after": "El equipo Administrativo recibe la solicitud al instante con prioridad Media, lista para trabajar.",
+        "autotriage.ops.p3title": "Un cliente importante no se queda en la cola.",
+        "autotriage.ops.p3before": "Una solicitud de baja corre el riesgo de esperar detrás de tickets rutinarios.",
+        "autotriage.ops.p3after": "La prioridad híbrida reconoce el lenguaje urgente y coloca el ticket al frente de la cola Comercial.",
+        "autotriage.stack.eyebrow": "Infraestructura tecnológica",
+        "autotriage.stack.title": "Tecnologías consolidadas, capa a capa.",
+        "autotriage.stack.desc": "Del modelo al frontend: herramientas sólidas y legibles para entrenar, ejecutar y explicar el proyecto con facilidad.",
+        "autotriage.stack.catBackend": "Backend y API",
+        "autotriage.stack.catMl": "Machine learning y NLP",
+        "autotriage.stack.catFrontend": "Frontend y gráficos",
+        "autotriage.stack.catDelivery": "Datos y despliegue",
+        "autotriage.stack.rolePython": "Lenguaje del modelo y la API",
+        "autotriage.stack.roleFastapi": "Framework de API REST",
+        "autotriage.stack.roleUvicorn": "Servidor ASGI",
+        "autotriage.stack.rolePydantic": "Validación de datos",
+        "autotriage.stack.roleSklearn": "Pipeline de machine learning",
+        "autotriage.stack.roleTfidf": "Vectorización de texto",
+        "autotriage.stack.roleMulti": "Predicción de categoría y prioridad",
+        "autotriage.stack.roleLime": "Explicaciones de decisiones",
+        "autotriage.stack.roleNext": "Framework React full-stack",
+        "autotriage.stack.roleReact": "Interfaz de usuario",
+        "autotriage.stack.roleTypescript": "Tipado del frontend",
+        "autotriage.stack.roleChart": "Gráficos interactivos",
+        "autotriage.stack.rolePandas": "Preparación de datos",
+        "autotriage.stack.roleJoblib": "Persistencia del modelo",
+        "autotriage.stack.roleDocker": "Contenedores reproducibles",
+        "autotriage.stack.roleCompose": "Entorno multiservicio",
+        "autotriage.cta.eyebrow": "Perspectivas",
+        "autotriage.cta.panelTitle": "¿Quieres ver el código o hablar del proyecto?",
+        "autotriage.cta.panelDesc": "AutoTriage NLP nació como proyecto universitario: el repositorio público incluye entrenamiento, backend, frontend y pruebas. Puedo contarte la arquitectura, la prioridad híbrida y la explicabilidad LIME.",
+        "autotriage.cta.btn1": "Ver en GitHub",
+        "autotriage.cta.btn2": "Volver al inicio",
     };
 
     // English labels for the programmatic buttons (HTML default is English,
@@ -3976,6 +4396,11 @@ lucide.createIcons();
             en: "Kairos Tech Lab — Corporate Website, Privacy & ISO 27001 Letterhead | Alex Di Paolo",
             it: "Kairos Tech Lab - Sito corporate, privacy e carta intestata ISO 27001 | Alex Di Paolo",
             es: "Kairos Tech Lab — Sitio corporativo, privacidad y membrete ISO 27001 | Alex Di Paolo"
+        },
+        autotriage: {
+            en: "AutoTriage NLP — Intelligent Support Ticket Triage | Alex Di Paolo",
+            it: "AutoTriage NLP — Classificazione intelligente dei ticket di supporto | Alex Di Paolo",
+            es: "AutoTriage NLP — Clasificación inteligente de tickets de soporte | Alex Di Paolo"
         }
     };
 
@@ -4050,6 +4475,7 @@ lucide.createIcons();
         if (window.__refreshAthenaSuggestion) window.__refreshAthenaSuggestion();
         if (window.__refreshAkerus) window.__refreshAkerus();
         if (window.__refreshEsgate) window.__refreshEsgate();
+        if (window.__refreshAutoTriage) window.__refreshAutoTriage();
         try {
             localStorage.setItem(STORAGE_KEY, lang);
         } catch (e) {
