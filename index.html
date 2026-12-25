@@ -1,0 +1,1126 @@
+<!--
+  File: index.html
+  Description: Single-page portfolio for Alex Di Paolo, presenting his profile,
+               selected projects, method, capabilities and contact links.
+               Visual language: warm light theme, editorial typography, pill buttons,
+               hairline borders and large rounded showcase panels (Grok-inspired).
+  Structure: Head / Fixed header / Hero (#home) / Projects (#projects) / Management suite (#suite) /
+             Method (#process) / Contact (#contact) / Footer /
+             Cookie consent banner + preferences modal
+  Linked files: style.css (visual system, header, mockups, tabs, responsive),
+                script.js (scroll, nav, tabs, gallery, language switch, card interactions),
+                banner/cookie_banner.css + banner/cookie_banner.js (GDPR consent),
+                fonts/inter.css (Inter), fonts/display.css (Inter Tight + Geist Mono),
+                vendor/lucide.min.js (Lucide icons)
+-->
+
+<!-- Root element: default language English. Theme is always light (Grok-inspired warm ivory). -->
+<html lang="en" data-theme="light" data-page="index" class="antialiased">
+
+<!-- ===== Head: SEO/social metadata, fonts, libraries and stylesheets ===== -->
+<head>
+    <!-- Character encoding, responsive viewport and the browser/SEO title. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Di Paolo — Software Developer & IT System Designer</title>
+    <!-- SEO description and theme colour. -->
+    <meta name="description"
+        content="Alex Di Paolo — Software Developer and IT System Designer. Full-stack development, software architecture (SDLC) and scalable management platforms: projects, method and contacts.">
+    <meta name="theme-color" content="#f8f8f6">
+    <!-- Early theme + language boot: reads the saved choices before first paint so there
+         is no flash. Default theme is light (Grok palette). -->
+    <script>
+        try { window.__portfolioTheme = localStorage.getItem("portfolio-theme-v2") || "light"; }
+        catch (e) { window.__portfolioTheme = "light"; }
+        document.documentElement.setAttribute("data-theme", window.__portfolioTheme);
+        try { window.__portfolioLang = localStorage.getItem("portfolio-lang") || "en"; }
+        catch (e) { window.__portfolioLang = "en"; }
+        document.documentElement.setAttribute("lang", window.__portfolioLang);
+    </script>
+    <!-- Canonical URL. -->
+    <link rel="canonical" href="https://dipaoloalex-dev.github.io/Portfolio/">
+    <!-- Favicons and web app manifest. -->
+    <link rel="icon" href="images/favicons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicons/favicon_32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicons/favicon_16x16.png">
+    <link rel="apple-touch-icon" href="images/favicons/apple_touch_icon.png">
+    <link rel="manifest" href="images/favicons/site.webmanifest">
+    <!-- Open Graph and Twitter Card metadata. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Alex Di Paolo — Software Developer & IT System Designer">
+    <meta property="og:description"
+        content="Full-stack development, software architecture and scalable platforms: explore projects, method and contacts.">
+    <meta property="og:url" content="https://dipaoloalex-dev.github.io/Portfolio/">
+    <meta property="og:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/hero_neon_ring.png">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Alex Di Paolo — Software Developer & IT System Designer">
+    <meta name="twitter:description"
+        content="Full-stack development, software architecture and scalable platforms: explore projects, method and contacts.">
+    <meta name="twitter:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/hero_neon_ring.png">
+    <!-- Tailwind CSS (CDN): utility classes used throughout the markup. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind configuration: warm palette tokens, fonts and breakpoints. -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'rgb(var(--rgb-primary) / <alpha-value>)',
+                        secondary: 'rgb(var(--rgb-secondary) / <alpha-value>)',
+                        border: 'rgb(var(--rgb-border) / <alpha-value>)',
+                        card: 'rgb(var(--rgb-card) / <alpha-value>)',
+                        background: 'rgb(var(--rgb-background) / <alpha-value>)',
+                        ivory: 'rgb(var(--rgb-ivory) / <alpha-value>)',
+                        surface: 'rgb(var(--rgb-surface) / <alpha-value>)',
+                        surface2: 'rgb(var(--rgb-surface2) / <alpha-value>)',
+                        brand: '#1084fe',
+                        accent: '#ff6a00'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        display: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'sans-serif'],
+                        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+                    },
+                    screens: {
+                        tablet: '830px',
+                        desktop: '1440px'
+                    }
+                }
+            },
+            future: { hoverOnlyWhenSupported: true }
+        };
+    </script>
+    <!-- Iconify: web component used by the <iconify-icon> elements in the page. -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <!-- Local Lucide bundle. script.js -> lucide.createIcons() replaces every
+         <i data-lucide="..."> placeholder with the corresponding SVG icon. -->
+    <script src="vendor/lucide.min.js" defer></script>
+    <!-- Self-hosted fonts: Inter (body), Inter Tight + Geist Mono (display / labels). -->
+    <link rel="preload" href="fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="stylesheet" href="fonts/inter.css">
+    <link rel="stylesheet" href="fonts/display.css">
+    <!-- Custom design system and cookie banner styles (cache-busted). -->
+    <link rel="stylesheet" href="style.css?v=33">
+    <link rel="stylesheet" href="banner/cookie_banner.css?v=6">
+    <!-- Main script (deferred): reveal animations, tabs, gallery, nav, language switch. -->
+    <script src="script.js?v=27" defer></script>
+</head>
+
+<!-- ===== Body: warm ivory page, near-black text, Inter as base font ===== -->
+<body class="min-h-screen overflow-x-hidden bg-ivory text-primary font-sans antialiased selection:bg-primary/10">
+
+    <!-- ===== Fixed Header (#siteHeader) ===== -->
+    <!-- Light translucent bar with blur; gains a hairline bottom border on scroll (.is-scrolled). -->
+    <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50">
+        <div class="relative flex h-14 items-center justify-between gap-2 px-3">
+            <!-- Brand: avatar + uppercase wordmark. -->
+            <a href="#home" aria-label="Alex Di Paolo — Home" class="header-logo flex shrink-0 items-center gap-2.5 px-2 text-primary">
+                <img src="images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                <span class="font-mono text-[13px] uppercase leading-none tracking-[0.02em] hidden sm:inline">Alex Di Paolo</span>
+            </a>
+
+            <!-- Desktop navigation: centred links. -->
+            <nav aria-label="Sections" class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
+                <ul class="flex items-center">
+                    <li><a href="#home" data-nav="home" class="site-nav-link nav-item is-active" data-i18n="nav.home">Home</a></li>
+                    <li><a href="#projects" data-nav="projects" class="site-nav-link nav-item" data-i18n="nav.projects">Projects</a></li>
+                    <li><a href="#process" data-nav="process" class="site-nav-link nav-item" data-i18n="nav.process">Method</a></li>
+                    <li><a href="#contact" data-nav="contact" class="site-nav-link nav-item" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Right controls: language switch, theme toggle, CV pill button, mobile menu button. -->
+            <div class="me-[3px] flex shrink-0 items-center">
+                <button type="button" id="langBtn" class="icon-pill ml-1" aria-label="Switch to Italian">
+                    <span id="langFlag" aria-hidden="true">🇬🇧</span>
+                </button>
+                <button type="button" id="themeBtn" class="icon-pill ml-1" aria-label="Switch to light theme" aria-pressed="false">
+                    <i data-lucide="sun" class="icon-sun h-[18px] w-[18px]" stroke-width="1.8"></i>
+                    <i data-lucide="moon" class="icon-moon h-[18px] w-[18px]" stroke-width="1.8"></i>
+                </button>
+                <a href="cv/index.html" class="btn btn-ring group relative ml-3.5 hidden sm:inline-flex">
+                    <span data-i18n="nav.cv">CV</span>
+                    <span aria-hidden="true" class="btn-fill" data-i18n="nav.cv">CV</span>
+                </a>
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn ml-1 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-top"></span>
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-bottom"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile menu: collapsible panel under the header. -->
+        <div id="mobileMenu" class="mobile-menu lg:hidden" hidden>
+            <nav aria-label="Mobile sections" class="mx-auto w-full max-w-[1200px] px-6 pb-5 pt-1 sm:px-8">
+                <ul class="flex flex-col">
+                    <li><a href="#home" data-nav="home" class="site-nav-link mobile-nav-link" data-i18n="nav.home">Home</a></li>
+                    <li><a href="#projects" data-nav="projects" class="site-nav-link mobile-nav-link" data-i18n="nav.projects">Projects</a></li>
+                    <li><a href="#process" data-nav="process" class="site-nav-link mobile-nav-link" data-i18n="nav.process">Method</a></li>
+                    <li><a href="#contact" data-nav="contact" class="site-nav-link mobile-nav-link" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+                <a href="cv/index.html" class="btn btn-primary mt-4 w-full" data-i18n="nav.cv">CV</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== Hero ===== -->
+        <!-- Eyebrow row, asymmetric 12-column headline + paragraph, two pill buttons. -->
+        <header id="home" class="mx-auto w-full max-w-[1200px] scroll-mt-24 px-6 pt-28 sm:px-8 sm:pt-32">
+            <div>
+                <div class="reveal mb-7 flex flex-wrap items-center gap-x-2 gap-y-3 text-[13px] text-secondary [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
+                    <span class="font-mono uppercase tracking-[0.02em] text-primary" data-i18n="hero.eyebrowName">Alex Di Paolo</span>
+                    <span class="sm:ml-2 sm:border-l sm:border-border sm:pl-4" data-i18n="hero.eyebrowRole">Software Developer · IT System Designer</span>
+                </div>
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-6 lg:gap-y-0 lg:pb-4">
+                    <div class="reveal lg:col-span-7 lg:row-start-1 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                        <h1 class="font-display text-[44px] font-[525] leading-[1.02] tracking-[-0.01em] text-primary text-balance sm:text-[60px] lg:pr-10 lg:text-[68px]" data-i18n="hero.title">Software that moves<br class="hidden lg:block"> your business forward.</h1>
+                    </div>
+                    <div class="reveal lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:pt-2 [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
+                        <p class="text-[18px] leading-[30px] text-pretty">
+                            <span class="font-medium text-primary" data-i18n="hero.lead">Software Developer and IT System Designer.</span>
+                            <span class="text-secondary" data-i18n="hero.sub">I manage the entire software development life cycle (SDLC) of complex web ecosystems in professional environments and build custom management platforms that combine structural robustness, scalability, seamless integration and an excellent user experience.</span>
+                        </p>
+                    </div>
+                    <div class="reveal flex flex-wrap gap-2 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-8 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+                        <a href="#projects" class="btn btn-primary" data-i18n="hero.cta1">See the projects</a>
+                        <a href="#contact" class="btn btn-ring" data-i18n="hero.cta2">Contact me</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== Projects Grid (#projects) ===== -->
+        <!-- Section rule, "Projects" label and 7 tall showcase cards (3 + 3 + 1 grid).
+             Each card keeps the interactive mock-up from the original portfolio, restyled
+             with the warm theme tokens (light/dark). Titles are the only links so the
+             mock-ups (QR, approval toggle, steppers, tickets, ESG bars) stay interactive. -->
+        <section id="projects" aria-label="Projects" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-8 lg:items-baseline">
+                    <p class="reveal col-span-2 mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="projects.eyebrow">Projects</p>
+                </div>
+                <div class="mt-2">
+                    <ul aria-label="Selected projects" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:gap-6">
+
+
+                        <!-- Card 1: AutoTriage NLP (interactive ticket triage) -->
+                        <li class="reveal [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll">
+                            <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="projects/autotriage/autotriage.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        AutoTriage NLP
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p1.desc">An intelligent assistant that reads support requests, routes them to the right team and highlights the most urgent ones first.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">NLP</span>
+
+                                <!-- Live ticket-classification mock-up (old portfolio visual, theme-aware). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                                    <div class="triage-live flex w-full flex-col gap-2.5">
+                                        <div class="flex w-full flex-col gap-2.5">
+                                        <div class="flex items-center gap-2 px-1 text-[11.5px] text-secondary">
+                                            <span class="relative flex h-2 w-2">
+                                                <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 animate-ping"></span>
+                                                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+                                            </span>
+                                            <i data-lucide="sparkles" class="h-3.5 w-3.5 text-emerald-600" stroke-width="1.6"></i>
+                                            <span data-i18n="card.engine">AutoTriage engine</span>
+                                            <span class="ml-auto rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700">NLP</span>
+                                        </div>
+
+                                        <!-- Ticket rows are focusable so keyboard users get the hover expansion. -->
+                                        <div tabindex="0" role="button" aria-label="Ticket Printer not working, high priority" class="triage-ticket triage-high mock-card flex items-center gap-3 rounded-xl p-3">
+                                            <div class="triage-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-blue-500/20 bg-blue-500/10 text-blue-500">
+                                                <i data-lucide="printer" class="h-4 w-4" stroke-width="1.6"></i>
+                                            </div>
+                                            <div class="flex min-w-0 flex-1 flex-col">
+                                                <span class="truncate text-xs font-medium text-primary" data-i18n="card.t1title">Printer not working · Floor 3</span>
+                                                <span class="text-[10.5px] text-secondary" data-i18n="card.t1sub">Classified as Hardware</span>
+                                                <span class="triage-detail" data-i18n="card.t1detail">Auto-assign to Hardware queue · 98% confidence</span>
+                                            </div>
+                                            <span class="shrink-0 rounded bg-red-500/15 px-2 py-0.5 text-[10px] font-medium text-red-600" data-i18n="card.high">High</span>
+                                            <i data-lucide="chevron-right" class="triage-go h-4 w-4 shrink-0" stroke-width="2"></i>
+                                        </div>
+
+                                        <div tabindex="0" role="button" aria-label="Ticket VPN access request, medium priority" class="triage-ticket triage-medium mock-card flex items-center gap-3 rounded-xl p-3">
+                                            <div class="triage-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-violet-500/20 bg-violet-500/10 text-violet-500">
+                                                <i data-lucide="key-round" class="h-4 w-4" stroke-width="1.6"></i>
+                                            </div>
+                                            <div class="flex min-w-0 flex-1 flex-col">
+                                                <span class="truncate text-xs font-medium text-primary" data-i18n="card.t2title">VPN access request</span>
+                                                <span class="text-[10.5px] text-secondary" data-i18n="card.t2sub">Classified as IT / Access</span>
+                                                <span class="triage-detail" data-i18n="card.t2detail">Ready for auto-approval · 94% confidence</span>
+                                            </div>
+                                            <span class="shrink-0 rounded bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-700" data-i18n="card.medium">Medium</span>
+                                            <i data-lucide="chevron-right" class="triage-go h-4 w-4 shrink-0" stroke-width="2"></i>
+                                        </div>
+
+                                        <div tabindex="0" role="button" aria-label="Ticket Password reset, low priority" class="triage-ticket triage-low mock-card flex items-center gap-3 rounded-xl p-3">
+                                            <div class="triage-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-primary/[0.03] text-secondary">
+                                                <i data-lucide="mail" class="h-4 w-4" stroke-width="1.6"></i>
+                                            </div>
+                                            <div class="flex min-w-0 flex-1 flex-col">
+                                                <span class="truncate text-xs font-medium text-primary" data-i18n="card.t3title">Password reset</span>
+                                                <span class="text-[10.5px] text-secondary" data-i18n="card.t3sub">Classified as Account</span>
+                                                <span class="triage-detail" data-i18n="card.t3detail">All automated · self-service link sent</span>
+                                            </div>
+                                            <span class="shrink-0 rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-700" data-i18n="card.low">Low</span>
+                                            <i data-lucide="chevron-right" class="triage-go h-4 w-4 shrink-0" stroke-width="2"></i>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+
+                        <!-- Card 2: Athena (interactive QR zoom) -->
+                        <li class="reveal [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                            <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="projects/athena/athena.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        Athena
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p2.desc">A complete solution for managing museum passes, from sale and renewal through to museum entry, with a simple and polished experience for every visitor.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagMuseum">PASSES</span>
+
+                                <!-- Museum Pass mock-up with zoomable QR (old portfolio visual). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 flex-col items-center justify-center gap-3 overflow-hidden">
+                                    <div class="mock-card flex w-[92%] max-w-[280px] flex-col gap-3 rounded-2xl p-4">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[12.5px] font-medium text-primary" data-i18n="card.museumPass">Museum Pass</span>
+                                            <span class="font-mono text-[10.5px] text-secondary">#01842</span>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <!-- Card QR zoom button (script.js binds every .js-qr-zoom). -->
+                                            <button type="button" id="athenaQrBtnCard" class="athena-qr js-qr-zoom flex h-14 w-14 shrink-0 cursor-zoom-in items-center justify-center rounded-xl border border-border bg-primary/[0.03]" aria-pressed="false" aria-label="Zoom Museum Pass QR">
+                                                <i data-lucide="qr-code" class="h-8 w-8 text-primary pointer-events-none" stroke-width="1.5"></i>
+                                            </button>
+                                            <div class="flex flex-col gap-0.5">
+                                                <span class="text-[11.5px] font-medium text-primary" data-i18n="card.validAdult">Valid · Adult</span>
+                                                <span class="text-[11px] text-secondary" data-i18n="card.museumNetwork">City museums</span>
+                                                <span class="text-[10.5px] text-secondary/80" data-i18n="card.validTime">Today · 12:30</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700">
+                                        <i data-lucide="check" class="h-3.5 w-3.5" stroke-width="2"></i>
+                                        <span data-i18n="card.accessGranted">Access granted</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+
+                        <!-- Card 3: Easy Work (interactive approval toggle) -->
+                        <li class="reveal [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                            <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="projects/easywork/easywork.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        Easy Work
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p3.desc">Everyday work in one place: time tracking, work orders, orders and documents, with a smooth experience on web and mobile.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">HR · WORKFLOW</span>
+
+                                <!-- Leave request mock-up with approval toggle (old portfolio visual). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                                    <div class="flex w-[92%] max-w-[300px] flex-col" data-approval-demo>
+                                        <div class="mock-card flex flex-col gap-3.5 rounded-2xl p-4">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[12.5px] font-medium text-primary" data-i18n="card.leaveRequest">Leave request</span>
+                                                <span data-status-pill class="rounded bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-700">Pending</span>
+                                            </div>
+                                            <div class="flex items-center gap-2.5 text-[11.5px] text-secondary">
+                                                <i data-lucide="calendar-days" class="h-4 w-4 text-secondary" stroke-width="1.6"></i>
+                                                <span data-i18n="card.leaveDates">3 days · 12–14 Jun</span>
+                                            </div>
+                                            <div class="flex flex-col gap-2.5">
+                                                <button type="button" class="approval-toggle is-approved flex min-h-[40px] w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-primary/[0.02] px-3 py-2 text-left" aria-pressed="true" aria-label="Toggle manager approval">
+                                                    <span class="approval-icon flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15 text-emerald-700 pointer-events-none">
+                                                        <i data-lucide="check" class="icon-approved h-3 w-3 pointer-events-none" stroke-width="2.5"></i>
+                                                        <i data-lucide="x" class="icon-denied h-3 w-3 pointer-events-none" stroke-width="2.5"></i>
+                                                    </span>
+                                                    <span class="flex flex-col pointer-events-none">
+                                                        <span class="approval-text text-[12px] font-medium text-primary">Manager approved</span>
+                                                        <span class="approval-sub text-[10.5px] text-secondary">09 Jun · 10:12</span>
+                                                    </span>
+                                                </button>
+                                                <div class="flex items-center gap-3 rounded-xl border border-border bg-primary/[0.02] px-3 py-2">
+                                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-primary/[0.03] text-secondary">
+                                                        <i data-lucide="clock" class="h-3 w-3" stroke-width="2"></i>
+                                                    </span>
+                                                    <span class="flex flex-col">
+                                                        <span class="text-[12px] text-secondary" data-i18n="card.hrReview">HR review pending</span>
+                                                        <span class="text-[10.5px] text-secondary/80" data-i18n="card.awaitingApproval">Awaiting approval</span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+
+                        <!-- Card 4: Akerus (plant reading mock-up) -->
+                        <li class="reveal [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                            <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="projects/akerus/akerus.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        Akerus S.C.A.R.L.
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p4.desc">From paper logbooks to a shared register: readings, signatures and maintenance work for water treatment plants, with every step clear and easy to follow.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagWater">REGISTERS</span>
+
+                                <!-- Plant reading mock-up (old portfolio visual). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                                    <div class="mock-card flex w-[92%] max-w-[300px] flex-col gap-3 rounded-2xl p-4">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[12.5px] font-medium text-primary" data-i18n="card.plantReading">Plant reading #1042</span>
+                                            <span class="flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
+                                                <i data-lucide="lock" class="h-3 w-3" stroke-width="2"></i> <span data-i18n="card.signed">Signed</span>
+                                            </span>
+                                        </div>
+                                        <div class="flex items-end gap-2">
+                                            <span class="font-display text-[28px] font-[525] leading-none text-primary">7.4</span>
+                                            <span class="mb-0.5 text-[11.5px] text-secondary" data-i18n="card.phLine">pH · Line A</span>
+                                        </div>
+                                        <div class="h-px w-full bg-border"></div>
+                                        <div class="flex items-center justify-between text-[10.5px] text-secondary">
+                                            <span data-i18n="card.operator">Operator · Alex Di Paolo</span>
+                                            <span class="font-mono" data-i18n="card.dateTime">09 Jun 14:22</span>
+                                        </div>
+                                        <!-- "PDF report generated" row: decorative, hover effect only (no CV link). -->
+                                        <div tabindex="0" class="esg-row pdf-row flex min-h-[40px] w-full items-center gap-2 rounded-lg border border-border bg-primary/[0.02] px-2.5 py-1.5 text-left text-[11px] text-secondary" aria-label="PDF report generated">
+                                            <i data-lucide="file-text" class="pdf-icon h-3.5 w-3.5 shrink-0 text-secondary" stroke-width="1.6"></i>
+                                            <span class="pdf-label" data-i18n="card.pdfReport">PDF report generated</span>
+                                            <i data-lucide="maximize-2" class="pdf-icon ml-auto h-3 w-3 shrink-0 text-secondary" stroke-width="2"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+
+                        <!-- Card 5: SkyFly (interactive LLP steppers) -->
+                        <li class="reveal sm:col-span-2 [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
+                            <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="projects/skyfly/skyfly.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        SkyFly
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p5.desc">A tailored management system for the international trade of aeronautical spare parts: quotes, orders and shipments along one clear path, through to delivery.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagAviation">WAREHOUSE</span>
+
+                                <!-- Life-Limited Part mock-up with editable counters (old portfolio visual). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                                    <div class="grid w-full grid-cols-1 items-stretch gap-4 sm:grid-cols-2">
+                                    <div class="mock-card flex w-full flex-col gap-3 rounded-2xl p-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-500/20 bg-sky-500/10 text-sky-600">
+                                                <i data-lucide="plane" class="h-4 w-4" stroke-width="1.6"></i>
+                                            </div>
+                                            <div class="flex flex-col">
+                                                <span class="text-[12.5px] font-medium text-primary" data-i18n="card.llp">Life-Limited Part</span>
+                                                <span class="font-mono text-[10px] text-secondary">P/N A320-32-11 · S/N 0042</span>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <div class="sky-metric rounded-lg border border-border bg-primary/[0.02] p-2.5" data-value="1240" data-step="10" data-min="0" data-max="9999" data-unit=" h">
+                                                <span class="block text-[10px] text-secondary" data-i18n="card.timeRemaining">Time remaining</span>
+                                                <div class="mt-1 flex items-center justify-between gap-1">
+                                                    <span class="sky-value text-[15px] font-semibold text-primary">1,240 h</span>
+                                                    <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                                        <button type="button" class="sky-btn" data-dir="1" aria-label="Increase time remaining"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                        <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease time remaining"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="sky-metric rounded-lg border border-border bg-primary/[0.02] p-2.5" data-value="860" data-step="1" data-min="0" data-max="9999" data-unit="">
+                                                <span class="block text-[10px] text-secondary" data-i18n="card.cyclesRemaining">Cycles remaining</span>
+                                                <div class="mt-1 flex items-center justify-between gap-1">
+                                                    <span class="sky-value text-[15px] font-semibold text-primary">860</span>
+                                                    <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                                        <button type="button" class="sky-btn" data-dir="1" aria-label="Increase cycles remaining"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                        <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease cycles remaining"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex w-fit items-center gap-1.5 rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 text-[10px] font-medium text-emerald-700">
+                                            <i data-lucide="shield-check" class="h-3 w-3" stroke-width="2"></i>
+                                            <span data-i18n="card.earItar">EAR / ITAR compliant</span>
+                                        </div>
+                                    </div>
+                                    <!-- Transport document side panel (fills the wide card on larger screens). -->
+                                    <div class="mock-card hidden w-full flex-col gap-3 rounded-2xl p-4 sm:flex">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[12.5px] font-medium text-primary" data-i18n="skyfly.hero.docTitle">Transport document</span>
+                                            <span class="rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary">DDT</span>
+                                        </div>
+                                        <button type="button" class="sky-doc-toggle flex w-fit items-center gap-2 rounded-md border border-border bg-primary/[0.02] px-2 py-1 text-[11.5px] font-medium text-secondary" data-skyfly-toggle aria-pressed="false">
+                                            <i data-lucide="file-text" class="h-3.5 w-3.5 shrink-0" stroke-width="1.6"></i>
+                                            <span data-i18n="skyfly.hero.docType">Outbound DDT · Draft</span>
+                                            <span data-i18n="skyfly.hero.docTypeConfirmed" hidden>Outbound DDT · Confirmed</span>
+                                        </button>
+                                        <div class="h-px w-full bg-border"></div>
+                                        <div class="flex flex-col gap-1 text-[11px]">
+                                            <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-1" tabindex="0">
+                                                <span class="text-secondary" data-i18n="skyfly.hero.docIncoterms">Incoterms · DAP</span>
+                                                <span class="font-medium text-primary" data-i18n="skyfly.hero.docCurrency">Currency · USD</span>
+                                            </div>
+                                            <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-1" tabindex="0">
+                                                <span class="text-secondary" data-i18n="skyfly.hero.docWeight">Weight · 0.00 kg</span>
+                                                <span class="font-mono text-[10px] text-primary">P/N A320-32-11</span>
+                                            </div>
+                                        </div>
+                                        <div class="esg-row -mx-1 mt-auto flex items-center justify-between gap-2 rounded-md border-t border-border px-1 pt-2.5" tabindex="0">
+                                            <span class="text-[10.5px] text-secondary" data-i18n="skyfly.hero.docTotal">Document total</span>
+                                            <div class="flex items-center gap-1" data-sky-doc-total data-value="12480" data-step="100" data-min="0" data-max="999999">
+                                                <span class="sky-doc-total-value sky-value font-display text-[18px] font-[525] leading-none text-primary">$ 12,480.00</span>
+                                                <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                                    <button type="button" class="sky-btn" data-dir="1" aria-label="Increase document total"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                    <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease document total"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+
+                        <!-- Card 6: ESGATE (interactive ESG bars) -->
+                        <li class="reveal sm:col-span-2 [animation:animationIn_0.7s_ease-out_0.3s_both] animate-on-scroll">
+                            <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="projects/esgate/esgate.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        ESGATE
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p7.desc">A clear way to assess a company's sustainability: it gathers the data, checks it against shared criteria and produces a transparent, verifiable report.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">ESG · CSRD</span>
+
+                                <!-- ESG assessment mock-up with hoverable KPI bars (old portfolio visual). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                                    <div class="grid w-full grid-cols-1 items-stretch gap-4 sm:grid-cols-2">
+                                    <div class="mock-card flex w-full flex-col gap-3 rounded-2xl p-4">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[12.5px] font-medium text-primary" data-i18n="card.esgAssessment">ESG assessment</span>
+                                            <span class="rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary">CSRD · ESRS</span>
+                                        </div>
+                                        <div class="flex flex-col gap-2.5">
+                                            <div class="esg-row -mx-1 flex items-center gap-3 rounded-md px-1 py-0.5" tabindex="0">
+                                                <span class="w-16 text-[10.5px] text-secondary" data-i18n="card.environment">Environment</span>
+                                                <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-primary/[0.06]"><div class="esg-fill h-full rounded-full bg-emerald-600" style="width: 82%"></div></div>
+                                                <span class="esg-value w-7 text-right text-[10.5px] text-primary">82</span>
+                                            </div>
+                                            <div class="esg-row -mx-1 flex items-center gap-3 rounded-md px-1 py-0.5" tabindex="0">
+                                                <span class="w-16 text-[10.5px] text-secondary" data-i18n="card.social">Social</span>
+                                                <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-primary/[0.06]"><div class="esg-fill h-full rounded-full bg-brand" style="width: 74%"></div></div>
+                                                <span class="esg-value w-7 text-right text-[10.5px] text-primary">74</span>
+                                            </div>
+                                            <div class="esg-row -mx-1 flex items-center gap-3 rounded-md px-1 py-0.5" tabindex="0">
+                                                <span class="w-16 text-[10.5px] text-secondary">Governance</span>
+                                                <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-primary/[0.06]"><div class="esg-fill h-full rounded-full bg-violet-600" style="width: 91%"></div></div>
+                                                <span class="esg-value w-7 text-right text-[10.5px] text-primary">91</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-2 border-t border-border pt-2.5 text-[10.5px] text-secondary">
+                                            <i data-lucide="file-check" class="h-3.5 w-3.5 text-secondary" stroke-width="1.6"></i>
+                                            <span data-i18n="card.dossier">Technical dossier · versioned KPIs</span>
+                                        </div>
+                                    </div>
+                                    <!-- Immutable snapshot side panel (fills the wide card on larger screens). -->
+                                    <div class="mock-card hidden w-full flex-col gap-3 rounded-2xl p-4 sm:flex">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[12.5px] font-medium text-primary" data-i18n="esgate.hero.snapTitle">Immutable snapshot</span>
+                                            <span class="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700">v2.8</span>
+                                        </div>
+                                        <div class="flex flex-col gap-1 text-[11px]">
+                                            <div class="esg-row -mx-1 flex items-center justify-between rounded-md px-1 py-1" tabindex="0">
+                                                <span class="text-secondary" data-i18n="esgate.hero.snap1">Standard SOV</span>
+                                                <strong class="font-mono text-[10px] font-medium text-primary">v2.8</strong>
+                                            </div>
+                                            <div class="esg-row -mx-1 flex items-center justify-between rounded-md px-1 py-1" tabindex="0">
+                                                <span class="text-secondary" data-i18n="esgate.hero.snap2">KPI library</span>
+                                                <strong class="font-mono text-[10px] font-medium text-primary">v4.0</strong>
+                                            </div>
+                                            <div class="esg-row -mx-1 flex items-center justify-between rounded-md px-1 py-1" tabindex="0">
+                                                <span class="text-secondary" data-i18n="esgate.hero.snap3">Configuration</span>
+                                                <strong class="font-mono text-[10px] font-medium text-primary">PS-0.3</strong>
+                                            </div>
+                                            <div class="esg-row -mx-1 flex items-center justify-between rounded-md px-1 py-1" tabindex="0">
+                                                <span class="text-secondary" data-i18n="esgate.hero.snap4">Format</span>
+                                                <strong class="font-mono text-[10px] font-medium text-primary">JSON + HTML</strong>
+                                            </div>
+                                        </div>
+                                        <p class="mt-auto border-t border-border pt-2.5 text-[10px] leading-4 text-secondary" data-i18n="esgate.method.p3cardNote">Each issued version is immutable; a correction opens a new version linked to the previous one.</p>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <!-- Card 7: Kairos Tech Lab (Kairos website mock-up) -->
+                        <li class="reveal [animation:animationIn_0.7s_ease-out_0.35s_both] animate-on-scroll">
+                            <div class="product-card kairos-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
+                                <div class="relative z-[1] block pr-24">
+                                    <a href="projects/kairos/kairos.html" class="card-title-link group/title inline-flex items-center gap-1.5 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary">
+                                        Kairos Tech Lab
+                                        <i data-lucide="arrow-up-right" class="h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5" stroke-width="1.8"></i>
+                                    </a>
+                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p6.desc">A clear, carefully crafted corporate website: identity, services and contact details, with a focus on privacy and a coordinated look that extends to letterhead.</p>
+                                </div>
+                                <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">WORDPRESS</span>
+
+                                <!-- Live Kairos website mock-up (anonymised structure, brand palette). -->
+                                <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                                    <div class="kairos-window mock-card w-[92%] max-w-[300px] overflow-hidden rounded-2xl" data-kairos-card>
+                                        <div class="flex items-center gap-1.5 border-b border-border bg-primary/[0.02] px-3 py-2">
+                                            <span class="h-2 w-2 rounded-full bg-red-400/70"></span>
+                                            <span class="h-2 w-2 rounded-full bg-amber-400/70"></span>
+                                            <span class="h-2 w-2 rounded-full bg-emerald-400/70"></span>
+                                            <a href="https://kairostechlab.it/" target="_blank" rel="noopener noreferrer" class="kairos-url ml-2 flex h-5 flex-1 items-center justify-center gap-1 rounded-full bg-background px-2 font-mono text-[9px] text-secondary" aria-label="Open kairostechlab.it in a new tab" title="Open kairostechlab.it">
+                                                <span>kairostechlab.it</span>
+                                                <i data-lucide="arrow-up-right" class="h-2.5 w-2.5 shrink-0" stroke-width="2"></i>
+                                            </a>
+                                        </div>
+                                        <div class="flex flex-col gap-3 p-4">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span class="flex items-center gap-1.5 text-[10.5px] font-medium text-primary">
+                                                    <svg class="kairos-logo h-4 w-4" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7">
+                                                        <rect x="14" y="14" width="72" height="72" rx="16"/>
+                                                        <path d="M27 67 L44 45 M50 61 L68 36 M50 61 L64 70" stroke-linecap="round"/>
+                                                        <circle cx="45" cy="43" r="6" fill="currentColor" stroke="none"/>
+                                                        <circle cx="70" cy="33" r="6" fill="currentColor" stroke="none"/>
+                                                        <circle cx="50" cy="61" r="6" fill="currentColor" stroke="none"/>
+                                                        <circle cx="67" cy="72" r="6" fill="currentColor" stroke="none"/>
+                                                    </svg>
+                                                    Kairos Tech Lab
+                                                </span>
+                                                <span class="font-mono text-[8px] uppercase tracking-[0.1em] text-secondary">Coding a new way</span>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-1.5">
+                                                <button type="button" class="kairos-tile flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[9.5px] font-medium text-primary" data-kairos-service="finance" aria-pressed="true"><i data-lucide="trending-up" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>AI per il Finance</button>
+                                                <button type="button" class="kairos-tile flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[9.5px] font-medium text-primary" data-kairos-service="systems" aria-pressed="false"><i data-lucide="layout-grid" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>Sistemi IT</button>
+                                                <button type="button" class="kairos-tile flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[9.5px] font-medium text-primary" data-kairos-service="consulting" aria-pressed="false"><i data-lucide="users" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>Consulenza</button>
+                                                <button type="button" class="kairos-tile flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[9.5px] font-medium text-primary" data-kairos-service="pa" aria-pressed="false"><i data-lucide="landmark" class="h-3 w-3 text-[#0e7490]" stroke-width="2"></i>PA</button>
+                                            </div>
+                                            <div class="kairos-note flex min-h-[26px] items-start gap-1.5 border-t border-border pt-2.5 text-[9.5px] leading-[1.35] text-secondary" aria-live="polite">
+                                                <span class="mt-[4px] h-1 w-1 shrink-0 rounded-full bg-[#0e7490]"></span>
+                                                <span data-kairos-note="finance" data-i18n="kairos.card.noteFinance">AI models and data platforms for finance.</span>
+                                                <span data-kairos-note="systems" data-i18n="kairos.card.noteSystems" hidden>IT systems built to integrate and scale.</span>
+                                                <span data-kairos-note="consulting" data-i18n="kairos.card.noteConsulting" hidden>Consulting that turns needs into working solutions.</span>
+                                                <span data-kairos-note="pa" data-i18n="kairos.card.notePa" hidden>Digital services for public administration.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Management suite (#suite) — modular ERP showcase with tabs + app window ===== -->
+        <section id="suite" aria-labelledby="suite-title" class="mx-auto mt-24 w-full max-w-[1200px] px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-8 lg:items-baseline">
+                    <p class="reveal col-span-2 mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="suite.eyebrow">Management platform</p>
+                    <h2 id="suite-title" class="reveal col-start-1 max-w-[720px] font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="suite.title">One platform. Every process.</h2>
+                    <div class="col-start-2 row-start-2 hidden lg:block">
+                        <a href="#contact" class="arrow-link"><span data-i18n="suite.link">Talk about your project</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                    </div>
+                    <p class="reveal col-span-2 mt-4 max-w-[58ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="suite.desc">Every process in your business in one place, with modules that work together and adapt to the way you work.</p>
+                    <div class="col-span-2 mt-4 lg:hidden">
+                        <a href="#contact" class="arrow-link"><span data-i18n="suite.link">Talk about your project</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                    </div>
+                </div>
+
+                <div class="mt-8 sm:mt-10" data-tabs>
+                    <div role="tablist" aria-label="Management suite modules" class="no-scrollbar -mx-6 flex flex-wrap items-center gap-x-0.5 gap-y-1 px-6 sm:mx-0 sm:flex-nowrap sm:overflow-x-auto sm:overflow-y-hidden sm:px-0">
+                        <button type="button" role="tab" aria-selected="true" data-tab="customers" class="tab-btn"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab1">Registry</span></button>
+                        <button type="button" role="tab" aria-selected="false" data-tab="sales" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab2">Purchases &amp; Sales</span></button>
+                        <button type="button" role="tab" aria-selected="false" data-tab="inventory" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab3">Inventory</span></button>
+                        <button type="button" role="tab" aria-selected="false" data-tab="workorders" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab4">Jobs</span></button>
+                        <button type="button" role="tab" aria-selected="false" data-tab="reports" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="suite.tab5">Reports</span></button>
+                    </div>
+
+                    <div class="demo-window mt-4" role="tabpanel" aria-label="Management suite demo">
+                        <!-- Sidebar -->
+                        <aside aria-label="Suite sidebar" class="demo-sidebar hidden w-[220px] shrink-0 flex-col border-r border-[var(--app-border-soft)] bg-[var(--app-sidebar)] text-[14px] leading-[22px] md:flex">
+                            <div class="flex h-14 shrink-0 items-center gap-2 pl-5 pr-3">
+                                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-accent text-white"><i data-lucide="layout-grid" class="h-3.5 w-3.5" stroke-width="2"></i></span>
+                                <span class="text-[13px] font-medium text-[var(--app-fg)]">Dashboard</span>
+                            </div>
+                            <div class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-hidden px-2 pb-3">
+                                <button type="button" data-side="customers" aria-pressed="true" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="users" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideCustomers">Registry</span></button>
+                                <button type="button" data-side="sales" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="receipt" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideSales">Purchases &amp; Sales</span></button>
+                                <button type="button" data-side="inventory" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="package" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideInventory">Inventory</span></button>
+                                <button type="button" data-side="workorders" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="wrench" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideWorkorders">Jobs</span></button>
+                                <button type="button" data-side="reports" aria-pressed="false" class="side-item flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13px]"><i data-lucide="file-bar-chart" class="h-4 w-4" stroke-width="1.7"></i><span data-i18n="suite.sideReports">Reports</span></button>
+                                <div class="mt-auto flex items-center gap-2.5 rounded-[12px] border border-[var(--app-border)] bg-[var(--app-bg)] px-3 py-2">
+                                    <img src="images/avatar.png" alt="Alex Di Paolo" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover" loading="lazy">
+                                    <span class="flex min-w-0 flex-col leading-tight"><span class="truncate text-[12.5px] font-medium text-[var(--app-fg)]">Alex Di Paolo</span><span class="truncate text-[11px] text-[var(--app-fg-secondary)]" data-i18n="suite.userRole">Administrator</span></span>
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- Main -->
+                        <div class="demo-scroll min-w-0 flex-1 overflow-y-auto bg-[var(--app-bg)]">
+                            <div class="flex h-12 items-center justify-between border-b border-[var(--app-border-soft)] px-5 text-[12px] text-[var(--app-fg-secondary)] sm:px-6">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em]" data-i18n="suite.breadcrumb">Dashboard / Operations</span>
+                                <span class="flex items-center gap-1.5 text-[11px]"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="suite.synced">Synced 100%</span></span>
+                            </div>
+                            <div class="p-5 sm:p-6">
+
+                                <!-- Panel: Customers & CRM -->
+                                <div data-panel="customers" class="demo-panel">
+                                    <div class="flex flex-wrap items-start justify-between gap-3">
+                                        <div>
+                                            <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab1">Registry</h3>
+                                            <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.custDesc">Companies, contacts and history in one record.</p>
+                                        </div>
+                                        <span class="flex w-fit items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="suite.custActiveBadge">128 active</span></span>
+                                    </div>
+                                    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                                        <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5">
+                                            <span class="block font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]" data-i18n="suite.kpiActive">Active customers</span>
+                                            <span class="mt-1 block font-display text-[24px] font-[525] leading-none text-[var(--app-fg)]">128</span>
+                                        </div>
+                                        <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5">
+                                            <span class="block font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]" data-i18n="suite.kpiOpp">Open opportunities</span>
+                                            <span class="mt-1 block font-display text-[24px] font-[525] leading-none text-[var(--app-fg)]">14</span>
+                                        </div>
+                                        <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5">
+                                            <span class="block font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]" data-i18n="suite.kpiResp">Avg. response</span>
+                                            <span class="mt-1 block font-display text-[24px] font-[525] leading-none text-[var(--app-fg)]">2h</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 overflow-hidden rounded-2xl border border-[var(--app-border)]">
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border)] bg-[var(--app-sidebar)] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]"><span data-i18n="suite.colCustomer">Customer</span><span data-i18n="suite.colCity">City</span><span data-i18n="suite.colContact">Contact</span><span data-i18n="suite.colStatus">Status</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-medium">Bianchi Meccanica</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityMilan">Milan (MI)</span><span class="text-[var(--app-fg-secondary)]">L. Bianchi</span><span class="text-emerald-700" data-i18n="suite.stActive">Active</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-medium">Verdi Costruzioni</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityRome">Rome (RM)</span><span class="text-[var(--app-fg-secondary)]">M. Verdi</span><span class="text-emerald-700" data-i18n="suite.stActive">Active</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-medium">Neri Logistica</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityTurin">Turin (TO)</span><span class="text-[var(--app-fg-secondary)]">A. Neri</span><span class="text-amber-700">Lead</span></div>
+                                        <div class="grid grid-cols-4 gap-2 px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-medium">Viola Impianti</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityNaples">Naples (NA)</span><span class="text-[var(--app-fg-secondary)]">S. Viola</span><span class="text-emerald-700" data-i18n="suite.stActive">Active</span></div>
+                                    </div>
+                                </div>
+
+                                <!-- Panel: Sales & Purchasing -->
+                                <div data-panel="sales" class="demo-panel" hidden>
+                                    <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab2">Purchases &amp; Sales</h3>
+                                    <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.salesDesc">From quote to invoice, one document flow.</p>
+                                    <div class="mt-4 flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5 text-[11.5px] font-medium text-[var(--app-fg)]">
+                                        <span class="rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-2.5 py-1.5" data-i18n="suite.flowQuote">Quote</span>
+                                        <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-[var(--app-fg-tertiary)]" stroke-width="2"></i>
+                                        <span class="rounded-lg border border-brand/30 bg-brand/10 px-2.5 py-1.5 text-brand" data-i18n="suite.flowOrder">Order</span>
+                                        <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-[var(--app-fg-tertiary)]" stroke-width="2"></i>
+                                        <span class="rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-2.5 py-1.5" data-i18n="suite.flowNote">Delivery note</span>
+                                        <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-[var(--app-fg-tertiary)]" stroke-width="2"></i>
+                                        <span class="rounded-lg border border-[var(--app-border)] bg-[var(--app-bg)] px-2.5 py-1.5" data-i18n="suite.flowInvoice">Invoice</span>
+                                    </div>
+                                    <div class="mt-4 overflow-hidden rounded-2xl border border-[var(--app-border)]">
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border)] bg-[var(--app-sidebar)] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]"><span data-i18n="suite.colDocument">Document</span><span data-i18n="suite.colCustomer">Customer</span><span data-i18n="suite.colAmount">Amount</span><span data-i18n="suite.colStatus">Status</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-mono text-[11px]">QUO-2026-118</span><span>Bianchi Meccanica</span><span class="font-medium">$4,800</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.stDraft">Draft</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-mono text-[11px]">ORD-2026-054</span><span>Verdi Costruzioni</span><span class="font-medium">$12,480</span><span class="text-brand" data-i18n="suite.stConfirmed">Confirmed</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-mono text-[11px]">DLV-2026-031</span><span>Viola Impianti</span><span class="font-medium">$7,150</span><span class="text-amber-700" data-i18n="suite.stShipped">Shipped</span></div>
+                                        <div class="grid grid-cols-4 gap-2 px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span class="font-mono text-[11px]">INV-2026-041</span><span>Neri Logistica</span><span class="font-medium">$21,900</span><span class="text-emerald-700" data-i18n="suite.stInvoiced">Invoiced</span></div>
+                                    </div>
+                                    <p class="mt-3 text-[12px] leading-5 text-[var(--app-fg-secondary)]" data-i18n="suite.salesNote">Linked documents: each step keeps prices, quantities and customer data in sync.</p>
+                                </div>
+
+                                <!-- Panel: Inventory & Assets (interactive steppers) -->
+                                <div data-panel="inventory" class="demo-panel" hidden>
+                                    <div class="flex flex-wrap items-start justify-between gap-3">
+                                        <div>
+                                            <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab3">Inventory</h3>
+                                            <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.invDesc">Stock, lots and serial numbers under control.</p>
+                                        </div>
+                                        <span class="flex w-fit items-center gap-1.5 rounded-full border border-[var(--app-border)] bg-[var(--app-sidebar)] px-2.5 py-1 text-[11px] font-medium text-[var(--app-fg-secondary)]"><i data-lucide="barcode" class="h-3.5 w-3.5" stroke-width="1.8"></i><span data-i18n="suite.invBadge">Serial · Lot · Expiry</span></span>
+                                    </div>
+                                    <div class="mt-4 flex items-center gap-3">
+                                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent"><i data-lucide="package" class="h-5 w-5" stroke-width="1.6"></i></span>
+                                        <div>
+                                            <h4 class="text-[13px] font-medium text-[var(--app-fg)]">Asset AX-2042</h4>
+                                            <p class="font-mono text-[10.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.invSerial">S/N 0042 · Warehouse A</p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                        <div class="sky-metric rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-4" data-value="1240" data-step="10" data-min="0" data-max="9999" data-unit=" h">
+                                            <span class="block font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]" data-i18n="suite.invHours">Operating hours remaining</span>
+                                            <div class="mt-2 flex items-center justify-between gap-2">
+                                                <span class="sky-value font-display text-[28px] font-[525] leading-none text-[var(--app-fg)]">1,240 h</span>
+                                                <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                                    <button type="button" class="sky-btn" data-dir="1" aria-label="Increase operating hours remaining"><i data-lucide="chevron-up" class="h-4 w-4 pointer-events-none" stroke-width="2.5"></i></button>
+                                                    <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease operating hours remaining"><i data-lucide="chevron-down" class="h-4 w-4 pointer-events-none" stroke-width="2.5"></i></button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="sky-metric rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-4" data-value="860" data-step="1" data-min="0" data-max="9999" data-unit="">
+                                            <span class="block font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]" data-i18n="suite.invCycles">Cycles remaining</span>
+                                            <div class="mt-2 flex items-center justify-between gap-2">
+                                                <span class="sky-value font-display text-[28px] font-[525] leading-none text-[var(--app-fg)]">860</span>
+                                                <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                                    <button type="button" class="sky-btn" data-dir="1" aria-label="Increase cycles remaining"><i data-lucide="chevron-up" class="h-4 w-4 pointer-events-none" stroke-width="2.5"></i></button>
+                                                    <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease cycles remaining"><i data-lucide="chevron-down" class="h-4 w-4 pointer-events-none" stroke-width="2.5"></i></button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 overflow-hidden rounded-2xl border border-[var(--app-border)]">
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border)] bg-[var(--app-sidebar)] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]"><span data-i18n="suite.colItem">Item</span><span data-i18n="suite.colWarehouse">Warehouse</span><span data-i18n="suite.colOnHand">On hand</span><span data-i18n="suite.colReorder">Reorder</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span data-i18n="suite.itemSeal">Seal kit</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityNaples">Naples (NA)</span><span class="font-medium">42</span><span class="text-[var(--app-fg-secondary)]">10</span></div>
+                                        <div class="grid grid-cols-4 gap-2 border-b border-[var(--app-border-soft)] px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span data-i18n="suite.itemBearing">Bearing 6204</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityRome">Rome (RM)</span><span class="font-medium">8</span><span class="text-amber-700" data-i18n="suite.low">12 · Low</span></div>
+                                        <div class="grid grid-cols-4 gap-2 px-4 py-2.5 text-[12px] text-[var(--app-fg)]"><span data-i18n="suite.itemFilter">Filter cartridge</span><span class="text-[var(--app-fg-secondary)]" data-i18n="suite.cityNaples">Naples (NA)</span><span class="font-medium">26</span><span class="text-[var(--app-fg-secondary)]">15</span></div>
+                                    </div>
+                                    <p class="mt-3 text-[12px] leading-5 text-[var(--app-fg-secondary)]" data-i18n="suite.invNote">Use the arrows to update remaining life — values flash blue on change.</p>
+                                </div>
+
+                                <!-- Panel: Work Orders -->
+                                <div data-panel="workorders" class="demo-panel" hidden>
+                                    <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab4">Jobs</h3>
+                                    <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.woDesc">Plan, assign and track every job.</p>
+                                    <ul class="mt-4 flex flex-col gap-2.5">
+                                        <li class="flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] px-4 py-3">
+                                            <span class="font-mono text-[11px] text-[var(--app-fg-secondary)]">WO-1042</span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="text-[13px] font-medium text-[var(--app-fg)]" data-i18n="suite.wo1">Line A · Preventive maintenance</span><span class="text-[11.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.wo1meta">M. Verdi · Today 14:00</span></span>
+                                            <span class="rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-700" data-i18n="suite.stScheduled">Scheduled</span>
+                                        </li>
+                                        <li class="flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] px-4 py-3">
+                                            <span class="font-mono text-[11px] text-[var(--app-fg-secondary)]">WO-1041</span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="text-[13px] font-medium text-[var(--app-fg)]" data-i18n="suite.wo2">Packaging · Line upgrade</span><span class="text-[11.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.wo2meta">L. Bianchi · Tomorrow 09:00</span></span>
+                                            <span class="rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-medium text-brand" data-i18n="suite.stInProgress">In progress</span>
+                                        </li>
+                                        <li class="flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] px-4 py-3">
+                                            <span class="font-mono text-[11px] text-[var(--app-fg-secondary)]">WO-1040</span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="text-[13px] font-medium text-[var(--app-fg)]" data-i18n="suite.wo3">Warehouse · Stock count</span><span class="text-[11.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.wo3meta">S. Viola · 09 Jun</span></span>
+                                            <span class="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700" data-i18n="suite.stDone">Done</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- Panel: Reports & Compliance -->
+                                <div data-panel="reports" class="demo-panel" hidden>
+                                    <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab5">Reports</h3>
+                                    <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.repDesc">KPIs, exports and audit trail.</p>
+                                    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                        <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5">
+                                            <p class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]" data-i18n="suite.sideReports">Reports</p>
+                                            <ul class="mt-2.5 flex flex-col gap-2">
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="file-text" class="h-4 w-4 shrink-0 text-[var(--app-fg-secondary)]" stroke-width="1.7"></i><span class="flex-1" data-i18n="suite.repStock">Monthly stock report</span><span class="rounded bg-[var(--app-wash-strong)] px-2 py-0.5 font-mono text-[10px] text-[var(--app-fg-secondary)]">PDF</span></li>
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="file-text" class="h-4 w-4 shrink-0 text-[var(--app-fg-secondary)]" stroke-width="1.7"></i><span class="flex-1" data-i18n="suite.repStatement">Customer statement</span><span class="rounded bg-[var(--app-wash-strong)] px-2 py-0.5 font-mono text-[10px] text-[var(--app-fg-secondary)]">PDF</span></li>
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="table" class="h-4 w-4 shrink-0 text-[var(--app-fg-secondary)]" stroke-width="1.7"></i><span class="flex-1" data-i18n="suite.repSales">Sales by customer</span><span class="rounded bg-[var(--app-wash-strong)] px-2 py-0.5 font-mono text-[10px] text-[var(--app-fg-secondary)]">CSV</span></li>
+                                            </ul>
+                                        </div>
+                                        <div class="rounded-2xl border border-[var(--app-border)] bg-[var(--app-sidebar)] p-3.5">
+                                            <p class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-[var(--app-fg-secondary)]">Compliance</p>
+                                            <ul class="mt-2.5 flex flex-col gap-2">
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-600" stroke-width="2"></i><span class="flex-1" data-i18n="suite.compGdpr">GDPR audit log</span><span class="font-mono text-[10.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.stVerified">Verified</span></li>
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-600" stroke-width="2"></i><span class="flex-1" data-i18n="suite.compRbac">Role-based access</span><span class="font-mono text-[10.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.stEnabled">Enabled</span></li>
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-600" stroke-width="2"></i><span class="flex-1" data-i18n="suite.compRetention">Document retention</span><span class="font-mono text-[10.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.stOnFile">On file</span></li>
+                                                <li class="flex items-center gap-2.5 text-[12.5px] text-[var(--app-fg)]"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-600" stroke-width="2"></i><span class="flex-1" data-i18n="suite.compBackup">Backup &amp; restore</span><span class="font-mono text-[10.5px] text-[var(--app-fg-secondary)]" data-i18n="suite.stTested">Tested</span></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Method (#process) — 3 feature cards (Grok Bot style) ===== -->
+        <section id="process" aria-labelledby="process-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-8 lg:items-baseline">
+                    <p class="reveal col-span-2 mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="process.eyebrow">Method</p>
+                    <h2 id="process-title" class="reveal col-start-1 max-w-[720px] font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="process.title">A website is essential for your business.</h2>
+                    <div class="col-start-2 row-start-2 hidden lg:block">
+                        <a href="#contact" class="arrow-link"><span data-i18n="process.link">Start a project</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                    </div>
+                    <p class="reveal col-span-2 mt-4 max-w-[58ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="process.intro">It increases your chances of selling your products and services. Here are the main advantages of going online.</p>
+                    <div class="col-span-2 mt-4 lg:hidden">
+                        <a href="#contact" class="arrow-link"><span data-i18n="process.link">Start a project</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                    </div>
+                </div>
+
+                <div class="mt-8 sm:mt-10">
+                    <div class="grid grid-cols-1 gap-3 lg:grid-cols-3 xl:gap-6">
+
+                        <!-- Card 1: Benefits of going online -->
+                        <article class="group reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                            <h3 class="text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="process.s1title">Benefits of going online</h3>
+                            <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="process.s1tag">Why do you need a website?</p>
+                            <figure class="mt-auto pt-8">
+                                <div class="feature-stage">
+                                    <div class="method-panel rounded-2xl border border-border bg-background p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+                                        <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                            <span class="flex items-center gap-1.5 text-[12px] font-medium text-primary"><i data-lucide="monitor" class="h-3.5 w-3.5 text-accent" stroke-width="1.8"></i><span data-i18n="process.s1panel">Online presence</span></span>
+                                            <span class="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700" data-i18n="process.s1badge">7 benefits</span>
+                                        </div>
+                                        <ul class="mt-2.5 grid grid-cols-1 gap-2 text-[12.5px] leading-4 text-primary sm:grid-cols-2">
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:chart-2-bold-duotone" class="h-4 w-4 shrink-0 text-blue-500"></iconify-icon><span data-i18n="process.s1i1">Track your statistics</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:eye-bold-duotone" class="h-4 w-4 shrink-0 text-violet-500"></iconify-icon><span data-i18n="process.s1i2">Understand your website's impact</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:verified-check-bold-duotone" class="h-4 w-4 shrink-0 text-emerald-600"></iconify-icon><span data-i18n="process.s1i3">Give your business credibility</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:cloud-upload-bold-duotone" class="h-4 w-4 shrink-0 text-sky-500"></iconify-icon><span data-i18n="process.s1i4">Digitize your business</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:wallet-money-bold-duotone" class="h-4 w-4 shrink-0 text-teal-600"></iconify-icon><span data-i18n="process.s1i5">Monetize your website</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:magnifer-bold-duotone" class="h-4 w-4 shrink-0 text-orange-500"></iconify-icon><span data-i18n="process.s1i6">Rank on Google</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:rocket-bold-duotone" class="h-4 w-4 shrink-0 text-red-500"></iconify-icon><span data-i18n="process.s1i7">Support your project online</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </figure>
+                        </article>
+
+                        <!-- Card 2: Common problems -->
+                        <article class="group reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                            <h3 class="text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="process.s2title">Common problems</h3>
+                            <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="process.s2tag">Managing a service business?</p>
+                            <figure class="mt-auto pt-8">
+                                <div class="feature-stage">
+                                    <div class="method-panel rounded-2xl border border-border bg-background p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+                                        <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                            <span class="flex items-center gap-1.5 text-[12px] font-medium text-primary"><i data-lucide="alert-triangle" class="h-3.5 w-3.5 text-amber-600" stroke-width="1.8"></i><span data-i18n="process.s2panel">Manual work</span></span>
+                                            <span class="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-700" data-i18n="process.s2badge">5 issues</span>
+                                        </div>
+                                        <ul class="mt-2.5 flex flex-col gap-2 text-[12.5px] leading-4 text-primary">
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:danger-circle-bold-duotone" class="h-4 w-4 shrink-0 text-orange-500"></iconify-icon><span data-i18n="process.s2i1">Late product purchases</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:danger-circle-bold-duotone" class="h-4 w-4 shrink-0 text-orange-500"></iconify-icon><span data-i18n="process.s2i2">Last-minute cancellations</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:danger-circle-bold-duotone" class="h-4 w-4 shrink-0 text-orange-500"></iconify-icon><span data-i18n="process.s2i3">Overlapping staff availability</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:danger-circle-bold-duotone" class="h-4 w-4 shrink-0 text-orange-500"></iconify-icon><span data-i18n="process.s2i4">Messy appointment calendar</span></li>
+                                            <li class="flex items-center gap-2"><iconify-icon icon="solar:danger-circle-bold-duotone" class="h-4 w-4 shrink-0 text-orange-500"></iconify-icon><span data-i18n="process.s2i5">Bookings scattered across social media</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </figure>
+                        </article>
+
+                        <!-- Card 3: All automated -->
+                        <article class="group reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                            <h3 class="text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty"><span data-i18n="process.s3titleA">All</span> <span data-i18n="process.s3titleB">automated</span></h3>
+                            <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="process.s3tag">Ready to automate?</p>
+                            <figure class="mt-auto pt-8">
+                                <div class="feature-stage">
+                                    <div class="method-panel flex flex-col gap-2.5 rounded-2xl border border-border bg-background p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+                                        <div class="automation-row flex items-center gap-3 rounded-xl border border-border bg-primary/[0.02] p-3">
+                                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-white"><iconify-icon icon="solar:widget-5-bold-duotone" class="h-4 w-4"></iconify-icon></span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="truncate text-[13px] font-medium text-primary">Web App</span><span class="truncate text-[11.5px] text-secondary" data-i18n="process.s3webSub">Appointments &amp; purchases</span></span>
+                                            <span class="flex shrink-0 items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700">100% <i data-lucide="check-circle-2" class="h-3 w-3" stroke-width="2"></i></span>
+                                        </div>
+                                        <div class="automation-row flex items-center gap-3 rounded-xl border border-border bg-primary/[0.02] p-3">
+                                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-white"><iconify-icon icon="solar:sun-bold-duotone" class="h-4 w-4"></iconify-icon></span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="truncate text-[13px] font-medium text-primary" data-i18n="process.s3site">Website</span><span class="truncate text-[11.5px] text-secondary" data-i18n="process.s3siteSub">Customers from social, phone &amp; web</span></span>
+                                            <span class="flex shrink-0 items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700">100% <i data-lucide="check-circle-2" class="h-3 w-3" stroke-width="2"></i></span>
+                                        </div>
+                                        <div class="automation-row automation-row-muted flex items-center gap-3 rounded-xl border border-border bg-primary/[0.02] p-3 opacity-60">
+                                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><iconify-icon icon="solar:bolt-bold-duotone" class="h-4 w-4"></iconify-icon></span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="truncate text-[13px] font-medium text-primary" data-i18n="process.s3manual">Manual booking</span><span class="truncate text-[11.5px] text-secondary" data-i18n="process.s3manualSub">No more last-minute chaos</span></span>
+                                            <span class="flex shrink-0 items-center gap-1 rounded bg-primary/[0.05] px-2 py-0.5 text-[11px] font-medium text-secondary">0% <i data-lucide="x-circle" class="h-3 w-3" stroke-width="2"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </figure>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Contact CTA (#contact) — centered panel + composer + channels (Grok closing CTA style) ===== -->
+        <section id="contact" aria-labelledby="contact-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <p class="reveal mb-8 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty sm:mb-10 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="contact.eyebrow">Contact</p>
+            <div class="flex flex-col items-center rounded-[28px] border border-border bg-background px-6 py-16 text-center sm:py-20">
+                <h2 id="contact-title" class="reveal font-display text-[32px] font-[525] leading-[1.1] tracking-[-0.005em] text-primary text-balance sm:text-[40px] [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="contact.title">Let's build something together.</h2>
+                <p class="reveal mt-4 max-w-[52ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="contact.sub">Whether it's a project, a collaboration, or a proposal, I'd love to hear from you.</p>
+
+                <!-- Composer-style mailto link -->
+                <div class="reveal mt-8 w-full [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="composer mx-auto block w-full max-w-[684px] text-left" aria-label="Send me an email">
+                        <span class="flex min-h-[52px] items-center px-4 pb-2 pt-4 text-[15px] leading-6 text-primary/45">
+                            <span data-i18n="contact.placeholder">Tell me about your project</span><span aria-hidden="true" class="composer-caret"></span>
+                        </span>
+                        <span class="flex items-center justify-between p-3">
+                            <span class="flex items-center gap-0.5">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-full text-secondary"><i data-lucide="plus" class="h-[18px] w-[18px]" stroke-width="1.8"></i></span>
+                            </span>
+                            <span class="ml-auto flex items-center gap-1">
+                                <span class="flex h-8 items-center gap-2 rounded-full pl-3 pr-2 text-[15px] leading-6 text-secondary">Auto <i data-lucide="chevron-down" class="h-4 w-4" stroke-width="1.8"></i></span>
+                                <span class="flex h-8 w-8 items-center justify-center rounded-full text-secondary"><i data-lucide="mic" class="h-5 w-5" stroke-width="1.7"></i></span>
+                                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-ivory"><i data-lucide="arrow-up" class="h-4 w-4" stroke-width="2.2"></i></span>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Contact channels -->
+                <div class="reveal mt-8 grid w-full max-w-[760px] grid-cols-2 gap-3 lg:grid-cols-4 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                    <a href="https://wa.me/393314643804?text=Hi%20Alex!%20I%20visited%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener noreferrer" class="channel-card group">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-[#25D366]"><iconify-icon icon="simple-icons:whatsapp" class="h-5 w-5 text-[20px] leading-none"></iconify-icon></span>
+                        <span class="text-[14px] font-medium text-primary">WhatsApp</span>
+                    </a>
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="channel-card group">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-brand"><i data-lucide="mail" class="h-5 w-5" stroke-width="1.7"></i></span>
+                        <span class="text-[14px] font-medium text-primary">Email</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer" class="channel-card group">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-[#0a66c2]"><iconify-icon icon="simple-icons:linkedin" class="h-5 w-5 text-[20px] leading-none"></iconify-icon></span>
+                        <span class="text-[14px] font-medium text-primary">LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer" class="channel-card group">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><iconify-icon icon="simple-icons:github" class="h-5 w-5 text-[20px] leading-none"></iconify-icon></span>
+                        <span class="text-[14px] font-medium text-primary">GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="mx-auto mt-20 w-full max-w-[1200px] px-6 pb-10 sm:mt-24 sm:px-8">
+        <div aria-hidden="true" class="section-rule mb-0"></div>
+
+        <!-- Top strip -->
+        <div class="flex flex-col gap-3 border-b border-border py-5 text-[14px] leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+            <p class="min-w-0 text-pretty"><span class="font-medium text-primary" data-i18n="footer.stripTitle">Have a project in mind?</span> <span class="text-secondary" data-i18n="footer.stripSub">Let's talk about your next platform.</span></p>
+            <div class="flex shrink-0 items-center gap-x-6">
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="arrow-link"><span data-i18n="footer.email">Email</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                <a href="cv/index.html" class="arrow-link"><span data-i18n="nav.cv">CV</span><i data-lucide="arrow-up-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+            </div>
+        </div>
+
+        <!-- Main footer grid -->
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 pt-10 lg:grid-cols-[minmax(0,1.3fr)_1px_minmax(0,4fr)]">
+            <!-- Brand column -->
+            <div class="flex flex-col gap-6">
+                <a href="#home" aria-label="Alex Di Paolo — Home" class="inline-flex items-center gap-2.5 text-primary">
+                    <img src="images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                    <span class="font-mono text-[17px] uppercase leading-none tracking-[0.02em]">Alex Di Paolo</span>
+                </a>
+                <p class="max-w-[26ch] text-[14px] leading-6 text-secondary" data-i18n="footer.desc">Software Developer &amp; IT System Designer based in Naples, Italy.</p>
+            </div>
+
+            <div aria-hidden="true" class="hidden bg-border lg:block"></div>
+
+            <!-- Link columns -->
+            <div class="grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col1">Projects</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="projects/autotriage/autotriage.html" class="footer-link">AutoTriage NLP</a></li>
+                        <li><a href="projects/athena/athena.html" class="footer-link">Athena</a></li>
+                        <li><a href="projects/easywork/easywork.html" class="footer-link">Easy Work</a></li>
+                        <li><a href="projects/akerus/akerus.html" class="footer-link">Akerus S.C.A.R.L.</a></li>
+                        <li><a href="projects/skyfly/skyfly.html" class="footer-link">SkyFly</a></li>
+                        <li><a href="projects/esgate/esgate.html" class="footer-link">ESGATE</a></li>
+                        <li><a href="projects/kairos/kairos.html" class="footer-link">Kairos Tech Lab</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col4">Contact</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="footer-link">Email</a></li>
+                        <li><a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a></li>
+                        <li><a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
+                        <li><a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col5">Site</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="#home" class="footer-link" data-i18n="nav.home">Home</a></li>
+                        <li><a href="#projects" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+                        <li><a href="#process" class="footer-link" data-i18n="nav.process">Method</a></li>
+                        <li><a href="#contact" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-[13px] leading-5 text-secondary sm:flex-row sm:items-center sm:justify-between">
+            <p data-i18n="footer.rights">© 2026 Alex Di Paolo. All rights reserved.</p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <button type="button" class="footer-link cursor-pointer underline underline-offset-2" onclick="window.CookieConsent && window.CookieConsent.openPreferences()" data-i18n="footer.cookies">Cookie preferences</button>
+                <a href="#home" class="footer-link inline-flex items-center gap-1" data-i18n="footer.top">Back to top</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== Cookie Consent Banner ===== -->
+    <!-- Hidden by CSS until cookie_banner.js -> showBanner() adds .is-visible. -->
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+        <h3 class="cookie-banner__title" data-i18n="cookie.title">Cookies &amp; Privacy</h3>
+        <p class="cookie-banner__text" data-i18n="cookie.text">This portfolio uses anonymous analytics cookies (Google Analytics) to understand how visitors use the site. No personal data is stored or sold. When you decide to get in touch — with your phone number on <a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer">WhatsApp</a> or your email address — your details are used only to reply to you.</p>
+        <div class="cookie-banner__actions">
+            <button class="cookie-btn cookie-btn--primary" id="cookieBannerAcceptAll" data-i18n="cookie.accept">Accept all</button>
+            <button class="cookie-btn cookie-btn--ghost" id="cookieBannerNecessary" data-i18n="cookie.necessary">Only necessary</button>
+            <button class="cookie-btn cookie-btn--link" id="cookieBannerManage" data-i18n="cookie.manage">Manage preferences</button>
+        </div>
+    </div>
+
+    <!-- ===== Cookie Preferences Modal ===== -->
+    <div class="cookie-prefs" id="cookiePreferences" role="dialog" aria-modal="true" aria-label="Cookie preferences">
+        <div class="cookie-prefs__modal">
+            <div class="cookie-prefs__header">
+                <h3 class="cookie-prefs__title" data-i18n="cookie.prefsTitle">Cookie Preferences</h3>
+                <button class="cookie-prefs__close" id="cookiePrefsClose" aria-label="Close">&times;</button>
+            </div>
+            <p class="cookie-prefs__intro" data-i18n="cookie.prefsIntro">Choose which cookies you allow. Necessary cookies are always active because the site cannot work without them.</p>
+
+            <div class="cookie-prefs__item">
+                <div>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.reqName">Necessary</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.reqDesc">Required for the site to function and to remember your consent choice.</p>
+                </div>
+                <span class="cookie-prefs__badge" data-i18n="cookie.always">Always active</span>
+            </div>
+
+            <div class="cookie-prefs__item">
+                <div>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.anaName">Analytics</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.anaDesc">Anonymous statistics (Google Analytics 4) about how visitors use the portfolio. No personal data is collected.</p>
+                </div>
+                <label class="cookie-switch">
+                    <input type="checkbox" id="cookiePrefsAnalytics">
+                    <span class="cookie-switch__slider"></span>
+                </label>
+            </div>
+
+            <div class="cookie-prefs__footer">
+                <button class="cookie-btn cookie-btn--primary" id="cookiePrefsSave" data-i18n="cookie.save">Save preferences</button>
+                <button class="cookie-btn cookie-btn--ghost" id="cookiePrefsAcceptAll" data-i18n="cookie.accept">Accept all</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie consent logic; loaded at the end so all banner elements already exist. -->
+    <script src="banner/cookie_banner.js?v=5"></script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,889 @@
+<!--
+  File: autotriage.html
+  Description: Dedicated product page for AutoTriage NLP, the university project
+               that classifies and prioritises support tickets with machine
+               learning, hybrid priority rules and LIME explanations.
+  Structure: Grok-inspired product page with hero, operational flow, capabilities,
+             operational scenarios, technology stack, insights gallery, closing
+             CTA, footer and cookie consent.
+  Linked files: ../../style.css, autotriage.css, ../../script.js,
+                ../../banner/cookie_banner.*, ../../fonts/*, ../../vendor/lucide.min.js
+-->
+
+<html lang="en" data-theme="light" data-page="autotriage" class="antialiased">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTriage NLP — Intelligent Support Ticket Triage | Alex Di Paolo</title>
+    <meta name="description" content="AutoTriage NLP is a university project that classifies and prioritises support tickets with NLP, hybrid priority rules and LIME explanations.">
+    <meta name="theme-color" content="#f8f8f6">
+    <!-- Early theme + language boot (same keys as index.html). -->
+    <script>
+        try { window.__portfolioTheme = localStorage.getItem("portfolio-theme-v2") || "light"; }
+        catch (e) { window.__portfolioTheme = "light"; }
+        document.documentElement.setAttribute("data-theme", window.__portfolioTheme);
+        try { window.__portfolioLang = localStorage.getItem("portfolio-lang") || "en"; }
+        catch (e) { window.__portfolioLang = "en"; }
+        document.documentElement.setAttribute("lang", window.__portfolioLang);
+    </script>
+    <link rel="canonical" href="https://dipaoloalex-dev.github.io/Portfolio/projects/autotriage/autotriage.html">
+    <link rel="icon" href="../../images/favicons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicons/favicon_32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicons/favicon_16x16.png">
+    <link rel="apple-touch-icon" href="../../images/favicons/apple_touch_icon.png">
+    <link rel="manifest" href="../../images/favicons/site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AutoTriage NLP — Intelligent Support Ticket Triage">
+    <meta property="og:description" content="Support ticket classification and priority with NLP, hybrid rules and LIME explanations.">
+    <meta property="og:url" content="https://dipaoloalex-dev.github.io/Portfolio/projects/autotriage/autotriage.html">
+    <meta property="og:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/avatar.png">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AutoTriage NLP — Intelligent Support Ticket Triage">
+    <meta name="twitter:description" content="Support ticket classification and priority with NLP, hybrid rules and LIME explanations.">
+    <meta name="twitter:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/avatar.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'rgb(var(--rgb-primary) / <alpha-value>)',
+                        secondary: 'rgb(var(--rgb-secondary) / <alpha-value>)',
+                        border: 'rgb(var(--rgb-border) / <alpha-value>)',
+                        card: 'rgb(var(--rgb-card) / <alpha-value>)',
+                        background: 'rgb(var(--rgb-background) / <alpha-value>)',
+                        ivory: 'rgb(var(--rgb-ivory) / <alpha-value>)',
+                        surface: 'rgb(var(--rgb-surface) / <alpha-value>)',
+                        surface2: 'rgb(var(--rgb-surface2) / <alpha-value>)',
+                        brand: '#1084fe',
+                        accent: '#ff6a00'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        display: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'sans-serif'],
+                        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+                    },
+                    screens: {
+                        tablet: '830px',
+                        desktop: '1440px'
+                    }
+                }
+            },
+            future: { hoverOnlyWhenSupported: true }
+        };
+    </script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="../../vendor/lucide.min.js" defer></script>
+    <link rel="preload" href="../../fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="stylesheet" href="../../fonts/inter.css">
+    <link rel="stylesheet" href="../../fonts/display.css">
+    <link rel="stylesheet" href="../../style.css?v=33">
+    <link rel="stylesheet" href="autotriage.css?v=1">
+    <link rel="stylesheet" href="../../banner/cookie_banner.css?v=6">
+    <script src="../../script.js?v=27" defer></script>
+</head>
+
+<body class="min-h-screen overflow-x-hidden bg-ivory text-primary font-sans antialiased selection:bg-primary/10">
+
+    <!-- ===== Fixed Header ===== -->
+    <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50">
+        <div class="relative flex h-14 items-center justify-between gap-2 px-3">
+            <a href="../../index.html" aria-label="Alex Di Paolo — Portfolio" class="header-logo flex shrink-0 items-center gap-2.5 px-2 text-primary">
+                <img src="../../images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                <span class="font-mono text-[13px] uppercase leading-none tracking-[0.02em] hidden sm:inline">Alex Di Paolo</span>
+            </a>
+
+            <nav aria-label="AutoTriage NLP sections" class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
+                <ul class="flex items-center">
+                    <li><a href="#overview" data-nav="overview" class="site-nav-link nav-item is-active" data-i18n="autotriage.nav.overview">Overview</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link nav-item" data-i18n="autotriage.nav.journey">Operational flow</a></li>
+                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link nav-item" data-i18n="autotriage.nav.capabilities">Functional architecture</a></li>
+                    <li><a href="#operations" data-nav="operations" class="site-nav-link nav-item" data-i18n="autotriage.nav.operations">Operational scenarios</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="autotriage.nav.stack">Technology infrastructure</a></li>
+                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link nav-item" data-i18n="autotriage.nav.project">Insights</a></li>
+                
+            </nav>
+
+            <div class="me-[3px] flex shrink-0 items-center">
+                <button type="button" id="langBtn" class="icon-pill ml-1" aria-label="Switch to Italian">
+                    <span id="langFlag" aria-hidden="true">🇬🇧</span>
+                </button>
+                <button type="button" id="themeBtn" class="icon-pill ml-1" aria-label="Switch to light theme" aria-pressed="false">
+                    <i data-lucide="sun" class="icon-sun h-[18px] w-[18px]" stroke-width="1.8"></i>
+                    <i data-lucide="moon" class="icon-moon h-[18px] w-[18px]" stroke-width="1.8"></i>
+                </button>
+                <a href="../../index.html#contact" class="btn btn-ring group relative ml-3.5 hidden sm:inline-flex">
+                    <span data-i18n="autotriage.nav.contact">Contact</span>
+                    <span aria-hidden="true" class="btn-fill" data-i18n="autotriage.nav.contact">Contact</span>
+                </a>
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn ml-1 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-top"></span>
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-bottom"></span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu lg:hidden" hidden>
+            <nav aria-label="Mobile sections" class="mx-auto w-full max-w-[1200px] px-6 pb-5 pt-1 sm:px-8">
+                <ul class="flex flex-col">
+                    <li><a href="#overview" data-nav="overview" class="site-nav-link mobile-nav-link is-active" data-i18n="autotriage.nav.overview">Overview</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="autotriage.nav.journey">Operational flow</a></li>
+                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link mobile-nav-link" data-i18n="autotriage.nav.capabilities">Functional architecture</a></li>
+                    <li><a href="#operations" data-nav="operations" class="site-nav-link mobile-nav-link" data-i18n="autotriage.nav.operations">Operational scenarios</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="autotriage.nav.stack">Technology infrastructure</a></li>
+                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link mobile-nav-link" data-i18n="autotriage.nav.project">Insights</a></li>
+                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="autotriage.nav.back">Back to home</a></li>
+                
+                <a href="../../index.html#contact" class="btn btn-primary mt-4 w-full" data-i18n="autotriage.nav.contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- ===== Hero (#overview) ===== -->
+        <section id="overview" aria-labelledby="autotriage-title" class="mx-auto w-full max-w-[1200px] scroll-mt-20 px-6 pt-28 sm:px-8 sm:pt-32">
+            <div class="reveal mb-7 flex flex-wrap items-center gap-x-2 gap-y-3 text-[13px] text-secondary [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
+                <span class="font-mono uppercase tracking-[0.02em] text-primary">AutoTriage NLP</span>
+                <span class="sm:ml-2 sm:border-l sm:border-border sm:pl-4" data-i18n="autotriage.hero.eyebrowRole">University project · Computer Science for Digital Companies (L-31)</span>
+            </div>
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-6 lg:gap-y-0 lg:pb-4">
+                <div class="reveal lg:col-span-7 lg:row-start-1 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                    <h1 id="autotriage-title" class="font-display text-[44px] font-[525] leading-[1.02] tracking-[-0.01em] text-primary text-balance sm:text-[60px] lg:pr-10 lg:text-[68px]" data-i18n="autotriage.hero.title">Support tickets,<br class="hidden lg:block"> read and routed in seconds.</h1>
+                </div>
+                <div class="reveal lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:pt-2 [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
+                    <p class="text-[18px] leading-[30px] text-pretty">
+                        <span class="font-medium text-primary" data-i18n="autotriage.hero.lead">An intelligent assistant for classifying and prioritising support tickets.</span>
+                        <span class="text-secondary" data-i18n="autotriage.hero.sub">AutoTriage NLP reads each request, suggests the right team and urgency, and shows which words drove the decision. Trained on real tickets, with clear explanations for every result.</span>
+                    </p>
+                </div>
+                <div class="reveal flex flex-wrap gap-2 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-8 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+                    <a href="#capabilities" class="btn btn-primary" data-i18n="autotriage.hero.cta1">See how it works</a>
+                    <a href="../../index.html#contact" class="btn btn-ring" data-i18n="autotriage.hero.cta2">Talk about the project</a>
+                </div>
+            </div>
+
+            <!-- Hero showcase: interactive ticket classifier -->
+            <div class="reveal mt-10 sm:mt-12 [animation:animationIn_0.8s_ease-out_0.25s_both] animate-on-scroll">
+                <div class="at-hero-stage relative overflow-hidden rounded-[32px] border border-border bg-surface p-3 sm:p-5 lg:p-6">
+                    <div aria-hidden="true" class="at-glow"></div>
+                    <div class="relative grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-4" data-at-demo>
+                        <!-- Ticket input -->
+                        <div class="rounded-[24px] border border-border bg-background p-4 sm:p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="flex h-7 w-7 items-center justify-center rounded-full bg-blue-500/10 text-blue-600"><i data-lucide="sparkles" class="h-3.5 w-3.5" stroke-width="1.9"></i></span>
+                                    <span class="text-[13px] font-medium text-primary" data-i18n="autotriage.hero.panelTitle">Ticket classification</span>
+                                </div>
+                                <span class="flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[10.5px] font-medium text-emerald-700">
+                                    <span class="relative flex h-1.5 w-1.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60"></span><span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"></span></span>
+                                    <span data-i18n="autotriage.hero.panelLive">Live demo</span>
+                                </span>
+                            </div>
+                            <div class="mt-4">
+                                <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.hero.inputLabel">Ticket text</span>
+                                <div class="at-ticket-box mt-1.5" data-at-ticket-text>Il server è down e non funzionano i servizi, urgenza!</div>
+                                <div class="mt-1 flex items-center justify-between text-[10px] text-secondary"><span>53 / 10.000</span><button type="button" class="at-replay inline-flex items-center gap-1 font-medium text-primary" data-at-replay><i data-lucide="play" class="h-3 w-3" stroke-width="2"></i><span data-i18n="autotriage.hero.analyze">Analyse ticket</span></button></div>
+                            </div>
+                            <div class="mt-4 border-t border-border pt-3">
+                                <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.hero.samples">Example tickets</span>
+                                <div class="mt-2 flex flex-col gap-1.5">
+                                        <button type="button" class="at-sample is-active" data-at-sample="0">Il server è down e non funzionano i servizi, urgenza!</button>
+                                        <button type="button" class="at-sample" data-at-sample="1">Vorrei informazioni generiche sui vostri prodotti, senza urgenza.</button>
+                                        <button type="button" class="at-sample" data-at-sample="2">Ho problemi con il sistema fatturazione per emettere le fatture.</button>
+                                        <button type="button" class="at-sample" data-at-sample="3">La connessione VPN è lenta e non riesco a lavorare da casa.</button>
+                                        <button type="button" class="at-sample" data-at-sample="4">Cliente importante che vuole annullare il contratto, gestire subito!</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Result -->
+                        <div class="rounded-[24px] border border-border bg-background p-4 sm:p-5">
+                            <div class="flex items-center gap-2 border-b border-border pb-2.5">
+                                <i data-lucide="scan-line" class="h-4 w-4 text-emerald-600" stroke-width="1.8"></i>
+                                <span class="text-[13px] font-medium text-primary" data-i18n="autotriage.hero.resultTitle">Analysis result</span>
+                            </div>
+                            <div class="mt-3 grid grid-cols-2 gap-2.5">
+                                <div class="at-result-tile">
+                                    <span class="at-mini-label" data-i18n="autotriage.hero.category">Category</span>
+                                    <strong class="at-mini-value" data-at-category>Technical</strong>
+                                </div>
+                                <div class="at-result-tile">
+                                    <span class="at-mini-label" data-i18n="autotriage.hero.priority">Priority</span>
+                                    <span class="at-prio is-high" data-at-priority>High</span>
+                                </div>
+                            </div>
+                            <div class="mt-3.5">
+                                <div class="flex items-center justify-between text-[11px]"><span class="text-secondary" data-i18n="autotriage.hero.confidence">Confidence</span><span class="font-semibold text-emerald-700" data-at-confidence>60.1%</span></div>
+                                <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-primary/[0.06]"><div class="at-conf-fill h-full rounded-full" style="width:60.1%" data-at-confidence-bar></div></div>
+                            </div>
+                            <div class="mt-3.5">
+                                <span class="text-[10.5px] text-secondary" data-i18n="autotriage.hero.probabilities">Priority probability</span>
+                                <div class="mt-2 flex flex-col gap-2 text-[10.5px]">
+                                    <div class="flex items-center gap-2"><span class="w-12 text-secondary" data-i18n="autotriage.prio.high">High</span><div class="at-prob-track"><span class="is-high" data-at-prob-high style="width:60.1%"></span></div><span class="w-10 text-right font-mono text-primary" data-at-prob-high-val>60.1%</span></div>
+                                    <div class="flex items-center gap-2"><span class="w-12 text-secondary" data-i18n="autotriage.prio.medium">Medium</span><div class="at-prob-track"><span class="is-medium" data-at-prob-medium style="width:21.5%"></span></div><span class="w-10 text-right font-mono text-primary" data-at-prob-medium-val>21.5%</span></div>
+                                    <div class="flex items-center gap-2"><span class="w-12 text-secondary" data-i18n="autotriage.prio.low">Low</span><div class="at-prob-track"><span class="is-low" data-at-prob-low style="width:18.3%"></span></div><span class="w-10 text-right font-mono text-primary" data-at-prob-low-val>18.3%</span></div>
+                                </div>
+                            </div>
+                            <div class="mt-3.5 rounded-xl border border-border bg-surface p-3">
+                                <span class="text-[11.5px] font-medium text-primary" data-i18n="autotriage.hero.why">Why this result?</span>
+                                <p class="mt-1 text-[10.5px] leading-4 text-secondary" data-i18n="autotriage.hero.keywords">Keywords that influenced the classification</p>
+                                <div class="mt-2 flex flex-wrap gap-1.5" data-at-keywords></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-4 flex items-start gap-2 text-[12.5px] leading-5 text-secondary">
+                    <i data-lucide="code-2" class="mt-0.5 h-3.5 w-3.5 shrink-0" stroke-width="1.8"></i>
+                    <span data-i18n="autotriage.hero.trust">Open-source code on <a href="https://github.com/dipaoloalex-dev/AutoTriageNLP" target="_blank" rel="noopener noreferrer" class="font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70">GitHub</a>.</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== Operational flow (#journey) ===== -->
+        <section id="journey" aria-labelledby="journey-title" class="mx-auto mt-24 w-full max-w-[1200px] px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="autotriage.intro.eyebrow">Operational flow</p>
+                    <h2 id="journey-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="autotriage.intro.title">From request to decision, in four steps.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="autotriage.intro.desc">Enter a ticket or upload a CSV: the model assigns category and priority, hybrid rules protect urgent cases and LIME shows why.</p>
+                    <button type="button" data-flow-play aria-pressed="false" class="btn btn-ring reveal mt-4 [animation:animationIn_0.7s_ease-out_0.12s_both] animate-on-scroll">
+                        <i data-lucide="play" class="icon-play h-3.5 w-3.5" stroke-width="2"></i>
+                        <i data-lucide="square" class="icon-stop h-3.5 w-3.5" stroke-width="2"></i>
+                        <span data-i18n="autotriage.intro.watch">Watch the flow</span>
+                    </button>
+                </div>
+            </div>
+
+            <div data-flow-demo class="reveal mt-8 rounded-[28px] border border-border bg-surface p-3 sm:mt-10 sm:p-5 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                <div class="rounded-[22px] border border-border bg-background p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.flow.panel">AutoTriage NLP · analysis flow</span>
+                        <span class="flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-[10.5px] font-medium text-secondary"><span class="flow-live-dot h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="autotriage.flow.live">Flow ready</span></span>
+                    </div>
+                    <ol class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-4">
+                        <li class="at-flow-step is-active" data-flow-step><div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">01</span><i data-lucide="inbox" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div><span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="autotriage.flow.s1title">Enter the ticket</span><span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="autotriage.flow.s1sub">Free text, ready example or CSV file</span></li>
+                        <li class="at-flow-step" data-flow-step><div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">02</span><i data-lucide="scan-text" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div><span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="autotriage.flow.s2title">NLP analysis</span><span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="autotriage.flow.s2sub">TF-IDF and the multi-output model read the text</span></li>
+                        <li class="at-flow-step" data-flow-step><div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">03</span><i data-lucide="shield-check" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div><span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="autotriage.flow.s3title">Hybrid priority</span><span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="autotriage.flow.s3sub">The model proposes, critical rules correct</span></li>
+                        <li class="at-flow-step" data-flow-step><div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">04</span><i data-lucide="badge-check" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div><span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="autotriage.flow.s4title">Explained result</span><span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="autotriage.flow.s4sub">Category, priority, confidence and LIME keywords</span></li>
+                    </ol>
+                    <p class="mt-4 text-[11.5px] leading-5 text-secondary" data-i18n="autotriage.flow.note">Every answer shows confidence, priority probabilities and the words that mattered most: the operator can review and correct it at any time.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Functional architecture (#capabilities) ===== -->
+        <section id="capabilities" aria-labelledby="capabilities-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="autotriage.cap.eyebrow">Functional architecture</p>
+                    <h2 id="capabilities-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="autotriage.cap.title">Six areas, one shared logic.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="autotriage.cap.desc">From manual entry to CSV import, unified classification, hybrid priority, LIME and metrics: every part works on the same model.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 gap-3 sm:mt-10 md:grid-cols-2 xl:grid-cols-3 xl:gap-6">
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.10s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.f1.tag">Manual entry</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="pen-line" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="autotriage.f1.title">One ticket at a time, with an immediate answer.</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="autotriage.f1.desc">Type the ticket text or pick an example: the model returns category, priority and confidence in moments, ready for the operator to review.</p>
+                    <div class="relative z-[1] mt-auto pt-5">
+                                    <div class="mock-card at-cap-mock is-blue rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.f1.mockTitle">New ticket</span>
+                                            <span class="at-cap-badge rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary">220</span>
+                                        </div>
+                                        <div class="at-mini-input mt-2.5">Il server è down e non funzionano i servizi, urgenza!</div>
+                                        <div class="mt-1 text-right font-mono text-[9px] text-secondary">53 / 10.000</div>
+                                    </div>
+                    </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.14s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.f2.tag">CSV import</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="upload" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="autotriage.f2.title">Whole groups of tickets, in one pass.</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="autotriage.f2.desc">Drop a CSV file with the text column: the system classifies every row, summarises priorities and shows the results in a clean table.</p>
+                    <div class="relative z-[1] mt-auto pt-5">
+                                    <div class="mock-card at-cap-mock is-violet rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary">ticket_batch.csv</span>
+                                            <span class="at-cap-badge rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary">CSV</span>
+                                        </div>
+                                        <div class="at-dropzone mt-2.5">
+                                            <i data-lucide="upload" class="h-4 w-4 text-violet-600" stroke-width="1.7"></i>
+                                            <span class="text-[10.5px] font-medium text-primary" data-i18n="autotriage.f2.mockDrop">Drop the CSV file here</span>
+                                            <span class="at-pill is-violet" data-i18n="autotriage.f2.mockBrowse">Browse files</span>
+                                        </div>
+                                        <div class="at-progress mt-2.5"><span class="at-progress-fill"></span></div>
+                                        <div class="mt-2 flex items-center justify-between gap-2 text-[10px] text-secondary">
+                                            <span data-i18n="autotriage.f2.mockSummary">100 tickets analysed</span>
+                                            <span class="flex flex-wrap gap-1">
+                                                <span class="at-pill is-red" data-i18n="autotriage.f2.high">High 24</span>
+                                                <span class="at-pill is-amber" data-i18n="autotriage.f2.medium">Medium 41</span>
+                                                <span class="at-pill is-green" data-i18n="autotriage.f2.low">Low 35</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                    </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.18s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.f3.tag">Unified classification</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="git-branch" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="autotriage.f3.title">Two answers from a single model.</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="autotriage.f3.desc">A single MultiOutputClassifier estimates the destination category and ticket priority together, reducing steps and inconsistencies between the two outputs.</p>
+                    <div class="relative z-[1] mt-auto pt-5">
+                                    <div class="mock-card at-cap-mock is-green rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary">MultiOutputClassifier</span>
+                                            <span class="at-cap-badge rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary">1</span>
+                                        </div>
+                                        <div class="mt-2.5 grid grid-cols-2 gap-2">
+                                            <div class="at-result-tile">
+                                                <span class="at-mini-label" data-i18n="autotriage.hero.category">Category</span>
+                                                <strong class="at-mini-value" data-i18n="autotriage.cat.tech">Technical</strong>
+                                            </div>
+                                            <div class="at-result-tile">
+                                                <span class="at-mini-label" data-i18n="autotriage.hero.priority">Priority</span>
+                                                <button type="button" class="at-prio at-prio-switch is-high" data-at-f3-priority aria-pressed="false" aria-label="Switch priority between High and Low">
+                                                    <span data-i18n="autotriage.prio.high">High</span>
+                                                    <span data-i18n="autotriage.prio.low" hidden>Low</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <p class="mt-2.5 text-[10.5px] leading-4 text-secondary" data-i18n="autotriage.f3.mockOne">One model, two answers.</p>
+                                        <p class="mt-1 text-[10px] leading-4 text-secondary" data-i18n="autotriage.f3.mockHint">Click the priority to switch High / Low.</p>
+                                    </div>
+                    </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.22s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.f4.tag">Hybrid priority</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="sparkles" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="autotriage.f4.title">The model proposes, rules protect.</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="autotriage.f4.desc">The statistical prediction meets critical, dampening and positive-feedback keywords: urgent cases do not slip through and trivial ones are not inflated.</p>
+                    <div class="relative z-[1] mt-auto pt-5">
+                                    <div class="mock-card at-cap-mock is-amber rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.f4.mockTitle">Hybrid priority</span>
+                                            <span class="at-cap-badge rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary">ML + rules</span>
+                                        </div>
+                                        <div class="mt-2.5 flex flex-wrap gap-1.5">
+                                            <button type="button" class="at-token is-red" data-at-token aria-pressed="false">virus</button>
+                                            <button type="button" class="at-token is-red" data-at-token aria-pressed="false">blocco</button>
+                                            <button type="button" class="at-token is-red" data-at-token aria-pressed="false">urgent</button>
+                                            <button type="button" class="at-token is-green" data-at-token aria-pressed="false">senza urgenza</button>
+                                            <button type="button" class="at-token is-green" data-at-token aria-pressed="false">risolto</button>
+                                        </div>
+                                        <div class="mt-3 flex items-center justify-between gap-2 text-[10.5px] text-secondary">
+                                            <span data-i18n="autotriage.f4.mockTrigger">Detected trigger</span>
+                                            <span class="at-pill is-red">urgent → High</span>
+                                        </div>
+                                        <p class="mt-2 text-[10px] leading-4 text-secondary" data-i18n="autotriage.f4.mockHint">Click words to highlight them.</p>
+                                    </div>
+                    </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.26s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.f5.tag">LIME explanations</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="eye" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="autotriage.f5.title">Every decision has its words.</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="autotriage.f5.desc">LIME shows which terms pushed the model towards a category or priority: the operator sees the why, not just the result.</p>
+                    <div class="relative z-[1] mt-auto pt-5">
+                                    <div class="mock-card at-cap-mock is-teal rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.hero.why">Why this result?</span>
+                                            <span class="at-cap-badge rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary" data-i18n="autotriage.f5.mockBasis">LIME keywords</span>
+                                        </div>
+                                        <div class="mt-2.5 flex flex-col gap-2">
+                                            <div class="esg-row flex items-center gap-2.5" tabindex="0"><span class="w-14 text-[10.5px] font-medium text-primary">server</span><div class="at-lime-track"><span style="width:92%"></span></div><span class="w-8 text-right font-mono text-[9.5px] text-secondary">0.38</span></div>
+                                            <div class="esg-row flex items-center gap-2.5" tabindex="0"><span class="w-14 text-[10.5px] font-medium text-primary">down</span><div class="at-lime-track"><span style="width:74%"></span></div><span class="w-8 text-right font-mono text-[9.5px] text-secondary">0.31</span></div>
+                                            <div class="esg-row flex items-center gap-2.5" tabindex="0"><span class="w-14 text-[10.5px] font-medium text-primary">servizi</span><div class="at-lime-track"><span style="width:58%"></span></div><span class="w-8 text-right font-mono text-[9.5px] text-secondary">0.24</span></div>
+                                            <div class="esg-row flex items-center gap-2.5" tabindex="0"><span class="w-14 text-[10.5px] font-medium text-primary">urgenza</span><div class="at-lime-track"><span style="width:44%"></span></div><span class="w-8 text-right font-mono text-[9.5px] text-secondary">0.18</span></div>
+                                        </div>
+                                    </div>
+                    </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.30s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.f6.tag">Metrics &amp; comparison</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="bar-chart-3" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="autotriage.f6.title">Clear numbers, informed choices.</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="autotriage.f6.desc">Test-set metrics and a comparison between models trained on synthetic data and real tickets: a choice backed by facts, not gut feeling.</p>
+                    <div class="relative z-[1] mt-auto pt-5">
+                                    <div class="mock-card at-cap-mock is-red rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary">Test set · 3.999</span>
+                                            <span class="at-cap-badge rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary">3.999</span>
+                                        </div>
+                                        <div class="mt-2.5 grid grid-cols-2 gap-2">
+                                            <div class="at-result-tile sky-metric" data-value="59" data-step="1" data-min="0" data-max="100" data-unit="%">
+                                                <span class="at-mini-label" data-i18n="autotriage.hero.category">Category</span>
+                                                <div class="flex items-center justify-between gap-1">
+                                                    <strong class="sky-value font-display text-[19px] font-[525] leading-none text-blue-600">59%</strong>
+                                                    <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                                        <button type="button" class="sky-btn" data-dir="1" aria-label="Increase category score"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                        <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease category score"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="at-result-tile sky-metric" data-value="46" data-step="1" data-min="0" data-max="100" data-unit="%">
+                                                <span class="at-mini-label" data-i18n="autotriage.hero.priority">Priority</span>
+                                                <div class="flex items-center justify-between gap-1">
+                                                    <strong class="sky-value font-display text-[19px] font-[525] leading-none text-orange-600">46%</strong>
+                                                    <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                                        <button type="button" class="sky-btn" data-dir="1" aria-label="Increase priority score"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                        <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease priority score"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-2.5 flex flex-col gap-1.5 text-[10.5px]">
+                                            <span class="text-secondary" data-i18n="autotriage.f6.mockComparison">Real vs synthetic</span>
+                                            <div class="flex items-center gap-2"><span class="w-16 text-[10px] text-secondary" data-i18n="autotriage.f6.mockReal">Real 59%</span><div class="at-compare-track"><span class="is-good" style="width:59%"></span></div></div>
+                                            <div class="flex items-center gap-2"><span class="w-16 text-[10px] text-secondary" data-i18n="autotriage.f6.mockSynthetic">Synthetic 51%</span><div class="at-compare-track"><span style="width:51%"></span></div></div>
+                                        </div>
+                                    </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== Operational scenarios (#operations) ===== -->
+        <section id="operations" aria-labelledby="operations-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="autotriage.ops.eyebrow">Operational scenarios</p>
+                    <h2 id="operations-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="autotriage.ops.title">Three requests, three immediate answers.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="autotriage.ops.desc">From a technical outage to an administrative request and a customer you cannot lose: here is how everyday support work changes.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 sm:mt-10" data-tabs>
+                <div role="tablist" aria-label="AutoTriage NLP scenarios" class="no-scrollbar -mx-6 flex items-center gap-0.5 overflow-x-auto overflow-y-hidden px-6 sm:mx-0 sm:px-0">
+                    <button type="button" role="tab" aria-selected="true" data-tab="tech" class="tab-btn"><span class="tab-bg"></span><span class="relative" data-i18n="autotriage.ops.tab1">Technical support</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-tab="admin" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="autotriage.ops.tab2">Administration</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-tab="sales" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="autotriage.ops.tab3">Sales</span></button>
+                </div>
+                <div data-panel="tech" class="ops-panel mt-4 rounded-[28px] border border-border bg-surface p-6 sm:p-8">
+                    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+                        <div>
+                            <h3 class="font-display text-[26px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-pretty sm:text-[30px]" data-i18n="autotriage.ops.p1title">Server down? Straight to the right team.</h3>
+                            <dl class="mt-5 grid gap-2.5 text-[13px] leading-5">
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-secondary" data-i18n="autotriage.ops.before">Before</dt><dd class="text-secondary" data-i18n="autotriage.ops.p1before">The report lands in a generic queue and the urgency surfaces late.</dd></div>
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="autotriage.ops.after">After</dt><dd class="font-medium text-primary" data-i18n="autotriage.ops.p1after">The ticket is classified as Technical with High priority: the words server, down and urgency explain why.</dd></div>
+                            </dl>
+                        </div>
+                        <div class="mock-card at-ops-mock rounded-2xl p-4">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.ops.panel">Model result</span>
+                                <span class="flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>LIVE</span>
+                            </div>
+                            <div class="mt-3 rounded-xl border border-border bg-surface p-3">
+                                <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.ops.ticket">Ticket</span>
+                                <p class="mt-1 text-[12px] leading-5 text-primary">Il server è down e non funzionano i servizi, urgenza!</p>
+                            </div>
+                            <div class="mt-2.5 grid grid-cols-2 gap-2">
+                                <div class="at-result-tile">
+                                    <span class="at-mini-label" data-i18n="autotriage.hero.category">Category</span>
+                                    <strong class="at-mini-value" data-i18n="autotriage.cat.tech">Technical</strong>
+                                </div>
+                                <div class="at-result-tile">
+                                    <span class="at-mini-label" data-i18n="autotriage.hero.priority">Priority</span>
+                                    <div class="flex items-center gap-1.5" data-at-prio-level data-value="2">
+                                        <span class="at-prio is-high" data-at-prio-label>High</span>
+                                        <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                            <button type="button" class="sky-btn" data-dir="1" aria-label="Increase priority"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                            <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease priority"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <div class="flex items-center justify-between text-[11px]"><span class="text-secondary" data-i18n="autotriage.hero.confidence">Confidence</span><span class="font-semibold text-emerald-700">60.1%</span></div>
+                                <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-primary/[0.06]"><div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-500" style="width:60.1%"></div></div>
+                            </div>
+                            <div class="mt-3">
+                                <span class="text-[10.5px] text-secondary" data-i18n="autotriage.ops.trigger">Keywords</span>
+                                <div class="mt-1.5 flex flex-wrap gap-1.5"><span class="at-keyword">server</span><span class="at-keyword">down</span><span class="at-keyword">servizi</span><span class="at-keyword">urgenza</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div data-panel="admin" class="ops-panel mt-4 rounded-[28px] border border-border bg-surface p-6 sm:p-8" hidden>
+                    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+                        <div>
+                            <h3 class="font-display text-[26px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-pretty sm:text-[30px]" data-i18n="autotriage.ops.p2title">Invoices without manual hand-offs.</h3>
+                            <dl class="mt-5 grid gap-2.5 text-[13px] leading-5">
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-secondary" data-i18n="autotriage.ops.before">Before</dt><dd class="text-secondary" data-i18n="autotriage.ops.p2before">Invoices and admin requests get mixed with other tickets and change hands several times.</dd></div>
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="autotriage.ops.after">After</dt><dd class="font-medium text-primary" data-i18n="autotriage.ops.p2after">The Administrative team gets the request immediately with Medium priority, ready to work on.</dd></div>
+                            </dl>
+                        </div>
+                        <div class="mock-card at-ops-mock rounded-2xl p-4">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.ops.panel">Model result</span>
+                                <span class="flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>LIVE</span>
+                            </div>
+                            <div class="mt-3 rounded-xl border border-border bg-surface p-3">
+                                <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.ops.ticket">Ticket</span>
+                                <p class="mt-1 text-[12px] leading-5 text-primary">Ho problemi con il sistema fatturazione per emettere le fatture.</p>
+                            </div>
+                            <div class="mt-2.5 grid grid-cols-2 gap-2">
+                                <div class="at-result-tile">
+                                    <span class="at-mini-label" data-i18n="autotriage.hero.category">Category</span>
+                                    <strong class="at-mini-value" data-i18n="autotriage.cat.admin">Administrative</strong>
+                                </div>
+                                <div class="at-result-tile">
+                                    <span class="at-mini-label" data-i18n="autotriage.hero.priority">Priority</span>
+                                    <div class="flex items-center gap-1.5" data-at-prio-level data-value="1">
+                                        <span class="at-prio is-medium" data-at-prio-label>Medium</span>
+                                        <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                            <button type="button" class="sky-btn" data-dir="1" aria-label="Increase priority"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                            <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease priority"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <div class="flex items-center justify-between text-[11px]"><span class="text-secondary" data-i18n="autotriage.hero.confidence">Confidence</span><span class="font-semibold text-emerald-700">65.0%</span></div>
+                                <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-primary/[0.06]"><div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-500" style="width:65.0%"></div></div>
+                            </div>
+                            <div class="mt-3">
+                                <span class="text-[10.5px] text-secondary" data-i18n="autotriage.ops.trigger">Keywords</span>
+                                <div class="mt-1.5 flex flex-wrap gap-1.5"><span class="at-keyword">fatturazione</span><span class="at-keyword">fatture</span><span class="at-keyword">sistema</span><span class="at-keyword">problemi</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div data-panel="sales" class="ops-panel mt-4 rounded-[28px] border border-border bg-surface p-6 sm:p-8" hidden>
+                    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+                        <div>
+                            <h3 class="font-display text-[26px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-pretty sm:text-[30px]" data-i18n="autotriage.ops.p3title">An important customer does not wait in line.</h3>
+                            <dl class="mt-5 grid gap-2.5 text-[13px] leading-5">
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-secondary" data-i18n="autotriage.ops.before">Before</dt><dd class="text-secondary" data-i18n="autotriage.ops.p3before">A cancellation request risks waiting behind routine tickets.</dd></div>
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="autotriage.ops.after">After</dt><dd class="font-medium text-primary" data-i18n="autotriage.ops.p3after">Hybrid priority recognises urgent wording and puts the ticket at the top of the Sales queue.</dd></div>
+                            </dl>
+                        </div>
+                        <div class="mock-card at-ops-mock rounded-2xl p-4">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.ops.panel">Model result</span>
+                                <span class="flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>LIVE</span>
+                            </div>
+                            <div class="mt-3 rounded-xl border border-border bg-surface p-3">
+                                <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="autotriage.ops.ticket">Ticket</span>
+                                <p class="mt-1 text-[12px] leading-5 text-primary">Cliente importante che vuole annullare il contratto, gestire subito!</p>
+                            </div>
+                            <div class="mt-2.5 grid grid-cols-2 gap-2">
+                                <div class="at-result-tile">
+                                    <span class="at-mini-label" data-i18n="autotriage.hero.category">Category</span>
+                                    <strong class="at-mini-value" data-i18n="autotriage.cat.sales">Commercial</strong>
+                                </div>
+                                <div class="at-result-tile">
+                                    <span class="at-mini-label" data-i18n="autotriage.hero.priority">Priority</span>
+                                    <div class="flex items-center gap-1.5" data-at-prio-level data-value="2">
+                                        <span class="at-prio is-high" data-at-prio-label>High</span>
+                                        <span class="sky-controls flex shrink-0 flex-col gap-px">
+                                            <button type="button" class="sky-btn" data-dir="1" aria-label="Increase priority"><i data-lucide="chevron-up" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                            <button type="button" class="sky-btn" data-dir="-1" aria-label="Decrease priority"><i data-lucide="chevron-down" class="h-3.5 w-3.5 pointer-events-none" stroke-width="2.5"></i></button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <div class="flex items-center justify-between text-[11px]"><span class="text-secondary" data-i18n="autotriage.hero.confidence">Confidence</span><span class="font-semibold text-emerald-700">72.0%</span></div>
+                                <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-primary/[0.06]"><div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-500" style="width:72.0%"></div></div>
+                            </div>
+                            <div class="mt-3">
+                                <span class="text-[10.5px] text-secondary" data-i18n="autotriage.ops.trigger">Keywords</span>
+                                <div class="mt-1.5 flex flex-wrap gap-1.5"><span class="at-keyword">cliente</span><span class="at-keyword">contratto</span><span class="at-keyword">annullare</span><span class="at-keyword">subito</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Technology infrastructure (#stack) ===== -->
+        <section id="stack" aria-labelledby="stack-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="autotriage.stack.eyebrow">Technology infrastructure</p>
+                    <h2 id="stack-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="autotriage.stack.title">Proven technologies, layer by layer.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="autotriage.stack.desc">From model to frontend: solid, readable tools chosen to make the project easy to train, run and explain.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-8 sm:mt-10">
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.10s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="autotriage.stack.catBackend">Backend &amp; API</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:python" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#3776AB"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Python</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.rolePython">Language for model and API</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:fastapi" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#009688"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">FastAPI</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.roleFastapi">REST API framework</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="server" class="tech-logo h-9 w-9" style="color:#499383" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Uvicorn</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.roleUvicorn">ASGI server</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="shield-check" class="tech-logo h-9 w-9" style="color:#E92063" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Pydantic</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.rolePydantic">Data validation</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="autotriage.stack.catMl">Machine learning &amp; NLP</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="brain-circuit" class="tech-logo h-9 w-9" style="color:#F7931E" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Scikit-Learn</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.roleSklearn">Machine learning pipeline</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="type" class="tech-logo h-9 w-9" style="color:#1084fe" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">TF-IDF</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.roleTfidf">Text vectorisation</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="git-branch" class="tech-logo h-9 w-9" style="color:#7c3aed" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">MultiOutputClassifier</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.roleMulti">Category and priority prediction</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="sparkles" class="tech-logo h-9 w-9" style="color:#0d9488" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">LIME</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.roleLime">Decision explanations</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.20s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="autotriage.stack.catFrontend">Frontend &amp; charts</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:nextdotjs" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#111111"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Next.js</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.roleNext">Full-stack React framework</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:react" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#61DAFB"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">React</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.roleReact">User interface</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:typescript" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#3178C6"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">TypeScript</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.roleTypescript">Typed frontend</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:chartdotjs" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#FF6384"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Chart.js</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.roleChart">Interactive charts</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="autotriage.stack.catDelivery">Data &amp; delivery</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="table-2" class="tech-logo h-9 w-9" style="color:#150458" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Pandas</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.rolePandas">Data preparation</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="package" class="tech-logo h-9 w-9" style="color:#b45309" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Joblib</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.roleJoblib">Model persistence</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:docker" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#2496ED"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Docker</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.roleDocker">Reproducible containers</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="layers" class="tech-logo h-9 w-9" style="color:#0db7ed" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Docker Compose</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="autotriage.stack.roleCompose">Multi-service environment</span>
+                            </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- ===== Insights + CTA (#get-started) ===== -->
+        <section id="get-started" aria-labelledby="get-started-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <p class="reveal mb-8 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty sm:mb-10 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="autotriage.cta.eyebrow">Insights</p>
+            <div class="flex flex-col items-center rounded-[28px] border border-border bg-background px-6 py-16 text-center sm:py-20">
+                <h2 id="get-started-title" class="reveal font-display text-[32px] font-[525] leading-[1.1] tracking-[-0.005em] text-primary text-balance sm:text-[40px] [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="autotriage.cta.panelTitle">Want to see the code or talk about it?</h2>
+                <p class="reveal mt-4 max-w-[54ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="autotriage.cta.panelDesc">AutoTriage NLP started as a university project: the public repository includes training, backend, frontend and tests. I can walk you through the architecture, hybrid priority and LIME explainability.</p>
+                <div class="reveal mt-8 flex flex-wrap justify-center gap-2 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <a href="https://github.com/dipaoloalex-dev/AutoTriageNLP" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="autotriage.cta.btn1">View on GitHub</a>
+                    <a href="../../index.html" class="btn btn-ring" data-i18n="autotriage.cta.btn2">Back to home</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="mx-auto mt-20 w-full max-w-[1200px] px-6 pb-10 sm:mt-24 sm:px-8">
+        <div aria-hidden="true" class="section-rule mb-0"></div>
+
+        <div class="flex flex-col gap-3 border-b border-border py-5 text-[14px] leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+            <p class="min-w-0 text-pretty"><span class="font-medium text-primary" data-i18n="footer.stripTitle">Have a project in mind?</span> <span class="text-secondary" data-i18n="footer.stripSub">Let's talk about your next platform.</span></p>
+            <div class="flex shrink-0 items-center gap-x-6">
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="arrow-link"><span data-i18n="footer.email">Email</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                <a href="../../cv/index.html" class="arrow-link"><span data-i18n="nav.cv">CV</span><i data-lucide="arrow-up-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 pt-10 lg:grid-cols-[minmax(0,1.3fr)_1px_minmax(0,4fr)]">
+            <div class="flex flex-col gap-6">
+                <a href="../../index.html" aria-label="Alex Di Paolo — Portfolio" class="inline-flex items-center gap-2.5 text-primary">
+                    <img src="../../images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                    <span class="font-mono text-[17px] uppercase leading-none tracking-[0.02em]">Alex Di Paolo</span>
+                </a>
+                <p class="max-w-[26ch] text-[14px] leading-6 text-secondary" data-i18n="footer.desc">Software Developer &amp; IT System Designer based in Naples, Italy.</p>
+            </div>
+
+            <div aria-hidden="true" class="hidden bg-border lg:block"></div>
+
+            <div class="grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col1">Projects</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="../autotriage/autotriage.html" class="footer-link">AutoTriage NLP</a></li>
+                        <li><a href="../athena/athena.html" class="footer-link">Athena</a></li>
+                        <li><a href="../easywork/easywork.html" class="footer-link">Easy Work</a></li>
+                        <li><a href="../akerus/akerus.html" class="footer-link">Akerus S.C.A.R.L.</a></li>
+                        <li><a href="../skyfly/skyfly.html" class="footer-link">SkyFly</a></li>
+                        <li><a href="../esgate/esgate.html" class="footer-link">ESGATE</a></li>
+                        <li><a href="../kairos/kairos.html" class="footer-link">Kairos Tech Lab</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col4">Contact</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="footer-link">Email</a></li>
+                        <li><a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a></li>
+                        <li><a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
+                        <li><a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col5">Site</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="../../index.html#home" class="footer-link" data-i18n="nav.home">Home</a></li>
+                        <li><a href="../../index.html#projects" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+                        <li><a href="../../index.html#process" class="footer-link" data-i18n="nav.process">Method</a></li>
+                        <li><a href="../../index.html#contact" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-[13px] leading-5 text-secondary sm:flex-row sm:items-center sm:justify-between">
+            <p data-i18n="footer.rights">© 2026 Alex Di Paolo. All rights reserved.</p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <button type="button" class="footer-link cursor-pointer underline underline-offset-2" onclick="window.CookieConsent && window.CookieConsent.openPreferences()" data-i18n="footer.cookies">Cookie preferences</button>
+                <a href="#top" class="footer-link inline-flex items-center gap-1" data-i18n="footer.top">Back to top</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== Cookie Consent Banner ===== -->
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+        <h3 class="cookie-banner__title" data-i18n="cookie.title">Cookies &amp; Privacy</h3>
+        <p class="cookie-banner__text" data-i18n="cookie.text">This portfolio uses anonymous analytics cookies (Google Analytics) to understand how visitors use the site. No personal data is stored or sold. When you decide to get in touch — with your phone number on <a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer">WhatsApp</a> or your email address — your details are used only to reply to you.</p>
+        <div class="cookie-banner__actions">
+            <button class="cookie-btn cookie-btn--primary" id="cookieBannerAcceptAll" data-i18n="cookie.accept">Accept all</button>
+            <button class="cookie-btn cookie-btn--ghost" id="cookieBannerNecessary" data-i18n="cookie.necessary">Only necessary</button>
+            <button class="cookie-btn cookie-btn--link" id="cookieBannerManage" data-i18n="cookie.manage">Manage preferences</button>
+        </div>
+    </div>
+
+    <!-- ===== Cookie Preferences Modal ===== -->
+    <div class="cookie-prefs" id="cookiePreferences" role="dialog" aria-modal="true" aria-label="Cookie preferences">
+        <div class="cookie-prefs__modal">
+            <div class="cookie-prefs__header">
+                <h3 class="cookie-prefs__title" data-i18n="cookie.prefsTitle">Cookie Preferences</h3>
+                <button class="cookie-prefs__close" id="cookiePrefsClose" aria-label="Close">&times;</button>
+            </div>
+            <p class="cookie-prefs__intro" data-i18n="cookie.prefsIntro">Choose which cookies you allow. Necessary cookies are always active because the site cannot work without them.</p>
+
+            <div class="cookie-prefs__item">
+                <div>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.reqName">Necessary</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.reqDesc">Required for the site to function and to remember your consent choice.</p>
+                </div>
+                <span class="cookie-prefs__badge" data-i18n="cookie.always">Always active</span>
+            </div>
+
+            <div class="cookie-prefs__item">
+                <div>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.anaName">Analytics</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.anaDesc">Anonymous statistics (Google Analytics 4) about how visitors use the portfolio. No personal data is collected.</p>
+                </div>
+                <label class="cookie-switch">
+                    <input type="checkbox" id="cookiePrefsAnalytics">
+                    <span class="cookie-switch__slider"></span>
+                </label>
+            </div>
+
+            <div class="cookie-prefs__footer">
+                <button class="cookie-btn cookie-btn--primary" id="cookiePrefsSave" data-i18n="cookie.save">Save preferences</button>
+                <button class="cookie-btn cookie-btn--ghost" id="cookiePrefsAcceptAll" data-i18n="cookie.accept">Accept all</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../../banner/cookie_banner.js?v=5"></script>
+
+</body>
+
+</html>
+

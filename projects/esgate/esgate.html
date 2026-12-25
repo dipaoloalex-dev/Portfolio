@@ -1,0 +1,868 @@
+<!--
+  File: projects/esgate/esgate.html
+  Description: Dedicated product page for ESGATE, the versioned ESG rule engine:
+               company profile, KPI catalogue, tri-state applicability, parametric
+               scoring, evidence evaluation, emission gate and immutable report
+               snapshots. All back-office screens are live HTML/CSS mock-ups with
+               sample data.
+  Structure: Grok-inspired product page with hero, workflow, capabilities, method
+             tabs, product tour, full back-office map, stack & security, closing
+             CTA and footer.
+  Linked files: ../../style.css, esgate.css, ../../script.js, ../../banner/cookie_banner.*,
+                ../../fonts/inter.css, ../../fonts/display.css, ../../vendor/lucide.min.js
+-->
+
+<html lang="en" data-theme="light" data-page="esgate" class="antialiased">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESGATE — ESG Rule Engine &amp; Verifiable Assessment | Alex Di Paolo</title>
+    <meta name="description"
+        content="ESGATE is a versioned ESG rule engine: company profile, 1,309 KPI catalogue, tri-state applicability, parametric scoring, evidence gate and immutable report snapshots.">
+    <meta name="theme-color" content="#f8f8f6">
+    <script>
+        try { window.__portfolioTheme = localStorage.getItem("portfolio-theme-v2") || "light"; }
+        catch (e) { window.__portfolioTheme = "light"; }
+        document.documentElement.setAttribute("data-theme", window.__portfolioTheme);
+        try { window.__portfolioLang = localStorage.getItem("portfolio-lang") || "en"; }
+        catch (e) { window.__portfolioLang = "en"; }
+        document.documentElement.setAttribute("lang", window.__portfolioLang);
+    </script>
+    <link rel="canonical" href="https://dipaoloalex-dev.github.io/Portfolio/projects/esgate/esgate.html">
+    <link rel="icon" href="../../images/favicons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicons/favicon_32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicons/favicon_16x16.png">
+    <link rel="apple-touch-icon" href="../../images/favicons/apple_touch_icon.png">
+    <link rel="manifest" href="../../images/favicons/site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ESGATE — ESG Rule Engine &amp; Verifiable Assessment">
+    <meta property="og:description"
+        content="From company profile to a verifiable technical dossier: versioned rules, tri-state triggers, decimal scoring, evidence gate and immutable snapshots.">
+    <meta property="og:url" content="https://dipaoloalex-dev.github.io/Portfolio/projects/esgate/esgate.html">
+    <meta property="og:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/avatar.png">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ESGATE — ESG Rule Engine &amp; Verifiable Assessment">
+    <meta name="twitter:description"
+        content="From company profile to a verifiable technical dossier: versioned rules, tri-state triggers, decimal scoring, evidence gate and immutable snapshots.">
+    <meta name="twitter:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/avatar.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'rgb(var(--rgb-primary) / <alpha-value>)',
+                        secondary: 'rgb(var(--rgb-secondary) / <alpha-value>)',
+                        border: 'rgb(var(--rgb-border) / <alpha-value>)',
+                        card: 'rgb(var(--rgb-card) / <alpha-value>)',
+                        background: 'rgb(var(--rgb-background) / <alpha-value>)',
+                        ivory: 'rgb(var(--rgb-ivory) / <alpha-value>)',
+                        surface: 'rgb(var(--rgb-surface) / <alpha-value>)',
+                        surface2: 'rgb(var(--rgb-surface2) / <alpha-value>)',
+                        brand: '#1084fe',
+                        accent: '#ff6a00'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        display: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'sans-serif'],
+                        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+                    },
+                    screens: {
+                        tablet: '830px',
+                        desktop: '1440px'
+                    }
+                }
+            },
+            future: { hoverOnlyWhenSupported: true }
+        };
+    </script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="../../vendor/lucide.min.js" defer></script>
+    <link rel="preload" href="../../fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="stylesheet" href="../../fonts/inter.css">
+    <link rel="stylesheet" href="../../fonts/display.css">
+    <link rel="stylesheet" href="../../style.css?v=33">
+    <link rel="stylesheet" href="esgate.css?v=1">
+    <link rel="stylesheet" href="../../banner/cookie_banner.css?v=6">
+    <script src="../../script.js?v=27" defer></script>
+</head>
+
+<body class="min-h-screen overflow-x-hidden bg-ivory text-primary font-sans antialiased selection:bg-primary/10">
+
+    <!-- Shared inline symbol: ESGATE mark (reproduced as vector) -->
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+        <symbol id="esgate-mark-symbol" viewBox="0 0 64 46">
+            <path d="M4 7 H32 L26 14 H11 V19 H28 L22 26 H11 V31 H29 L23 38 H4 Z" fill="currentColor"/>
+            <path d="M30 27 L47 11 M39 11 H47 V19" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M38 34 H56 L50 27" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+        </symbol>
+    </svg>
+
+    <!-- ===== Fixed Header ===== -->
+    <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50">
+        <div class="relative flex h-14 items-center justify-between gap-2 px-3">
+            <a href="../../index.html" aria-label="Alex Di Paolo — Portfolio" class="header-logo flex shrink-0 items-center gap-2.5 px-2 text-primary">
+                <img src="../../images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                <span class="font-mono text-[13px] uppercase leading-none tracking-[0.02em] hidden sm:inline">Alex Di Paolo</span>
+            </a>
+
+            <nav aria-label="ESGATE sections" class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
+                <ul class="flex items-center">
+                    <li><a href="#overview" data-nav="overview" class="site-nav-link nav-item is-active" data-i18n="esgate.nav.overview">Overview</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link nav-item" data-i18n="esgate.nav.journey">Operational flow</a></li>
+                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link nav-item" data-i18n="esgate.nav.capabilities">Functional architecture</a></li>
+                    <li><a href="#method" data-nav="method" class="site-nav-link nav-item" data-i18n="esgate.nav.method">Operational scenarios</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="esgate.nav.stack">Technology infrastructure</a></li>
+                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link nav-item" data-i18n="esgate.nav.project">Insights</a></li>
+                </ul>
+            </nav>
+
+            <div class="me-[3px] flex shrink-0 items-center">
+                <button type="button" id="langBtn" class="icon-pill ml-1" aria-label="Switch to Italian">
+                    <span id="langFlag" aria-hidden="true">🇬🇧</span>
+                </button>
+                <button type="button" id="themeBtn" class="icon-pill ml-1" aria-label="Switch to light theme" aria-pressed="false">
+                    <i data-lucide="sun" class="icon-sun h-[18px] w-[18px]" stroke-width="1.8"></i>
+                    <i data-lucide="moon" class="icon-moon h-[18px] w-[18px]" stroke-width="1.8"></i>
+                </button>
+                <a href="../../index.html#contact" class="btn btn-ring group relative ml-3.5 hidden sm:inline-flex">
+                    <span data-i18n="esgate.nav.contact">Contact</span>
+                    <span aria-hidden="true" class="btn-fill" data-i18n="esgate.nav.contact">Contact</span>
+                </a>
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn ml-1 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-top"></span>
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-bottom"></span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu lg:hidden" hidden>
+            <nav aria-label="Mobile sections" class="mx-auto w-full max-w-[1200px] px-6 pb-5 pt-1 sm:px-8">
+                <ul class="flex flex-col">
+                    <li><a href="#overview" data-nav="overview" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.overview">Overview</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.journey">Operational flow</a></li>
+                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.capabilities">Functional architecture</a></li>
+                    <li><a href="#method" data-nav="method" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.method">Operational scenarios</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.stack">Technology infrastructure</a></li>
+                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.project">Insights</a></li>
+                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="esgate.nav.back">Back to home</a></li>
+                </ul>
+                <a href="../../index.html#contact" class="btn btn-primary mt-4 w-full" data-i18n="esgate.nav.contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- ===== Hero (#overview) ===== -->
+        <section id="overview" aria-labelledby="esgate-title" class="mx-auto w-full max-w-[1200px] scroll-mt-20 px-6 pt-28 sm:px-8 sm:pt-32">
+            <div class="reveal mb-7 flex flex-wrap items-center gap-x-2 gap-y-3 text-[13px] text-secondary [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
+                <span class="font-mono uppercase tracking-[0.02em] text-primary">ESGATE</span>
+                <span class="sm:ml-2 sm:border-l sm:border-border sm:pl-4" data-i18n="esgate.hero.eyebrowRole">Versioned ESG rule engine</span>
+            </div>
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-6 lg:gap-y-0 lg:pb-4">
+                <div class="reveal lg:col-span-7 lg:row-start-1 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                    <h1 id="esgate-title" class="font-display text-[44px] font-[525] leading-[1.02] tracking-[-0.01em] text-primary text-balance sm:text-[60px] lg:pr-10 lg:text-[68px]" data-i18n="esgate.hero.title">ESG assessment,<br class="hidden lg:block"> built like a rule engine.</h1>
+                </div>
+                <div class="reveal lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:pt-2 [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
+                    <p class="text-[18px] leading-[30px] text-pretty">
+                        <span class="font-medium text-primary" data-i18n="esgate.hero.lead">Versioned rules, parametric formulas and immutable snapshots: from the company profile to a verifiable technical dossier.</span>
+                        <span class="text-secondary" data-i18n="esgate.hero.sub">ESGATE profiles a company, selects the applicable ESG KPIs, qualifies supporting evidence and produces a downloadable, reproducible report. It is not a certification, a public rating or a substitute for ESRS/CSRD reporting — every output states its limits.</span>
+                    </p>
+                </div>
+                <div class="reveal flex flex-wrap gap-2 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-8 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+                    <a href="#capabilities" class="btn btn-primary" data-i18n="esgate.hero.cta1">See how it works</a>
+                    <a href="../../index.html#contact" class="btn btn-ring" data-i18n="esgate.hero.cta2">Talk about the project</a>
+                </div>
+            </div>
+
+            <!-- Hero showcase -->
+            <div class="reveal mt-10 sm:mt-12 [animation:animationIn_0.8s_ease-out_0.25s_both] animate-on-scroll">
+                <div class="esgate-hero-stage relative overflow-hidden rounded-[32px] border border-border bg-surface p-3 sm:p-5 lg:p-6">
+                    <div aria-hidden="true" class="esgate-glow"></div>
+                    <div class="relative grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] lg:gap-4">
+                        <div class="flex flex-col rounded-[24px] border border-border bg-background p-4 sm:p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span aria-hidden="true" class="esgate-hero-orb flex h-6 w-6 shrink-0 items-center justify-center rounded-full"><i data-lucide="scale" class="h-3.5 w-3.5" stroke-width="1.8"></i></span>
+                                    <span class="text-[13px] font-medium text-primary" data-i18n="esgate.hero.panelTitle">Dashboard</span>
+                                </div>
+                                <span class="flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[10.5px] font-medium text-emerald-700"><span class="relative flex h-1.5 w-1.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60"></span><span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"></span></span><span>Live</span></span>
+                            </div>
+                            <div class="mt-4 grid grid-cols-3 gap-2">
+                                <div class="esgate-hero-stat" data-esgate-metric data-value="1309" data-step="1" data-min="0" data-max="99999" data-decimals="0"><span class="esgate-hero-stat-label" data-i18n="esgate.hero.statKpi">KPIs in the catalogue</span><span class="flex items-center justify-between gap-1"><span class="esgate-hero-stat-value esgate-metric-value">1,309</span><span class="flex shrink-0 flex-col gap-px"><button type="button" class="esgate-step-btn" data-dir="1" aria-label="Increase kpis in the catalogue"><i data-lucide="chevron-up" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button><button type="button" class="esgate-step-btn" data-dir="-1" aria-label="Decrease kpis in the catalogue"><i data-lucide="chevron-down" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button></span></span></div>
+                                <div class="esgate-hero-stat" data-esgate-metric data-value="100" data-step="1" data-min="0" data-max="9999" data-decimals="0"><span class="esgate-hero-stat-label" data-i18n="esgate.hero.statRules">Active rules</span><span class="flex items-center justify-between gap-1"><span class="esgate-hero-stat-value esgate-metric-value">100</span><span class="flex shrink-0 flex-col gap-px"><button type="button" class="esgate-step-btn" data-dir="1" aria-label="Increase active rules"><i data-lucide="chevron-up" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button><button type="button" class="esgate-step-btn" data-dir="-1" aria-label="Decrease active rules"><i data-lucide="chevron-down" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button></span></span></div>
+                                <div class="esgate-hero-stat" data-esgate-metric data-value="19" data-step="1" data-min="0" data-max="999" data-decimals="0"><span class="esgate-hero-stat-label" data-i18n="esgate.hero.statBlocks">Profile blocks</span><span class="flex items-center justify-between gap-1"><span class="esgate-hero-stat-value esgate-metric-value">19</span><span class="flex shrink-0 flex-col gap-px"><button type="button" class="esgate-step-btn" data-dir="1" aria-label="Increase profile blocks"><i data-lucide="chevron-up" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button><button type="button" class="esgate-step-btn" data-dir="-1" aria-label="Decrease profile blocks"><i data-lucide="chevron-down" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button></span></span></div>
+                            </div>
+                            <div class="mt-4 flex flex-1 flex-col overflow-hidden rounded-2xl border border-border">
+                                <div class="flex items-center justify-between border-b border-border bg-surface/60 px-3.5 py-2.5">
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.hero.pathTitle">Assessment path</span>
+                                    <span class="font-mono text-[10px] text-secondary" data-i18n="esgate.hero.pathNote">From profile to snapshot</span>
+                                </div>
+                                <ol class="flex flex-1 flex-col divide-y divide-border text-[11.5px]">
+                                    <li class="esgate-hero-step is-active flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">01</span><span class="min-w-0 flex-1"><span class="block truncate font-medium text-primary" data-i18n="esgate.hero.step1title">Company profile</span><span class="block truncate text-[10px] text-secondary" data-i18n="esgate.hero.step1sub">Perimeter, NACE and regulatory triggers</span></span><span class="esgate-hero-tag" data-i18n="esgate.hero.step1tag">Profile</span></li>
+                                    <li class="esgate-hero-step flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">02</span><span class="min-w-0 flex-1"><span class="block truncate font-medium text-primary" data-i18n="esgate.hero.step2title">KPI catalogue</span><span class="block truncate text-[10px] text-secondary" data-i18n="esgate.hero.step2sub">1,309 versioned indicators</span></span><span class="esgate-hero-tag" data-i18n="esgate.hero.step2tag">KPI</span></li>
+                                    <li class="esgate-hero-step flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">03</span><span class="min-w-0 flex-1"><span class="block truncate font-medium text-primary" data-i18n="esgate.hero.step3title">Activation</span><span class="block truncate text-[10px] text-secondary" data-i18n="esgate.hero.step3sub">True, false or to verify</span></span><span class="esgate-hero-tag" data-i18n="esgate.hero.step3tag">Rules</span></li>
+                                    <li class="esgate-hero-step flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">04</span><span class="min-w-0 flex-1"><span class="block truncate font-medium text-primary" data-i18n="esgate.hero.step4title">Scoring</span><span class="block truncate text-[10px] text-secondary" data-i18n="esgate.hero.step4sub">Weights, modules and a single rounding</span></span><span class="esgate-hero-tag" data-i18n="esgate.hero.step4tag">Scoring</span></li>
+                                    <li class="esgate-hero-step flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">05</span><span class="min-w-0 flex-1"><span class="block truncate font-medium text-primary" data-i18n="esgate.hero.step5title">Report &amp; snapshot</span><span class="block truncate text-[10px] text-secondary" data-i18n="esgate.hero.step5sub">Emission gate and immutable versions</span></span><span class="esgate-hero-tag" data-i18n="esgate.hero.step5tag">Outcome</span></li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-3 lg:gap-4">
+                            <div class="flex flex-1 flex-col rounded-[24px] border border-border bg-background p-4 sm:p-5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.hero.rulesTitle">Versioned rules</span>
+                                    <span class="rounded-full bg-primary/[0.06] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.02em] text-secondary">SOV v2.8</span>
+                                </div>
+                                <div class="mt-3 flex flex-col gap-1.5">
+                                    <div class="esgate-hero-list-row flex items-center justify-between gap-2"><span data-i18n="esgate.hero.rule1">No threshold in code</span><span class="esgate-hero-tag">Config</span></div>
+                                    <div class="esgate-hero-list-row flex items-center justify-between gap-2"><span data-i18n="esgate.hero.rule2">Tri-state activation</span><span class="esgate-hero-tag" data-i18n="esgate.hero.rule2tag">Rules</span></div>
+                                    <div class="esgate-hero-list-row flex items-center justify-between gap-2"><span data-i18n="esgate.hero.rule3">Weights normalised per module</span><span class="esgate-hero-tag" data-i18n="esgate.hero.rule3tag">Weights</span></div>
+                                    <div class="esgate-hero-list-row flex items-center justify-between gap-2"><span data-i18n="esgate.hero.rule4">A single half-up rounding</span><span class="esgate-hero-tag" data-i18n="esgate.hero.rule4tag">Scoring</span></div>
+                                </div>
+                            </div>
+                            <div class="rounded-[24px] border border-border bg-background p-4 sm:p-5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.hero.snapTitle">Immutable snapshot</span>
+                                    <span class="rounded-full bg-primary/[0.06] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.02em] text-secondary">JSON + HTML</span>
+                                </div>
+                                <div class="mt-3 flex flex-col gap-1.5 text-[11px]">
+                                    <div class="esgate-hero-kv"><span data-i18n="esgate.hero.snap1">Standard SOV</span><strong>v2.8</strong></div>
+                                    <div class="esgate-hero-kv"><span data-i18n="esgate.hero.snap2">KPI library</span><strong>v4.0</strong></div>
+                                    <div class="esgate-hero-kv"><span data-i18n="esgate.hero.snap3">Configuration</span><strong>PS-0.3</strong></div>
+                                    <div class="esgate-hero-kv"><span data-i18n="esgate.hero.snap4">Format</span><strong>JSON + HTML</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-4 flex items-start gap-2 text-[12.5px] leading-5 text-secondary">
+                    <i data-lucide="landmark" class="mt-0.5 h-3.5 w-3.5 shrink-0" stroke-width="1.8"></i>
+                    <span data-i18n="esgate.hero.trust">Used by <a href="https://www.netcaring.it/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70">Netcaring</a>.</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== Workflow (#journey) ===== -->
+        <section id="journey" aria-labelledby="journey-title" class="mx-auto mt-24 w-full max-w-[1200px] px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.intro.eyebrow">Operational flow</p>
+                    <h2 id="journey-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.intro.title">From company profile to verifiable report.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.intro.desc">ESGATE is a versioned rule engine: given the company profile, perimeter and period, it selects the applicable KPIs, qualifies evidence, applies parametric formulas and generates a reproducible dossier.</p>
+                    <button type="button" data-flow-play aria-pressed="false" class="btn btn-ring reveal mt-4 [animation:animationIn_0.7s_ease-out_0.12s_both] animate-on-scroll">
+                        <i data-lucide="play" class="icon-play h-3.5 w-3.5" stroke-width="2"></i>
+                        <i data-lucide="square" class="icon-stop h-3.5 w-3.5" stroke-width="2"></i>
+                        <span data-i18n="esgate.intro.watch">Watch the flow</span>
+                    </button>
+                </div>
+            </div>
+
+            <div data-flow-demo class="reveal mt-8 rounded-[28px] border border-border bg-surface p-3 sm:mt-10 sm:p-5 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                <div class="rounded-[22px] border border-border bg-background p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.flow.panel">ESGATE · assessment workflow</span>
+                        <span class="flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-[10.5px] font-medium text-secondary">
+                            <span class="flow-live-dot h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                            <span data-i18n="esgate.flow.live">Versioned flow</span>
+                        </span>
+                    </div>
+                    <ol class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-4">
+                        <li class="esgate-flow-step is-active" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">01</span><i data-lucide="building-2" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="esgate.flow.s1title">Company profile</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="esgate.flow.s1sub">Perimeter, NACE, triggers, Privacy &amp; AI</span>
+                        </li>
+                        <li class="esgate-flow-step" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">02</span><i data-lucide="library" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="esgate.flow.s2title">KPI catalogue</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="esgate.flow.s2sub">1,309 KPIs, families, weights, L1–L6 evidence</span>
+                        </li>
+                        <li class="esgate-flow-step" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">03</span><i data-lucide="calculator" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="esgate.flow.s3title">Scoring &amp; controls</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="esgate.flow.s3sub">Half-up decimals, criticalities, emission gate</span>
+                        </li>
+                        <li class="esgate-flow-step" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">04</span><i data-lucide="file-check-2" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="esgate.flow.s4title">Report &amp; snapshot</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="esgate.flow.s4sub">SOV indices, classes, immutable versions</span>
+                        </li>
+                    </ol>
+                    <p class="mt-4 text-[11.5px] leading-5 text-secondary" data-i18n="esgate.flow.note">Same company, perimeter, period, data, evidence, rules and configuration: different verifiers must produce the same technical result. Every assessment keeps an immutable snapshot of what was used.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Capabilities (#capabilities) ===== -->
+        <section id="capabilities" aria-labelledby="capabilities-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.cap.eyebrow">Functional architecture</p>
+                    <h2 id="capabilities-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.cap.title">A rule engine, not a questionnaire.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.cap.desc">No number, threshold or rule lives in the source code: everything comes from versioned configuration. When a decision is still open, ESGATE says so instead of filling the gap.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 gap-3 sm:mt-10 md:grid-cols-2 xl:grid-cols-3 xl:gap-6">
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.f1.tag">Profile &amp; perimeter</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="building-2" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.f1.title">ESG profile and perimeter</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f1.desc">Every assessment begins with the company: identity, NACE classification, regulatory triggers, geography and value chain are collected once and guide the questions that follow. The same profile, from Privacy to AI, never asks for the same data twice.</p>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card esgate-cap-mock is-blue rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.hero.step1title">Company profile</span>
+                                            <span class="esgate-state is-true rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary esgate-cap-badge">C 25</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f1.k1">NACE Rev. 2.1</span></span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-blue">C 25</span></span>
+                                        </div>
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f1.k2">19 blocks</span></span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-violet">Privacy &amp; AI</span></span>
+                                        </div>
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f1.k3">Multi-site</span></span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-teal">3</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.14s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.f2.tag">KPI catalogue</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="library" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.f2.title">Versioned KPI catalogue</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f2.desc">The KPI catalogue is the backbone of the assessment: 1,309 indicators from Library v4.0, organised by family, module and evidence level. Descriptive measures remain visible to readers without ever weighing on the score.</p>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card esgate-cap-mock is-violet rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.hero.step2title">KPI catalogue</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary esgate-cap-badge">v4.0</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary" data-i18n="esgate.f2.k1">1,309 KPIs</span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-violet">v4.0</span></span>
+                                        </div>
+                                        <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-primary/[0.06]"><div class="esgate-cap-fill h-full w-[82%] rounded-full bg-brand"></div></div>
+                                        <div class="esg-row -mx-1 mt-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary" data-i18n="esgate.f2.k2">Families</span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-blue">L1–L6</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.18s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.f3.tag">Applicability</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="git-branch" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.f3.title">Tri-state activation</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f3.desc">Every activation rule answers with one of three states — True, False or To verify. An empty field is never read as “always active”: non-applicability only comes from an assessed False, and anything still open stays clearly flagged.</p>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card esgate-cap-mock is-green rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.hero.step3title">Activation</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary esgate-cap-badge">3</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f3.k1">True</span></span>
+                                            <span class="shrink-0 font-mono text-[10px] text-primary"><span class="esgate-state is-true esgate-cap-dot">●</span></span>
+                                        </div>
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f3.k2">False</span></span>
+                                            <span class="shrink-0 font-mono text-[10px] text-primary"><span class="esgate-state is-false esgate-cap-dot">●</span></span>
+                                        </div>
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f3.k3">To verify</span></span>
+                                            <span class="shrink-0 font-mono text-[10px] text-primary"><span class="esgate-state is-unknown esgate-cap-dot">●</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.22s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.f4.tag">Scoring</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="calculator" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.f4.title">Weights and ESGATE score</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f4.desc">Weights come to life after activation: N/G/C base weights, exposure factors and module normalisation shape the score. All arithmetic is decimal and a single half-up rounding is applied to the final value, so the result is always reproducible.</p>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card esgate-cap-mock is-amber rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.hero.step4title">Scoring</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary esgate-cap-badge">100</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f4.k1">Base 50</span></span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-blue">50</span></span>
+                                        </div>
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f4.k2">Sector 30</span></span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-violet">30</span></span>
+                                        </div>
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f4.k3">Conditional 10</span></span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-amber">10</span></span>
+                                        </div>
+                                        <div class="esgate-cap-segments" aria-hidden="true">
+                                            <span class="esgate-cap-seg esgate-seg-a"></span>
+                                            <span class="esgate-cap-seg esgate-seg-b"></span>
+                                            <span class="esgate-cap-seg esgate-seg-c"></span>
+                                        </div>
+                                        <div class="mt-2 flex items-center justify-between border-t border-border pt-2 text-[10.5px]">
+                                            <span class="font-medium text-primary" data-i18n="esgate.f4.title">Weights and ESGATE score</span>
+                                            <span class="esgate-cap-score font-display text-[16px] font-[525] text-primary">100,0</span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.26s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.f5.tag">Evidence &amp; gate</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="shield-check" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.f5.title">Evidence and emission gate</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f5.desc">Evidence is assessed on relevance, period, perimeter and sufficiency, and blocking criticalities live alongside the score. A complete report is issued only when all six conditions are met, so a high score can never hide an open issue.</p>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card esgate-cap-mock is-red rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.method.p3cardTitle">Emission gate · SOV §10.2</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary esgate-cap-badge">4/6</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f5.k1">Reviewer OK</span></span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-green">OK</span></span></span>
+                                        </div>
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f5.k2">Blocking issues</span></span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-red">NO</span></span></span>
+                                        </div>
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f5.k3">6 gates</span></span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-amber">4/6</span></span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.3s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.f6.tag">Report &amp; history</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="history" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="esgate.f6.title">Report, snapshot and versions</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="esgate.f6.desc">The outcome is a readable report with four SOV indices and ESGATE classes, paired with a downloadable dossier. Every issued version freezes an immutable JSON + HTML snapshot; corrections simply create a new linked version.</p>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card esgate-cap-mock is-teal rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.hero.step5title">Report &amp; snapshot</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary esgate-cap-badge">v2.8</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f6.k1">4 SOV indices</span></span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-blue">4</span></span>
+                                        </div>
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.hero.snapTitle">Immutable snapshot</span></span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-violet">JSON + HTML</span></span>
+                                        </div>
+                                        <div class="esg-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5" tabindex="0">
+                                            <span class="text-secondary"><span data-i18n="esgate.f6.k3">No overwrite</span></span>
+                                            <span class="shrink-0"><span class="esgate-cap-pill is-teal">v2.8</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                </article>
+            </div>
+
+
+        </section>
+
+        <!-- ===== Method (#method) — tabs with before/after ===== -->
+        <section id="method" aria-labelledby="method-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.method.eyebrow">Operational scenarios</p>
+                    <h2 id="method-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.method.title">Rules outside the code, results inside a snapshot.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.method.desc">The methodology is still being ratified: every threshold, weight and rule lives in versioned configuration. Where a decision is open, ESGATE flags “incomplete configuration” instead of inventing a value.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 sm:mt-10" data-tabs>
+                <div role="tablist" aria-label="ESGATE method" class="no-scrollbar -mx-6 flex items-center gap-0.5 overflow-x-auto overflow-y-hidden px-6 sm:mx-0 sm:px-0">
+                    <button type="button" role="tab" aria-selected="true" data-tab="tri-state" class="tab-btn"><span class="tab-bg"></span><span class="relative" data-i18n="esgate.method.tab1">Tri-state applicability</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-tab="weights" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="esgate.method.tab2">Weights &amp; score</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-tab="gate" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="esgate.method.tab3">Evidence &amp; gate</span></button>
+                </div>
+
+                <!-- Panel 1 -->
+                <div data-panel="tri-state" class="esgate-method-panel mt-4 rounded-[28px] border border-border bg-surface p-6 sm:p-8">
+                    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+                        <div>
+                            <h3 class="font-display text-[26px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-pretty sm:text-[30px]" data-i18n="esgate.method.p1title">No empty field means yes.</h3>
+                            <p class="mt-3 max-w-[50ch] text-[14.5px] leading-6 text-secondary text-pretty" data-i18n="esgate.method.p1desc">Every activation rule returns exactly one of three states: True, False or To verify. Not applicable only derives from an assessed False; a missing document never makes a KPI non-applicable.</p>
+                            <dl class="mt-5 grid gap-2.5 text-[13px] leading-5">
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-secondary" data-i18n="esgate.method.before">Before</dt><dd class="text-secondary" data-i18n="esgate.method.p1before">Blank answers treated as “always active”, or as an exemption.</dd></div>
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="esgate.method.after">After</dt><dd class="font-medium text-primary" data-i18n="esgate.method.p1after">Each KPI is instantiated once; all activation causes are logged.</dd></div>
+                            </dl>
+                        </div>
+                        <div class="esgate-method-card">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.method.p1cardTitle">Trigger evaluation</span>
+                                <span class="esgate-state is-unknown">Da verificare</span>
+                            </div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-cycle><div><strong>TRG-ALL-001 · Attività svolta</strong><small>Azienda manifatturiera · NACE C</small></div><span class="esgate-state is-true">Vero</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-cycle><div><strong>TRG-ENV-014 · Impianto ETS</strong><small>Dato non ancora confermato nel profilo</small></div><span class="esgate-state is-unknown">Da verificare</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-cycle><div><strong>TRG-SOC-003 · Registro fornitori</strong><small>Nessun fornitore nella catena diretta</small></div><span class="esgate-state is-false">Falso</span></div>
+                            <p class="text-[11px] leading-5 text-secondary" data-i18n="esgate.method.p1cardNote">A blank field does not equal yes: it stays “Da verificare” until the fact is confirmed.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2 -->
+                <div data-panel="weights" class="esgate-method-panel mt-4 rounded-[28px] border border-border bg-surface p-6 sm:p-8" hidden>
+                    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+                        <div>
+                            <h3 class="font-display text-[26px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-pretty sm:text-[30px]" data-i18n="esgate.method.p2title">One score. One rounding.</h3>
+                            <p class="mt-3 max-w-[50ch] text-[14.5px] leading-6 text-secondary text-pretty" data-i18n="esgate.method.p2desc">Weights are normalised after activation, never before. Each KPI family counts once; modules are reallocated when inactive. All arithmetic is decimal, with a single half-up rounding on the displayed result.</p>
+                            <dl class="mt-5 grid gap-2.5 text-[13px] leading-5">
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-secondary" data-i18n="esgate.method.before">Before</dt><dd class="text-secondary" data-i18n="esgate.method.p2before">Manual spreadsheets, floating-point rounding, hidden weights.</dd></div>
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="esgate.method.after">After</dt><dd class="font-medium text-primary" data-i18n="esgate.method.p2after">Class assigned on the same value shown in the report.</dd></div>
+                            </dl>
+                        </div>
+                        <div class="esgate-method-card">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.method.p2cardTitle">Score composition</span>
+                                <span class="esgate-state is-true">100,0 · Avanzato</span>
+                            </div>
+                            <div class="esgate-formula"><b>N 0.40</b><b>G 0.35</b><b>C 0.25</b><span>× exposure 0.85 / 1.00 / 1.15</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-select><div><strong>Base generale</strong><small>Peso riallocato 100,0%</small></div><span class="font-mono text-[11px] text-primary">50 → 100</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-select><div><strong>Settore principale</strong><small>Peso riallocato 0,0%</small></div><span class="font-mono text-[11px] text-secondary">30 → 0</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-select><div><strong>Condizionati</strong><small>Peso riallocato 0,0%</small></div><span class="font-mono text-[11px] text-secondary">10 → 0</span></div>
+                            <div class="esgate-method-row is-highlight" tabindex="0" data-esgate-select><div><strong>Punteggio ESGATE</strong><small>Somma dei contributi di modulo</small></div><span class="esgate-state is-true">100,0</span></div>
+                            <p class="text-[11px] leading-5 text-secondary" data-i18n="esgate.method.p2cardNote">One half-up rounding on the final value; displayed intermediates never re-enter a sum.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3 -->
+                <div data-panel="gate" class="esgate-method-panel mt-4 rounded-[28px] border border-border bg-surface p-6 sm:p-8" hidden>
+                    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+                        <div>
+                            <h3 class="font-display text-[26px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-pretty sm:text-[30px]" data-i18n="esgate.method.p3title">A complete report has to earn it.</h3>
+                            <p class="mt-3 max-w-[50ch] text-[14.5px] leading-6 text-secondary text-pretty" data-i18n="esgate.method.p3desc">A partial report is always downloadable; a complete report is issued only when all six conditions are OK — coverage, essential evidence, no open blocks, reviewer approval, complete configuration and identified perimeter.</p>
+                            <dl class="mt-5 grid gap-2.5 text-[13px] leading-5">
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-secondary" data-i18n="esgate.method.before">Before</dt><dd class="text-secondary" data-i18n="esgate.method.p3before">Missing evidence or open issues ignored to publish a score.</dd></div>
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="esgate.method.after">After</dt><dd class="font-medium text-primary" data-i18n="esgate.method.p3after">Blocking criticalities stop the emission even with a high score.</dd></div>
+                            </dl>
+                        </div>
+                        <div class="esgate-method-card">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="esgate.method.p3cardTitle">Emission gate · SOV §10.2</span>
+                                <span class="esgate-state is-unknown" data-esgate-gate-status>Parziale</span>
+                            </div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-gate><div><strong>Copertura requisiti ≥ 90%</strong><small>Valore non arrotondato</small></div><span class="esgate-state is-true">OK</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-gate><div><strong>Prove essenziali pertinenti accettate</strong><small>1 prova essenziale mancante</small></div><span class="esgate-state is-false">NO</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-gate><div><strong>Nessun blocco aperto</strong><small>Criticità e blocchi manuali</small></div><span class="esgate-state is-true">OK</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-gate><div><strong>Revisore assegnato ha approvato</strong><small>Approvazione esplicita sulla versione</small></div><span class="esgate-state is-false">NO</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-gate><div><strong>Configurazione completa</strong><small>Regole, scale e fattori</small></div><span class="esgate-state is-false">NO</span></div>
+                            <div class="esgate-method-row" tabindex="0" data-esgate-gate><div><strong>Azienda, sede e periodo identificati</strong><small>Perimetro del report</small></div><span class="esgate-state is-true">OK</span></div>
+                            <p class="text-[11px] leading-5 text-secondary" data-i18n="esgate.method.p3cardNote">Each issued version is immutable; a correction opens a new version linked to the previous one.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Technology infrastructure (#stack) ===== -->
+        <section id="stack" aria-labelledby="stack-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.stack.eyebrow">Technology infrastructure</p>
+                    <h2 id="stack-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.stack.title">Proven technologies, layer by layer.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="esgate.stack.desc">From the database to the verifiable report: every layer of ESGATE is built on established, documented technologies.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-8 sm:mt-10">
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="esgate.stack.catBackend">Backend &amp; data</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:php" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#777BB4"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">PHP</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.rolePhp">Server language</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="database" class="tech-logo h-9 w-9" style="color:#FF2D20" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Eloquent ORM</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleEloquent">Models &amp; data access</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:mysql" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#4479A1"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">MySQL</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleMysql">Relational database</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:apache" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#D22128"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Apache</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleApache">Web server</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="esgate.stack.catFrontend">Frontend &amp; UI</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:bootstrap" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#7952B3"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Bootstrap</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleBootstrap">Interface components</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="layout-dashboard" class="tech-logo h-9 w-9" style="color:#3b82f6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">AdminLTE</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleAdminlte">Back office theme</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:jquery" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#0769AD"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">jQuery</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleJquery">DOM &amp; Ajax</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="table-2" class="tech-logo h-9 w-9" style="color:#1084fe" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">DataTables</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleDatatables">Interactive tables</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="esgate.stack.catDocuments">Documents &amp; planning</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="calendar-days" class="tech-logo h-9 w-9" style="color:#e11d48" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">FullCalendar</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleFullcalendar">Shifts &amp; scheduling</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="trending-up" class="tech-logo h-9 w-9" style="color:#f59e0b" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Chart.js</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleChartjs">Dashboards &amp; charts</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="file-text" class="tech-logo h-9 w-9" style="color:#dc2626" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">mPDF</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleMpdf">PDF reports &amp; documents</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="pen-line" class="tech-logo h-9 w-9" style="color:#8b5cf6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">CKEditor</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleCkeditor">Rich text editor</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="esgate.stack.catDelivery">Delivery &amp; security</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:docker" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#2496ED"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Docker</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleDocker">Containers &amp; runtime</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:openapiinitiative" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#6BA539"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">OpenAPI</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleOpenapi">Documented REST API</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="key-round" class="tech-logo h-9 w-9" style="color:#6366f1" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">OAuth2</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleOauth">Provider login</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="shield-check" class="tech-logo h-9 w-9" style="color:#10b981" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">CodeQL</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="esgate.stack.roleCodeql">JS static analysis</span>
+                            </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- ===== Closing CTA (#get-started) ===== -->
+        <section id="get-started" aria-labelledby="get-started-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <p class="reveal mb-8 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty sm:mb-10 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.cta.eyebrow">Insights</p>
+            <div class="flex flex-col items-center rounded-[28px] border border-border bg-background px-6 py-16 text-center sm:py-20">
+                <h2 id="get-started-title" class="reveal font-display text-[32px] font-[525] leading-[1.1] tracking-[-0.005em] text-primary text-balance sm:text-[40px] [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="esgate.cta.title">Want to dive into ESGATE?</h2>
+                <p class="reveal mt-4 max-w-[56ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="esgate.cta.desc">ESGATE is a versioned ESG rule engine: company profile, KPI catalogue, tri-state activation, parametric scoring, evidence evaluation, emission gate and immutable report snapshots. I'm happy to talk about architecture, the rule engine and the versioning model.</p>
+                <div class="reveal mt-8 flex flex-wrap justify-center gap-2 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <a href="../../index.html#contact" class="btn btn-primary" data-i18n="esgate.cta.btn1">Talk to me</a>
+                    <a href="../../index.html" class="btn btn-ring" data-i18n="esgate.cta.btn2">Back to home</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="mx-auto mt-20 w-full max-w-[1200px] px-6 pb-10 sm:mt-24 sm:px-8">
+        <div aria-hidden="true" class="section-rule mb-0"></div>
+
+        <div class="flex flex-col gap-3 border-b border-border py-5 text-[14px] leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+            <p class="min-w-0 text-pretty"><span class="font-medium text-primary" data-i18n="footer.stripTitle">Have a project in mind?</span> <span class="text-secondary" data-i18n="footer.stripSub">Let's talk about your next platform.</span></p>
+            <div class="flex shrink-0 items-center gap-x-6">
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="arrow-link"><span data-i18n="footer.email">Email</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                <a href="../../cv/index.html" class="arrow-link"><span data-i18n="nav.cv">CV</span><i data-lucide="arrow-up-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 pt-10 lg:grid-cols-[minmax(0,1.3fr)_1px_minmax(0,4fr)]">
+            <div class="flex flex-col gap-6">
+                <a href="../../index.html" aria-label="Alex Di Paolo — Portfolio" class="inline-flex items-center gap-2.5 text-primary">
+                    <img src="../../images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                    <span class="font-mono text-[17px] uppercase leading-none tracking-[0.02em]">Alex Di Paolo</span>
+                </a>
+                <p class="max-w-[26ch] text-[14px] leading-6 text-secondary" data-i18n="footer.desc">Software Developer &amp; IT System Designer based in Naples, Italy.</p>
+            </div>
+
+            <div aria-hidden="true" class="hidden bg-border lg:block"></div>
+
+            <div class="grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col1">Projects</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="../autotriage/autotriage.html" class="footer-link">AutoTriage NLP</a></li>
+                        <li><a href="../athena/athena.html" class="footer-link">Athena</a></li>
+                        <li><a href="../easywork/easywork.html" class="footer-link">Easy Work</a></li>
+                        <li><a href="../akerus/akerus.html" class="footer-link">Akerus S.C.A.R.L.</a></li>
+                        <li><a href="../skyfly/skyfly.html" class="footer-link">SkyFly</a></li>
+                        <li><a href="../esgate/esgate.html" class="footer-link">ESGATE</a></li>
+                        <li><a href="../kairos/kairos.html" class="footer-link">Kairos Tech Lab</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col4">Contact</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="footer-link">Email</a></li>
+                        <li><a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a></li>
+                        <li><a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
+                        <li><a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col5">Site</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="../../index.html#home" class="footer-link" data-i18n="nav.home">Home</a></li>
+                        <li><a href="../../index.html#projects" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+                        <li><a href="../../index.html#process" class="footer-link" data-i18n="nav.process">Method</a></li>
+                        <li><a href="../../index.html#contact" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-[13px] leading-5 text-secondary sm:flex-row sm:items-center sm:justify-between">
+            <p data-i18n="footer.rights">© 2026 Alex Di Paolo. All rights reserved.</p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <button type="button" class="footer-link cursor-pointer underline underline-offset-2" onclick="window.CookieConsent && window.CookieConsent.openPreferences()" data-i18n="footer.cookies">Cookie preferences</button>
+                <a href="#top" class="footer-link inline-flex items-center gap-1" data-i18n="footer.top">Back to top</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== Cookie Consent Banner ===== -->
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+        <h3 class="cookie-banner__title" data-i18n="cookie.title">Cookies &amp; Privacy</h3>
+        <p class="cookie-banner__text" data-i18n="cookie.text">This portfolio uses anonymous analytics cookies (Google Analytics) to understand how visitors use the site. No personal data is stored or sold. When you decide to get in touch — with your phone number on <a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer">WhatsApp</a> or your email address — your details are used only to reply to you.</p>
+        <div class="cookie-banner__actions">
+            <button class="cookie-btn cookie-btn--primary" id="cookieBannerAcceptAll" data-i18n="cookie.accept">Accept all</button>
+            <button class="cookie-btn cookie-btn--ghost" id="cookieBannerNecessary" data-i18n="cookie.necessary">Only necessary</button>
+            <button class="cookie-btn cookie-btn--link" id="cookieBannerManage" data-i18n="cookie.manage">Manage preferences</button>
+        </div>
+    </div>
+
+    <!-- ===== Cookie Preferences Modal ===== -->
+    <div class="cookie-prefs" id="cookiePreferences" role="dialog" aria-modal="true" aria-label="Cookie preferences">
+        <div class="cookie-prefs__modal">
+            <div class="cookie-prefs__header">
+                <h3 class="cookie-prefs__title" data-i18n="cookie.prefsTitle">Cookie Preferences</h3>
+                <button class="cookie-prefs__close" id="cookiePrefsClose" aria-label="Close">&times;</button>
+            </div>
+            <p class="cookie-prefs__intro" data-i18n="cookie.prefsIntro">Choose which cookies you allow. Necessary cookies are always active because the site cannot work without them.</p>
+
+            <div class="cookie-prefs__item">
+                <div>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.reqName">Necessary</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.reqDesc">Required for the site to function and to remember your consent choice.</p>
+                </div>
+                <span class="cookie-prefs__badge" data-i18n="cookie.always">Always active</span>
+            </div>
+
+            <div class="cookie-prefs__item">
+                <div>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.anaName">Analytics</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.anaDesc">Anonymous statistics (Google Analytics 4) about how visitors use the portfolio. No personal data is collected.</p>
+                </div>
+                <label class="cookie-switch">
+                    <input type="checkbox" id="cookiePrefsAnalytics">
+                    <span class="cookie-switch__slider"></span>
+                </label>
+            </div>
+
+            <div class="cookie-prefs__footer">
+                <button class="cookie-btn cookie-btn--primary" id="cookiePrefsSave" data-i18n="cookie.save">Save preferences</button>
+                <button class="cookie-btn cookie-btn--ghost" id="cookiePrefsAcceptAll" data-i18n="cookie.accept">Accept all</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../banner/cookie_banner.js?v=5"></script>
+
+</body>
+
+</html>

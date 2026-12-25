@@ -1,0 +1,453 @@
+/**
+ * File: autotriage.css
+ * Description: Page-specific visuals for autotriage.html. Reuses the shared
+ *              portfolio tokens from style.css and adds the interactive ticket
+ *              classifier demo, animated capability mock-ups and screenshot viewer.
+ */
+
+/* ============================================================
+   1. HERO SHOWCASE
+   ============================================================ */
+.at-hero-stage {
+    background:
+        radial-gradient(circle at 92% 0%, rgba(16, 132, 254, 0.16), transparent 52%),
+        radial-gradient(circle at 0% 100%, rgba(124, 58, 237, 0.10), transparent 48%),
+        radial-gradient(circle at 60% 115%, rgba(16, 185, 129, 0.09), transparent 50%),
+        var(--surface);
+}
+
+.at-glow {
+    position: absolute;
+    right: -130px;
+    top: -170px;
+    height: 420px;
+    width: 420px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(16, 132, 254, 0.30) 0%, rgba(16, 132, 254, 0) 68%);
+    filter: blur(26px);
+    pointer-events: none;
+}
+
+html[data-theme="dark"] .at-glow {
+    background: radial-gradient(circle, rgba(71, 145, 255, 0.30) 0%, rgba(71, 145, 255, 0) 68%);
+}
+
+.at-ticket-box {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    padding: 0.75rem 0.85rem;
+    min-height: 76px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--primary);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.at-ticket-box.is-refreshing {
+    border-color: rgba(16, 132, 254, 0.45);
+    box-shadow: 0 0 0 3px rgba(16, 132, 254, 0.10);
+}
+
+.at-sample {
+    width: 100%;
+    cursor: pointer;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    padding: 0.45rem 0.65rem;
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: var(--secondary);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.at-sample:hover {
+    background: var(--wash-1);
+    border-color: var(--ring-strong);
+    color: var(--primary);
+}
+
+.at-sample:focus-visible {
+    outline: 2px solid var(--ring-focus);
+    outline-offset: 1px;
+}
+
+.at-sample.is-active {
+    border-color: rgba(16, 132, 254, 0.38);
+    background: rgba(16, 132, 254, 0.07);
+    color: var(--primary);
+}
+
+.at-replay {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.at-replay:hover {
+    opacity: 0.7;
+}
+
+.at-result-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    padding: 0.75rem;
+}
+
+.at-mini-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+    color: var(--secondary);
+}
+
+.at-mini-value {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 525;
+    line-height: 1.1;
+    color: var(--primary);
+}
+
+.at-prio {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    padding: 0.22rem 0.7rem;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.at-prio.is-high {
+    color: #dc2626;
+    background: rgba(239, 68, 68, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.26);
+}
+
+.at-prio.is-medium {
+    color: #b45309;
+    background: rgba(245, 158, 11, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.28);
+}
+
+.at-prio.is-low {
+    color: #047857;
+    background: rgba(16, 185, 129, 0.13);
+    box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.28);
+}
+
+html[data-theme="dark"] .at-prio.is-high { color: #ff8c99; }
+html[data-theme="dark"] .at-prio.is-medium { color: #facc15; }
+html[data-theme="dark"] .at-prio.is-low { color: #6ee7a8; }
+
+.at-conf-fill {
+    background: linear-gradient(90deg, #1084fe, #22c55e);
+    transition: width 0.6s var(--ease-out);
+}
+
+.at-prob-track {
+    height: 6px;
+    flex: 1;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--wash-1);
+}
+
+.at-prob-track > span {
+    display: block;
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 0.55s var(--ease-out);
+}
+
+.at-prob-track .is-high { background: #ef4444; }
+.at-prob-track .is-medium { background: #f59e0b; }
+.at-prob-track .is-low { background: #10b981; }
+
+.at-keyword {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+    padding: 0.18rem 0.55rem;
+    font-size: 10.5px;
+    line-height: 1.3;
+    color: var(--secondary);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.at-keyword:hover {
+    background: var(--wash-1);
+    border-color: var(--ring-strong);
+    color: var(--primary);
+}
+
+.at-result-tile.at-bump {
+    animation: atResultPulse 0.55s var(--ease-out);
+}
+
+@keyframes atResultPulse {
+    0% { box-shadow: 0 0 0 0 rgba(16, 132, 254, 0); }
+    45% { box-shadow: 0 0 0 4px rgba(16, 132, 254, 0.12); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 132, 254, 0); }
+}
+
+/* ============================================================
+   2. OPERATIONAL FLOW
+   ============================================================ */
+.at-flow-step {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 0.875rem;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.at-flow-step.is-active {
+    border-color: var(--ring-strong);
+    background: var(--background);
+    box-shadow: var(--elevation);
+}
+
+.at-flow-step.is-done {
+    opacity: 0.72;
+}
+
+.flow-live-dot {
+    opacity: 0.45;
+    transition: opacity 0.2s ease;
+}
+
+[data-flow-demo].is-playing .flow-live-dot {
+    opacity: 1;
+    animation: atPulse 0.95s ease-in-out infinite;
+}
+
+@keyframes atPulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* ============================================================
+   3. CAPABILITY MOCK CARDS
+   ============================================================ */
+.at-cap-mock {
+    position: relative;
+    overflow: hidden;
+}
+
+.at-cap-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 1px 6px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.at-cap-pill.is-green { color: #047857; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.28); }
+.at-cap-pill.is-red { color: #dc2626; background: rgba(239, 68, 68, 0.10); border-color: rgba(239, 68, 68, 0.26); }
+.at-cap-pill.is-blue { color: #0b6bcb; background: rgba(16, 132, 254, 0.11); border-color: rgba(16, 132, 254, 0.26); }
+.at-cap-pill.is-violet { color: #6d28d9; background: rgba(124, 58, 237, 0.10); border-color: rgba(124, 58, 237, 0.24); }
+.at-cap-pill.is-amber { color: #b45309; background: rgba(245, 158, 11, 0.13); border-color: rgba(245, 158, 11, 0.28); }
+.at-cap-pill.is-teal { color: #0f766e; background: rgba(13, 148, 136, 0.11); border-color: rgba(13, 148, 136, 0.26); }
+
+.at-cap-mock.is-blue .at-cap-badge { color: #0b6bcb; background: rgba(16, 132, 254, 0.12); }
+.at-cap-mock.is-violet .at-cap-badge { color: #6d28d9; background: rgba(124, 58, 237, 0.12); }
+.at-cap-mock.is-green .at-cap-badge { color: #047857; background: rgba(16, 185, 129, 0.13); }
+.at-cap-mock.is-amber .at-cap-badge { color: #b45309; background: rgba(245, 158, 11, 0.14); }
+.at-cap-mock.is-teal .at-cap-badge { color: #0f766e; background: rgba(13, 148, 136, 0.13); }
+.at-cap-mock.is-red .at-cap-badge { color: #dc2626; background: rgba(239, 68, 68, 0.11); }
+
+.at-cap-badge {
+    transition: box-shadow 0.25s ease;
+}
+
+.at-mini-input {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    padding: 0.65rem 0.75rem;
+    min-height: 66px;
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--primary);
+}
+
+.at-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    padding: 0.7rem 0.6rem;
+    text-align: center;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.at-dropzone:hover {
+    border-color: rgba(124, 58, 237, 0.4);
+    background: rgba(124, 58, 237, 0.05);
+}
+
+.at-progress {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--wash-1);
+}
+
+.at-progress-fill {
+    display: block;
+    height: 100%;
+    width: 86%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
+    transform-origin: left center;
+    animation: atBarIn 1.1s var(--ease-out) both;
+}
+
+@keyframes atBarIn {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.at-token {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+    padding: 0.2rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    line-height: 1.3;
+    color: var(--secondary);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.at-token:hover {
+    background: var(--wash-1);
+    border-color: var(--ring-strong);
+    color: var(--primary);
+}
+
+.at-token:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 1px;
+}
+
+.at-token.is-red.is-active { color: #dc2626; background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.32); }
+.at-token.is-green.is-active { color: #047857; background: rgba(16, 185, 129, 0.13); border-color: rgba(16, 185, 129, 0.32); }
+
+.at-lime-track {
+    height: 6px;
+    flex: 1;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--wash-1);
+}
+
+.at-lime-track > span {
+    display: block;
+    height: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #0d9488, #1084fe);
+    transform-origin: left center;
+    animation: atBarIn 1s var(--ease-out) both;
+}
+
+.at-compare-track {
+    height: 6px;
+    flex: 1;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--wash-1);
+}
+
+.at-compare-track > span {
+    display: block;
+    height: 100%;
+    border-radius: 9999px;
+    background: #f97316;
+    transform-origin: left center;
+    animation: atBarIn 1s var(--ease-out) both;
+}
+
+.at-compare-track > span.is-good {
+    background: #10b981;
+}
+
+/* ============================================================
+   4. SCENARIO MOCK CARDS
+   ============================================================ */
+.at-ops-mock .at-result-tile {
+    background: var(--background);
+}
+
+.at-ops-mock .at-prio {
+    font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .at-flow-step,
+    .at-progress-fill,
+    .at-lime-track > span,
+    .at-compare-track > span,
+    .at-conf-fill,
+    .at-prob-track > span,
+    .at-result-tile.at-bump {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* Priority switch inside the unified-classification capability card. */
+.at-prio-switch {
+    cursor: pointer;
+    font-family: var(--font-sans);
+    border: 0;
+    transition: filter 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.at-prio-switch:hover {
+    filter: brightness(1.05);
+    box-shadow: inset 0 0 0 1px currentColor, var(--elevation);
+}
+
+.at-prio-switch:active {
+    filter: brightness(0.97);
+}
+
+.at-prio-switch:focus-visible {
+    outline: 2px solid var(--ring-focus);
+    outline-offset: 2px;
+}

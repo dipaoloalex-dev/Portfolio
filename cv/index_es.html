@@ -1,0 +1,841 @@
+<!--
+  File: index_es.html
+  Description: Spanish one-page CV (ATS-friendly) for Alex Di Paolo. It presents
+               the professional profile, contact links, work experience, education,
+               licenses and language levels using Tailwind CSS utility classes.
+  Structure: Toolbar / Profile header / Main (Experience, Education, Licenses & Certifications, Languages) / Scripts
+  Linked files: style.css (custom font + print rules), script.js (Lucide icon setup),
+                index_it.html (Italian version), index.html (English version)
+-->
+<!DOCTYPE html>
+<!-- lang="es" declares Spanish to browsers, screen readers and search engines. -->
+<html lang="es">
+
+<!-- ===== Head Section: metadata, external libraries and stylesheets ===== -->
+
+<head>
+    <!-- UTF-8 ensures accented characters and symbols render correctly. -->
+    <meta charset="UTF-8">
+    <!-- Makes the layout responsive: the page width follows the device width. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title shown in the browser tab, search results and print headers. -->
+    <title>Alex Di Paolo - CV ATS</title>
+    <!-- Favicons and web app manifest (same icons as the portfolio). -->
+    <link rel="icon" href="../images/favicons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicons/favicon_32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../images/favicons/favicon_16x16.png">
+    <link rel="apple-touch-icon" href="../images/favicons/apple_touch_icon.png">
+    <link rel="manifest" href="../images/favicons/site.webmanifest">
+
+    <!-- Tailwind CSS (CDN): supplies every utility class used in this page
+         (spacing, colours, flexbox, responsive prefixes such as md:). -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide (CDN): icon library. The <i data-lucide="..."> placeholders
+         in the page are replaced with SVG icons by script.js -> lucide.createIcons(). -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts: loads the Inter family, applied to <body> by style.css. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom stylesheet: body font and the @media print rules that format
+         this page for paper/PDF and hide elements marked with .print-hidden. -->
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<!-- ===== Body: page background, fixed toolbar and the CV sheet ===== -->
+<!-- Tailwind classes: light grey page background, slate text, antialiased text,
+     blue text selection, vertical padding, and mobile side padding (removed on md+). -->
+
+<body class="bg-slate-100 text-slate-600 antialiased selection:bg-blue-100 selection:text-blue-700 py-10 px-4 md:px-0">
+
+    <!-- ===== Fixed Toolbar: single flag language switch + icon-only print button (round, like portfolio) ===== -->
+    <!-- #cvNav hides on scroll down and reappears on scroll up via script.js;
+         .print-hidden is hidden by style.css when printing. -->
+    <header id="cvNav" class="fixed top-4 z-50 print-hidden">
+        <nav class="cv-nav-shell" aria-label="Barra de herramientas del CV">
+            <!-- Language switch: one flag showing the current language; click to cycle
+                 English -> Italian -> Spanish -> English (same behaviour as the portfolio). -->
+            <a href="index.html" class="cv-nav-flag" aria-label="Cambiar a inglés" title="Cambiar a inglés">
+                <span class="cv-flag" aria-hidden="true">🇪🇸</span>
+            </a>
+
+            <!-- Print button: round icon-only control, matching the portfolio toolbar. -->
+            <button type="button" onclick="window.print()" class="cv-nav-print" aria-label="Imprimir CV" title="Imprimir CV">
+                <i data-lucide="arrow-down-to-line" class="w-4 h-4"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ===== CV Sheet: white "paper" container ===== -->
+    <!-- .resume-sheet is targeted by style.css -> @media print to remove the
+         shadow, rounded corners and max-width so the CV fills the printed page. -->
+    <div class="resume-sheet max-w-5xl mx-auto bg-white shadow-2xl rounded-lg overflow-hidden min-h-[1200px]">
+        <!-- Inner padding: smaller on mobile (p-8), larger on desktop (md:p-12). -->
+        <div class="w-full p-8 md:p-12">
+
+            <!-- ===== Profile Header Section: name, contacts, summary and soft skills ===== -->
+            <div class="mb-10 pb-6">
+
+                <!-- Full name: main page heading, centred and responsive (text-4xl -> md:text-5xl). -->
+                <h1 class="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-2 text-center">
+                    Alex Di Paolo
+                </h1>
+
+                <!-- Primary contacts: 4 rows on mobile (email / phone+date),
+                     one wrapped row from sm upwards. Each row is an explicit
+                     block div so separators can never end up on their own line. -->
+                <div
+                    class="mt-3 text-sm text-slate-600 text-center sm:flex sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-3">
+                    <div>
+                        <a href="mailto:dipaoloalex.dev@gmail.com" class="hover:text-blue-600 transition-colors">
+                            dipaoloalex.dev@gmail.com
+                        </a>
+                    </div>
+                    <!-- Visual separator between contact items (desktop only). -->
+                    <span class="hidden sm:inline text-slate-300">|</span>
+                    <div class="contact-row flex items-center justify-center gap-x-2 whitespace-nowrap">
+                        <a href="tel:+393314643804" class="hover:text-blue-600 transition-colors">
+                            (+39) 331 464 3804
+                        </a>
+                        <!-- Another decorative separator. -->
+                        <span class="text-slate-300">|</span>
+                        <span>03/11/1999 - Nápoles, Italia</span>
+                    </div>
+                </div>
+
+                <!-- Social profiles: one per row on mobile, one row from sm upwards. -->
+                <div
+                    class="mt-3 text-sm text-slate-600 text-center sm:flex sm:flex-row sm:items-center sm:justify-center sm:gap-x-3">
+                    <div>
+                        <a href="https://www.linkedin.com/in/alex-di-paolo"
+                            class="hover:text-blue-600 transition-colors">
+                            linkedin.com/in/alex-di-paolo
+                        </a>
+                    </div>
+                    <!-- Decorative separator (desktop only). -->
+                    <span class="hidden sm:inline text-slate-300">|</span>
+                    <div>
+                        <a href="https://github.com/dipaoloalex-dev" class="hover:text-blue-600 transition-colors">
+                            github.com/dipaoloalex-dev
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Professional summary: a short paragraph recruiters can scan quickly.
+                     leading-relaxed improves readability; text-center matches the header. -->
+                <p class="mt-4 text-base leading-relaxed text-slate-600 text-center">
+                    Software Developer y IT System Designer con experiencia en diseño y desarrollo de ecosistemas web complejos dentro de entornos de ingeniería. Respaldado por una sólida formación académica y profesional, gestiono todo el ciclo de vida del desarrollo de software (SDLC), desde la arquitectura hasta la implementación de producción. Construyo plataformas de gestión personalizadas que combinan robustez estructural, escalabilidad e interoperabilidad con una excelente experiencia para el usuario final.
+                </p>
+
+                <!-- Soft skills: small badge-style chips. flex-wrap lets them flow
+                     onto multiple lines on narrow screens instead of overflowing. -->
+                <div class="mt-4 flex flex-wrap justify-center gap-2">
+                    <span
+                        class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-medium text-slate-700">
+                        Pensamiento crítico
+                    </span>
+                    <span
+                        class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-medium text-slate-700">
+                        Comunicación clara
+                    </span>
+                    <span
+                        class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-medium text-slate-700">
+                        Trabajo en equipo
+                    </span>
+                    <span
+                        class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-medium text-slate-700">
+                        Gestión de comentarios
+                    </span>
+                    <span
+                        class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-medium text-slate-700">
+                        Gestión del tiempo y cumplimiento de plazos
+                    </span>
+                    <span
+                        class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-medium text-slate-700">
+                        Capacidad de concentración
+                    </span>
+                    <span
+                        class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-medium text-slate-700">
+                        Mejora continua
+                    </span>
+                    <span
+                        class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-medium text-slate-700">
+                        Manejo del estrés
+                    </span>
+                </div>
+            </div>
+
+            <!-- ===== Work Experience Section: timeline of jobs and projects ===== -->
+            <div class="mb-12">
+
+                <!-- Section header: dark rounded icon box + title. The icon placeholder
+                     is turned into an SVG by script.js -> lucide.createIcons(). -->
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="p-1.5 bg-slate-900 text-white rounded-md">
+                        <i data-lucide="briefcase" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 tracking-tight">Experiencia Laboral</h3>
+                </div>
+
+                <!-- Timeline container: border-l draws the vertical line; ml-3.5 + pl-8
+                     place the content to the right of it; position: relative lets each
+                     child position its dot on the line with absolute coordinates. -->
+                <div class="space-y-5 border-l border-slate-200 ml-3.5 pl-8 relative">
+                    <!-- Job entry: "relative group" lets the dot use absolute positioning
+                         and lets group-hover enlarge the dot when the entry is hovered. -->
+                    <div class="relative group">
+
+                        <!-- Timeline dot: absolute, shifted left onto the vertical border.
+                             -left-[37px] is an arbitrary Tailwind value (negative left offset);
+                             group-hover:scale-125 animates it when the entry is hovered. -->
+                        <span
+                            class="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-blue-600 shadow-sm group-hover:scale-125 transition-transform"></span>
+
+                        <!-- Company and period: company left, period right on every screen. -->
+                        <div class="flex flex-row justify-between items-baseline gap-3 mb-1">
+                            <h4 class="text-lg font-semibold text-slate-800">Netcaring s.r.l.</h4>
+                            <span class="shrink-0 text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                                09/2025 - Actualidad
+                            </span>
+                        </div>
+
+                        <!-- Project: Athena - multi-level museum ticketing and access platform. -->
+                        <div class="relative group mb-6">
+                            <div class="text-sm font-medium text-slate-700 mb-2">Proyecto - Athena</div>
+                            <!-- Bullet list: list-disc + list-outside keep standard ATS-friendly
+                                 bullets; marker:text-slate-300 softens the bullet colour. -->
+                            <ul
+                                class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
+                                <li class="pl-1">Diseño y desarrollo de una plataforma web multinivel para centralizar las ventas, la gestión y el control de acceso a los servicios de los museos, adoptada por la Associazione Abbonamento Musei y Turismo Torino e Provincia.</li>
+                                <li class="pl-1">Construí una infraestructura escalable basada en Laravel 11, PHP 8.3 y bases de datos relacionales (MS SQL Server, MySQL 8.0), con entornos de servidores distribuidos en Apache y Tomcat 8.5 y un ecosistema de ticketing centralizado (comercio electrónico, puntos de venta, kioscos) integrado vía servicios web con sitios web, sistemas POS bancarios y plataformas de terceros.</li>
+                                <li class="pl-1">Diseñé una aplicación de Android con "Modo quiosco" y un motor de validación basado en códigos QR, anti-passback y sincronización en línea/fuera de línea, respaldada por protocolos de seguridad empresarial (MFA, SSL/TLS y registros de auditoría para el cumplimiento de GDPR).
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Project: Easy Work - all-in-one cloud platform for HR and company workflows. -->
+                        <div class="relative group mb-6">
+                            <div class="text-sm font-medium text-slate-700 mb-2">Proyecto - Easy Work</div>
+                            <ul
+                                class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
+                                <li class="pl-1">Diseño y desarrollo de una solución en la nube todo en uno para la digitalización de procesos de negocio, con infraestructura web distribuida y aplicaciones móviles nativas (iOS y Android) para notificaciones push en tiempo real y acceso seguro a comunicaciones y nóminas corporativas.</li>
+                                <li class="pl-1">Desarrollé módulos de gestión (registros de personal, contratos, organigramas y planificación de turnos) y un motor de flujo de trabajo para la aprobación multinivel de solicitudes de vacaciones, permisos y bajas por enfermedad, con fichaje digital y geolocalización segura para el trabajo remoto.</li>
+                                <li class="pl-1">Desarrollé paneles interactivos con diagramas de Gantt para asignar y rastrear tareas, hitos y cronogramas de proyectos, integrados a través de servicios web con sistemas ERP y de nómina de terceros, con autenticación basada en roles y registros de auditoría integrales para el cumplimiento del RGPD.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Project: Akerus - digital operational logs for a wastewater treatment plant. -->
+                        <div class="relative group mb-6">
+                            <div class="text-sm font-medium text-slate-700 mb-2">Proyecto - Akerus S.C.A.R.L.</div>
+                            <ul
+                                class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
+                                <li class="pl-1">Diseño y desarrollo de módulos de software para la digitalización de registros operativos y solicitudes de servicios dentro del sistema de gestión Easy Work, diseñado para una planta de tratamiento de aguas residuales.</li>
+                                <li class="pl-1">Construí una interfaz que replica fielmente el formato original en papel para la introducción colaborativa y sincronizada de datos por equipos en varios turnos, con validación en tiempo real, alertas visuales por colores y gestión dinámica de umbrales configurables.</li>
+                                <li class="pl-1">Desarrollé un sistema de "firma" irreversible para las mediciones de la planta (estado de solo lectura, marca temporal e ID del operador) con permisos granulares, archivo histórico y generación automática de informes PDF, incluidas plantillas en blanco para el soporte de la instalación.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Project: SkyFly - aviation spare-parts trading management system. -->
+                        <div class="relative group mb-6">
+                            <div class="text-sm font-medium text-slate-700 mb-2">Proyecto - SkyFly</div>
+                            <ul
+                                class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
+                                <li class="pl-1">Diseño y desarrollo de un sistema de gestión especializado basado en web construido sobre la plataforma Easy Work para el comercio internacional de repuestos aeronáuticos de extremo a extremo, alojado en la nube en una máquina virtual Linux con base de datos MySQL, comunicación HTTPS y autenticación RBAC.</li>
+                                <li class="pl-1">Desarrollé la trazabilidad de componentes (Part Number y Serial Number) con cálculo automático de la vida útil restante (tiempo/ciclos restantes) para Life-Limited Parts (LLP) y seguimiento histórico unificado de valoraciones y condiciones físicas de los componentes.</li>
+                                <li class="pl-1">Módulos integrados para el cumplimiento de exportaciones internacionales (alertas sobre clasificaciones aduaneras, regulaciones EAR/ITAR y certificados de usuario final) y un motor del lado del servidor para la generación automatizada de documentación PDF (formularios ATA 106, listas de empaque aeronáutico y facturas en USD), con gestión de documentos mecanografiados y entrega SMTP automatizada.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Project: ESGATE - ESG data collection, scoring and reporting platform.
+                             This entry has no mb-6; the <br> right after it adds spacing before the
+                             next visible project (MAGIS is temporarily commented out). -->
+                        <div class="relative group">
+                            <div class="text-sm font-medium text-slate-700 mb-2">Proyecto - ESGATE</div>
+                            <ul
+                                class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
+                                <li class="pl-1">Diseño y desarrollo de una plataforma de software avanzada para la recopilación, evaluación y trazabilidad de parámetros ESG (Environmental, Social, Governance), orientada a la reproducibilidad determinista de resultados técnicos.</li>
+                                <li class="pl-1">Desarrollé un motor de evaluación basado en bibliotecas de KPI versionadas, con ponderación y normalización automatizada, y un sistema de "Aplicabilidad Dinámica" de requisitos con validación de evidencia documental en seis niveles jerárquicos.
+                                </li>
+                                <li class="pl-1">Diseñé una arquitectura RBAC que separa la introducción de datos de la evaluación técnica, con un registro de operaciones inmutable y versionado de reglas, y creé un módulo de informes para expedientes técnicos alineados con los marcos CSRD, ESRS y VSME, mitigando el riesgo de greenwashing.</li>
+                            </ul>
+                        </div><br>
+
+                        <!-- Project: MAGIS - multi-tenant IoT platform with live telemetry and maps.
+                             Temporarily commented out: remove the markers around the block below to restore it. -->
+                        <!--
+                        <div class="relative group mb-6">
+                            <div class="text-sm font-medium text-slate-700 mb-2">Project - MAGIS</div>
+                            <ul
+                                class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
+                                <li class="pl-1">Design and development of MAGIS, a multi-tenant IoT platform
+                                    for managing connected devices, live telemetry, alarms and geographic maps, with
+                                    dedicated tenant and admin dashboards and a fully containerized deployment.</li>
+                                <li class="pl-1">Built the platform around a Go API gateway (login via Keycloak,
+                                    fine-grained permissions with SpiceDB, integration with the Magistrala IoT backend)
+                                    and a React + MapLibre web app with live maps and 6-language support, on top of
+                                    time-series and relational storage, real-time MQTT messaging, map services and
+                                    S3-compatible backup storage.</li>
+                                <li class="pl-1">Engineered the edge and automation layer: an MQTT bridge normalizing
+                                    device payloads including LoRaWAN networks, an industrial poller for factory
+                                    protocols (OPC-UA, Modbus, Siemens S7) with offline buffering, plus automated
+                                    provisioning, token renewal and scheduled backups, released through a tag-based
+                                    build pipeline with GitOps deployment.</li>
+                            </ul>
+                        </div>
+                        -->
+
+                        <!-- Project: Kairos Tech Lab - WordPress corporate website (last project entry). -->
+                        <div class="relative group mb-6">
+                            <div class="text-sm font-medium text-slate-700 mb-2">Proyecto - Kairos Tech Lab</div>
+                            <ul
+                                class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
+                                <li class="pl-1">Diseño y desarrollo de sitio web corporativo en WordPress para Kairos Tech Lab, con navegación monopágina y desplazamiento automático entre secciones, optimizando gráficos y experiencia de navegación.</li>
+                                <li class="pl-1">Implementé un formulario de contacto completamente funcional y personalicé la plantilla según los requisitos del cliente.</li>
+                                <li class="pl-1">Desarrollé páginas dedicadas de Política de Privacidad y Términos y Condiciones del Servicio, integradas con el contenido del sitio.</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Education Section: university degree and high-school diploma ===== -->
+            <div class="mb-12">
+
+                <!-- Section header: dark icon box + title; icon handled by script.js. -->
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="p-1.5 bg-slate-900 text-white rounded-md">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 tracking-tight">Educación</h3>
+                </div>
+
+                <!-- Education timeline: same border-left line and relative positioning pattern
+                     used by the work experience section. -->
+                <div class="space-y-5 border-l border-slate-200 ml-3.5 pl-8 relative">
+
+                    <!-- University degree entry. The dot is grey (bg-slate-300) instead of blue
+                         to visually separate education from work experience. -->
+                    <div class="relative group mb-6">
+                        <!-- Timeline dot: absolute on the border; hover changes its colour. -->
+                        <span
+                            class="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-slate-300 shadow-sm group-hover:bg-slate-400 transition-colors"></span>
+
+                        <!-- University name and study period: name left, period right on every screen. -->
+                        <div class="flex flex-row justify-between items-baseline gap-3 mb-1">
+                            <h4 class="text-lg font-semibold text-slate-800">Universidad Telemática - Pegaso di Napoli
+                            </h4>
+                            <span class="shrink-0 text-xs font-medium text-slate-400">09/2023 - 04/2026</span>
+                        </div>
+
+                        <!-- Degree name and final grade. -->
+                        <div class="text-sm font-medium text-slate-700 mb-2">
+                            Grado en Informática para Empresas Digitales (L-31) -> Nota: 110/110 con matrícula de honor
+                        </div>
+
+                        <!-- Thesis project link: opens the public GitHub repository in a new
+                             tab. The arrow icon mirrors the portfolio project card. -->
+                        <div class="text-sm font-medium text-slate-700 mb-2">
+                            <a href="https://github.com/dipaoloalex-dev/AutoTriageNLP" target="_blank"
+                                rel="noopener noreferrer"
+                                class="group/link inline-flex items-center gap-1 hover:text-blue-600 transition-colors">Proyecto - AutoTriage NLP
+                                <i data-lucide="arrow-up-right"
+                                    class="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i></a>
+                        </div>
+                        <!-- Thesis details, written as ATS-friendly bullet points. -->
+                        <ul
+                            class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
+                            <li class="pl-1">Proyecto de tesis universitaria centrado en la ingeniería de una solución completa para automatizar la atención al cliente corporativa mediante aprendizaje automático y procesamiento del lenguaje natural (NLP).</li>
+                            <li class="pl-1">Desarrollé un pipeline predictivo en Python (Scikit-Learn, Pandas) con vectorización TF-IDF y bigramas y un modelo MultiOutputClassifier para predecir simultáneamente la categoría y la prioridad de los tickets, tras la limpieza con expresiones regulares de más de 20.000 tickets reales y la traducción asíncrona masiva mediante API.</li>
+                            <li class="pl-1">LIME integrado para la interpretabilidad del modelo (IA explicable) y un sistema de evaluación híbrido con lógica determinista basada en palabras clave; una arquitectura de microservicios con un backend FastAPI, interfaces Next.js/Streamlit y contenedorización Docker/Docker Compose para análisis en tiempo real, importaciones de CSV y monitoreo del rendimiento.</li>
+                        </ul>
+                    </div>
+
+                    <!-- High-school diploma entry (no mb-6 because it is the last timeline item). -->
+                    <div class="relative group">
+                        <!-- Timeline dot with the same grey hover effect as the degree entry. -->
+                        <span
+                            class="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-slate-300 shadow-sm group-hover:bg-slate-400 transition-colors"></span>
+
+                        <!-- School name and attendance period: name left, period right on every screen. -->
+                        <div class="flex flex-row justify-between items-baseline gap-3 mb-1">
+                            <h4 class="text-lg font-semibold text-slate-800">Instituto Técnico Comercial - Enrico Caruso</h4>
+                            <span class="shrink-0 text-xs font-medium text-slate-400">09/2013 - 07/2018</span>
+                        </div>
+
+                        <!-- Diploma title. -->
+                        <div class="text-sm font-medium text-slate-700">
+                            Título de Educación Secundaria en Sistemas de Información Empresarial
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ===== Licenses & Certifications Section: Claude Academy badges ===== -->
+            <!-- Single compact grid: all 24 badges live in one .badge-row,
+                 7 per row on desktop (3 per row on mobile). Each card links
+                 to its verification page on Claude Academy and avoids
+                 breaking across printed pages. -->
+            <div class="mb-12">
+
+                <!-- Section header: dark icon box + title; icon handled by script.js. -->
+                <div class="badge-section-header flex items-center gap-3 mb-8">
+                    <div class="p-1.5 bg-slate-900 text-white rounded-md">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 tracking-tight">Licencias y certificaciones</h3>
+                </div>
+
+                <!-- Badge rows. Thumbnails are first-page PNG renders stored in
+                     ../images/badges/; the PDF certificates keep the same base name.
+                     Course names stay in English: they are the official titles. -->
+                <div class="max-w-4xl mx-auto">
+
+                    <div class="badge-row">
+                        <!-- Claude 101. -->
+                        <a href="https://academy.claude.com/verify/209958066115889149c8ee74c128492c" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_claude_101.png"
+                                alt="Insignia de finalización de Claude Academy «Claude 101», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Claude 101</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Claude Code 101. -->
+                        <a href="https://academy.claude.com/verify/9776b976b4a5ee666b985ea6e47d0a92" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_claude_code_101.png"
+                                alt="Insignia de finalización de Claude Academy «Claude Code 101», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Claude Code 101</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Introduction to Claude Cowork. -->
+                        <a href="https://academy.claude.com/verify/92d29ceda853bcd8eebad776080ce004" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_introduction_to_claude_cowork.png"
+                                alt="Insignia de finalización de Claude Academy «Introduction to Claude Cowork», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Introduction to Claude Cowork</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Introduction to Claude Tag. -->
+                        <a href="https://academy.claude.com/verify/d0141f727ca81ff1c2b982fd0a882a59" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_introduction_to_claude_tag.png"
+                                alt="Insignia de finalización de Claude Academy «Introduction to Claude Tag», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Introduction to Claude Tag</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Claude Platform 101. -->
+                        <a href="https://academy.claude.com/verify/8dafaa52c8ecf1ce963c1c7d32a5f7dc" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_claude_platform_101.png"
+                                alt="Insignia de finalización de Claude Academy «Claude Platform 101», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Claude Platform 101</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Claude Code in Action. -->
+                        <a href="https://academy.claude.com/verify/8b5a08574629bf9d19ba335ad6d1b1eb" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_claude_code_in_action.png"
+                                alt="Insignia de finalización de Claude Academy «Claude Code in Action», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Claude Code in Action</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Introduction to Model Context Protocol. -->
+                        <a href="https://academy.claude.com/verify/9227e6559b9147ce2b48236658c6c5cc" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_introduction_to_model_context_protocol.png"
+                                alt="Insignia de finalización de Claude Academy «Introduction to Model Context Protocol», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Introduction to Model Context Protocol</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Model Context Protocol: Advanced Topics. -->
+                        <a href="https://academy.claude.com/verify/da5df9629191cba5c169bc5d6c861544" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_model_context_protocol_advanced_topics.png"
+                                alt="Insignia de finalización de Claude Academy «Model Context Protocol: Advanced Topics», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Model Context Protocol: Advanced Topics</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Deploying Claude Enterprise with Confidence. -->
+                        <a href="https://academy.claude.com/verify/3e3b5d82dcb64a445ac4dc109c985214" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_deploying_claude_enterprise_with_confidence.png"
+                                alt="Insignia de finalización de Claude Academy «Deploying Claude Enterprise with Confidence», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Deploying Claude Enterprise with Confidence</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- AI Fluency: Framework and Foundations. -->
+                        <a href="https://academy.claude.com/verify/7fb9e6bf7bcd888eeb39fae325ff043f" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_ai_fluency_framework_foundations.png"
+                                alt="Insignia de finalización de Claude Academy «AI Fluency: Framework and Foundations», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    AI Fluency: Framework and Foundations</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- AI Capabilities and Limitations. -->
+                        <a href="https://academy.claude.com/verify/981ce918a9ebbd85bc7c95cca8c53f18" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_ai_capabilities_and_limitations.png"
+                                alt="Insignia de finalización de Claude Academy «AI Capabilities and Limitations», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    AI Capabilities and Limitations</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Building Effective Human-Agent Teams. -->
+                        <a href="https://academy.claude.com/verify/88435737a1fff029c0385f4e7c125c7c" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_building_effective_human_agent_teams.png"
+                                alt="Insignia de finalización de Claude Academy «Building Effective Human-Agent Teams», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Building Effective Human-Agent Teams</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- AI Fluency for Builders. -->
+                        <a href="https://academy.claude.com/verify/d87958c007a0c9cc4843cb23d72a506e" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_ai_fluency_for_builders.png"
+                                alt="Insignia de finalización de Claude Academy «AI Fluency for Builders», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    AI Fluency for Builders</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- AI Fluency for Creative Work. -->
+                        <a href="https://academy.claude.com/verify/1a69548e982a2e44ed8e0af0637bb1bf" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_ai_fluency_for_creative_work.png"
+                                alt="Insignia de finalización de Claude Academy «AI Fluency for Creative Work», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    AI Fluency for Creative Work</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- AI Fluency for Educators. -->
+                        <a href="https://academy.claude.com/verify/aef7e19be41d80cf192c1b992ced3dd1" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_ai_fluency_for_educators.png"
+                                alt="Insignia de finalización de Claude Academy «AI Fluency for Educators», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    AI Fluency for Educators</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- AI Fluency for K-12 Educators. -->
+                        <a href="https://academy.claude.com/verify/f42d2d76835ceea03affc483af96672d" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_ai_fluency_for_k_12_educators.png"
+                                alt="Insignia de finalización de Claude Academy «AI Fluency for K-12 Educators», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    AI Fluency for K-12 Educators</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Teaching AI Fluency. -->
+                        <a href="https://academy.claude.com/verify/e33bbb921f39fd0aa1d82e0896ca4fa6" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_teaching_ai_fluency.png"
+                                alt="Insignia de finalización de Claude Academy «Teaching AI Fluency», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Teaching AI Fluency</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- AI Fluency for Nonprofits. -->
+                        <a href="https://academy.claude.com/verify/44a151ea0201f508f148593249aeac15" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_ai_fluency_for_nonprofits.png"
+                                alt="Insignia de finalización de Claude Academy «AI Fluency for Nonprofits», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    AI Fluency for Nonprofits</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- AI Fluency for Small Businesses. -->
+                        <a href="https://academy.claude.com/verify/161b9e44b2f16080ce9fb3d46f47a4d3" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_ai_fluency_for_small_businesses.png"
+                                alt="Insignia de finalización de Claude Academy «AI Fluency for Small Businesses», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    AI Fluency for Small Businesses</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- AI Fluency for students. -->
+                        <a href="https://academy.claude.com/verify/9084fbeb0e6b975d22ded21f3fc6d862" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_ai_fluency_for_students.png"
+                                alt="Insignia de finalización de Claude Academy «AI Fluency for students», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    AI Fluency for students</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Building with the Claude API. -->
+                        <a href="https://academy.claude.com/verify/5078aaa507143e99f43960f3a918f7d7" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_building_with_the_claude_api.png"
+                                alt="Insignia de finalización de Claude Academy «Building with the Claude API», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Building with the Claude API</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Tool Use with the Messages API. -->
+                        <a href="https://academy.claude.com/verify/c2ca2f0426595b9ccc13ae4143d31aca" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_tool_use_with_the_messages_api.png"
+                                alt="Insignia de finalización de Claude Academy «Tool Use with the Messages API», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Tool Use with the Messages API</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Introduction to Evals. -->
+                        <a href="https://academy.claude.com/verify/002485037fcf74dc125c51c3fe33096e" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_introduction_to_evals.png"
+                                alt="Insignia de finalización de Claude Academy «Introduction to Evals», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Introduction to Evals</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Claude with Amazon Bedrock. -->
+                        <a href="https://academy.claude.com/verify/785e1d49d5ea66d38a6b484a2204dedb" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_claude_with_amazon_bedrock.png"
+                                alt="Insignia de finalización de Claude Academy «Claude with Amazon Bedrock», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Claude with Amazon Bedrock</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+
+                        <!-- Claude on Google Cloud. -->
+                        <a href="https://academy.claude.com/verify/4b65101e6890b3e195c6b0ce76d74c59" target="_blank"
+                            rel="noopener noreferrer"
+                            class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
+                            <img src="../images/badges/anthropic_claude_on_google_cloud.png"
+                                alt="Insignia de finalización de Claude Academy «Claude on Google Cloud», otorgada a Alex Di Paolo"
+                                class="w-full aspect-[792/580] object-cover" loading="lazy">
+                            <div class="p-3 border-t border-slate-100">
+                                <div
+                                    class="badge-card__title text-sm font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">
+                                    Claude on Google Cloud</div>
+                                <div class="text-xs text-slate-500">Claude Academy</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Languages Section: language names with a 5-dot proficiency scale ===== -->
+            <div>
+
+                <!-- Section header: dark icon box + title; icon handled by script.js. -->
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="p-1.5 bg-slate-900 text-white rounded-md">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 tracking-tight">Idiomas</h3>
+                </div>
+
+                <!-- Language list: single row, grouped on the left with small gaps.
+                     Each language has five dots; dark dots (bg-slate-800) = level
+                     reached, light dots (bg-slate-200) = missing. -->
+                <div
+                    class="flex flex-wrap items-center justify-start gap-x-4 gap-y-3 text-xs sm:gap-x-8 sm:text-sm">
+
+                    <!-- Italian: 5 filled dots out of 5 (native level). -->
+                    <div class="flex items-center gap-1 sm:gap-2">
+                        <span class="font-medium text-slate-700">Italiano</span>
+                        <div class="flex gap-0.5">
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                        </div>
+                    </div>
+
+                    <!-- Spanish: 4 filled dots out of 5. -->
+                    <div class="flex items-center gap-1 sm:gap-2">
+                        <span class="font-medium text-slate-700">Español</span>
+                        <div class="flex gap-0.5">
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-200"></div>
+                        </div>
+                    </div>
+
+                    <!-- English: 3 filled dots out of 5. -->
+                    <div class="flex items-center gap-1 sm:gap-2">
+                        <span class="font-medium text-slate-700">Inglés</span>
+                        <div class="flex gap-0.5">
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-800"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-200"></div>
+                            <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-200"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== Scripts Section ===== -->
+    <!-- Loaded at the end of <body> so all [data-lucide] placeholders already exist.
+         script.js calls lucide.createIcons({ attrs: { "stroke-width": 1.5 } }) to
+         replace them with SVG icons; the print button uses window.print() directly. -->
+    <script src="script.js"></script>
+</body>
+
+</html>

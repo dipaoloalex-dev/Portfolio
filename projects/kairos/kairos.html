@@ -1,0 +1,912 @@
+<!--
+  File: kairos.html
+  Description: Dedicated project page for Kairos Tech Lab: corporate WordPress
+               single-page site, privacy policy, cookie consent and custom
+               ISO/IEC 27001 letterhead. All website screens are rebuilt as live
+               HTML/CSS mock-ups (no original screenshots).
+  Structure: Grok-inspired product page with hero, visitor flow, services &
+             finance competencies, mission panel, product tour, full site map,
+             letterhead document viewer, stack, closing CTA and footer.
+  Linked files: style.css, kairos.css, script.js, banner/cookie_banner.*,
+                fonts/inter.css, fonts/display.css, vendor/lucide.min.js
+-->
+
+<html lang="en" data-theme="light" data-page="kairos" class="antialiased">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kairos Tech Lab — Corporate Website, Privacy &amp; ISO 27001 Letterhead | Alex Di Paolo</title>
+    <meta name="description"
+        content="Kairos Tech Lab: corporate WordPress website with single-page navigation, privacy policy, cookie consent and a custom ISO/IEC 27001 letterhead, rebuilt as live HTML/CSS mock-ups.">
+    <meta name="theme-color" content="#f8f8f6">
+    <script>
+        try { window.__portfolioTheme = localStorage.getItem("portfolio-theme-v2") || "light"; }
+        catch (e) { window.__portfolioTheme = "light"; }
+        document.documentElement.setAttribute("data-theme", window.__portfolioTheme);
+        try { window.__portfolioLang = localStorage.getItem("portfolio-lang") || "en"; }
+        catch (e) { window.__portfolioLang = "en"; }
+        document.documentElement.setAttribute("lang", window.__portfolioLang);
+    </script>
+    <link rel="canonical" href="https://dipaoloalex-dev.github.io/Portfolio/projects/kairos/kairos.html">
+    <link rel="icon" href="../../images/favicons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicons/favicon_32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicons/favicon_16x16.png">
+    <link rel="apple-touch-icon" href="../../images/favicons/apple_touch_icon.png">
+    <link rel="manifest" href="../../images/favicons/site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kairos Tech Lab — Corporate Website, Privacy &amp; ISO 27001 Letterhead">
+    <meta property="og:description"
+        content="A corporate site with the precision of a system: single-page WordPress website, privacy policy, cookie consent and custom ISO/IEC 27001 letterhead.">
+    <meta property="og:url" content="https://dipaoloalex-dev.github.io/Portfolio/projects/kairos/kairos.html">
+    <meta property="og:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/avatar.png">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kairos Tech Lab — Corporate Website, Privacy &amp; ISO 27001 Letterhead">
+    <meta name="twitter:description"
+        content="A corporate site with the precision of a system: single-page WordPress website, privacy policy, cookie consent and custom ISO/IEC 27001 letterhead.">
+    <meta name="twitter:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/avatar.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'rgb(var(--rgb-primary) / <alpha-value>)',
+                        secondary: 'rgb(var(--rgb-secondary) / <alpha-value>)',
+                        border: 'rgb(var(--rgb-border) / <alpha-value>)',
+                        card: 'rgb(var(--rgb-card) / <alpha-value>)',
+                        background: 'rgb(var(--rgb-background) / <alpha-value>)',
+                        ivory: 'rgb(var(--rgb-ivory) / <alpha-value>)',
+                        surface: 'rgb(var(--rgb-surface) / <alpha-value>)',
+                        surface2: 'rgb(var(--rgb-surface2) / <alpha-value>)',
+                        brand: '#1084fe',
+                        accent: '#ff6a00'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        display: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'sans-serif'],
+                        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+                    },
+                    screens: {
+                        tablet: '830px',
+                        desktop: '1440px'
+                    }
+                }
+            },
+            future: { hoverOnlyWhenSupported: true }
+        };
+    </script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="../../vendor/lucide.min.js" defer></script>
+    <link rel="preload" href="../../fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="stylesheet" href="../../fonts/inter.css">
+    <link rel="stylesheet" href="../../fonts/display.css">
+    <link rel="stylesheet" href="../../style.css?v=33">
+    <link rel="stylesheet" href="kairos.css?v=1">
+    <link rel="stylesheet" href="../../banner/cookie_banner.css?v=6">
+    <script src="../../script.js?v=27" defer></script>
+</head>
+
+<body class="min-h-screen overflow-x-hidden bg-ivory text-primary font-sans antialiased selection:bg-primary/10">
+
+    <!-- Shared inline symbol: Kairos Tech Lab mark (reproduced as vector) -->
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+        <symbol id="kairos-mark-symbol" viewBox="0 0 100 100">
+            <rect x="14" y="14" width="72" height="72" rx="15" fill="none" stroke="currentColor" stroke-width="6"/>
+            <path d="M27 67 L44 45" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M50 61 L68 36" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M50 61 L64 70" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="45" cy="43" r="7.5" fill="currentColor"/>
+            <circle cx="70" cy="33" r="7.5" fill="currentColor"/>
+            <circle cx="50" cy="61" r="7.5" fill="currentColor"/>
+            <circle cx="67" cy="72" r="7.5" fill="currentColor"/>
+        </symbol>
+    </svg>
+
+    <!-- ===== Fixed Header ===== -->
+    <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50">
+        <div class="relative flex h-14 items-center justify-between gap-2 px-3">
+            <a href="../../index.html" aria-label="Alex Di Paolo — Portfolio" class="header-logo flex shrink-0 items-center gap-2.5 px-2 text-primary">
+                <img src="../../images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                <span class="font-mono text-[13px] uppercase leading-none tracking-[0.02em] hidden sm:inline">Alex Di Paolo</span>
+            </a>
+
+            <nav aria-label="Kairos Tech Lab sections" class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
+                <ul class="flex items-center">
+                    <li><a href="#overview" data-nav="overview" class="site-nav-link nav-item is-active" data-i18n="kairos.nav.overview">Overview</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link nav-item" data-i18n="kairos.nav.journey">Operational flow</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="kairos.nav.delivery">Functional architecture</a></li>
+                    <li><a href="#tour" data-nav="tour" class="site-nav-link nav-item" data-i18n="kairos.nav.tour">Operational scenarios</a></li>
+                    <li><a href="#techstack" data-nav="techstack" class="site-nav-link nav-item" data-i18n="kairos.nav.stack">Technology infrastructure</a></li>
+                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link nav-item" data-i18n="kairos.nav.project">Insights</a></li>
+                </ul>
+            </nav>
+
+            <div class="me-[3px] flex shrink-0 items-center">
+                <button type="button" id="langBtn" class="icon-pill ml-1" aria-label="Switch to Italian">
+                    <span id="langFlag" aria-hidden="true">🇬🇧</span>
+                </button>
+                <button type="button" id="themeBtn" class="icon-pill ml-1" aria-label="Switch to light theme" aria-pressed="false">
+                    <i data-lucide="sun" class="icon-sun h-[18px] w-[18px]" stroke-width="1.8"></i>
+                    <i data-lucide="moon" class="icon-moon h-[18px] w-[18px]" stroke-width="1.8"></i>
+                </button>
+                <a href="../../index.html#contact" class="btn btn-ring group relative ml-3.5 hidden sm:inline-flex">
+                    <span data-i18n="kairos.nav.contact">Contact</span>
+                    <span aria-hidden="true" class="btn-fill" data-i18n="kairos.nav.contact">Contact</span>
+                </a>
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn ml-1 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-top"></span>
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-bottom"></span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu lg:hidden" hidden>
+            <nav aria-label="Mobile sections" class="mx-auto w-full max-w-[1200px] px-6 pb-5 pt-1 sm:px-8">
+                <ul class="flex flex-col">
+                    <li><a href="#overview" data-nav="overview" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.overview">Overview</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.journey">Operational flow</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.delivery">Functional architecture</a></li>
+                    <li><a href="#tour" data-nav="tour" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.tour">Operational scenarios</a></li>
+                    <li><a href="#techstack" data-nav="techstack" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.stack">Technology infrastructure</a></li>
+                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.project">Insights</a></li>
+                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.back">Back to home</a></li>
+                </ul>
+                <a href="../../index.html#contact" class="btn btn-primary mt-4 w-full" data-i18n="kairos.nav.contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- ===== Hero (#overview) ===== -->
+        <section id="overview" aria-labelledby="kairos-title" class="mx-auto w-full max-w-[1200px] scroll-mt-20 px-6 pt-28 sm:px-8 sm:pt-32">
+            <div class="reveal mb-7 flex flex-wrap items-center gap-x-2 gap-y-3 text-[13px] text-secondary [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
+                <span class="font-mono uppercase tracking-[0.02em] text-primary">Kairos Tech Lab</span>
+                <span class="sm:ml-2 sm:border-l sm:border-border sm:pl-4" data-i18n="kairos.hero.eyebrowRole">Corporate website, privacy &amp; document identity</span>
+            </div>
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-6 lg:gap-y-0 lg:pb-4">
+                <div class="reveal lg:col-span-7 lg:row-start-1 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                    <h1 id="kairos-title" class="font-display text-[44px] font-[525] leading-[1.02] tracking-[-0.01em] text-primary text-balance sm:text-[60px] lg:pr-10 lg:text-[68px]" data-i18n="kairos.hero.title">A corporate site with<br class="hidden lg:block"> the precision of a system.</h1>
+                </div>
+                <div class="reveal lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:pt-2 [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
+                    <p class="text-[18px] leading-[30px] text-pretty">
+                        <span class="font-medium text-primary" data-i18n="kairos.hero.lead">A website that guides visitors in one voice, from the first glance to the first contact.</span>
+                        <span class="text-secondary" data-i18n="kairos.hero.sub">Kairos Tech Lab designs IT systems and artificial intelligence solutions for finance, public administration and technology leaders. I built its digital presence: a custom WordPress site with single-page navigation and a contact form, a dedicated privacy policy.</span>
+                    </p>
+                </div>
+                <div class="reveal flex flex-wrap gap-2 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-8 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+                    <a href="#stack" class="btn btn-primary" data-i18n="kairos.hero.cta1">See how it works</a>
+                    <a href="../../index.html#contact" class="btn btn-ring" data-i18n="kairos.hero.cta2">Talk about the project</a>
+                </div>
+            </div>
+
+            <!-- Hero showcase -->
+            <div class="reveal mt-10 sm:mt-12 [animation:animationIn_0.8s_ease-out_0.25s_both] animate-on-scroll">
+                <div class="kairos-hero-stage relative overflow-hidden rounded-[32px] border border-border bg-surface p-3 sm:p-5 lg:p-6">
+                    <div aria-hidden="true" class="kairos-glow"></div>
+                    <div class="relative grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[minmax(0,1.42fr)_minmax(0,0.58fr)] lg:gap-4">
+                        <div class="flex flex-col rounded-[24px] border border-border bg-background p-4 sm:p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span aria-hidden="true" class="kairos-hero-orb flex h-6 w-6 shrink-0 items-center justify-center rounded-full"><svg class="kairos-mark h-3.5 w-3.5"><use href="#kairos-mark-symbol"></use></svg></span>
+                                    <span class="text-[13px] font-medium text-primary" data-i18n="kairos.hero.panelTitle">Website</span>
+                                </div>
+                                <span class="flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[10.5px] font-medium text-emerald-700">
+                                    <span class="relative flex h-1.5 w-1.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60"></span><span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"></span></span>
+                                    <span data-i18n="kairos.hero.panelLive">Online</span>
+                                </span>
+                            </div>
+                            <div class="mt-4 grid grid-cols-3 gap-2">
+                                <div tabindex="0" class="kairos-hero-stat"><span class="kairos-hero-stat-label" data-i18n="kairos.hero.statSections">Sections</span><span class="kairos-hero-stat-value">5</span></div>
+                                <div tabindex="0" class="kairos-hero-stat"><span class="kairos-hero-stat-label" data-i18n="kairos.hero.statLegal">Legal pages</span><span class="kairos-hero-stat-value">2</span></div>
+                                <div tabindex="0" class="kairos-hero-stat"><span class="kairos-hero-stat-label" data-i18n="kairos.hero.statPdf">PDF pages</span><span class="kairos-hero-stat-value">6</span></div>
+                            </div>
+                            <div class="mt-4 flex flex-1 flex-col overflow-hidden rounded-2xl border border-border">
+                                <div class="flex items-center justify-between border-b border-border bg-surface/60 px-3.5 py-2.5">
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="kairos.hero.structureTitle">Page structure</span>
+                                    <span class="font-mono text-[10px] text-secondary" data-i18n="kairos.hero.structureNote">One page, five anchors</span>
+                                </div>
+                                <ol class="flex flex-1 flex-col divide-y divide-border text-[11.5px]">
+                                    <li class="kairos-hero-step is-active flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">01</span><span class="min-w-0 flex-1 truncate font-medium text-primary" data-i18n="kairos.hero.row1">Hero · promise, sectors, calls to action</span><span class="kairos-hero-step-tag" data-i18n="kairos.hero.row1tag">Start</span></li>
+                                    <li class="kairos-hero-step flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">02</span><span class="min-w-0 flex-1 truncate font-medium text-primary" data-i18n="kairos.hero.row2">About us · story, approach and team</span><span class="kairos-hero-step-tag" data-i18n="kairos.hero.row2tag">Trust</span></li>
+                                    <li class="kairos-hero-step flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">03</span><span class="min-w-0 flex-1 truncate font-medium text-primary" data-i18n="kairos.hero.row3">Services · four areas and finance skills</span><span class="kairos-hero-step-tag" data-i18n="kairos.hero.row3tag">Offering</span></li>
+                                    <li class="kairos-hero-step flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">04</span><span class="min-w-0 flex-1 truncate font-medium text-primary" data-i18n="kairos.hero.row4">Mission · positioning and horizons</span><span class="kairos-hero-step-tag" data-i18n="kairos.hero.row4tag">Vision</span></li>
+                                    <li class="kairos-hero-step flex flex-1 items-center gap-3 px-3.5 py-2.5"><span class="font-mono text-[10px] text-secondary">05</span><span class="min-w-0 flex-1 truncate font-medium text-primary" data-i18n="kairos.hero.row5">Contact · form, privacy and consent</span><span class="kairos-hero-step-tag" data-i18n="kairos.hero.row5tag">Contact</span></li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-3 lg:gap-4">
+                            <div class="flex flex-1 flex-col rounded-[24px] border border-border bg-background p-4 sm:p-5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="kairos.hero.privacyTitle">Privacy &amp; consent</span>
+                                    <span class="rounded-full bg-primary/[0.06] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.02em] text-secondary">GDPR</span>
+                                </div>
+                                <ul class="mt-3 grid gap-1.5">
+                                    <li tabindex="0" class="kairos-hero-list-row"><span class="kairos-hero-list-num">01</span><span data-i18n="kairos.hero.privacy1">Data collection</span></li>
+                                    <li tabindex="0" class="kairos-hero-list-row"><span class="kairos-hero-list-num">02</span><span data-i18n="kairos.hero.privacy2">Protection</span></li>
+                                    <li tabindex="0" class="kairos-hero-list-row"><span class="kairos-hero-list-num">03</span><span data-i18n="kairos.hero.privacy3">Transparency</span></li>
+                                    <li tabindex="0" class="kairos-hero-list-row"><span class="kairos-hero-list-num">04</span><span data-i18n="kairos.hero.privacy4">Documentation</span></li>
+                                </ul>
+                                <div class="mt-auto flex flex-wrap gap-1.5 pt-3">
+                                    <span class="rounded-full border border-border bg-surface px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.02em] text-secondary" data-i18n="kairos.hero.privacyCookie">Cookie consent</span>
+                                    <span class="rounded-full border border-border bg-surface px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.02em] text-secondary">PDF ISO 27001</span>
+                                </div>
+                            </div>
+                            <div class="rounded-[24px] border border-border bg-background p-4 sm:p-5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="kairos.hero.docTitle">Letterhead</span>
+                                    <span class="rounded-full bg-primary/[0.06] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.02em] text-secondary">ISO/IEC 27001</span>
+                                </div>
+                                <div class="kairos-spec mt-3">
+                                    <div class="kairos-spec-canvas">
+                                        <div class="kairos-spec-lockup"><span class="kairos-spec-line is-strong"></span><span class="kairos-spec-line is-thin"></span></div>
+                                        <span class="kairos-spec-mark"><i data-lucide="shapes" class="h-4 w-4" stroke-width="1.8"></i></span>
+                                    </div>
+                                    <div class="kairos-spec-fields">
+                                        <span tabindex="0"><em data-i18n="kairos.doc.c3m1">Company</em><strong>Kairos Tech Lab Srl</strong></span>
+                                        <span tabindex="0"><em data-i18n="kairos.doc.c3m2">VAT number</em><strong>IT 18669261002</strong></span>
+                                        <span tabindex="0"><em data-i18n="kairos.doc.c3m3">Offices</em><strong data-i18n="kairos.doc.c3m3v">Rome · Naples</strong><span class="kairos-sedi-detail"><i data-lucide="map-pin" class="h-3 w-3" stroke-width="1.8"></i><span data-i18n="kairos.doc.c3m3d">Registered office in Rome, operational office in Naples</span></span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-4 flex items-start gap-2 text-[12.5px] leading-5 text-secondary">
+                    <i data-lucide="landmark" class="mt-0.5 h-3.5 w-3.5 shrink-0" stroke-width="1.8"></i>
+                    <span data-i18n="kairos.hero.trust">Used by <a href="https://kairostechlab.it/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70">Kairos Tech Lab</a>.</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== Visitor flow (#journey) ===== -->
+        <section id="journey" aria-labelledby="journey-title" class="mx-auto mt-24 w-full max-w-[1200px] px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="kairos.intro.eyebrow">Operational flow</p>
+                    <h2 id="journey-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="kairos.intro.title">From first scroll to contact request.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="kairos.intro.desc">Every section of the site has a precise job: attract attention, build trust, prove expertise and make contact easy.</p>
+                    <button type="button" data-flow-play aria-pressed="false" class="btn btn-ring reveal mt-4 [animation:animationIn_0.7s_ease-out_0.12s_both] animate-on-scroll">
+                        <i data-lucide="play" class="icon-play h-3.5 w-3.5" stroke-width="2"></i>
+                        <i data-lucide="square" class="icon-stop h-3.5 w-3.5" stroke-width="2"></i>
+                        <span data-i18n="kairos.intro.watch">Watch the flow</span>
+                    </button>
+                </div>
+            </div>
+
+            <div data-flow-demo class="reveal mt-8 rounded-[28px] border border-border bg-surface p-3 sm:mt-10 sm:p-5 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                <div class="rounded-[22px] border border-border bg-background p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="kairos.flow.panel">Kairos Tech Lab · visitor journey</span>
+                        <span class="flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-[10.5px] font-medium text-secondary">
+                            <span class="flow-live-dot h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                            <span data-i18n="kairos.flow.live">One-page flow</span>
+                        </span>
+                    </div>
+                    <ol class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-4">
+                        <li class="kairos-flow-step is-active" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">01</span><i data-lucide="sparkles" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="kairos.flow.s1title">Hero</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="kairos.flow.s1sub">Promise, sectors and two calls to action</span>
+                        </li>
+                        <li class="kairos-flow-step" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">02</span><i data-lucide="users" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="kairos.flow.s2title">About</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="kairos.flow.s2sub">Team, expertise and reliability</span>
+                        </li>
+                        <li class="kairos-flow-step" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">03</span><i data-lucide="layout-grid" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="kairos.flow.s3title">Services</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="kairos.flow.s3sub">Four practice areas and finance expertise</span>
+                        </li>
+                        <li class="kairos-flow-step" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">04</span><i data-lucide="send" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="kairos.flow.s4title">Mission &amp; contact</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="kairos.flow.s4sub">Positioning, form and privacy</span>
+                        </li>
+                    </ol>
+                    <p class="mt-4 text-[11.5px] leading-5 text-secondary" data-i18n="kairos.flow.note">The site guides visitors from the opening promise to the contact request, keeping the privacy policy, cookie consent and ISO 27001 document always within reach.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Functional architecture (#stack) ===== -->
+        <section id="stack" aria-labelledby="stack-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="kairos.sec.eyebrow">Functional architecture</p>
+                    <h2 id="stack-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="kairos.sec.title">WordPress, tailored.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="kairos.sec.desc">The site runs on WordPress with a custom theme, Jost typography, single-page navigation and sections designed to measure. Privacy, cookie consent and the PDF document complete the experience.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 gap-3 sm:mt-10 lg:grid-cols-3 xl:gap-6">
+                <article class="product-card reveal flex flex-col rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="layout-template" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    <h3 class="mt-4 text-[20px] font-medium leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="kairos.sec.s1title">Single-page WordPress site</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="kairos.sec.s1desc">The site lives on a single smooth page, where each section flows into the next. A fixed header and a simple mobile menu keep navigation light, while typography and colours stay consistent from top to bottom.</p>
+                </article>
+                <article class="product-card reveal flex flex-col rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="shield-check" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    <h3 class="mt-4 text-[20px] font-medium leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="kairos.sec.s2title">Privacy &amp; consent</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="kairos.sec.s2desc">Privacy and consent are part of the design, not an afterthought: a clear policy explains how data is handled, cookie preferences can be adjusted at any time, and the ISO 27001 document is always one click away.</p>
+                </article>
+                <article class="product-card reveal flex flex-col rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="file-text" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    <h3 class="mt-4 text-[20px] font-medium leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="kairos.sec.s3title">Identity &amp; letterhead</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="kairos.sec.s3desc">Web and paper speak the same language: logo, palette and voice carry over to the letterhead for the ISO/IEC 27001 policy, where header, body and company details follow a clean, readable layout.</p>
+                </article>
+            </div>
+</section>
+
+        <!-- ===== Product tour (#tour) — adapted Kairos Tech Lab screens ===== -->
+        <section id="tour" aria-labelledby="tour-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <div class="reveal mb-4 flex flex-wrap items-center gap-2 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll">
+                        <p class="font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty" data-i18n="kairos.tour.eyebrow">Operational scenarios</p>
+                        <span class="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="kairos.tour.badge">Adapted screens</span>
+                    </div>
+                    <h2 id="tour-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="kairos.tour.title">The website, screen by screen.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="kairos.tour.desc">A selection of Kairos Tech Lab pages, rebuilt in live HTML and CSS with the same visual language: white, deep navy and blue accents. No original screenshots: everything is drawn in the browser.</p>
+                </div>
+            </div>
+
+            <div class="kairos-tour-grid mt-8 sm:mt-10">
+
+                <!-- Screen 1: Home (wide) -->
+                <article class="kairos-screen-card kairos-tour-wide reveal [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <div class="kairos-screen" aria-hidden="true">
+                        <div class="kairos-screen-chrome"><span class="kairos-screen-dot"></span><span class="kairos-screen-dot"></span><span class="kairos-screen-dot"></span><span class="kairos-screen-url">kairostechlab.it/#home</span></div>
+                        <div class="kairos-screen-viewport is-hero">
+                            <div class="kairos-site has-site-header">
+                                <div class="kairos-site-header">
+                                    <div class="kairos-site-brand">
+                                        <svg class="kairos-mark"><use href="#kairos-mark-symbol"></use></svg>
+                                        <span>Kairos Tech Lab</span>
+                                    </div>
+                                    <div class="kairos-site-nav">
+                                        <span class="is-active">Home</span><span>Chi siamo</span><span>La mission</span><span>Progetti e servizi</span><span>Contatti</span>
+                                    </div>
+                                </div>
+                                <div class="kairos-site-body">
+                                    <div class="kairos-site-hero">
+                                        <div>
+                                            <span class="kairos-site-eyebrow">Kairos Tech Lab — Ingegneria IT e intelligenza artificiale</span>
+                                            <div class="kairos-site-h1">Ogni decisione ha un momento esatto. Noi costruiamo i sistemi che lo riconoscono.</div>
+                                            <p class="kairos-site-lead">Progettiamo sistemi IT e soluzioni di intelligenza artificiale su misura per il mondo finance, la pubblica amministrazione e i grandi player del settore tecnologico. Non software generico: strumenti costruiti attorno al vostro business, pensati per il momento in cui la decisione conta davvero.</p>
+                                            <div class="kairos-site-actions">
+                                                <span class="kairos-site-btn">Scopri le soluzioni ↗</span>
+                                                <span class="kairos-site-btn is-outline">Parla con noi ↗</span>
+                                            </div>
+                                        </div>
+                                        <div class="kairos-site-hero-side">
+                                            <strong>Kairos Tech Lab</strong>
+                                            <span>Coding a new way</span>
+                                        </div>
+                                    </div>
+                                    <div class="kairos-site-about">
+                                        <span class="kairos-site-label">Chi siamo</span>
+                                        <h2>Un team che parla la lingua della competenza, dell'affidabilità e quella del codice.</h2>
+                                        <div class="kairos-site-about-cols">
+                                            <p>In greco antico, <strong>kairòs</strong> indica il momento opportuno — non un istante qualsiasi, ma quello giusto per agire. È il principio su cui abbiamo fondato Kairos Tech Lab: ogni azienda ha una finestra precisa in cui una scelta tecnologica può fare la differenza, e il nostro compito è arrivare preparati.</p>
+                                            <p><strong>Il nostro approccio</strong> parte sempre dal problema del cliente, mai dalla tecnologia. Ascoltiamo, analizziamo i processi esistenti e solo dopo disegniamo l'architettura — che sia un motore di scoring, un sistema di reportistica regolamentare o una piattaforma di supporto decisionale potenziata da AI.</p>
+                                        </div>
+                                        <div class="kairos-tiles">
+                                            <div class="kairos-photo is-team"><span></span><span></span><span></span></div>
+                                            <div class="kairos-photo is-idea"><span>idea → plan → action</span></div>
+                                            <div class="kairos-photo is-code"><code>function decide(ctx) {
+  const risk = score(ctx);
+  return risk > T ? "review" : "go";
+}</code></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="kairos.tour.s1title">Home</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="kairos.tour.s1desc">Opening promise, target sectors, two calls to action and the first “About us” block on a deep navy background.</p>
+                    </div>
+                </article>
+
+                <!-- Screen 2: About us (half) -->
+                <article class="kairos-screen-card reveal [animation:animationIn_0.7s_ease-out_0.13s_both] animate-on-scroll">
+                    <div class="kairos-screen" aria-hidden="true">
+                        <div class="kairos-screen-chrome"><span class="kairos-screen-dot"></span><span class="kairos-screen-dot"></span><span class="kairos-screen-dot"></span><span class="kairos-screen-url">kairostechlab.it/#chi-siamo</span></div>
+                        <div class="kairos-screen-viewport is-tall">
+                            <div class="kairos-site has-site-header is-about-page">
+                                <div class="kairos-site-header">
+                                    <div class="kairos-site-brand">
+                                        <svg class="kairos-mark"><use href="#kairos-mark-symbol"></use></svg>
+                                        <span>Kairos Tech Lab</span>
+                                    </div>
+                                    <div class="kairos-site-nav">
+                                        <span>Home</span><span class="is-active">Chi siamo</span><span>La mission</span><span>Progetti e servizi</span><span>Contatti</span>
+                                    </div>
+                                </div>
+                                <div class="kairos-site-body">
+                                    <div class="kairos-site-about">
+                                        <span class="kairos-site-label">Chi siamo</span>
+                                        <h2>Un team che parla la lingua della competenza, dell'affidabilità e quella del codice.</h2>
+                                        <div class="kairos-site-about-cols">
+                                            <div>
+                                                <p>In greco antico, <strong>kairòs</strong> indica il momento opportuno — non un istante qualsiasi, ma quello giusto per agire. È il principio su cui abbiamo fondato Kairos Tech Lab: <strong>ogni azienda ha una finestra precisa in cui una scelta tecnologica può fare la differenza</strong>, e il nostro compito è arrivare preparati.</p>
+                                                <p>Siamo una startup che nasce dall'incontro tra competenza specialistica nel settore finance e ingegneria dei sistemi IT. Non vendiamo licenze software: <strong>progettiamo, integriamo e affianchiamo</strong>, costruendo soluzioni che rispondono a problemi reali di rischio, compliance, efficienza operativa e innovazione.</p>
+                                                <p>Quello che ci distingue è la capacità di unire due mondi che spesso restano separati: la disciplina analitica di chi conosce i mercati finanziari e il rigore ingegneristico di chi costruisce infrastrutture IT solide, sicure e scalabili — anziché di intelligenza artificiale progettata su misura, non adattata a forza da modelli generici.</p>
+                                            </div>
+                                            <div>
+                                                <p><strong>Il nostro approccio</strong> parte sempre dal problema del cliente, mai dalla tecnologia. Ascoltiamo, analizziamo i processi esistenti e solo dopo disegniamo l'architettura — che sia un motore di scoring, un sistema di reportistica regolamentare o una piattaforma di supporto decisionale potenziata da AI.</p>
+                                                <p>Lavoriamo fianco a fianco con i team interni dei nostri clienti, non al posto loro: il nostro valore aggiunto è specialistico, mirato, misurabile. Crediamo che l'intelligenza artificiale nel finance non debba essere una scatola nera, ma uno strumento comprensibile, verificabile e governabile da chi la usa ogni giorno.</p>
+                                                <p>Oggi lavoriamo prevalentemente con realtà del settore finanziario. Il nostro orizzonte, però, guarda oltre: <strong>pubblica amministrazione e grandi player del mercato IT</strong> sono i prossimi ambiti in cui vogliamo portare lo stesso rigore e la stessa visione.</p>
+                                            </div>
+                                        </div>
+                                        <div class="kairos-tiles">
+                                            <div class="kairos-photo is-team"><span></span><span></span><span></span></div>
+                                            <div class="kairos-photo is-idea"><span>idea → plan → action</span></div>
+                                            <div class="kairos-photo is-code"><code>const model = train(data);
+const risk = model.score(ctx);
+return explain(risk);</code></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="kairos.tour.s2title">About us</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="kairos.tour.s2desc">The story behind the name, the approach to the client's problem and three visual tiles: team, method and code.</p>
+                    </div>
+                </article>
+                <!-- Screen 5: Mission (half) -->
+                <article class="kairos-screen-card reveal [animation:animationIn_0.7s_ease-out_0.22s_both] animate-on-scroll">
+                    <div class="kairos-screen" aria-hidden="true">
+                        <div class="kairos-screen-chrome"><span class="kairos-screen-dot"></span><span class="kairos-screen-dot"></span><span class="kairos-screen-dot"></span><span class="kairos-screen-url">kairostechlab.it/#la-mission</span></div>
+                        <div class="kairos-screen-viewport is-compact">
+                            <div class="kairos-site">
+                                <div class="kairos-site-mission">
+                                    <div>
+                                        <span class="kairos-site-label">La mission</span>
+                                        <h2>Rendere l'intelligenza artificiale uno strumento di precisione, non una moda.</h2>
+                                        <p class="kairos-site-mission-lead">La nostra missione è affiancare le organizzazioni più esigenti — a partire dal settore finance — nel trasformare sistemi IT complessi in infrastrutture intelligenti, sicure e realmente utili a chi decide.</p>
+                                        <div class="kairos-site-mission-cols">
+                                            <div class="kairos-site-mission-col">
+                                                <span>Finance</span>
+                                                <strong>Il nostro punto di partenza</strong>
+                                                <p>Supportiamo banche, asset manager e società finanziarie con soluzioni AI pensate per risk, compliance, trading e reportistica — dove ogni errore ha un costo e ogni secondo genera valore.</p>
+                                            </div>
+                                            <div class="kairos-site-mission-col">
+                                                <span>Pubblica Amministrazione</span>
+                                                <strong>Il prossimo passo</strong>
+                                                <p>Vogliamo portare nella PA la stessa capacità di integrazione tra sistemi legacy e intelligenza artificiale, per processi più trasparenti, efficienti e al servizio del cittadino.</p>
+                                            </div>
+                                            <div class="kairos-site-mission-col">
+                                                <span>Leader IT</span>
+                                                <strong>Il nostro orizzonte</strong>
+                                                <p>Amiamo diventare partner tecnologici dei principali player del mercato IT, portando competenze verticali e capacità di esecuzione sui progetti ad alta complessità.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="kairos-site-mission-card">
+                                        <div class="kairos-site-mission-visual"><span></span><span></span><span></span><span></span><span></span></div>
+                                        <div class="kairos-site-mission-card-body">
+                                            <strong>I Nostri Servizi</strong>
+                                            <ul>
+                                                <li>Progettazione e integrazione sistemi IT</li>
+                                                <li>Consulenza specialistica</li>
+                                                <li>AI per il Finance</li>
+                                                <li>Soluzioni per la PA e aziende private</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="kairos.tour.s5title">The mission</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="kairos.tour.s5desc">The deep navy mission block with Finance, Public Administration and IT Leaders columns, plus the “Our services” card.</p>
+                    </div>
+                </article>
+
+                <!-- Screen 3: Projects & services (half) -->
+                <article class="kairos-screen-card reveal [animation:animationIn_0.7s_ease-out_0.16s_both] animate-on-scroll">
+                    <div class="kairos-screen" aria-hidden="true">
+                        <div class="kairos-screen-chrome"><span class="kairos-screen-dot"></span><span class="kairos-screen-dot"></span><span class="kairos-screen-dot"></span><span class="kairos-screen-url">kairostechlab.it/#progetti-servizi</span></div>
+                        <div class="kairos-screen-viewport is-tall">
+                            <div class="kairos-site has-site-header">
+                                <div class="kairos-site-header">
+                                    <div class="kairos-site-brand">
+                                        <svg class="kairos-mark"><use href="#kairos-mark-symbol"></use></svg>
+                                        <span>Kairos Tech Lab</span>
+                                    </div>
+                                    <div class="kairos-site-nav">
+                                        <span>Home</span><span>Chi siamo</span><span>La mission</span><span class="is-active">Progetti e servizi</span><span>Contatti</span>
+                                    </div>
+                                </div>
+                                <div class="kairos-site-body">
+                                    <div class="kairos-site-services">
+                                        <span class="kairos-site-label">Progetti e servizi</span>
+                                        <h2 class="kairos-site-h2">Dall'infrastruttura all'intelligenza: tutto sotto lo stesso tetto.</h2>
+                                        <p class="kairos-site-blurb">Ogni soluzione nasce da un problema concreto. Progettiamo sistemi IT e li rendiamo intelligenti, integrando modelli di AI costruiti ad hoc — mai standardizzati, sempre calibrati sul contesto del cliente.</p>
+                                        <div class="kairos-service-grid">
+                                            <div class="kairos-service-card">
+                                                <span class="kairos-service-icon"><i data-lucide="trending-up"></i></span>
+                                                <h4>AI per il Finance</h4>
+                                                <p>Modelli predittivi e algoritmi specializzati per risk management, credit scoring, rilevamento frodi e supporto alle decisioni di investimento.</p>
+                                            </div>
+                                            <div class="kairos-service-card">
+                                                <span class="kairos-service-icon"><i data-lucide="layout-grid"></i></span>
+                                                <h4>Progettazione e integrazione sistemi IT</h4>
+                                                <p>Architetture solide e scalabili, pensate per integrare in modo nativo componenti di intelligenza artificiale senza stravolgere i sistemi esistenti.</p>
+                                            </div>
+                                            <div class="kairos-service-card">
+                                                <span class="kairos-service-icon"><i data-lucide="users"></i></span>
+                                                <h4>Consulenza specialistica</h4>
+                                                <p>Affiancamento diretto ai team tecnici e di business per definire strategie AI driven realistiche, misurabili e coerenti con il quadro normativo.</p>
+                                            </div>
+                                            <div class="kairos-service-card">
+                                                <span class="kairos-service-icon"><i data-lucide="landmark"></i></span>
+                                                <h4>Soluzioni per la PA</h4>
+                                                <p>Sistemi pensati per digitalizzare processi amministrativi complessi, con particolare attenzione a sicurezza, tracciabilità e trasparenza.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="kairos.tour.s3title">Projects &amp; services</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="kairos.tour.s3desc">The four practice areas in a light 2×2 grid: AI for finance, IT systems, specialist consulting and public administration.</p>
+                    </div>
+                </article>
+
+
+
+                <!-- Screen 6: Contact (half) -->
+                <article class="kairos-screen-card reveal [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
+                    <div class="kairos-screen" aria-hidden="true">
+                        <div class="kairos-screen-chrome"><span class="kairos-screen-dot"></span><span class="kairos-screen-dot"></span><span class="kairos-screen-dot"></span><span class="kairos-screen-url">kairostechlab.it/#contatti</span></div>
+                        <div class="kairos-screen-viewport is-tall">
+                            <div class="kairos-site has-site-header">
+                                <div class="kairos-site-header">
+                                    <div class="kairos-site-brand">
+                                        <svg class="kairos-mark"><use href="#kairos-mark-symbol"></use></svg>
+                                        <span>Kairos Tech Lab</span>
+                                    </div>
+                                    <div class="kairos-site-nav">
+                                        <span>Home</span><span>Chi siamo</span><span>La mission</span><span>Progetti e servizi</span><span class="is-active">Contatti</span>
+                                    </div>
+                                </div>
+                                <div class="kairos-site-body">
+                                    <div class="kairos-site-contact">
+                                        <div>
+                                            <span class="kairos-site-label">Contatti</span>
+                                            <h2>Il momento giusto per parlarne è ora.</h2>
+                                            <p class="kairos-site-contact-copy">Raccontateci la vostra sfida: un progetto di integrazione AI, una necessità di consulenza specialistica, semplicemente una domanda. Vi risponderemo con la stessa precisione che mettiamo nei nostri sistemi.</p>
+                                            <div class="kairos-site-contact-info">
+                                                <span><strong>Sede legale:</strong> Via Antonio Salandra 18 – 00187 Roma</span>
+                                                <span><strong>Sede:</strong> Roma, Napoli</span>
+                                                <span><strong>P.IVA:</strong> 18669261002</span>
+                                                <span><strong>Email:</strong> info@kairostechlab.it</span>
+                                            </div>
+                                            <div class="kairos-contact-visual"><span></span><span></span></div>
+                                        </div>
+                                        <div class="kairos-contact-form">
+                                            <div class="kairos-form-field"><span>Nome e cognome *</span><input type="text" tabindex="-1" readonly aria-label="Nome e cognome"></div>
+                                            <div class="kairos-form-field"><span>Email *</span><input type="email" tabindex="-1" readonly aria-label="Email"></div>
+                                            <div class="kairos-form-field"><span>Oggetto</span><input type="text" tabindex="-1" readonly aria-label="Oggetto"></div>
+                                            <div class="kairos-form-field"><span>Messaggio</span><textarea tabindex="-1" readonly aria-label="Messaggio"></textarea></div>
+                                            <span class="kairos-site-btn">Invia</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="kairos.tour.s6title">Contact</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="kairos.tour.s6desc">Company details and the navy contact form with name, email, subject, message and send button.</p>
+                    </div>
+                </article>
+
+                <!-- Screen 7: Privacy Policy (wide) -->
+                <article class="kairos-screen-card kairos-tour-wide reveal [animation:animationIn_0.7s_ease-out_0.28s_both] animate-on-scroll">
+                    <div class="kairos-screen" aria-hidden="true">
+                        <div class="kairos-screen-chrome"><span class="kairos-screen-dot"></span><span class="kairos-screen-dot"></span><span class="kairos-screen-dot"></span><span class="kairos-screen-url">kairostechlab.it/privacy-policy</span></div>
+                        <div class="kairos-screen-viewport is-tall">
+                            <div class="kairos-site has-site-header">
+                                <div class="kairos-site-header">
+                                    <div class="kairos-site-brand">
+                                        <svg class="kairos-mark"><use href="#kairos-mark-symbol"></use></svg>
+                                        <span>Kairos Tech Lab</span>
+                                    </div>
+                                    <div class="kairos-site-nav">
+                                        <span>Home</span><span>Chi siamo</span><span>La mission</span><span>Progetti e servizi</span><span>Contatti</span>
+                                    </div>
+                                </div>
+                                <div class="kairos-site-body">
+                                    <div class="kairos-site-privacy">
+                                        <div class="kairos-privacy-banner">PRIVACY POLICY</div>
+                                        <div class="kairos-privacy-body">
+                                            <div class="kairos-privacy-item">
+                                                <h4>1. Raccolta Dati</h4>
+                                                <p>Raccogliamo solo i dati strettamente necessari per fornire i nostri servizi e migliorare l'esperienza utente, come i dati forniti tramite i moduli di contatto e i dati tecnici di navigazione. I dati sono trattati per finalità determinate e legittime, nel rispetto del principio di minimizzazione, e non vengono utilizzati per scopi diversi da quelli per cui sono stati raccolti.</p>
+                                            </div>
+                                            <div class="kairos-privacy-item">
+                                                <h4>2. Protezione</h4>
+                                                <p>I tuoi dati sono protetti secondo la normativa GDPR e secondo gli standard della certificazione ISO 27001. Adottiamo misure tecniche e organizzative adeguate, tra cui controlli di accesso, sistemi di protezione e procedure interne, per prevenire accessi non autorizzati, perdite o usi impropri dei dati personali.</p>
+                                            </div>
+                                            <div class="kairos-privacy-item">
+                                                <h4>3. Trasparenza</h4>
+                                                <p>Puoi richiedere in qualsiasi momento informazioni sui dati che trattiamo, nonché l'accesso, la rettifica, la limitazione o la cancellazione degli stessi, come previsto dagli articoli 15-22 del GDPR. Per esercitare i tuoi diritti ti basta contattarci tramite i recapiti indicati sul sito: ti risponderemo nei tempi previsti dalla normativa.</p>
+                                            </div>
+                                            <div class="kairos-privacy-item">
+                                                <h4>4. Documentazione</h4>
+                                                <p>Il documento informativo completo, redatto in conformità alla normativa ISO 27001:2022 è disponibile qui sotto in formato PDF. Nel frattempo, per qualsiasi informazione sulla gestione della sicurezza dei dati, puoi contattarci e ti forniremo la documentazione disponibile.</p>
+                                            </div>
+                                            <span class="kairos-site-btn">Scarica il documento PDF</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1 pb-1">
+                        <h3 class="text-[16px] font-medium leading-5 text-primary" data-i18n="kairos.tour.s7title">Privacy Policy</h3>
+                        <p class="mt-1 text-[13px] leading-5 text-secondary text-pretty" data-i18n="kairos.tour.s7desc">The dedicated privacy page: navy title band, four numbered sections and the download button for the ISO 27001 PDF.</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ===== Technology stack (#techstack) ===== -->
+        <section id="techstack" aria-labelledby="techstack-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="kairos.stack.eyebrow">Technology infrastructure</p>
+                    <h2 id="techstack-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="kairos.stack.title">Proven technologies, layer by layer.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="kairos.stack.desc">From the CMS to privacy and form plugins: every layer of the Kairos Tech Lab site is built on established, documented tools.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-8 sm:mt-10">
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="kairos.stack.catPlatform">Platform</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:wordpress" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#21759B"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">WordPress</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="kairos.stack.roleWordpress">Content management</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="layout-template" class="tech-logo h-9 w-9" style="color:#1084fe" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Gutenberg</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="kairos.stack.roleGutenberg">Block editor</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="palette" class="tech-logo h-9 w-9" style="color:#14b8a6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">WordPress theme</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="kairos.stack.roleTheme">Custom layout &amp; style</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="search" class="tech-logo h-9 w-9" style="color:#0ea5e9" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">BeyondSEO</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="kairos.stack.roleBeyondseo">SEO &amp; structured data</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="kairos.stack.catTheme">Interface</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="type" class="tech-logo h-9 w-9" style="color:#6366f1" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Jost</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="kairos.stack.roleJost">Typography</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="gallery-horizontal" class="tech-logo h-9 w-9" style="color:#6332F6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Swiper</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="kairos.stack.roleSwiper">Sliders &amp; transitions</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="anchor" class="tech-logo h-9 w-9" style="color:#1084fe" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Single-page</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="kairos.stack.roleOnepage">Anchor navigation</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="smartphone" class="tech-logo h-9 w-9" style="color:#10b981" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Responsive</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="kairos.stack.roleResponsive">Adaptive layout</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="kairos.stack.catPlugins">Privacy &amp; documents</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="mail" class="tech-logo h-9 w-9" style="color:#e11d48" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">WPForms Lite</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="kairos.stack.roleWpforms">Contact form</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="shield-check" class="tech-logo h-9 w-9" style="color:#10b981" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Complianz GDPR</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="kairos.stack.roleComplianz">Cookie consent</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="file-text" class="tech-logo h-9 w-9" style="color:#0ea5e9" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Privacy Policy</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="kairos.stack.rolePrivacy">Dedicated page</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="file-check" class="tech-logo h-9 w-9" style="color:#8b5cf6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">ISO/IEC 27001</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="kairos.stack.roleIso">Policy &amp; letterhead</span>
+                            </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- ===== Closing CTA (#get-started) ===== -->
+        <section id="get-started" aria-labelledby="get-started-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <p class="reveal mb-8 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty sm:mb-10 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="kairos.cta.eyebrow">Insights</p>
+            <div class="flex flex-col items-center rounded-[28px] border border-border bg-background px-6 py-16 text-center sm:py-20">
+                <h2 id="get-started-title" class="reveal font-display text-[32px] font-[525] leading-[1.1] tracking-[-0.005em] text-primary text-balance sm:text-[40px] [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="kairos.cta.title">Want to see the site or talk about it?</h2>
+                <p class="reveal mt-4 max-w-[54ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="kairos.cta.desc">Kairos Tech Lab is a corporate website with a single-page layout, dedicated privacy page, cookie consent and a custom letterhead for the ISO/IEC 27001 policy. I'm happy to talk about the design, the WordPress build and the document layout.</p>
+                <div class="reveal mt-8 flex flex-wrap justify-center gap-2 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <a href="../../index.html#contact" class="btn btn-primary" data-i18n="kairos.cta.btn1">Talk to me</a>
+                    <a href="../../index.html" class="btn btn-ring" data-i18n="kairos.cta.btn2">Back to home</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="mx-auto mt-20 w-full max-w-[1200px] px-6 pb-10 sm:mt-24 sm:px-8">
+        <div aria-hidden="true" class="section-rule mb-0"></div>
+
+        <div class="flex flex-col gap-3 border-b border-border py-5 text-[14px] leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+            <p class="min-w-0 text-pretty"><span class="font-medium text-primary" data-i18n="footer.stripTitle">Have a project in mind?</span> <span class="text-secondary" data-i18n="footer.stripSub">Let's talk about your next platform.</span></p>
+            <div class="flex shrink-0 items-center gap-x-6">
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="arrow-link"><span data-i18n="footer.email">Email</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                <a href="../../cv/index.html" class="arrow-link"><span data-i18n="nav.cv">CV</span><i data-lucide="arrow-up-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 pt-10 lg:grid-cols-[minmax(0,1.3fr)_1px_minmax(0,4fr)]">
+            <div class="flex flex-col gap-6">
+                <a href="../../index.html" aria-label="Alex Di Paolo — Portfolio" class="inline-flex items-center gap-2.5 text-primary">
+                    <img src="../../images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                    <span class="font-mono text-[17px] uppercase leading-none tracking-[0.02em]">Alex Di Paolo</span>
+                </a>
+                <p class="max-w-[26ch] text-[14px] leading-6 text-secondary" data-i18n="footer.desc">Software Developer &amp; IT System Designer based in Naples, Italy.</p>
+            </div>
+
+            <div aria-hidden="true" class="hidden bg-border lg:block"></div>
+
+            <div class="grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col1">Projects</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="../autotriage/autotriage.html" class="footer-link">AutoTriage NLP</a></li>
+                        <li><a href="../athena/athena.html" class="footer-link">Athena</a></li>
+                        <li><a href="../easywork/easywork.html" class="footer-link">Easy Work</a></li>
+                        <li><a href="../akerus/akerus.html" class="footer-link">Akerus S.C.A.R.L.</a></li>
+                        <li><a href="../skyfly/skyfly.html" class="footer-link">SkyFly</a></li>
+                        <li><a href="../esgate/esgate.html" class="footer-link">ESGATE</a></li>
+                        <li><a href="../kairos/kairos.html" class="footer-link">Kairos Tech Lab</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col4">Contact</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="footer-link">Email</a></li>
+                        <li><a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a></li>
+                        <li><a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
+                        <li><a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col5">Site</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="../../index.html#home" class="footer-link" data-i18n="nav.home">Home</a></li>
+                        <li><a href="../../index.html#projects" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+                        <li><a href="../../index.html#process" class="footer-link" data-i18n="nav.process">Method</a></li>
+                        <li><a href="../../index.html#contact" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-[13px] leading-5 text-secondary sm:flex-row sm:items-center sm:justify-between">
+            <p data-i18n="footer.rights">© 2026 Alex Di Paolo. All rights reserved.</p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <button type="button" class="footer-link cursor-pointer underline underline-offset-2" onclick="window.CookieConsent && window.CookieConsent.openPreferences()" data-i18n="footer.cookies">Cookie preferences</button>
+                <a href="#top" class="footer-link inline-flex items-center gap-1" data-i18n="footer.top">Back to top</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== Cookie Consent Banner ===== -->
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+        <h3 class="cookie-banner__title" data-i18n="cookie.title">Cookies &amp; Privacy</h3>
+        <p class="cookie-banner__text" data-i18n="cookie.text">This portfolio uses anonymous analytics cookies (Google Analytics) to understand how visitors use the site. No personal data is stored or sold. When you decide to get in touch — with your phone number on <a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer">WhatsApp</a> or your email address — your details are used only to reply to you.</p>
+        <div class="cookie-banner__actions">
+            <button class="cookie-btn cookie-btn--primary" id="cookieBannerAcceptAll" data-i18n="cookie.accept">Accept all</button>
+            <button class="cookie-btn cookie-btn--ghost" id="cookieBannerNecessary" data-i18n="cookie.necessary">Only necessary</button>
+            <button class="cookie-btn cookie-btn--link" id="cookieBannerManage" data-i18n="cookie.manage">Manage preferences</button>
+        </div>
+    </div>
+
+    <!-- ===== Cookie Preferences Modal ===== -->
+    <div class="cookie-prefs" id="cookiePreferences" role="dialog" aria-modal="true" aria-label="Cookie preferences">
+        <div class="cookie-prefs__modal">
+            <div class="cookie-prefs__header">
+                <h3 class="cookie-prefs__title" data-i18n="cookie.prefsTitle">Cookie Preferences</h3>
+                <button class="cookie-prefs__close" id="cookiePrefsClose" aria-label="Close">&times;</button>
+            </div>
+            <p class="cookie-prefs__intro" data-i18n="cookie.prefsIntro">Choose which cookies you allow. Necessary cookies are always active because the site cannot work without them.</p>
+
+            <div class="cookie-prefs__item">
+                <div>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.reqName">Necessary</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.reqDesc">Required for the site to function and to remember your consent choice.</p>
+                </div>
+                <span class="cookie-prefs__badge" data-i18n="cookie.always">Always active</span>
+            </div>
+
+            <div class="cookie-prefs__item">
+                <div>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.anaName">Analytics</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.anaDesc">Anonymous statistics (Google Analytics 4) about how visitors use the portfolio. No personal data is collected.</p>
+                </div>
+                <label class="cookie-switch">
+                    <input type="checkbox" id="cookiePrefsAnalytics">
+                    <span class="cookie-switch__slider"></span>
+                </label>
+            </div>
+
+            <div class="cookie-prefs__footer">
+                <button class="cookie-btn cookie-btn--primary" id="cookiePrefsSave" data-i18n="cookie.save">Save preferences</button>
+                <button class="cookie-btn cookie-btn--ghost" id="cookiePrefsAcceptAll" data-i18n="cookie.accept">Accept all</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../banner/cookie_banner.js?v=5"></script>
+
+</body>
+
+</html>

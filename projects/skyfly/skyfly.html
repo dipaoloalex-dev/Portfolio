@@ -1,0 +1,947 @@
+<!--
+  File: skyfly.html
+  Description: Dedicated product page for SkyFly, the vertical ERP for the
+               international trading of aeronautical spare parts, customised for SkyFly.
+               Structure mirrors a Grok product page (hero, document flow,
+               capabilities, operations tabs, product tour, full back-office map,
+               security & stack, closing CTA, footer).
+  Linked files: style.css (shared design system), skyfly.css (page-specific visuals),
+                script.js (theme, language, reveal, tabs, flow demo),
+                banner/cookie_banner.css + banner/cookie_banner.js (GDPR consent),
+                fonts/inter.css, fonts/display.css, vendor/lucide.min.js
+-->
+
+<html lang="en" data-theme="light" data-page="skyfly" class="antialiased">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyFly — Vertical ERP for Aeronautical Spare Parts | Alex Di Paolo</title>
+    <meta name="description"
+        content="SkyFly is the vertical ERP for the international trading of aeronautical spare parts: contacts, items, delivery notes, quotes, orders, invoices, documents and reminders.">
+    <meta name="theme-color" content="#f8f8f6">
+    <!-- Early theme + language boot (same keys as index.html). -->
+    <script>
+        try { window.__portfolioTheme = localStorage.getItem("portfolio-theme-v2") || "light"; }
+        catch (e) { window.__portfolioTheme = "light"; }
+        document.documentElement.setAttribute("data-theme", window.__portfolioTheme);
+        try { window.__portfolioLang = localStorage.getItem("portfolio-lang") || "en"; }
+        catch (e) { window.__portfolioLang = "en"; }
+        document.documentElement.setAttribute("lang", window.__portfolioLang);
+    </script>
+    <link rel="canonical" href="https://dipaoloalex-dev.github.io/Portfolio/projects/skyfly/skyfly.html">
+    <link rel="icon" href="../../images/favicons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicons/favicon_32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicons/favicon_16x16.png">
+    <link rel="apple-touch-icon" href="../../images/favicons/apple_touch_icon.png">
+    <link rel="manifest" href="../../images/favicons/site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SkyFly — Vertical ERP for Aeronautical Spare Parts">
+    <meta property="og:description"
+        content="One vertical ERP for quotes, orders, delivery notes, invoices, items, documents and reminders in the aeronautical spare parts trading.">
+    <meta property="og:url" content="https://dipaoloalex-dev.github.io/Portfolio/projects/skyfly/skyfly.html">
+    <meta property="og:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/avatar.png">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SkyFly — Vertical ERP for Aeronautical Spare Parts">
+    <meta name="twitter:description"
+        content="One vertical ERP for quotes, orders, delivery notes, invoices, items, documents and reminders in the aeronautical spare parts trading.">
+    <meta name="twitter:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/avatar.png">
+    <!-- Tailwind CSS (CDN) + shared config. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'rgb(var(--rgb-primary) / <alpha-value>)',
+                        secondary: 'rgb(var(--rgb-secondary) / <alpha-value>)',
+                        border: 'rgb(var(--rgb-border) / <alpha-value>)',
+                        card: 'rgb(var(--rgb-card) / <alpha-value>)',
+                        background: 'rgb(var(--rgb-background) / <alpha-value>)',
+                        ivory: 'rgb(var(--rgb-ivory) / <alpha-value>)',
+                        surface: 'rgb(var(--rgb-surface) / <alpha-value>)',
+                        surface2: 'rgb(var(--rgb-surface2) / <alpha-value>)',
+                        brand: '#1084fe',
+                        accent: '#ff6a00'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        display: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'sans-serif'],
+                        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+                    },
+                    screens: {
+                        tablet: '830px',
+                        desktop: '1440px'
+                    }
+                }
+            },
+            future: { hoverOnlyWhenSupported: true }
+        };
+    </script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="../../vendor/lucide.min.js" defer></script>
+    <link rel="preload" href="../../fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="stylesheet" href="../../fonts/inter.css">
+    <link rel="stylesheet" href="../../fonts/display.css">
+    <link rel="stylesheet" href="../../style.css?v=33">
+    <link rel="stylesheet" href="skyfly.css?v=2">
+    <link rel="stylesheet" href="../../banner/cookie_banner.css?v=6">
+    <script src="../../script.js?v=27" defer></script>
+</head>
+
+<body class="min-h-screen overflow-x-hidden bg-ivory text-primary font-sans antialiased selection:bg-primary/10">
+
+    <!-- ===== Fixed Header ===== -->
+    <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50">
+        <div class="relative flex h-14 items-center justify-between gap-2 px-3">
+            <a href="../../index.html" aria-label="Alex Di Paolo — Portfolio" class="header-logo flex shrink-0 items-center gap-2.5 px-2 text-primary">
+                <img src="../../images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                <span class="font-mono text-[13px] uppercase leading-none tracking-[0.02em] hidden sm:inline">Alex Di Paolo</span>
+            </a>
+
+            <nav aria-label="SkyFly sections" class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
+                <ul class="flex items-center">
+                    <li><a href="#overview" data-nav="overview" class="site-nav-link nav-item is-active" data-i18n="skyfly.nav.overview">Overview</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link nav-item" data-i18n="skyfly.nav.journey">Operational flow</a></li>
+                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link nav-item" data-i18n="skyfly.nav.capabilities">Functional architecture</a></li>
+                    <li><a href="#operations" data-nav="operations" class="site-nav-link nav-item" data-i18n="skyfly.nav.operations">Operational scenarios</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="skyfly.nav.stack">Technology infrastructure</a></li>
+                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link nav-item" data-i18n="skyfly.nav.project">Insights</a></li>
+                </ul>
+            </nav>
+
+            <div class="me-[3px] flex shrink-0 items-center">
+                <button type="button" id="langBtn" class="icon-pill ml-1" aria-label="Switch to Italian">
+                    <span id="langFlag" aria-hidden="true">🇬🇧</span>
+                </button>
+                <button type="button" id="themeBtn" class="icon-pill ml-1" aria-label="Switch to light theme" aria-pressed="false">
+                    <i data-lucide="sun" class="icon-sun h-[18px] w-[18px]" stroke-width="1.8"></i>
+                    <i data-lucide="moon" class="icon-moon h-[18px] w-[18px]" stroke-width="1.8"></i>
+                </button>
+                <a href="../../index.html#contact" class="btn btn-ring group relative ml-3.5 hidden sm:inline-flex">
+                    <span data-i18n="skyfly.nav.contact">Contact</span>
+                    <span aria-hidden="true" class="btn-fill" data-i18n="skyfly.nav.contact">Contact</span>
+                </a>
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn ml-1 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-top"></span>
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-bottom"></span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu lg:hidden" hidden>
+            <nav aria-label="Mobile sections" class="mx-auto w-full max-w-[1200px] px-6 pb-5 pt-1 sm:px-8">
+                <ul class="flex flex-col">
+                    <li><a href="#overview" data-nav="overview" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.overview">Overview</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.journey">Operational flow</a></li>
+                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.capabilities">Functional architecture</a></li>
+                    <li><a href="#operations" data-nav="operations" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.operations">Operational scenarios</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.stack">Technology infrastructure</a></li>
+                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.project">Insights</a></li>
+                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.back">Back to home</a></li>
+                </ul>
+                <a href="../../index.html#contact" class="btn btn-primary mt-4 w-full" data-i18n="skyfly.nav.contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- ===== Hero (#overview) ===== -->
+        <section id="overview" aria-labelledby="skyfly-title" class="mx-auto w-full max-w-[1200px] scroll-mt-20 px-6 pt-28 sm:px-8 sm:pt-32">
+            <div class="reveal mb-7 flex flex-wrap items-center gap-x-2 gap-y-3 text-[13px] text-secondary [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
+                <span class="font-mono uppercase tracking-[0.02em] text-primary">SkyFly</span>
+                <span class="sm:ml-2 sm:border-l sm:border-border sm:pl-4" data-i18n="skyfly.hero.eyebrowRole">Vertical ERP for aeronautical spare parts</span>
+            </div>
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-6 lg:gap-y-0 lg:pb-4">
+                <div class="reveal lg:col-span-7 lg:row-start-1 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                    <h1 id="skyfly-title" class="font-display text-[44px] font-[525] leading-[1.02] tracking-[-0.01em] text-primary text-balance sm:text-[60px] lg:pr-10 lg:text-[68px]" data-i18n="skyfly.hero.title">Your aeronautical spare parts business,<br class="hidden lg:block"> in one ERP.</h1>
+                </div>
+                <div class="reveal lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:pt-2 [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
+                    <p class="text-[18px] leading-[30px] text-pretty">
+                        <span class="font-medium text-primary" data-i18n="skyfly.hero.lead">Sales, purchasing, warehouse, documents and deadlines in one vertical platform.</span>
+                        <span class="text-secondary" data-i18n="skyfly.hero.sub">SkyFly is the vertical ERP for the international trading of aeronautical spare parts. Customised for SkyFly, it brings together contacts, items, delivery notes, quotes, orders, invoices and documents in a single workflow.</span>
+                    </p>
+                </div>
+                <div class="reveal flex flex-wrap gap-2 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-8 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+                    <a href="#capabilities" class="btn btn-primary" data-i18n="skyfly.hero.cta1">See how it works</a>
+                    <a href="../../index.html#contact" class="btn btn-ring" data-i18n="skyfly.hero.cta2">Talk about the project</a>
+                </div>
+            </div>
+
+            <!-- Hero showcase: dashboard KPI + item and document cards -->
+            <div class="reveal mt-10 sm:mt-12 [animation:animationIn_0.8s_ease-out_0.25s_both] animate-on-scroll">
+                <div class="skyfly-hero-stage relative overflow-hidden rounded-[32px] border border-border bg-surface p-3 sm:p-5 lg:p-6">
+                    <div aria-hidden="true" class="skyfly-glow"></div>
+                    <div class="relative grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] lg:gap-4">
+                        <div class="rounded-[24px] border border-border bg-background p-4 sm:p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span aria-hidden="true" class="skyfly-orb h-6 w-6 shrink-0 rounded-full"></span>
+                                    <span class="text-[13px] font-medium text-primary" data-i18n="skyfly.hero.panelTitle">Dashboard</span>
+                                </div>
+                                <span class="flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[10.5px] font-medium text-emerald-700">
+                                    <span class="relative flex h-1.5 w-1.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60"></span><span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"></span></span>
+                                    <span data-i18n="skyfly.hero.panelLive">Live</span>
+                                </span>
+                            </div>
+                            <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                                <div class="skyfly-kpi-card"><span class="skyfly-kpi-icon is-blue"><i data-lucide="file-text" class="h-3 w-3" stroke-width="1.8"></i></span><span class="min-w-0"><span class="skyfly-kpi-label" data-i18n="skyfly.hero.statDdtOut">Outbound delivery notes</span><span class="skyfly-kpi-value">3</span></span></div>
+                                <div class="skyfly-kpi-card"><span class="skyfly-kpi-icon is-green"><i data-lucide="file-text" class="h-3 w-3" stroke-width="1.8"></i></span><span class="min-w-0"><span class="skyfly-kpi-label" data-i18n="skyfly.hero.statDdtIn">Inbound delivery notes</span><span class="skyfly-kpi-value">5</span></span></div>
+                                <div class="skyfly-kpi-card"><span class="skyfly-kpi-icon is-amber"><i data-lucide="file-text" class="h-3 w-3" stroke-width="1.8"></i></span><span class="min-w-0"><span class="skyfly-kpi-label" data-i18n="skyfly.hero.statQuotes">Quotes</span><span class="skyfly-kpi-value">6</span></span></div>
+                                <div class="skyfly-kpi-card"><span class="skyfly-kpi-icon is-green"><i data-lucide="shopping-bag" class="h-3 w-3" stroke-width="1.8"></i></span><span class="min-w-0"><span class="skyfly-kpi-label" data-i18n="skyfly.hero.statOrders">Customer orders</span><span class="skyfly-kpi-value">4</span></span></div>
+                                <div class="skyfly-kpi-card"><span class="skyfly-kpi-icon is-red"><i data-lucide="shopping-bag" class="h-3 w-3" stroke-width="1.8"></i></span><span class="min-w-0"><span class="skyfly-kpi-label" data-i18n="skyfly.hero.statSupplierOrders">Supplier orders</span><span class="skyfly-kpi-value">2</span></span></div>
+                                <div class="skyfly-kpi-card"><span class="skyfly-kpi-icon is-green"><i data-lucide="receipt" class="h-3 w-3" stroke-width="1.8"></i></span><span class="min-w-0"><span class="skyfly-kpi-label" data-i18n="skyfly.hero.statInvoicesOut">Sales invoices</span><span class="skyfly-kpi-value">12</span></span></div>
+                                <div class="skyfly-kpi-card"><span class="skyfly-kpi-icon is-red"><i data-lucide="receipt" class="h-3 w-3" stroke-width="1.8"></i></span><span class="min-w-0"><span class="skyfly-kpi-label" data-i18n="skyfly.hero.statInvoicesIn">Purchase invoices</span><span class="skyfly-kpi-value">3</span></span></div>
+                                <div class="skyfly-kpi-card"><span class="skyfly-kpi-icon is-amber"><i data-lucide="calendar-days" class="h-3 w-3" stroke-width="1.8"></i></span><span class="min-w-0"><span class="skyfly-kpi-label" data-i18n="skyfly.hero.statNotes">Notes</span><span class="skyfly-kpi-value">2</span></span></div>
+                            </div>
+                            <div class="mt-4 overflow-hidden rounded-2xl border border-border">
+                                <div class="flex items-center justify-between border-b border-border bg-surface/60 px-3.5 py-2.5">
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.hero.recentTitle">Recent documents</span>
+                                    <span class="font-mono text-[10px] text-secondary" data-i18n="skyfly.hero.feedUpdated">Updated now</span>
+                                </div>
+                                <ul class="divide-y divide-border text-[11.5px]">
+                                    <li class="skyfly-recent-row flex items-center gap-2.5 px-3.5 py-2.5"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 shrink-0 text-emerald-600" stroke-width="2"></i><span class="min-w-0 flex-1 truncate text-primary" data-i18n="skyfly.hero.recent1">Quote #8 · Accepted · Demo customer</span><span class="skyfly-recent-time font-mono text-[10px] text-secondary">10:12</span></li>
+                                    <li class="skyfly-recent-row flex items-center gap-2.5 px-3.5 py-2.5"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 shrink-0 text-emerald-600" stroke-width="2"></i><span class="min-w-0 flex-1 truncate text-primary" data-i18n="skyfly.hero.recent2">Outbound DDT #1 · Draft</span><span class="skyfly-recent-time font-mono text-[10px] text-secondary">10:08</span></li>
+                                    <li class="skyfly-recent-row flex items-center gap-2.5 px-3.5 py-2.5"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 shrink-0 text-emerald-600" stroke-width="2"></i><span class="min-w-0 flex-1 truncate text-primary" data-i18n="skyfly.hero.recent3">Supplier order #2 · Draft · USD</span><span class="skyfly-recent-time font-mono text-[10px] text-secondary">09:54</span></li>
+                                    <li class="skyfly-recent-row flex items-center gap-2.5 px-3.5 py-2.5"><i data-lucide="check-circle-2" class="h-3.5 w-3.5 shrink-0 text-emerald-600" stroke-width="2"></i><span class="min-w-0 flex-1 truncate text-primary" data-i18n="skyfly.hero.recent4">Sales invoice #12 · Issued</span><span class="skyfly-recent-time font-mono text-[10px] text-secondary">09:30</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-3 lg:gap-4">
+                            <div class="rounded-[24px] border border-border bg-background p-4 sm:p-5">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.hero.itemTitle">Item record</span>
+                                    <span class="skyfly-pill is-amber" data-i18n="skyfly.hero.itemCondition">Overhauled</span>
+                                </div>
+                                <div class="mt-2 flex items-center gap-2.5">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-primary"><i data-lucide="plane" class="h-5 w-5" stroke-width="1.6"></i></span>
+                                    <div class="min-w-0">
+                                        <span class="block font-mono text-[11px] font-medium text-primary">PN-DEMO-001</span>
+                                        <span class="mt-0.5 block truncate text-[11px] text-secondary" data-i18n="skyfly.hero.itemName">Demo component · Aviation</span>
+                                    </div>
+                                </div>
+                                <div class="mt-3 grid grid-cols-3 gap-1.5 text-[10.5px]">
+                                    <div class="rounded-lg border border-border bg-surface p-2"><span class="block font-mono text-[8.5px] uppercase text-secondary" data-i18n="skyfly.hero.itemSerial">Serial</span><span class="mt-0.5 block text-primary">SN-0042</span></div>
+                                    <div class="rounded-lg border border-border bg-surface p-2" data-skyfly-metric data-value="0" data-step="1" data-min="0" data-max="9999" data-decimals="2" data-prefix="" data-unit=" kg"><span class="block font-mono text-[8.5px] uppercase text-secondary" data-i18n="skyfly.hero.itemWeight">Weight</span><span class="mt-0.5 flex items-center justify-between gap-1"><span class="skyfly-metric-value sky-value text-primary">0.00 kg</span><span class="flex shrink-0 flex-col gap-px"><button type="button" class="skyfly-step-btn" data-dir="1" aria-label="Increase weight"><i data-lucide="chevron-up" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button><button type="button" class="skyfly-step-btn" data-dir="-1" aria-label="Decrease weight"><i data-lucide="chevron-down" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button></span></span></div>
+                                    <div class="rounded-lg border border-border bg-surface p-2" data-skyfly-metric data-value="0" data-step="0.1" data-min="0" data-max="9999" data-decimals="2" data-prefix="" data-unit=" m³"><span class="block font-mono text-[8.5px] uppercase text-secondary" data-i18n="skyfly.hero.itemVolume">Volume</span><span class="mt-0.5 flex items-center justify-between gap-1"><span class="skyfly-metric-value sky-value text-primary">0.00 m³</span><span class="flex shrink-0 flex-col gap-px"><button type="button" class="skyfly-step-btn" data-dir="1" aria-label="Increase volume"><i data-lucide="chevron-up" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button><button type="button" class="skyfly-step-btn" data-dir="-1" aria-label="Decrease volume"><i data-lucide="chevron-down" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button></span></span></div>
+                                </div>
+                            </div>
+                            <div class="mock-card rounded-[24px] p-4 sm:p-5">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.hero.docTitle">Delivery note</span>
+                                    <span class="skyfly-pill is-blue" data-i18n="skyfly.hero.docType">Outbound DDT · Draft</span>
+                                </div>
+                                <div class="mt-3 flex flex-wrap gap-1.5">
+                                    <span class="skyfly-pill" data-i18n="skyfly.hero.docIncoterms">Incoterms · DAP</span>
+                                    <span class="skyfly-pill" data-i18n="skyfly.hero.docCurrency">Currency · USD</span>
+                                    <span class="skyfly-pill" data-i18n="skyfly.hero.docWeight">Weight · 0.00 kg</span>
+                                </div>
+                                <div class="mt-3 flex items-center justify-between border-t border-border pt-2.5">
+                                    <span class="text-[11px] text-secondary" data-i18n="skyfly.hero.docTotal">Document total</span>
+                                    <div class="flex items-center gap-1.5" data-skyfly-metric data-value="12.2" data-step="1" data-min="0" data-max="999999" data-decimals="2" data-prefix="$ " data-unit="">
+                                        <span class="skyfly-metric-value sky-value font-display text-[18px] font-[525] leading-none text-primary">$ 12.20</span>
+                                        <span class="flex shrink-0 flex-col gap-px"><button type="button" class="skyfly-step-btn" data-dir="1" aria-label="Increase document total"><i data-lucide="chevron-up" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button><button type="button" class="skyfly-step-btn" data-dir="-1" aria-label="Decrease document total"><i data-lucide="chevron-down" class="h-2.5 w-2.5 pointer-events-none" stroke-width="2.5"></i></button></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-4 flex items-start gap-2 text-[12.5px] leading-5 text-secondary">
+                    <i data-lucide="landmark" class="mt-0.5 h-3.5 w-3.5 shrink-0" stroke-width="1.8"></i>
+                    <span data-i18n="skyfly.hero.trust">Used by <a href="https://www.sky-fly.it/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary underline underline-offset-2 transition-opacity hover:opacity-70">SkyFly</a>.</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== Document flow (#journey) ===== -->
+        <section id="journey" aria-labelledby="journey-title" class="mx-auto mt-24 w-full max-w-[1200px] px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="skyfly.intro.eyebrow">Operational flow</p>
+                    <h2 id="journey-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="skyfly.intro.title">From quote to invoice.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="skyfly.intro.desc">SkyFly follows every job end to end: customer and supplier records, parts, delivery notes, orders and invoices, all linked together.</p>
+                    <button type="button" data-flow-play aria-pressed="false" class="btn btn-ring reveal mt-4 [animation:animationIn_0.7s_ease-out_0.12s_both] animate-on-scroll">
+                        <i data-lucide="play" class="icon-play h-3.5 w-3.5" stroke-width="2"></i>
+                        <i data-lucide="square" class="icon-stop h-3.5 w-3.5" stroke-width="2"></i>
+                        <span data-i18n="skyfly.intro.watch">Watch the flow</span>
+                    </button>
+                </div>
+            </div>
+
+            <div data-flow-demo class="reveal mt-8 rounded-[28px] border border-border bg-surface p-3 sm:mt-10 sm:p-5 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                <div class="rounded-[22px] border border-border bg-background p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.flow.panel">SkyFly · document flow</span>
+                        <span class="flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-[10.5px] font-medium text-secondary">
+                            <span class="flow-live-dot h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                            <span data-i18n="skyfly.flow.live">Linked documents</span>
+                        </span>
+                    </div>
+                    <ol class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-4">
+                        <li class="skyfly-flow-step is-active" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">01</span><i data-lucide="users" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="skyfly.flow.s1title">Contacts</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="skyfly.flow.s1sub">Customers, suppliers, agents, carriers</span>
+                        </li>
+                        <li class="skyfly-flow-step" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">02</span><i data-lucide="plane" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="skyfly.flow.s2title">Parts</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="skyfly.flow.s2sub">Part numbers, conditions, serial numbers</span>
+                        </li>
+                        <li class="skyfly-flow-step" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">03</span><i data-lucide="file-text" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="skyfly.flow.s3title">Documents</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="skyfly.flow.s3sub">Quotes, orders, delivery notes</span>
+                        </li>
+                        <li class="skyfly-flow-step" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">04</span><i data-lucide="receipt" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="skyfly.flow.s4title">Invoices</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="skyfly.flow.s4sub">Sales, purchases, currencies</span>
+                        </li>
+                    </ol>
+                    <p class="mt-4 text-[11.5px] leading-5 text-secondary" data-i18n="skyfly.flow.note">Documents link together: a quote becomes an order, a delivery note becomes an invoice, and fulfilled quantities stay up to date.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Capabilities (#capabilities) ===== -->
+        <section id="capabilities" aria-labelledby="capabilities-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="skyfly.cap.eyebrow">Functional architecture</p>
+                    <h2 id="capabilities-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="skyfly.cap.title">The whole trading workflow, in one system.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="skyfly.cap.desc">Vertical modules share the same contacts, items and documents: no duplicate data, no re-keying, every step connected to the next.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 gap-3 sm:mt-10 md:grid-cols-2 xl:gap-6">
+
+                <!-- Feature 1: Sales & quotes -->
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <div class="relative z-[1]">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.f1.tag">Sales &amp; quotes</span>
+                            <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="shopping-bag" class="h-4 w-4" stroke-width="1.7"></i></span>
+                        </div>
+                        <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="skyfly.f1.title">Quotes, customer orders and sales invoices</h3>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f1.desc">Quotes, customer orders and sales invoices in one smooth path: prepare a quote, follow its status and turn it into an order, delivery note and invoice without re-entering data. Search, filters, export and print are always close at hand.</p>
+                    </div>
+                    <div class="relative z-[1] mt-auto pt-7">
+                        <div class="mock-card rounded-2xl p-4">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.f1.panel">Quotes</span>
+                                <span class="skyfly-pill is-green" data-i18n="skyfly.f1.count">6 items</span>
+                            </div>
+                            <div class="mt-2.5 grid grid-cols-4 gap-1.5">
+                                <div><span class="skyfly-field-label" data-i18n="skyfly.f1.colNumber">Number</span><div class="skyfly-input is-muted mt-0.5">Filtra...</div></div>
+                                <div><span class="skyfly-field-label" data-i18n="skyfly.f1.colName">Name</span><div class="skyfly-input is-muted mt-0.5">Filtra...</div></div>
+                                <div><span class="skyfly-field-label" data-i18n="skyfly.f1.colCustomer">Customer</span><div class="skyfly-input is-muted mt-0.5">Filtra...</div></div>
+                                <div><span class="skyfly-field-label" data-i18n="skyfly.f1.colStatus">Status</span><div class="skyfly-input is-muted mt-0.5">Filtra...</div></div>
+                            </div>
+                            <div class="mt-2.5 overflow-hidden rounded-lg border border-border">
+                                <table class="skyfly-table">
+                                    <colgroup><col style="width:8%"><col style="width:12%"><col style="width:32%"><col style="width:26%"><col style="width:22%"></colgroup>
+                                    <thead><tr><th></th><th>#</th><th data-i18n="skyfly.f1.colName">Name</th><th data-i18n="skyfly.f1.colCustomer">Customer</th><th data-i18n="skyfly.f1.colStatus">Status</th></tr></thead>
+                                    <tbody>
+                                        <tr class="is-cyan" tabindex="0" data-skyfly-pick aria-pressed="false"><td class="skyfly-check">☐</td><td>8</td><td data-i18n="skyfly.f1.row1">Annual supply</td><td data-i18n="skyfly.f1.customer">Demo customer</td><td><span class="skyfly-pill is-green" data-i18n="skyfly.f1.statusAccepted">Accepted</span></td></tr>
+                                        <tr class="is-amber" tabindex="0" data-skyfly-pick aria-pressed="false"><td class="skyfly-check">☐</td><td>6</td><td data-i18n="skyfly.f1.row2">Spare parts kit</td><td data-i18n="skyfly.f1.customer">Demo customer</td><td><span class="skyfly-pill is-amber" data-i18n="skyfly.f1.statusDraft">Draft</span></td></tr>
+                                        <tr class="is-amber" tabindex="0" data-skyfly-pick aria-pressed="false"><td class="skyfly-check">☐</td><td>4</td><td data-i18n="skyfly.f1.row3">Overhaul service</td><td data-i18n="skyfly.f1.customer">Demo customer</td><td><span class="skyfly-pill is-amber" data-i18n="skyfly.f1.statusDraft">Draft</span></td></tr>
+                                        <tr class="is-green" tabindex="0" data-skyfly-pick aria-pressed="false"><td class="skyfly-check">☐</td><td>2</td><td data-i18n="skyfly.f1.row4">Demo transport</td><td data-i18n="skyfly.f1.customer">Demo customer</td><td><span class="skyfly-pill is-blue" data-i18n="skyfly.f1.statusInvoiced">Invoiced</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-2.5 flex flex-wrap items-center justify-between gap-1.5">
+                                <span class="skyfly-btn is-soft" data-i18n="skyfly.f1.actionGroup">Group actions</span>
+                                <span class="skyfly-btn is-soft" data-i18n="skyfly.f1.actionExport">Export</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Feature 2: Purchasing & supplier orders -->
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                    <div class="relative z-[1]">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.f2.tag">Purchasing &amp; supplier orders</span>
+                            <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="shopping-bag" class="h-4 w-4" stroke-width="1.7"></i></span>
+                        </div>
+                        <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="skyfly.f2.title">Supplier orders, purchase requests and purchase invoices</h3>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f2.desc">Every supplier order starts with the supplier and grows around them: shipping terms, Incoterms, currency, supply agreements and internal notes stay together. Lines, discounts, VAT and delivered quantities stay in step with purchase invoices and delivery notes as goods move.</p>
+                    </div>
+                    <div class="relative z-[1] mt-auto pt-7">
+                        <div class="mock-card rounded-2xl p-4">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.f2.panel">Supplier order · Draft</span>
+                                <button type="button" class="skyfly-pill is-amber skyfly-toggle-pill" data-skyfly-toggle aria-pressed="false"><span data-i18n="skyfly.f1.statusDraft">Draft</span><span data-i18n="skyfly.f2.statusConfirmed" hidden>Confirmed</span></button>
+                            </div>
+                            <div class="mt-2.5 grid grid-cols-2 gap-1.5">
+                                <div><span class="skyfly-field-label" data-i18n="skyfly.f2.supplierLabel">Supplier</span><div class="skyfly-input mt-0.5" data-i18n="skyfly.f2.supplier">Demo supplier S.R.L.</div></div>
+                                <div><span class="skyfly-field-label" data-i18n="skyfly.f2.rdaLabel">Purchase request</span><div class="skyfly-input mt-0.5" data-i18n="skyfly.f2.rda">Print purchase request (RDA)</div></div>
+                            </div>
+                            <div class="mt-2 flex flex-wrap gap-1.5">
+                                <span class="skyfly-pill" data-i18n="skyfly.f2.incoterms">Incoterms · DAP</span>
+                                <span class="skyfly-pill" data-i18n="skyfly.f2.currency">Currency · USD</span>
+                            </div>
+                            <div class="mt-2 overflow-hidden rounded-lg border border-border">
+                                <table class="skyfly-table">
+                                    <colgroup><col style="width:40%"><col style="width:14%"><col style="width:22%"><col style="width:24%"></colgroup>
+                                    <thead><tr><th data-i18n="skyfly.f2.colDescription">Description</th><th data-i18n="skyfly.f2.colQty">Qty</th><th data-i18n="skyfly.f2.colPrice">Unit price</th><th data-i18n="skyfly.f2.colTotal">Amount</th></tr></thead>
+                                    <tbody><tr><td data-i18n="skyfly.f2.item">Demo component</td><td>1.00</td><td>10.00 $</td><td>10.00 $</td></tr></tbody>
+                                </table>
+                            </div>
+                            <div class="mt-2 flex flex-col gap-1 text-[10.5px]">
+                                <div class="flex justify-between text-secondary"><span data-i18n="skyfly.f2.subtotal">Subtotal</span><span class="font-mono text-primary">10.00 $</span></div>
+                                <div class="flex justify-between text-secondary"><span data-i18n="skyfly.f2.vat">VAT</span><span class="font-mono text-primary">2.20 $</span></div>
+                                <div class="flex justify-between font-medium text-primary"><span data-i18n="skyfly.f2.total">Document total</span><span class="font-mono">12.20 $</span></div>
+                            </div>
+                            <p class="mt-2 text-[10px] leading-4 text-secondary" data-i18n="skyfly.f2.fulfilled">Fulfilled qty: Invoice · DDT · Activities</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Feature 3: Warehouse & delivery notes -->
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                    <div class="relative z-[1]">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.f3.tag">Warehouse &amp; delivery notes</span>
+                            <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="file-text" class="h-4 w-4" stroke-width="1.7"></i></span>
+                        </div>
+                        <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="skyfly.f3.title">Outbound and inbound delivery notes</h3>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f3.desc">Outbound and inbound delivery notes follow the goods through the whole journey: condition of the goods, transport reason, shipping type, Incoterms, carrier, date, weight, volume and currency. Lines, totals and attachments always stay with the document.</p>
+                    </div>
+                    <div class="relative z-[1] mt-auto pt-7">
+                        <div class="mock-card rounded-2xl p-4">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.f3.panel">Outbound DDT · Draft</span>
+                                <button type="button" class="skyfly-pill is-amber skyfly-toggle-pill" data-skyfly-toggle aria-pressed="false"><span data-i18n="skyfly.f1.statusDraft">Draft</span><span data-i18n="skyfly.f3.statusShipped" hidden>Shipped</span></button>
+                            </div>
+                            <div class="skyfly-alert mt-2.5" data-i18n="skyfly.f3.warning">Check numbering and customer data before printing.</div>
+                            <div class="mt-2.5 grid grid-cols-2 gap-1.5">
+                                <div><span class="skyfly-field-label" data-i18n="skyfly.f3.carrierLabel">Carrier</span><div class="skyfly-input mt-0.5" data-i18n="skyfly.f3.carrier">Demo carrier</div></div>
+                                <div><span class="skyfly-field-label" data-i18n="skyfly.f3.incotermsLabel">Incoterms</span><div class="skyfly-select mt-0.5">DAP</div></div>
+                            </div>
+                            <div class="mt-2 flex flex-wrap gap-1.5">
+                                <span class="skyfly-pill" data-i18n="skyfly.f3.weight">Weight · 0.00 KG</span>
+                                <span class="skyfly-pill" data-i18n="skyfly.f3.volume">Volume · 0.00</span>
+                                <span class="skyfly-pill" data-i18n="skyfly.f3.currency">Currency · USD</span>
+                            </div>
+                            <div class="mt-2.5 flex items-center justify-between border-t border-border pt-2.5 text-[10.5px]">
+                                <span class="text-secondary" data-i18n="skyfly.f3.total">Document total</span>
+                                <span class="font-mono font-medium text-primary">$ 12.20</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Feature 4: Parts & items -->
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
+                    <div class="relative z-[1]">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.f4.tag">Parts &amp; items</span>
+                            <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="plane" class="h-4 w-4" stroke-width="1.7"></i></span>
+                        </div>
+                        <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="skyfly.f4.title">Part numbers, conditions and serial numbers</h3>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f4.desc">Every part number has its own complete record: category, brand, model, condition, serial number, location, warranty, weight, volume and unit of measure. Purchase and sale prices, supplier price lists, discounts and the latest 20 prices build a history that is always easy to consult.</p>
+                    </div>
+                    <div class="relative z-[1] mt-auto pt-7">
+                        <div class="mock-card rounded-2xl p-4">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.f4.panel">Item · PN-DEMO-001</span>
+                                <span class="skyfly-pill is-green" data-i18n="skyfly.f4.active">Active</span>
+                            </div>
+                            <div class="mt-2.5 flex items-center gap-2.5">
+                                <span class="skyfly-article-thumb"><i data-lucide="plane" class="h-4 w-4" stroke-width="1.6"></i></span>
+                                <div class="min-w-0">
+                                    <span class="block text-[11px] font-medium text-primary" data-i18n="skyfly.f4.brandModel">Demo brand · Demo model</span>
+                                    <span class="mt-0.5 block text-[10px] text-secondary" data-i18n="skyfly.f4.category">Aviation</span>
+                                </div>
+                                <button type="button" class="skyfly-pill is-amber ml-auto skyfly-toggle-pill" data-skyfly-toggle aria-pressed="false"><span data-i18n="skyfly.f4.condition">Overhauled</span><span data-i18n="skyfly.f4.conditionNew" hidden>New</span></button>
+                            </div>
+                            <div class="mt-2.5 grid grid-cols-3 gap-1.5">
+                                <div><span class="skyfly-field-label" data-i18n="skyfly.f4.serial">Serial number</span><div class="skyfly-input mt-0.5">SN-0042</div></div>
+                                <div><span class="skyfly-field-label" data-i18n="skyfly.f4.grossWeight">Gross weight</span><div class="skyfly-input mt-0.5">0.00 KG</div></div>
+                                <div><span class="skyfly-field-label" data-i18n="skyfly.f4.volume">Volume</span><div class="skyfly-input mt-0.5">0.00 M³</div></div>
+                            </div>
+                            <div class="mt-2.5 grid grid-cols-3 gap-1.5">
+                                <div class="rounded-lg border border-border bg-surface p-2"><span class="skyfly-field-label" data-i18n="skyfly.f4.purchase">Purchase</span><span class="mt-0.5 block font-mono text-[10.5px] text-primary">10.00 $</span></div>
+                                <div class="rounded-lg border border-border bg-surface p-2"><span class="skyfly-field-label" data-i18n="skyfly.f4.listPrice">List price</span><span class="mt-0.5 block font-mono text-[10.5px] text-primary">0.00 $</span></div>
+                                <div class="rounded-lg border border-border bg-surface p-2"><span class="skyfly-field-label" data-i18n="skyfly.f4.sale">Sale</span><span class="mt-0.5 block font-mono text-[10.5px] text-primary">0.00 $</span></div>
+                            </div>
+                            <p class="mt-2 text-[10px] leading-4 text-secondary" data-i18n="skyfly.f4.lastPrices">Last 20 purchase and sale prices</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Feature 5: Contacts & document management -->
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.3s_both] animate-on-scroll">
+                    <div class="relative z-[1]">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.f5.tag">Contacts &amp; documents</span>
+                            <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="users" class="h-4 w-4" stroke-width="1.7"></i></span>
+                        </div>
+                        <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="skyfly.f5.title">One record for every customer, supplier and document</h3>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f5.desc">One contact record can be a customer, supplier, both or technician, with tax details, registered office, payment terms, bank details, VAT, accounts and extra notes. Every file then finds its place in the document archive, with categories, descriptions and PDF attachments.</p>
+                    </div>
+                    <div class="relative z-[1] mt-auto pt-7">
+                        <div class="mock-card rounded-2xl p-4">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.f5.panel">Contact record</span>
+                                <span class="flex gap-1"><button type="button" class="skyfly-pill is-blue skyfly-tag-btn" data-skyfly-tag aria-pressed="true" data-i18n="skyfly.f5.typeCustomer">Customer</button><button type="button" class="skyfly-pill skyfly-tag-btn" data-skyfly-tag aria-pressed="false" data-i18n="skyfly.f5.typeSupplier">Supplier</button></span>
+                            </div>
+                            <div class="mt-2.5">
+                                <span class="block text-[11.5px] font-medium text-primary" data-i18n="skyfly.f5.company">Demo Company S.R.L.</span>
+                                <div class="mt-2 grid grid-cols-2 gap-1.5">
+                                    <div><span class="skyfly-field-label" data-i18n="skyfly.f5.vat">VAT number</span><div class="skyfly-input mt-0.5">00000000000</div></div>
+                                    <div><span class="skyfly-field-label" data-i18n="skyfly.f5.taxCode">Tax code</span><div class="skyfly-input mt-0.5">00000000000</div></div>
+                                    <div><span class="skyfly-field-label">PEC</span><div class="skyfly-input mt-0.5">pec@example.test</div></div>
+                                    <div><span class="skyfly-field-label" data-i18n="skyfly.f5.website">Website</span><div class="skyfly-input mt-0.5">www.example.test</div></div>
+                                </div>
+                            </div>
+                            <div class="mt-2.5 border-t border-border pt-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.f5.archive">Document archive</span>
+                                    <span class="skyfly-pill is-green">3 PDF</span>
+                                </div>
+                                <div class="mt-1.5 flex flex-col gap-1 text-[10px]">
+                                    <div class="skyfly-file-row flex items-center justify-between rounded-lg border border-border bg-surface px-2 py-1.5" tabindex="0"><span class="truncate text-primary">documento_demo_1.pdf</span><span class="font-mono text-secondary">52 KB</span></div>
+                                    <div class="skyfly-file-row flex items-center justify-between rounded-lg border border-border bg-surface px-2 py-1.5" tabindex="0"><span class="truncate text-primary">documento_demo_2.pdf</span><span class="font-mono text-secondary">190 KB</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Feature 6: Dashboard, calendar & tools -->
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.35s_both] animate-on-scroll">
+                    <div class="relative z-[1]">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.f6.tag">Dashboard &amp; tools</span>
+                            <span class="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="calendar-days" class="h-4 w-4" stroke-width="1.7"></i></span>
+                        </div>
+                        <h3 class="mt-4 text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="skyfly.f6.title">Dashboard, calendar, reminders and imports</h3>
+                        <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="skyfly.f6.desc">The dashboard gathers open documents and places delivery notes, quotes, orders and invoices on a shared calendar. Reminders highlight deadlines, imports bring data into each module and configuration tables keep Incoterms, terms, shipments and currencies one click away.</p>
+                    </div>
+                    <div class="relative z-[1] mt-auto pt-7">
+                        <div class="mock-card rounded-2xl p-4">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.f6.panel">December 2026</span>
+                                <span class="flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="skyfly.hero.panelLive">Live</span></span>
+                            </div>
+                            <div class="skyfly-cal-grid mt-2.5 grid grid-cols-7 gap-1 text-center text-[9.5px]">
+                                <span class="text-secondary">L</span><span class="text-secondary">M</span><span class="text-secondary">M</span><span class="text-secondary">G</span><span class="text-secondary">V</span><span class="text-secondary">S</span><span class="text-secondary">D</span>
+                                <button type="button" class="rounded bg-surface py-1 text-primary skyfly-cal-day" data-skyfly-day aria-pressed="false">21</button><button type="button" class="rounded bg-amber-500/15 py-1 text-primary skyfly-cal-day" data-skyfly-day aria-pressed="false">22</button><button type="button" class="rounded bg-surface py-1 text-primary skyfly-cal-day" data-skyfly-day aria-pressed="false">23</button><button type="button" class="rounded bg-surface py-1 text-primary skyfly-cal-day" data-skyfly-day aria-pressed="false">24</button><button type="button" class="rounded bg-red-500/15 py-1 text-primary skyfly-cal-day" data-skyfly-day aria-pressed="false">25</button><button type="button" class="rounded bg-red-500/15 py-1 text-primary skyfly-cal-day" data-skyfly-day aria-pressed="false">26</button><button type="button" class="rounded bg-red-500/15 py-1 text-primary skyfly-cal-day" data-skyfly-day aria-pressed="false">27</button>
+                            </div>
+                            <div class="mt-2.5 flex flex-col gap-1.5">
+                                <span class="skyfly-pill is-amber w-fit" data-i18n="skyfly.f6.reminder">Note · Call supplier</span>
+                                <span class="skyfly-pill is-blue w-fit" data-i18n="skyfly.f6.import">Import · Items</span>
+                                <span class="skyfly-pill w-fit" data-i18n="skyfly.f6.tables">Tables · Incoterms · Conditions · Currencies</span>
+                            </div>
+                            <div class="mt-2.5 flex items-center justify-between border-t border-border pt-2 text-[10px] text-secondary">
+                                <span data-i18n="skyfly.f6.holiday">Christmas</span>
+                                <span class="font-mono">25/12/2026</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== In practice (#operations) — tabs with before/after ===== -->
+        <section id="operations" aria-labelledby="operations-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="skyfly.ops.eyebrow">Operational scenarios</p>
+                    <h2 id="operations-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="skyfly.ops.title">How the work changes, area by area.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="skyfly.ops.desc">From sales to purchasing, warehouse and documents: every office works on the same data, with its own permissions.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 sm:mt-10" data-tabs>
+                <div role="tablist" aria-label="SkyFly areas" class="no-scrollbar -mx-6 flex items-center gap-0.5 overflow-x-auto overflow-y-hidden px-6 sm:mx-0 sm:px-0">
+                    <button type="button" role="tab" aria-selected="true" data-tab="sales" class="tab-btn"><span class="tab-bg"></span><span class="relative" data-i18n="skyfly.ops.tab1">Sales</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-tab="purchasing" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="skyfly.ops.tab2">Purchasing &amp; warehouse</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-tab="control" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="skyfly.ops.tab3">Control &amp; tools</span></button>
+                </div>
+
+                <!-- Panel: Sales -->
+                <div data-panel="sales" class="ops-panel mt-4 rounded-[28px] border border-border bg-surface p-6 sm:p-8">
+                    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+                        <div>
+                            <h3 class="font-display text-[26px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-pretty sm:text-[30px]" data-i18n="skyfly.ops.p1title">From quote to invoice, without re-keying data.</h3>
+                            <p class="mt-3 max-w-[48ch] text-[14.5px] leading-6 text-secondary text-pretty" data-i18n="skyfly.ops.p1desc">A quote becomes an order, the order becomes a delivery note and finally an invoice, without ever copying the same data twice. Quantities, totals and statuses update along the way, so every office sees the same picture.</p>
+                            <dl class="mt-5 grid gap-2.5 text-[13px] leading-5">
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-secondary" data-i18n="skyfly.ops.before">Before</dt><dd class="text-secondary" data-i18n="skyfly.ops.p1before">Quotes, orders and invoices on separate files and spreadsheets.</dd></div>
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="skyfly.ops.after">After</dt><dd class="font-medium text-primary" data-i18n="skyfly.ops.p1after">One linked flow with shared statuses and totals.</dd></div>
+                            </dl>
+                        </div>
+                        <div class="mock-card rounded-2xl p-4">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.ops.salesPanel">Quote → order → invoice</span>
+                                <span class="flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="skyfly.hero.panelLive">Live</span></span>
+                            </div>
+                            <ol class="mt-3 flex flex-col gap-2">
+                                <li tabindex="0" data-skyfly-step class="automation-row flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5">
+                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-700"><i data-lucide="check" class="h-3.5 w-3.5" stroke-width="2.5"></i></span>
+                                    <span class="min-w-0 flex-1 text-[12px] font-medium text-primary" data-i18n="skyfly.ops.step1">Quote</span>
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.ops.stepDone">Done</span>
+                                </li>
+                                <li tabindex="0" data-skyfly-step class="automation-row flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5">
+                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-700"><i data-lucide="check" class="h-3.5 w-3.5" stroke-width="2.5"></i></span>
+                                    <span class="min-w-0 flex-1 text-[12px] font-medium text-primary" data-i18n="skyfly.ops.step2">Customer order</span>
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.ops.stepDone">Done</span>
+                                </li>
+                                <li tabindex="0" data-skyfly-step class="automation-row flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5">
+                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-700"><i data-lucide="check" class="h-3.5 w-3.5" stroke-width="2.5"></i></span>
+                                    <span class="min-w-0 flex-1 text-[12px] font-medium text-primary" data-i18n="skyfly.ops.step3">Delivery note</span>
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.ops.stepDone">Done</span>
+                                </li>
+                                <li tabindex="0" data-skyfly-step class="automation-row flex items-center gap-3 rounded-xl border border-border bg-background px-3 py-2.5">
+                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-ivory"><i data-lucide="receipt" class="h-3.5 w-3.5" stroke-width="1.9"></i></span>
+                                    <span class="min-w-0 flex-1 text-[12px] font-medium text-primary" data-i18n="skyfly.ops.step4">Sales invoice</span>
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.02em] text-primary" data-i18n="skyfly.ops.stepActive">In progress</span>
+                                </li>
+                            </ol>
+                            <p class="mt-3 text-[11px] leading-5 text-secondary" data-i18n="skyfly.ops.salesNote">Statuses, totals and fulfilled quantities are shared across documents.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel: Purchasing & warehouse -->
+                <div data-panel="purchasing" class="ops-panel mt-4 rounded-[28px] border border-border bg-surface p-6 sm:p-8" hidden>
+                    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+                        <div>
+                            <h3 class="font-display text-[26px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-pretty sm:text-[30px]" data-i18n="skyfly.ops.p2title">Orders, goods movements and stock under control.</h3>
+                            <p class="mt-3 max-w-[48ch] text-[14.5px] leading-6 text-secondary text-pretty" data-i18n="skyfly.ops.p2desc">Supplier orders, goods movements and item records work as one chain: supplier data, shipping terms, Incoterms and currency follow the order, delivery notes track transport and connect to invoices, while each item keeps weights, volumes and prices.</p>
+                            <dl class="mt-5 grid gap-2.5 text-[13px] leading-5">
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-secondary" data-i18n="skyfly.ops.before">Before</dt><dd class="text-secondary" data-i18n="skyfly.ops.p2before">Goods movements tracked on paper and prices updated by hand.</dd></div>
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="skyfly.ops.after">After</dt><dd class="font-medium text-primary" data-i18n="skyfly.ops.p2after">Supplier orders, delivery notes and invoices linked to the same items.</dd></div>
+                            </dl>
+                        </div>
+                        <div class="mock-card rounded-2xl p-4">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.ops.gatePanel">Document flow</span>
+                                <span class="flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="skyfly.hero.panelLive">Live</span></span>
+                            </div>
+                            <div class="automation-row mt-3 flex items-center gap-3 rounded-xl border border-border bg-surface p-3" tabindex="0">
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-background text-primary"><i data-lucide="shopping-bag" class="h-5 w-5" stroke-width="1.6"></i></span>
+                                <div class="min-w-0">
+                                    <span class="block text-[12px] font-medium text-primary" data-i18n="skyfly.ops.pass1">Order → delivery note → purchase invoice</span>
+                                    <span class="mt-0.5 block text-[10.5px] text-secondary" data-i18n="skyfly.ops.gateNote">Weights, volumes and Incoterms travel with each document.</span>
+                                </div>
+                            </div>
+                            <div class="automation-row mt-2.5 flex items-center gap-3 rounded-xl border border-border bg-primary/[0.02] p-3" tabindex="0">
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-secondary"><i data-lucide="file-text" class="h-5 w-5" stroke-width="1.7"></i></span>
+                                <div class="min-w-0">
+                                    <span class="block text-[11.5px] font-medium text-primary" data-i18n="skyfly.ops.pass2">Fulfilled qty tracked on every row</span>
+                                    <span class="mt-0.5 block font-mono text-[10px] text-secondary">10.00 $ · 2.20 $ · 12.20 $</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel: Control & tools -->
+                <div data-panel="control" class="ops-panel mt-4 rounded-[28px] border border-border bg-surface p-6 sm:p-8" hidden>
+                    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+                        <div>
+                            <h3 class="font-display text-[26px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-pretty sm:text-[30px]" data-i18n="skyfly.ops.p3title">The whole business on one dashboard.</h3>
+                            <p class="mt-3 max-w-[48ch] text-[14.5px] leading-6 text-secondary text-pretty" data-i18n="skyfly.ops.p3desc">One dashboard shows open delivery notes, quotes, orders and invoices and places them on a calendar. Notes and reminders highlight deadlines, while the document archive and import tools complete the back office around the same data.</p>
+                            <dl class="mt-5 grid gap-2.5 text-[13px] leading-5">
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-secondary" data-i18n="skyfly.ops.before">Before</dt><dd class="text-secondary" data-i18n="skyfly.ops.p3before">Deadlines and documents scattered across emails and folders.</dd></div>
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="skyfly.ops.after">After</dt><dd class="font-medium text-primary" data-i18n="skyfly.ops.p3after">Dashboard, calendar, reminders and archive in one place.</dd></div>
+                            </dl>
+                        </div>
+                        <div class="mock-card rounded-2xl p-4">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="skyfly.ops.integrationPanel">Connected tools</span>
+                                <span class="flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span data-i18n="skyfly.hero.panelLive">Live</span></span>
+                            </div>
+                            <ul class="mt-3 flex flex-col gap-2">
+                                <li tabindex="0" data-skyfly-tool aria-pressed="false" class="skyfly-tool-row flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-500/20 bg-blue-500/10 text-blue-500"><i data-lucide="calendar-days" class="h-4 w-4" stroke-width="1.7"></i></span><span class="min-w-0 flex-1 text-[12px] font-medium text-primary" data-i18n="skyfly.ops.nodeWeb">Dashboard &amp; calendar</span><i data-lucide="arrow-left-right" class="h-3.5 w-3.5 shrink-0 text-secondary" stroke-width="1.8"></i></li>
+                                <li tabindex="0" data-skyfly-tool aria-pressed="false" class="skyfly-tool-row flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-700"><i data-lucide="file-text" class="h-4 w-4" stroke-width="1.7"></i></span><span class="min-w-0 flex-1 text-[12px] font-medium text-primary" data-i18n="skyfly.ops.nodePos">Document archive</span><i data-lucide="arrow-left-right" class="h-3.5 w-3.5 shrink-0 text-secondary" stroke-width="1.8"></i></li>
+                                <li tabindex="0" data-skyfly-tool aria-pressed="false" class="skyfly-tool-row flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-amber-500/20 bg-amber-500/10 text-amber-700"><i data-lucide="sliders-horizontal" class="h-4 w-4" stroke-width="1.7"></i></span><span class="min-w-0 flex-1 text-[12px] font-medium text-primary" data-i18n="skyfly.ops.nodePartners">Import &amp; lookup tables</span><i data-lucide="arrow-left-right" class="h-3.5 w-3.5 shrink-0 text-secondary" stroke-width="1.8"></i></li>
+                            </ul>
+                            <p class="mt-3 text-[11px] leading-5 text-secondary" data-i18n="skyfly.ops.integrationNote">Each tool works on the same documents and contacts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Technology infrastructure (#stack) ===== -->
+        <section id="stack" aria-labelledby="stack-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="skyfly.stack.eyebrow">Technology infrastructure</p>
+                    <h2 id="stack-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="skyfly.stack.title">Proven technologies, layer by layer.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="skyfly.stack.desc">From the database to delivery notes: every layer of SkyFly is built on established, documented technologies.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-8 sm:mt-10">
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="skyfly.stack.catBackend">Backend &amp; data</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:php" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#777BB4"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">PHP</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.rolePhp">Server language</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="database" class="tech-logo h-9 w-9" style="color:#FF2D20" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Eloquent ORM</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleEloquent">Models &amp; data access</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:mysql" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#4479A1"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">MySQL</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleMysql">Relational database</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:apache" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#D22128"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Apache</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleApache">Web server</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="skyfly.stack.catFrontend">Frontend &amp; UI</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:bootstrap" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#7952B3"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Bootstrap</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleBootstrap">Interface components</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="layout-dashboard" class="tech-logo h-9 w-9" style="color:#3b82f6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">AdminLTE</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleAdminlte">Back office theme</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:jquery" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#0769AD"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">jQuery</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleJquery">DOM &amp; Ajax</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="table-2" class="tech-logo h-9 w-9" style="color:#1084fe" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">DataTables</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleDatatables">Interactive tables</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="skyfly.stack.catDocuments">Documents &amp; planning</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="calendar-days" class="tech-logo h-9 w-9" style="color:#e11d48" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">FullCalendar</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleFullcalendar">Shifts &amp; scheduling</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="trending-up" class="tech-logo h-9 w-9" style="color:#f59e0b" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Chart.js</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleChartjs">Dashboards &amp; charts</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="file-text" class="tech-logo h-9 w-9" style="color:#dc2626" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">mPDF</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleMpdf">PDF reports &amp; documents</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="pen-line" class="tech-logo h-9 w-9" style="color:#8b5cf6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">CKEditor</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleCkeditor">Rich text editor</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="skyfly.stack.catDelivery">Delivery &amp; security</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:docker" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#2496ED"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Docker</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleDocker">Containers &amp; runtime</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:openapiinitiative" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#6BA539"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">OpenAPI</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleOpenapi">Documented REST API</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="key-round" class="tech-logo h-9 w-9" style="color:#6366f1" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">OAuth2</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleOauth">Provider login</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="sparkles" class="tech-logo h-9 w-9" style="color:#14b8a6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">PHP-CS-Fixer</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="skyfly.stack.roleCsfixer">Code style</span>
+                            </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- ===== Closing CTA (#get-started) ===== -->
+        <section id="get-started" aria-labelledby="get-started-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <p class="reveal mb-8 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty sm:mb-10 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="skyfly.cta.eyebrow">Insights</p>
+            <div class="flex flex-col items-center rounded-[28px] border border-border bg-background px-6 py-16 text-center sm:py-20">
+                <h2 id="get-started-title" class="reveal font-display text-[32px] font-[525] leading-[1.1] tracking-[-0.005em] text-primary text-balance sm:text-[40px] [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="skyfly.cta.title">Want to dive into SkyFly?</h2>
+                <p class="reveal mt-4 max-w-[54ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="skyfly.cta.desc">SkyFly is built at Netcaring for the international trading of aeronautical spare parts. I'm happy to talk about architecture, custom modules and technical choices.</p>
+                <div class="reveal mt-8 flex flex-wrap justify-center gap-2 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <a href="../../index.html#contact" class="btn btn-primary" data-i18n="skyfly.cta.btn1">Talk to me</a>
+                    <a href="../../index.html" class="btn btn-ring" data-i18n="skyfly.cta.btn2">Back to home</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="mx-auto mt-20 w-full max-w-[1200px] px-6 pb-10 sm:mt-24 sm:px-8">
+        <div aria-hidden="true" class="section-rule mb-0"></div>
+
+        <div class="flex flex-col gap-3 border-b border-border py-5 text-[14px] leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+            <p class="min-w-0 text-pretty"><span class="font-medium text-primary" data-i18n="footer.stripTitle">Have a project in mind?</span> <span class="text-secondary" data-i18n="footer.stripSub">Let's talk about your next platform.</span></p>
+            <div class="flex shrink-0 items-center gap-x-6">
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="arrow-link"><span data-i18n="footer.email">Email</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                <a href="../../cv/index.html" class="arrow-link"><span data-i18n="nav.cv">CV</span><i data-lucide="arrow-up-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 pt-10 lg:grid-cols-[minmax(0,1.3fr)_1px_minmax(0,4fr)]">
+            <div class="flex flex-col gap-6">
+                <a href="../../index.html" aria-label="Alex Di Paolo — Portfolio" class="inline-flex items-center gap-2.5 text-primary">
+                    <img src="../../images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                    <span class="font-mono text-[17px] uppercase leading-none tracking-[0.02em]">Alex Di Paolo</span>
+                </a>
+                <p class="max-w-[26ch] text-[14px] leading-6 text-secondary" data-i18n="footer.desc">Software Developer &amp; IT System Designer based in Naples, Italy.</p>
+            </div>
+
+            <div aria-hidden="true" class="hidden bg-border lg:block"></div>
+
+            <div class="grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col1">Projects</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="../autotriage/autotriage.html" class="footer-link">AutoTriage NLP</a></li>
+                        <li><a href="../athena/athena.html" class="footer-link">Athena</a></li>
+                        <li><a href="../easywork/easywork.html" class="footer-link">Easy Work</a></li>
+                        <li><a href="../akerus/akerus.html" class="footer-link">Akerus S.C.A.R.L.</a></li>
+                        <li><a href="../skyfly/skyfly.html" class="footer-link">SkyFly</a></li>
+                        <li><a href="../esgate/esgate.html" class="footer-link">ESGATE</a></li>
+                        <li><a href="../kairos/kairos.html" class="footer-link">Kairos Tech Lab</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col4">Contact</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="footer-link">Email</a></li>
+                        <li><a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a></li>
+                        <li><a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
+                        <li><a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col5">Site</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="../../index.html#home" class="footer-link" data-i18n="nav.home">Home</a></li>
+                        <li><a href="../../index.html#projects" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+                        <li><a href="../../index.html#process" class="footer-link" data-i18n="nav.process">Method</a></li>
+                        <li><a href="../../index.html#contact" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-[13px] leading-5 text-secondary sm:flex-row sm:items-center sm:justify-between">
+            <p data-i18n="footer.rights">© 2026 Alex Di Paolo. All rights reserved.</p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <button type="button" class="footer-link cursor-pointer underline underline-offset-2" onclick="window.CookieConsent && window.CookieConsent.openPreferences()" data-i18n="footer.cookies">Cookie preferences</button>
+                <a href="#top" class="footer-link inline-flex items-center gap-1" data-i18n="footer.top">Back to top</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== Cookie Consent Banner ===== -->
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+        <h3 class="cookie-banner__title" data-i18n="cookie.title">Cookies &amp; Privacy</h3>
+        <p class="cookie-banner__text" data-i18n="cookie.text">This portfolio uses anonymous analytics cookies (Google Analytics) to understand how visitors use the site. No personal data is stored or sold. When you decide to get in touch — with your phone number on <a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer">WhatsApp</a> or your email address — your details are used only to reply to you.</p>
+        <div class="cookie-banner__actions">
+            <button class="cookie-btn cookie-btn--primary" id="cookieBannerAcceptAll" data-i18n="cookie.accept">Accept all</button>
+            <button class="cookie-btn cookie-btn--ghost" id="cookieBannerNecessary" data-i18n="cookie.necessary">Only necessary</button>
+            <button class="cookie-btn cookie-btn--link" id="cookieBannerManage" data-i18n="cookie.manage">Manage preferences</button>
+        </div>
+    </div>
+
+    <!-- ===== Cookie Preferences Modal ===== -->
+    <div class="cookie-prefs" id="cookiePreferences" role="dialog" aria-modal="true" aria-label="Cookie preferences">
+        <div class="cookie-prefs__modal">
+            <div class="cookie-prefs__header">
+                <h3 class="cookie-prefs__title" data-i18n="cookie.prefsTitle">Cookie Preferences</h3>
+                <button class="cookie-prefs__close" id="cookiePrefsClose" aria-label="Close">&times;</button>
+            </div>
+            <p class="cookie-prefs__intro" data-i18n="cookie.prefsIntro">Choose which cookies you allow. Necessary cookies are always active because the site cannot work without them.</p>
+
+            <div class="cookie-prefs__item">
+                <div>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.reqName">Necessary</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.reqDesc">Required for the site to function and to remember your consent choice.</p>
+                </div>
+                <span class="cookie-prefs__badge" data-i18n="cookie.always">Always active</span>
+            </div>
+
+            <div class="cookie-prefs__item">
+                <div>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.anaName">Analytics</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.anaDesc">Anonymous statistics (Google Analytics 4) about how visitors use the portfolio. No personal data is collected.</p>
+                </div>
+                <label class="cookie-switch">
+                    <input type="checkbox" id="cookiePrefsAnalytics">
+                    <span class="cookie-switch__slider"></span>
+                </label>
+            </div>
+
+            <div class="cookie-prefs__footer">
+                <button class="cookie-btn cookie-btn--primary" id="cookiePrefsSave" data-i18n="cookie.save">Save preferences</button>
+                <button class="cookie-btn cookie-btn--ghost" id="cookiePrefsAcceptAll" data-i18n="cookie.accept">Accept all</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../banner/cookie_banner.js?v=5"></script>
+
+</body>
+
+</html>
+

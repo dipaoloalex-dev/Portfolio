@@ -1,0 +1,863 @@
+<!--
+  File: projects/akerus/akerus.html
+  Description: Dedicated product page for Akerus, the digital operating logs
+               and maintenance platform for a wastewater treatment plant.
+               Text-first version: the product tour with adapted screens will
+               be added when the screenshots are provided.
+  Structure: Grok-inspired product page with hero, operating workflow,
+             capabilities, method tabs, full back-office map, stack & security,
+             closing CTA and footer.
+  Linked files: ../../style.css, akerus.css, ../../script.js, ../../banner/cookie_banner.*,
+                ../../fonts/inter.css, ../../fonts/display.css, ../../vendor/lucide.min.js
+-->
+
+<html lang="en" data-theme="light" data-page="akerus" class="antialiased">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akerus — Digital Operating Logs &amp; Plant Maintenance | Alex Di Paolo</title>
+    <meta name="description"
+        content="Akerus digitises the operating logs, signatures, maintenance plans, site presences and intervention requests of a wastewater treatment plant.">
+    <meta name="theme-color" content="#f8f8f6">
+    <script>
+        try { window.__portfolioTheme = localStorage.getItem("portfolio-theme-v2") || "light"; }
+        catch (e) { window.__portfolioTheme = "light"; }
+        document.documentElement.setAttribute("data-theme", window.__portfolioTheme);
+        try { window.__portfolioLang = localStorage.getItem("portfolio-lang") || "en"; }
+        catch (e) { window.__portfolioLang = "en"; }
+        document.documentElement.setAttribute("lang", window.__portfolioLang);
+    </script>
+    <link rel="canonical" href="https://dipaoloalex-dev.github.io/Portfolio/projects/akerus/akerus.html">
+    <link rel="icon" href="../../images/favicons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicons/favicon_32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicons/favicon_16x16.png">
+    <link rel="apple-touch-icon" href="../../images/favicons/apple_touch_icon.png">
+    <link rel="manifest" href="../../images/favicons/site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Akerus — Digital Operating Logs &amp; Plant Maintenance">
+    <meta property="og:description"
+        content="From the hourly reading to the signed snapshot, the extraordinary intervention and the PDF report: one shared register for the plant.">
+    <meta property="og:url" content="https://dipaoloalex-dev.github.io/Portfolio/projects/akerus/akerus.html">
+    <meta property="og:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/avatar.png">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Akerus — Digital Operating Logs &amp; Plant Maintenance">
+    <meta name="twitter:description"
+        content="From the hourly reading to the signed snapshot, the extraordinary intervention and the PDF report: one shared register for the plant.">
+    <meta name="twitter:image" content="https://dipaoloalex-dev.github.io/Portfolio/images/avatar.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'rgb(var(--rgb-primary) / <alpha-value>)',
+                        secondary: 'rgb(var(--rgb-secondary) / <alpha-value>)',
+                        border: 'rgb(var(--rgb-border) / <alpha-value>)',
+                        card: 'rgb(var(--rgb-card) / <alpha-value>)',
+                        background: 'rgb(var(--rgb-background) / <alpha-value>)',
+                        ivory: 'rgb(var(--rgb-ivory) / <alpha-value>)',
+                        surface: 'rgb(var(--rgb-surface) / <alpha-value>)',
+                        surface2: 'rgb(var(--rgb-surface2) / <alpha-value>)',
+                        brand: '#1084fe',
+                        accent: '#ff6a00'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        display: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'sans-serif'],
+                        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+                    },
+                    screens: {
+                        tablet: '830px',
+                        desktop: '1440px'
+                    }
+                }
+            },
+            future: { hoverOnlyWhenSupported: true }
+        };
+    </script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="../../vendor/lucide.min.js" defer></script>
+    <link rel="preload" href="../../fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="stylesheet" href="../../fonts/inter.css">
+    <link rel="stylesheet" href="../../fonts/display.css">
+    <link rel="stylesheet" href="../../style.css?v=33">
+    <link rel="stylesheet" href="akerus.css?v=1">
+    <link rel="stylesheet" href="../../banner/cookie_banner.css?v=6">
+    <script src="../../script.js?v=27" defer></script>
+</head>
+
+<body class="min-h-screen overflow-x-hidden bg-ivory text-primary font-sans antialiased selection:bg-primary/10">
+
+    <!-- ===== Fixed Header ===== -->
+    <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50">
+        <div class="relative flex h-14 items-center justify-between gap-2 px-3">
+            <a href="../../index.html" aria-label="Alex Di Paolo — Portfolio" class="header-logo flex shrink-0 items-center gap-2.5 px-2 text-primary">
+                <img src="../../images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                <span class="font-mono text-[13px] uppercase leading-none tracking-[0.02em] hidden sm:inline">Alex Di Paolo</span>
+            </a>
+
+            <nav aria-label="Akerus sections" class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
+                <ul class="flex items-center">
+                    <li><a href="#overview" data-nav="overview" class="site-nav-link nav-item is-active" data-i18n="akerus.nav.overview">Overview</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link nav-item" data-i18n="akerus.nav.journey">Operational flow</a></li>
+                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link nav-item" data-i18n="akerus.nav.capabilities">Functional architecture</a></li>
+                    <li><a href="#method" data-nav="method" class="site-nav-link nav-item" data-i18n="akerus.nav.method">Operational scenarios</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="akerus.nav.stack">Technology infrastructure</a></li>
+                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link nav-item" data-i18n="akerus.nav.project">Insights</a></li>
+                </ul>
+            </nav>
+
+            <div class="me-[3px] flex shrink-0 items-center">
+                <button type="button" id="langBtn" class="icon-pill ml-1" aria-label="Switch to Italian">
+                    <span id="langFlag" aria-hidden="true">🇬🇧</span>
+                </button>
+                <button type="button" id="themeBtn" class="icon-pill ml-1" aria-label="Switch to light theme" aria-pressed="false">
+                    <i data-lucide="sun" class="icon-sun h-[18px] w-[18px]" stroke-width="1.8"></i>
+                    <i data-lucide="moon" class="icon-moon h-[18px] w-[18px]" stroke-width="1.8"></i>
+                </button>
+                <a href="../../index.html#contact" class="btn btn-ring group relative ml-3.5 hidden sm:inline-flex">
+                    <span data-i18n="akerus.nav.contact">Contact</span>
+                    <span aria-hidden="true" class="btn-fill" data-i18n="akerus.nav.contact">Contact</span>
+                </a>
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn ml-1 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-top"></span>
+                    <span aria-hidden="true" class="mobile-bar mobile-bar-bottom"></span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu lg:hidden" hidden>
+            <nav aria-label="Mobile sections" class="mx-auto w-full max-w-[1200px] px-6 pb-5 pt-1 sm:px-8">
+                <ul class="flex flex-col">
+                    <li><a href="#overview" data-nav="overview" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.overview">Overview</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.journey">Operational flow</a></li>
+                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.capabilities">Functional architecture</a></li>
+                    <li><a href="#method" data-nav="method" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.method">Operational scenarios</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.stack">Technology infrastructure</a></li>
+                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.project">Insights</a></li>
+                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="akerus.nav.back">Back to home</a></li>
+                </ul>
+                <a href="../../index.html#contact" class="btn btn-primary mt-4 w-full" data-i18n="akerus.nav.contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- ===== Hero (#overview) ===== -->
+        <section id="overview" aria-labelledby="akerus-title" class="mx-auto w-full max-w-[1200px] scroll-mt-20 px-6 pt-28 sm:px-8 sm:pt-32">
+            <div class="reveal mb-7 flex flex-wrap items-center gap-x-2 gap-y-3 text-[13px] text-secondary [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
+                <span class="font-mono uppercase tracking-[0.02em] text-primary">Akerus S.C.A.R.L.</span>
+                <span class="sm:ml-2 sm:border-l sm:border-border sm:pl-4" data-i18n="akerus.hero.eyebrowRole">Operating logs &amp; plant maintenance</span>
+            </div>
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-6 lg:gap-y-0 lg:pb-4">
+                <div class="reveal lg:col-span-7 lg:row-start-1 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                    <h1 id="akerus-title" class="font-display text-[44px] font-[525] leading-[1.02] tracking-[-0.01em] text-primary text-balance sm:text-[60px] lg:pr-10 lg:text-[68px]" data-i18n="akerus.hero.title">Every reading,<br class="hidden lg:block"> signed and traceable.</h1>
+                </div>
+                <div class="reveal lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:pt-2 [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
+                    <p class="text-[18px] leading-[30px] text-pretty">
+                        <span class="font-medium text-primary" data-i18n="akerus.hero.lead">Digital operating logs, maintenance plans, site presences and intervention requests for a wastewater treatment plant.</span>
+                        <span class="text-secondary" data-i18n="akerus.hero.sub">Akerus turns paper logbooks into a shared, date-driven register: operators enter hourly readings and notes, a signature freezes the data in a snapshot, and a request becomes an extraordinary intervention without re-entering anything. Around the registers, plants, components, maintenance sheets, planned interventions, inspections and PDF reports stay in one system.</span>
+                    </p>
+                </div>
+                <div class="reveal flex flex-wrap gap-2 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-8 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+                    <a href="#capabilities" class="btn btn-primary" data-i18n="akerus.hero.cta1">See how it works</a>
+                    <a href="../../index.html#contact" class="btn btn-ring" data-i18n="akerus.hero.cta2">Talk about the project</a>
+                </div>
+            </div>
+
+            <!-- Hero showcase: register preview -->
+            <div class="reveal mt-10 sm:mt-12 [animation:animationIn_0.8s_ease-out_0.25s_both] animate-on-scroll">
+                <div class="akerus-hero-stage relative overflow-hidden rounded-[32px] border border-border bg-surface p-3 sm:p-5 lg:p-6">
+                    <div aria-hidden="true" class="akerus-glow"></div>
+                    <div class="relative grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[minmax(0,1.42fr)_minmax(0,0.58fr)] lg:gap-4">
+                        <div class="akerus-register">
+                            <div class="akerus-register-head">
+                                <div>
+                                    <strong>Registro di conduzione · Digestori</strong>
+                                    <span>Impianto Demo · Linea A e B · 22/12/2026</span>
+                                </div>
+                                <button type="button" class="akerus-pill is-green akerus-sign-toggle" data-akerus-sign aria-pressed="true">✓ Firmato · snapshot 10:42</button>
+                            </div>
+                            <div class="akerus-register-body">
+                                <div class="akerus-register-meta">
+                                    <div><span>Modello</span><strong>Modulo conduzione digestori</strong></div>
+                                    <div><span>Turno</span><strong>06:00 – 14:00 · Utente Demo</strong></div>
+                                    <div><span>Stato scheda</span><strong>In compilazione · 4/4 ore</strong></div>
+                                </div>
+                                <div class="akerus-register-bar">Caricamento e ricircolo · Linea A <span>soglie Min/Max attive</span></div>
+                                <table class="akerus-table">
+                                    <thead><tr><th>Ora</th><th>Codice</th><th>Descrizione</th><th>Valore</th><th>Unità</th><th>Esito</th></tr></thead>
+                                    <tbody>
+                                        <tr><td class="is-mono">06:00</td><td class="is-mono">FITF03A</td><td>Portata caricamento digestore</td><td class="is-value">18,40</td><td class="is-mono">m³/h</td><td><span class="akerus-pill is-green">In soglia</span></td></tr>
+                                        <tr><td class="is-mono">08:00</td><td class="is-mono">TTF01A</td><td>Temperatura testa digestore</td><td class="is-value">36,80</td><td class="is-mono">°C</td><td><span class="akerus-pill is-green">In soglia</span></td></tr>
+                                        <tr><td class="is-mono">10:00</td><td class="is-mono">CH4</td><td>Percentuale di metano</td><td class="is-value">62,00</td><td class="is-mono">%</td><td><span class="akerus-pill is-green">In soglia</span></td></tr>
+                                        <tr><td class="is-mono">12:00</td><td class="is-mono">FITF05A</td><td>Portata ricircolo digestore</td><td class="is-value">27,50</td><td class="is-mono">m³/h</td><td><span class="akerus-pill is-green">In soglia</span></td></tr>
+                                    </tbody>
+                                </table>
+                                <div class="akerus-sign" data-akerus-sign-panel>
+                                    <span class="akerus-sign-icon"><i data-lucide="file-signature"></i></span>
+                                    <div class="min-w-0 flex-1">
+                                        <strong>Firma registrata · dati congelati</strong>
+                                        <span>Snapshot delle letture, dei turni e delle soglie al momento della firma. Le righe firmate non sono più modificabili; i report usano solo valori firmati.</span>
+                                    </div>
+                                    <span class="akerus-pill is-blue">Snapshot JSON</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="akerus-hero-side">
+                            <div class="akerus-side-card">
+                                <h4>Modelli di registro</h4>
+                                <strong>4 modelli, una sola logica</strong>
+                                <div tabindex="0" class="akerus-side-row"><span>Digestori</span><strong>Linea A / B</strong></div>
+                                <div tabindex="0" class="akerus-side-row"><span>Centrifuga</span><strong>Linea A / B</strong></div>
+                                <div tabindex="0" class="akerus-side-row"><span>Essiccamento</span><strong>Comparto</strong></div>
+                                <div tabindex="0" class="akerus-side-row"><span>Richiesta intervento</span><strong>Collegata</strong></div>
+                            </div>
+                            <div class="akerus-side-card flex-1">
+                                <h4>Dal registro all'intervento</h4>
+                                <strong>Intervento straordinario collegato</strong>
+                                <p>Una richiesta nata nel registro diventa un intervento con la stessa tracciabilità: riferimento alla scheda, firma del responsabile, ore, materiali e PDF.</p>
+                                <div class="mt-2 flex flex-wrap gap-1.5">
+                                    <button type="button" class="akerus-pill is-blue akerus-flow-pill" data-akerus-step aria-pressed="true">✓ Firma responsabile</button>
+                                    <button type="button" class="akerus-pill akerus-flow-pill" data-akerus-step aria-pressed="false">CIG / CUP</button>
+                                    <button type="button" class="akerus-pill akerus-flow-pill" data-akerus-step aria-pressed="false">PDF</button>
+                                </div>
+                                <p class="akerus-flow-status" data-akerus-flow-status>1 di 3 passi completati</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-4 flex items-start gap-2 text-[12.5px] leading-5 text-secondary">
+                    <i data-lucide="landmark" class="mt-0.5 h-3.5 w-3.5 shrink-0" stroke-width="1.8"></i>
+                    <span data-i18n="akerus.hero.trust">Used by <span class="font-medium text-primary">Akerus S.C.A.R.L.</span></span>
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== Workflow (#journey) ===== -->
+        <section id="journey" aria-labelledby="journey-title" class="mx-auto mt-24 w-full max-w-[1200px] px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="akerus.intro.eyebrow">Operational flow</p>
+                    <h2 id="journey-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="akerus.intro.title">From the hourly reading to the signed report.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="akerus.intro.desc">The register is the hub: operators, readings and notes feed the signature, the signature freezes the data, and anything that needs action becomes a tracked intervention.</p>
+                    <button type="button" data-flow-play aria-pressed="false" class="btn btn-ring reveal mt-4 [animation:animationIn_0.7s_ease-out_0.12s_both] animate-on-scroll">
+                        <i data-lucide="play" class="icon-play h-3.5 w-3.5" stroke-width="2"></i>
+                        <i data-lucide="square" class="icon-stop h-3.5 w-3.5" stroke-width="2"></i>
+                        <span data-i18n="akerus.intro.watch">Watch the flow</span>
+                    </button>
+                </div>
+            </div>
+
+            <div data-flow-demo class="reveal mt-8 rounded-[28px] border border-border bg-surface p-3 sm:mt-10 sm:p-5 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                <div class="rounded-[22px] border border-border bg-background p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.flow.panel">Akerus · operating workflow</span>
+                        <span class="flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-[10.5px] font-medium text-secondary">
+                            <span class="flow-live-dot h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                            <span data-i18n="akerus.flow.live">Shared register</span>
+                        </span>
+                    </div>
+                    <ol class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-4">
+                        <li class="akerus-flow-step is-active" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">01</span><i data-lucide="calendar-days" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="akerus.flow.s1title">Daily sheet</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="akerus.flow.s1sub">Model, date, groups, fields and hours</span>
+                        </li>
+                        <li class="akerus-flow-step" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">02</span><i data-lucide="users" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="akerus.flow.s2title">Shared entry</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="akerus.flow.s2sub">Operators, assigned rows, locked cells</span>
+                        </li>
+                        <li class="akerus-flow-step" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">03</span><i data-lucide="file-signature" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="akerus.flow.s3title">Signature &amp; snapshot</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="akerus.flow.s3sub">Frozen data, locked edits, history</span>
+                        </li>
+                        <li class="akerus-flow-step" data-flow-step>
+                            <div class="flex items-center justify-between"><span class="font-mono text-[10px] text-secondary">04</span><i data-lucide="file-text" class="h-4 w-4 text-secondary" stroke-width="1.7"></i></div>
+                            <span class="mt-3 block text-[13px] font-medium text-primary" data-i18n="akerus.flow.s4title">Report &amp; action</span>
+                            <span class="mt-0.5 block text-[11px] leading-4 text-secondary" data-i18n="akerus.flow.s4sub">PDF, monthly recap, extraordinary intervention</span>
+                        </li>
+                    </ol>
+                    <p class="mt-4 text-[11.5px] leading-5 text-secondary" data-i18n="akerus.flow.note">Every reading stays tied to the operator, the hour and the plant. When a value is out of range or an intervention is needed, the request is created from the sheet with a direct reference to the source register.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Capabilities (#capabilities) ===== -->
+        <section id="capabilities" aria-labelledby="capabilities-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="akerus.cap.eyebrow">Functional architecture</p>
+                    <h2 id="capabilities-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="akerus.cap.title">The plant logbook, the maintenance plan and the field work in one place.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="akerus.cap.desc">Six areas built around the real operating cycle of a wastewater treatment plant: register, signature, intervention, maintenance, assets and inspections.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 gap-3 sm:mt-10 md:grid-cols-2 xl:grid-cols-3 xl:gap-6">
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f1.tag">Operating logs</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="clipboard-list" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="akerus.f1.title">Modelled operating registers</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="akerus.f1.desc">Every plant starts from a ready-made register: digestors, centrifuge, drying line or intervention request. Groups, technical codes, units, thresholds and counters can be tailored to the plant without rebuilding the model.</p>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card akerus-cap-mock is-blue rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f1.mockTitle">Operating register</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary akerus-cap-badge">4</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i3">Groups, technical codes and units</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-blue">A/B</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i4">Min/Max thresholds per field</span></span>
+                                            <span class="shrink-0 flex items-center gap-1"><span class="akerus-cap-pill is-green">Min</span><span class="akerus-cap-pill is-red">Max</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i5">Hours, readings, daily counters</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-amber">24 h</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.14s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f2.tag">Shared entry</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="users" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="akerus.f2.title">Collaborative shift entry</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="akerus.f2.desc">The whole team works on the same daily sheet, across all 24 hours. Each row belongs to whoever saves it first, cells filled by others open in read-only mode, and values stay locked while waiting for the signature.</p>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card akerus-cap-mock is-amber rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f2.mockTitle">Shared shifts</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary akerus-cap-badge">24 h</span>
+                                        </div>
+                                        <div class="akerus-shift-grid mt-2.5">
+                                            <button type="button" class="akerus-shift-cell is-mine is-selected" data-akerus-shift aria-pressed="true"><span>06:00</span><strong>A · 4/4</strong></button>
+                                            <button type="button" class="akerus-shift-cell is-locked is-amber" data-akerus-shift aria-pressed="false"><span>08:00</span><strong>B · 4/4</strong></button>
+                                            <button type="button" class="akerus-shift-cell is-green" data-akerus-shift aria-pressed="false"><span>10:00</span><strong>—</strong></button>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i7">Shared hourly entry</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-blue">24 h</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i8">Row assignment and locks</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-green">✓</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i9">Pre-signature values</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-amber">RO</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.18s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f3.tag">Signature</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="file-signature" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="akerus.f3.title">Signature with immutable snapshot</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="akerus.f3.desc">One or more operators can sign the sheet, and every signature freezes readings, shifts and thresholds in its own snapshot. Once signed, rows can no longer be changed and reports only draw on signed values.</p>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card akerus-cap-mock is-violet rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.method.p2cardTitle">Signatures &amp; snapshot</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary akerus-cap-badge">JSON</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i10">Multiple signatures and snapshots</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-green">✓</span></span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i11">Sheets and PDF printouts</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-blue">PDF</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i8">Row assignment and locks</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-amber">RO</span></span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.22s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f4.tag">Interventions</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="wrench" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="akerus.f4.title">From register to intervention</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="akerus.f4.desc">A request opened in the register grows into an extraordinary intervention, still tied to its original sheet. Hours, materials, costs, CIG/CUP, priority, session and the manager's signature follow the work step by step.</p>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card akerus-cap-mock is-green rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.method.p3cardTitle">From register to intervention</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary akerus-cap-badge">→</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i14">Extraordinary interventions from registers</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-blue">1</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i15">Hours, materials and expenses</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-green">✓</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i17">Manager signature and date</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-green">✓</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.26s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f5.tag">Assets &amp; presence</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="factory" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="akerus.f5.title">Plants, components and site presences</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="akerus.f5.desc">Plants, components and site presences live together with their full history: serial numbers, clients, sites, technicians and locations stay linked to maintenance sheets, frequencies and spare parts.</p>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card akerus-cap-mock is-teal rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f5.mockTitle">Plants &amp; components</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary akerus-cap-badge">3</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i24">Plant registry</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-blue">1</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i26">Plant components and history</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-violet">12</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i22">Site presences and technicians</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-teal">3</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                </article>
+                <article class="product-card reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 [animation:animationIn_0.7s_ease-out_0.3s_both] animate-on-scroll">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f6.tag">Maintenance &amp; reports</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary"><i data-lucide="calendar-check" class="h-4 w-4" stroke-width="1.7"></i></span>
+                    </div>
+                    <h3 class="mt-4 text-[21px] font-medium leading-[1.18] tracking-[-0.005em] text-primary text-pretty" data-i18n="akerus.f6.title">Maintenance plans, inspections and PDF</h3>
+                    <p class="mt-2.5 text-[14px] leading-[1.6] text-primary/75 text-pretty" data-i18n="akerus.f6.desc">Planned work is generated automatically from contracts, plants, preferred monthly days and holidays, while regulatory and invasive-work inspections keep upcoming deadlines in view. The system then produces the PDF reports and monthly summaries on its own.</p>
+                                <div class="relative z-[1] mt-5">
+                                    <div class="mock-card akerus-cap-mock is-red rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-2 border-b border-border pb-2">
+                                            <span class="font-mono text-[9.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.f6.mockTitle">Planned maintenance</span>
+                                            <span class=" rounded bg-primary/[0.05] px-2 py-0.5 text-[10px] font-medium text-secondary akerus-cap-badge">PDF</span>
+                                        </div>
+                                        <div class="mt-2 flex flex-col gap-1 text-[11px]">
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i20">Maintenance schedules</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-blue">12</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i29">Biennial regulatory inspections</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-amber">24/01</span></span>
+                                        </div>
+                                        <div class="esg-row akerus-cap-row -mx-1 flex items-center justify-between gap-2 rounded-md px-1 py-0.5">
+                                            <span class="text-secondary"><span data-i18n="akerus.menu.i30">Inspections for invasive works</span></span>
+                                            <span class="shrink-0"><span class="akerus-cap-pill is-green">✓</span></span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                </article>
+            </div>
+
+        </section>
+
+        <!-- ===== Method (#method) — tabs with before/after ===== -->
+        <section id="method" aria-labelledby="method-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="akerus.method.eyebrow">Operational scenarios</p>
+                    <h2 id="method-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="akerus.method.title">Paper logic, without the paper.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="akerus.method.desc">The register keeps the structure of the paper form — models, groups, rows and columns — and adds what paper cannot do: shared shifts, real-time validation, signatures with snapshots and automatic reports.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 sm:mt-10" data-tabs>
+                <div role="tablist" aria-label="Akerus workflow" class="no-scrollbar -mx-6 flex items-center gap-0.5 overflow-x-auto overflow-y-hidden px-6 sm:mx-0 sm:px-0">
+                    <button type="button" role="tab" aria-selected="true" data-tab="shift" class="tab-btn"><span class="tab-bg"></span><span class="relative" data-i18n="akerus.method.tab1">Shared shift entry</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-tab="sign" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="akerus.method.tab2">Signature &amp; lock</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-tab="action" class="tab-btn" tabindex="-1"><span class="tab-bg"></span><span class="relative" data-i18n="akerus.method.tab3">Register to intervention</span></button>
+                </div>
+
+                <!-- Panel 1 -->
+                <div data-panel="shift" class="akerus-method-panel mt-4 rounded-[28px] border border-border bg-surface p-6 sm:p-8">
+                    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+                        <div>
+                            <h3 class="font-display text-[26px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-pretty sm:text-[30px]" data-i18n="akerus.method.p1title">The daily sheet, shared across operators.</h3>
+                            <p class="mt-3 max-w-[50ch] text-[14.5px] leading-6 text-secondary text-pretty" data-i18n="akerus.method.p1desc">Each model has groups, hours and technical fields with min/max thresholds. The first operator who saves a row owns it; colleagues see the filled cells as read-only and work on the remaining hours.</p>
+                            <dl class="mt-5 grid gap-2.5 text-[13px] leading-5">
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-secondary" data-i18n="akerus.method.before">Before</dt><dd class="text-secondary" data-i18n="akerus.method.p1before">One paper form per shift, transcribed later into a spreadsheet.</dd></div>
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="akerus.method.after">After</dt><dd class="font-medium text-primary" data-i18n="akerus.method.p1after">One shared sheet per date, with ownership and locks on every row.</dd></div>
+                            </dl>
+                        </div>
+                        <div class="akerus-method-card">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.method.p1cardTitle">Turni condivisi · 22/12/2026</span>
+                                <span class="akerus-state is-open">4/4 ore compilate</span>
+                            </div>
+                            <div class="akerus-shift-grid">
+                                <button type="button" class="akerus-shift-cell is-mine is-selected" data-akerus-shift aria-pressed="true"><span>06:00</span><strong>Utente Demo · 4/4</strong></button>
+                                <button type="button" class="akerus-shift-cell is-locked" data-akerus-shift aria-pressed="false"><span>08:00</span><strong>Operatore 2 · 4/4</strong></button>
+                                <button type="button" class="akerus-shift-cell is-locked" data-akerus-shift aria-pressed="false"><span>10:00</span><strong>Operatore 2 · 4/4</strong></button>
+                                <button type="button" class="akerus-shift-cell is-mine" data-akerus-shift aria-pressed="false"><span>12:00</span><strong>Utente Demo · 4/4</strong></button>
+                                <button type="button" class="akerus-shift-cell" data-akerus-shift aria-pressed="false"><span>14:00</span><strong>Da compilare</strong></button>
+                                <button type="button" class="akerus-shift-cell" data-akerus-shift aria-pressed="false"><span>16:00</span><strong>Da compilare</strong></button>
+                            </div>
+                            <div class="akerus-method-row"><div><strong>Righe già salvate da altri</strong><small>Campi compilati in sola lettura, celle vuote bloccate per la stessa ora</small></div><span class="akerus-state is-locked">Bloccato</span></div>
+                            <div class="akerus-method-row"><div><strong>Valori inseriti prima della mia firma</strong><small>La riga resta visibile ma non più modificabile</small></div><span class="akerus-state is-locked">Sola lettura</span></div>
+                            <p class="text-[11px] leading-5 text-secondary" data-i18n="akerus.method.p1cardNote">The sheet behaves like a paper form, but every cell knows who wrote it and when.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2 -->
+                <div data-panel="sign" class="akerus-method-panel mt-4 rounded-[28px] border border-border bg-surface p-6 sm:p-8" hidden>
+                    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+                        <div>
+                            <h3 class="font-display text-[26px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-pretty sm:text-[30px]" data-i18n="akerus.method.p2title">The signature freezes the data.</h3>
+                            <p class="mt-3 max-w-[50ch] text-[14.5px] leading-6 text-secondary text-pretty" data-i18n="akerus.method.p2desc">Every operator signature stores a snapshot of readings, shifts and thresholds in that moment. Signed rows are locked, threshold editing is disabled, and reports and notes include only signed values.</p>
+                            <dl class="mt-5 grid gap-2.5 text-[13px] leading-5">
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-secondary" data-i18n="akerus.method.before">Before</dt><dd class="text-secondary" data-i18n="akerus.method.p2before">A handwritten signature that does not freeze what was written.</dd></div>
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="akerus.method.after">After</dt><dd class="font-medium text-primary" data-i18n="akerus.method.p2after">An auditable snapshot and locked rows after each signature.</dd></div>
+                            </dl>
+                        </div>
+                        <div class="akerus-method-card">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.method.p2cardTitle">Firme e snapshot</span>
+                                <span class="akerus-state is-done">2 firme · scheda bloccata</span>
+                            </div>
+                            <div class="akerus-method-row is-highlight"><div><strong>Firma operatore · 22/12/2026 14:12</strong><small>Utente Demo · snapshot di letture, turni e soglie</small></div><span class="akerus-state is-done">✓ Firmato</span></div>
+                            <div class="akerus-method-row"><div><strong>Firma operatore · 22/12/2026 14:26</strong><small>Operatore 2 · stessa scheda, snapshot separato</small></div><span class="akerus-state is-done">✓ Firmato</span></div>
+                            <div class="akerus-method-row"><div><strong>Soglie Min/Max</strong><small>Modifica disabilitata dopo la firma o su date non odierne</small></div><span class="akerus-state is-locked">Bloccate</span></div>
+                            <div class="akerus-method-row"><div><strong>Report e note</strong><small>Inclusi solo i valori firmati; i valori pre-firma restano tracciati</small></div><span class="akerus-state is-open">Solo firmati</span></div>
+                            <p class="text-[11px] leading-5 text-secondary" data-i18n="akerus.method.p2cardNote">The frozen snapshot survives any later change: it is the proof of what was recorded at signature time.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3 -->
+                <div data-panel="action" class="akerus-method-panel mt-4 rounded-[28px] border border-border bg-surface p-6 sm:p-8" hidden>
+                    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center lg:gap-10">
+                        <div>
+                            <h3 class="font-display text-[26px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-pretty sm:text-[30px]" data-i18n="akerus.method.p3title">From the register to the tracked intervention.</h3>
+                            <p class="mt-3 max-w-[50ch] text-[14.5px] leading-6 text-secondary text-pretty" data-i18n="akerus.method.p3desc">When a reading calls for action, an extraordinary intervention is created directly from the register with the source sheet as reference. Planned maintenance follows contracts, plants, preferred days and holidays, with daily caps.</p>
+                            <dl class="mt-5 grid gap-2.5 text-[13px] leading-5">
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-secondary" data-i18n="akerus.method.before">Before</dt><dd class="text-secondary" data-i18n="akerus.method.p3before">A note on paper, a phone call, a request retyped from scratch.</dd></div>
+                                <div class="flex gap-2.5"><dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-5 tracking-[0.02em] text-primary" data-i18n="akerus.method.after">After</dt><dd class="font-medium text-primary" data-i18n="akerus.method.p3after">A linked intervention with hours, materials, costs and manager sign-off.</dd></div>
+                            </dl>
+                        </div>
+                        <div class="akerus-method-card">
+                            <div class="flex items-center justify-between border-b border-border pb-2.5">
+                                <span class="font-mono text-[10.5px] uppercase tracking-[0.02em] text-secondary" data-i18n="akerus.method.p3cardTitle">Dal registro all'intervento</span>
+                                <span class="akerus-state is-open">Straordinario</span>
+                            </div>
+                            <div class="akerus-chain"><b>Scheda registro</b><span>→</span><b>Richiesta intervento</b><span>→</span><b>Intervento straordinario</b></div>
+                            <div class="akerus-method-row"><div><strong>Riferimento alla scheda</strong><small>id_richiesta_registro collega l'intervento alla richiesta originale</small></div><span class="akerus-state is-done">Collegato</span></div>
+                            <div class="akerus-method-row"><div><strong>Dati intervento</strong><small>Impianto, componente, priorità, classificazione chiamata, ore, materiali e spese</small></div><span class="akerus-state is-open">Tracciato</span></div>
+                            <div class="akerus-method-row"><div><strong>Firma responsabile</strong><small>Data e ora della firma registrate sull'intervento</small></div><span class="akerus-state is-done">Firmato</span></div>
+                            <div class="akerus-method-row"><div><strong>Programma manutenzione</strong><small>Contratto, impianti, dal/al, giorno mensile preferito, festivi e cap giornaliero</small></div><span class="akerus-state is-open">Pianificato</span></div>
+                            <p class="text-[11px] leading-5 text-secondary" data-i18n="akerus.method.p3cardNote">The same intervention can feed work progress, costs, PDF reports and the next maintenance plan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Technology stack (#stack) ===== -->
+        <section id="stack" aria-labelledby="stack-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div>
+                    <p class="reveal mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="akerus.stack.eyebrow">Technology infrastructure</p>
+                    <h2 id="stack-title" class="reveal font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="akerus.stack.title">Proven technologies, layer by layer.</h2>
+                </div>
+                <div class="mt-4">
+                    <p class="reveal max-w-[64ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="akerus.stack.desc">From the database to field signatures: every layer of Akerus is built on established, documented technologies.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-8 sm:mt-10">
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="akerus.stack.catBackend">Backend &amp; data</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:php" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#777BB4"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">PHP</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.rolePhp">Server language</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:mysql" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#4479A1"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">MySQL</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleMysql">Relational database</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:apache" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#D22128"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Apache</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleApache">Web server</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="database" class="tech-logo h-9 w-9" style="color:#FF2D20" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Eloquent ORM</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleEloquent">Models &amp; data access</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="akerus.stack.catFrontend">Frontend &amp; UI</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:bootstrap" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#7952B3"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Bootstrap</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleBootstrap">Interface components</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="layout-dashboard" class="tech-logo h-9 w-9" style="color:#3b82f6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">AdminLTE</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleAdminlte">Back office theme</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><iconify-icon icon="simple-icons:jquery" class="tech-logo h-10 w-10 text-[40px] leading-none" style="color:#0769AD"></iconify-icon></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">jQuery</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleJquery">DOM &amp; Ajax</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="table-2" class="tech-logo h-9 w-9" style="color:#1084fe" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">DataTables</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleDatatables">Interactive tables</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="akerus.stack.catDocuments">Documents &amp; planning</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="calendar-days" class="tech-logo h-9 w-9" style="color:#e11d48" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">FullCalendar</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleFullcalendar">Shifts &amp; scheduling</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="pen-line" class="tech-logo h-9 w-9" style="color:#8b5cf6" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Signature Pad</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleSignature">Signature capture</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="file-text" class="tech-logo h-9 w-9" style="color:#dc2626" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">mPDF</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleMpdf">PDF reports &amp; registers</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="trending-up" class="tech-logo h-9 w-9" style="color:#f59e0b" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Chart.js</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleChartjs">Dashboards &amp; charts</span>
+                            </div>
+                </div>
+            </div>
+            <div class="reveal [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
+                <div class="flex items-center gap-4">
+                    <h3 class="shrink-0 text-[15px] font-medium tracking-[-0.01em] text-primary" data-i18n="akerus.stack.catQuality">Quality &amp; security</h3>
+                    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="flask-conical" class="tech-logo h-9 w-9" style="color:#10b981" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Codeception</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleCodeception">Automated tests</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="sparkles" class="tech-logo h-9 w-9" style="color:#6366f1" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">PHP-CS-Fixer</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleCsfixer">Code style</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="check-circle-2" class="tech-logo h-9 w-9" style="color:#0ea5e9" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">Respect Validation</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleValidation">Input validation</span>
+                            </div>
+                            <div class="tech-card flex min-h-[134px] flex-col items-center justify-center gap-2 rounded-[22px] border border-border bg-surface p-4 text-center sm:p-5">
+                                <span class="tech-logo flex h-11 w-11 shrink-0 items-center justify-center"><i data-lucide="shield-check" class="tech-logo h-9 w-9" style="color:#e11d48" stroke-width="1.8"></i></span>
+                                <span class="text-[13.5px] font-medium leading-5 text-primary">OWASP CSRF Protector</span>
+                                <span class="text-[11px] leading-4 text-secondary" data-i18n="akerus.stack.roleCsrf">Optional CSRF protection</span>
+                            </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- ===== Closing CTA (#get-started) ===== -->
+        <section id="get-started" aria-labelledby="get-started-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <p class="reveal mb-8 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty sm:mb-10 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="akerus.cta.eyebrow">Insights</p>
+            <div class="flex flex-col items-center rounded-[28px] border border-border bg-background px-6 py-16 text-center sm:py-20">
+                <h2 id="get-started-title" class="reveal font-display text-[32px] font-[525] leading-[1.1] tracking-[-0.005em] text-primary text-balance sm:text-[40px] [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="akerus.cta.title">Want to dive into Akerus?</h2>
+                <p class="reveal mt-4 max-w-[56ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="akerus.cta.desc">Akerus digitises the operating logs, signatures, maintenance plans, site presences and intervention requests of a wastewater treatment plant. I'm happy to talk about architecture, shared registers, snapshots and the maintenance workflow.</p>
+                <div class="reveal mt-8 flex flex-wrap justify-center gap-2 [&>*]:h-9 [&>*]:px-4 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                    <a href="../../index.html#contact" class="btn btn-primary" data-i18n="akerus.cta.btn1">Talk to me</a>
+                    <a href="../../index.html" class="btn btn-ring" data-i18n="akerus.cta.btn2">Back to home</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="mx-auto mt-20 w-full max-w-[1200px] px-6 pb-10 sm:mt-24 sm:px-8">
+        <div aria-hidden="true" class="section-rule mb-0"></div>
+
+        <div class="flex flex-col gap-3 border-b border-border py-5 text-[14px] leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+            <p class="min-w-0 text-pretty"><span class="font-medium text-primary" data-i18n="footer.stripTitle">Have a project in mind?</span> <span class="text-secondary" data-i18n="footer.stripSub">Let's talk about your next platform.</span></p>
+            <div class="flex shrink-0 items-center gap-x-6">
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="arrow-link"><span data-i18n="footer.email">Email</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                <a href="../../cv/index.html" class="arrow-link"><span data-i18n="nav.cv">CV</span><i data-lucide="arrow-up-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 pt-10 lg:grid-cols-[minmax(0,1.3fr)_1px_minmax(0,4fr)]">
+            <div class="flex flex-col gap-6">
+                <a href="../../index.html" aria-label="Alex Di Paolo — Portfolio" class="inline-flex items-center gap-2.5 text-primary">
+                    <img src="../../images/avatar.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                    <span class="font-mono text-[17px] uppercase leading-none tracking-[0.02em]">Alex Di Paolo</span>
+                </a>
+                <p class="max-w-[26ch] text-[14px] leading-6 text-secondary" data-i18n="footer.desc">Software Developer &amp; IT System Designer based in Naples, Italy.</p>
+            </div>
+
+            <div aria-hidden="true" class="hidden bg-border lg:block"></div>
+
+            <div class="grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col1">Projects</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="../autotriage/autotriage.html" class="footer-link">AutoTriage NLP</a></li>
+                        <li><a href="../athena/athena.html" class="footer-link">Athena</a></li>
+                        <li><a href="../easywork/easywork.html" class="footer-link">Easy Work</a></li>
+                        <li><a href="../akerus/akerus.html" class="footer-link">Akerus S.C.A.R.L.</a></li>
+                        <li><a href="../skyfly/skyfly.html" class="footer-link">SkyFly</a></li>
+                        <li><a href="../esgate/esgate.html" class="footer-link">ESGATE</a></li>
+                        <li><a href="../kairos/kairos.html" class="footer-link">Kairos Tech Lab</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col4">Contact</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="footer-link">Email</a></li>
+                        <li><a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a></li>
+                        <li><a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
+                        <li><a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col5">Site</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="../../index.html#home" class="footer-link" data-i18n="nav.home">Home</a></li>
+                        <li><a href="../../index.html#projects" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+                        <li><a href="../../index.html#process" class="footer-link" data-i18n="nav.process">Method</a></li>
+                        <li><a href="../../index.html#contact" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-[13px] leading-5 text-secondary sm:flex-row sm:items-center sm:justify-between">
+            <p data-i18n="footer.rights">© 2026 Alex Di Paolo. All rights reserved.</p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <button type="button" class="footer-link cursor-pointer underline underline-offset-2" onclick="window.CookieConsent && window.CookieConsent.openPreferences()" data-i18n="footer.cookies">Cookie preferences</button>
+                <a href="#top" class="footer-link inline-flex items-center gap-1" data-i18n="footer.top">Back to top</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== Cookie Consent Banner ===== -->
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+        <h3 class="cookie-banner__title" data-i18n="cookie.title">Cookies &amp; Privacy</h3>
+        <p class="cookie-banner__text" data-i18n="cookie.text">This portfolio uses anonymous analytics cookies (Google Analytics) to understand how visitors use the site. No personal data is stored or sold. When you decide to get in touch — with your phone number on <a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer">WhatsApp</a> or your email address — your details are used only to reply to you.</p>
+        <div class="cookie-banner__actions">
+            <button class="cookie-btn cookie-btn--primary" id="cookieBannerAcceptAll" data-i18n="cookie.accept">Accept all</button>
+            <button class="cookie-btn cookie-btn--ghost" id="cookieBannerNecessary" data-i18n="cookie.necessary">Only necessary</button>
+            <button class="cookie-btn cookie-btn--link" id="cookieBannerManage" data-i18n="cookie.manage">Manage preferences</button>
+        </div>
+    </div>
+
+    <!-- ===== Cookie Preferences Modal ===== -->
+    <div class="cookie-prefs" id="cookiePreferences" role="dialog" aria-modal="true" aria-label="Cookie preferences">
+        <div class="cookie-prefs__modal">
+            <div class="cookie-prefs__header">
+                <h3 class="cookie-prefs__title" data-i18n="cookie.prefsTitle">Cookie Preferences</h3>
+                <button class="cookie-prefs__close" id="cookiePrefsClose" aria-label="Close">&times;</button>
+            </div>
+            <p class="cookie-prefs__intro" data-i18n="cookie.prefsIntro">Choose which cookies you allow. Necessary cookies are always active because the site cannot work without them.</p>
+
+            <div class="cookie-prefs__item">
+                <div>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.reqName">Necessary</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.reqDesc">Required for the site to function and to remember your consent choice.</p>
+                </div>
+                <span class="cookie-prefs__badge" data-i18n="cookie.always">Always active</span>
+            </div>
+
+            <div class="cookie-prefs__item">
+                <div>
+                    <p class="cookie-prefs__item-name" data-i18n="cookie.anaName">Analytics</p>
+                    <p class="cookie-prefs__item-desc" data-i18n="cookie.anaDesc">Anonymous statistics (Google Analytics 4) about how visitors use the portfolio. No personal data is collected.</p>
+                </div>
+                <label class="cookie-switch">
+                    <input type="checkbox" id="cookiePrefsAnalytics">
+                    <span class="cookie-switch__slider"></span>
+                </label>
+            </div>
+
+            <div class="cookie-prefs__footer">
+                <button class="cookie-btn cookie-btn--primary" id="cookiePrefsSave" data-i18n="cookie.save">Save preferences</button>
+                <button class="cookie-btn cookie-btn--ghost" id="cookiePrefsAcceptAll" data-i18n="cookie.accept">Accept all</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../banner/cookie_banner.js?v=5"></script>
+
+</body>
+
+</html>

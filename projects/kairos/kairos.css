@@ -1,0 +1,2002 @@
+/**
+ * File: kairos.css
+ * Description: Page-specific visuals for kairos.html. Reuses the shared portfolio
+ *              tokens from style.css and renders the Kairos Tech Lab website,
+ *              privacy policy, cookie consent and ISO/IEC 27001 letterhead as
+ *              live HTML/CSS mock-ups (white, deep navy and blue accents).
+ * Sections: 1. Hero & flow  2. Page components  3. Kairos site mock-ups
+ *           4. Product tour grid  5. Letterhead document viewer
+ *           6. Responsive & reduced motion
+ */
+
+/* ============================================================
+   1. HERO & FLOW
+   ============================================================ */
+.kairos-hero-stage {
+    background:
+        radial-gradient(circle at 88% 0%, rgba(29, 53, 87, 0.16), transparent 55%),
+        radial-gradient(circle at 0% 100%, rgba(16, 166, 192, 0.08), transparent 50%),
+        var(--surface);
+}
+
+.kairos-glow {
+    position: absolute;
+    right: -120px;
+    top: -160px;
+    height: 420px;
+    width: 420px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(31, 95, 158, 0.28) 0%, rgba(31, 95, 158, 0) 68%);
+    filter: blur(30px);
+    pointer-events: none;
+}
+
+html[data-theme="dark"] .kairos-glow {
+    background: radial-gradient(circle, rgba(77, 143, 214, 0.3) 0%, rgba(77, 143, 214, 0) 68%);
+}
+
+.kairos-flow-step {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 0.875rem;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.35s var(--ease-out),
+        opacity 0.3s ease;
+}
+
+.kairos-flow-step.is-active {
+    border-color: var(--ring-strong);
+    background: var(--background);
+    box-shadow: var(--elevation);
+    transform: translateY(-2px);
+}
+
+.kairos-flow-step.is-done {
+    opacity: 0.72;
+}
+
+.flow-live-dot {
+    opacity: 0.45;
+    transition: opacity 0.2s ease;
+}
+
+[data-flow-demo].is-playing .flow-live-dot {
+    opacity: 1;
+    animation: kairosPulse 0.95s ease-in-out infinite;
+}
+
+@keyframes kairosPulse {
+
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* ============================================================
+   2. PAGE COMPONENTS
+   ============================================================ */
+.kairos-chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+    padding: 0.25rem 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    line-height: 1rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.kairos-competency-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--background);
+    padding: 1.25rem;
+}
+
+.kairos-competency-index {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.kairos-competency-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1d3557, #2f64a8);
+    padding: 0.35rem 0.65rem;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #fff;
+}
+
+.kairos-competency-card h3 {
+    margin-top: 0.9rem;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--primary);
+}
+
+.kairos-competency-card ul {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 0.65rem;
+    padding-left: 1rem;
+    list-style: disc;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--secondary);
+}
+
+.kairos-comp-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary);
+    padding-top: 3.5rem;
+}
+
+.kairos-mission-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 32px;
+    background:
+        radial-gradient(circle at 92% 0%, rgba(76, 141, 219, 0.35), transparent 46%),
+        linear-gradient(135deg, #1d3557 0%, #142d50 58%, #0f2342 100%);
+    color: rgba(255, 255, 255, 0.86);
+    padding: 2rem;
+}
+
+.kairos-mission-panel::after {
+    position: absolute;
+    right: -80px;
+    bottom: -140px;
+    height: 340px;
+    width: 340px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    content: "";
+    pointer-events: none;
+}
+
+.kairos-mission-pillar {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding-top: 0.85rem;
+}
+
+.kairos-mission-pillar-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8fd5e2;
+}
+
+.kairos-mission-pillar h3 {
+    margin-top: 0.55rem;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #fff;
+}
+
+.kairos-mission-pillar p {
+    margin-top: 0.55rem;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.kairos-mission-services {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    background: #0c1626;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.kairos-mission-code {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 1rem 1.1rem;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(88, 166, 255, 0.22), transparent 55%),
+        linear-gradient(145deg, #1a2a43, #0c1626);
+}
+
+.kairos-mission-code span {
+    display: block;
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.kairos-mission-code span:nth-child(1) { width: 58%; background: #7cc4ff; }
+.kairos-mission-code span:nth-child(2) { width: 82%; }
+.kairos-mission-code span:nth-child(3) { width: 44%; background: #7ee0c3; }
+.kairos-mission-code span:nth-child(4) { width: 68%; }
+.kairos-mission-code span:nth-child(5) { width: 34%; background: #f7c873; }
+
+.kairos-mission-services-body {
+    padding: 1.1rem 1.2rem 1.25rem;
+}
+
+.kairos-mission-services-body h3 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.kairos-mission-services-body ul {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.8rem;
+    padding-left: 1rem;
+    list-style: disc;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ============================================================
+   3. KAIROS SITE MOCK-UPS
+   ============================================================ */
+.kairos-site {
+    --k-navy: #1d3557;
+    --k-navy-deep: #142d50;
+    --k-ink: #3f4652;
+    --k-muted: #6b7280;
+    --k-paper: #ffffff;
+    --k-soft: #f8f9fa;
+    --k-line: #e3e7ee;
+    --k-blue: #1f5f9e;
+    --k-cyan: #0e7490;
+    --k-cookie: #3b29ff;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: var(--k-paper);
+    color: var(--k-ink);
+    font-family: "Jost", "Inter Tight", "Inter", ui-sans-serif, sans-serif;
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.kairos-site * {
+    box-sizing: border-box;
+}
+
+.kairos-site.has-site-header {
+    display: flex;
+    flex-direction: column;
+}
+
+.kairos-site.has-site-header .kairos-site-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.kairos-screen-viewport.is-hero .kairos-site-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.kairos-screen-viewport.is-hero .kairos-site-about {
+    flex: 1;
+}
+
+.kairos-site.is-about-page .kairos-site-about {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.kairos-site.is-about-page .kairos-photo {
+    height: 84px;
+}
+
+.kairos-mark {
+    display: inline-block;
+    flex-shrink: 0;
+    color: currentColor;
+}
+
+.kairos-site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    padding: 9px 18px 8px;
+    color: var(--k-navy);
+}
+
+.kairos-site-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    color: var(--k-navy);
+    line-height: 1;
+}
+
+.kairos-site-brand .kairos-mark {
+    width: 18px;
+    height: 18px;
+}
+
+.kairos-site-brand span {
+    font-size: 8px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+}
+
+.kairos-site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px 10px;
+    font-size: 5.6px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--k-navy);
+}
+
+.kairos-site-nav span {
+    padding-bottom: 1px;
+    border-bottom: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.kairos-site-nav .is-active {
+    border-color: var(--k-navy);
+}
+
+.kairos-site-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 14px;
+    align-items: center;
+    background: #fff;
+    padding: 18px 20px 22px;
+}
+
+.kairos-site-eyebrow {
+    display: inline-block;
+    border-radius: 1px;
+    background: var(--k-blue);
+    padding: 2px 5px;
+    font-size: 5.1px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.kairos-site-h1 {
+    margin-top: 8px;
+    color: var(--k-navy);
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.16;
+}
+
+.kairos-site-lead {
+    max-width: 52ch;
+    margin-top: 7px;
+    color: #555b66;
+    font-size: 6.6px;
+    line-height: 1.6;
+}
+
+.kairos-site-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 11px;
+}
+
+.kairos-site-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border: 1px solid var(--k-navy);
+    border-radius: 2px;
+    background: var(--k-navy);
+    padding: 4px 8px;
+    font-size: 5.3px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.kairos-site-btn.is-outline {
+    background: transparent;
+    color: var(--k-navy);
+}
+
+.kairos-site-hero-side {
+    color: var(--k-navy);
+    text-align: right;
+}
+
+.kairos-site-hero-side strong {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+}
+
+.kairos-site-hero-side span {
+    display: block;
+    margin-top: 5px;
+    font-size: 4.9px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.kairos-site-topline {
+    height: 1px;
+    background: var(--k-line);
+}
+
+.kairos-site-about {
+    background: var(--k-navy);
+    padding: 13px 20px 15px;
+    color: rgba(255, 255, 255, 0.84);
+}
+
+.kairos-site-label {
+    font-size: 5.1px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: #2f3b4d;
+}
+
+.kairos-site-about .kairos-site-label {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.kairos-site-about h2 {
+    max-width: 52ch;
+    margin-top: 4px;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+}
+
+.kairos-site-about-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 7px;
+    font-size: 5.7px;
+    line-height: 1.62;
+}
+
+.kairos-site-about-cols p + p {
+    margin-top: 4px;
+}
+
+.kairos-site-about-cols strong {
+    color: #fff;
+}
+
+.kairos-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 9px;
+}
+
+.kairos-photo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 70px;
+    overflow: hidden;
+    border-radius: 4px;
+    margin: 0;
+    background: #24364f;
+}
+
+.kairos-photo.is-team {
+    background: linear-gradient(135deg, #aab6c6 0%, #53627a 48%, #c8d0dc 100%);
+}
+
+.kairos-photo.is-team span {
+    position: absolute;
+    bottom: 0;
+    width: 22%;
+    height: 58%;
+    border-radius: 9999px 9999px 0 0;
+    background: #1f2a3a;
+    opacity: 0.88;
+}
+
+.kairos-photo.is-team span::before {
+    position: absolute;
+    top: -36%;
+    left: 50%;
+    width: 46%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: #d8c3b2;
+    transform: translateX(-50%);
+    content: "";
+}
+
+.kairos-photo.is-team span:nth-child(1) { left: 16%; height: 52%; }
+.kairos-photo.is-team span:nth-child(2) { left: 39%; height: 62%; background: #162338; }
+.kairos-photo.is-team span:nth-child(3) { right: 14%; height: 48%; background: #2a3345; }
+
+.kairos-photo.is-idea {
+    background: linear-gradient(150deg, #e8ecf1, #cdd5df);
+    color: #1d3557;
+    font-family: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
+    font-size: 7.4px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transform: none;
+}
+
+.kairos-photo.is-idea span {
+    display: block;
+    padding: 0 6px;
+    text-align: center;
+    transform: rotate(-4deg);
+}
+
+.kairos-photo.is-code {
+    align-items: flex-start;
+    justify-content: flex-start;
+    background:
+        radial-gradient(circle at 86% 12%, rgba(88, 166, 255, 0.25), transparent 50%),
+        #0e1726;
+    padding: 8px 9px;
+}
+
+.kairos-photo.is-code code {
+    color: #cbd5e1;
+    font-family: var(--font-mono);
+    font-size: 4.6px;
+    line-height: 1.7;
+    white-space: pre;
+}
+
+.kairos-site-services {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    background: #fff;
+    padding: 13px 20px 16px;
+}
+
+.kairos-site-h2 {
+    margin-top: 4px;
+    color: var(--k-navy);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.kairos-site-blurb {
+    max-width: 76ch;
+    margin-top: 5px;
+    color: var(--k-muted);
+    font-size: 5.7px;
+    line-height: 1.55;
+}
+
+.kairos-service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.kairos-service-card {
+    border: 1px solid #eef0f3;
+    border-radius: 4px;
+    background: var(--k-soft);
+    padding: 9px 10px;
+}
+
+.kairos-service-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--k-cyan);
+}
+
+.kairos-service-icon svg {
+    width: 11px;
+    height: 11px;
+    stroke-width: 1.8;
+}
+
+.kairos-service-card h4 {
+    margin-top: 5px;
+    color: var(--k-navy);
+    font-size: 7.2px;
+    font-weight: 650;
+    line-height: 1.25;
+}
+
+.kairos-service-card p {
+    margin-top: 3px;
+    color: var(--k-muted);
+    font-size: 5.6px;
+    line-height: 1.5;
+}
+
+.kairos-site-finance {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    background: #fff;
+    padding: 13px 20px 16px;
+}
+
+.kairos-site-comp-row {
+    display: flex;
+    align-items: stretch;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.kairos-site-comp-card {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #d9e2ef;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(29, 53, 87, 0.06);
+}
+
+.kairos-site-comp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: linear-gradient(135deg, #1d3557, #2f64a8);
+    padding: 6px 9px;
+    color: #fff;
+}
+
+.kairos-site-comp-head strong {
+    font-size: 9.5px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+}
+
+.kairos-site-comp-head span {
+    font-size: 4.7px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.82;
+}
+
+.kairos-site-comp-card ul {
+    padding: 7px 9px 8px 16px;
+    list-style: disc;
+    font-size: 5.8px;
+    line-height: 1.55;
+    color: var(--k-ink);
+}
+
+.kairos-site-comp-arrow {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    color: #2f64a8;
+}
+
+.kairos-site-comp-arrow svg {
+    width: 13px;
+    height: 13px;
+    stroke-width: 2;
+}
+
+.kairos-site-mission {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.55fr);
+    gap: 16px;
+    height: 100%;
+    background: var(--k-navy);
+    padding: 15px 20px 16px;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.kairos-site-mission .kairos-site-label {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.kairos-site-mission h2 {
+    max-width: 34ch;
+    margin-top: 4px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.22;
+}
+
+.kairos-site-mission-lead {
+    max-width: 64ch;
+    margin-top: 5px;
+    font-size: 5.8px;
+    line-height: 1.58;
+}
+
+.kairos-site-mission-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.kairos-site-mission-col {
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-top: 6px;
+}
+
+.kairos-site-mission-col span {
+    display: block;
+    font-size: 4.9px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8fd5e2;
+}
+
+.kairos-site-mission-col strong {
+    display: block;
+    margin-top: 4px;
+    color: #fff;
+    font-size: 6.6px;
+    font-weight: 650;
+}
+
+.kairos-site-mission-col p {
+    margin-top: 4px;
+    font-size: 5.5px;
+    line-height: 1.58;
+}
+
+.kairos-site-mission-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #0a0f17;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.kairos-site-mission-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+    min-height: 54%;
+    padding: 11px;
+    background:
+        radial-gradient(circle at 78% 20%, rgba(88, 166, 255, 0.28), transparent 55%),
+        linear-gradient(145deg, #1b2e4a, #0d1727);
+}
+
+.kairos-site-mission-visual span {
+    display: block;
+    height: 3px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.kairos-site-mission-visual span:nth-child(1) { width: 54%; background: #7cc4ff; }
+.kairos-site-mission-visual span:nth-child(2) { width: 78%; }
+.kairos-site-mission-visual span:nth-child(3) { width: 40%; background: #7ee0c3; }
+.kairos-site-mission-visual span:nth-child(4) { width: 66%; }
+.kairos-site-mission-visual span:nth-child(5) { width: 30%; background: #f7c873; }
+
+.kairos-site-mission-card-body {
+    padding: 9px 11px 10px;
+}
+
+.kairos-tour-wide .kairos-site-mission {
+    padding: 18px 24px 18px;
+}
+
+.kairos-tour-wide .kairos-site-mission h2 {
+    max-width: 46ch;
+    font-size: 15px;
+}
+
+.kairos-tour-wide .kairos-site-mission-lead {
+    max-width: 84ch;
+    font-size: 6.1px;
+}
+
+.kairos-tour-wide .kairos-site-mission-col p {
+    font-size: 5.8px;
+}
+
+.kairos-tour-wide .kairos-site-mission-card-body ul {
+    font-size: 5.9px;
+}
+
+.kairos-tour-wide .kairos-site-finance {
+    padding: 18px 24px;
+}
+
+.kairos-tour-wide .kairos-site-finance .kairos-site-h2 {
+    font-size: 15px;
+}
+
+.kairos-tour-wide .kairos-site-comp-head strong {
+    font-size: 10.5px;
+}
+
+.kairos-tour-wide .kairos-site-comp-card ul {
+    font-size: 6.3px;
+}
+
+.kairos-site-mission-card-body strong {
+    display: block;
+    color: #fff;
+    font-size: 8.2px;
+    font-weight: 650;
+}
+
+.kairos-site-mission-card-body ul {
+    margin-top: 5px;
+    padding-left: 11px;
+    list-style: disc;
+    font-size: 5.6px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.kairos-site-contact {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 13px;
+    height: 100%;
+    background: #fff;
+    padding: 15px 18px 16px;
+}
+
+.kairos-site-contact h2 {
+    margin-top: 4px;
+    color: var(--k-navy);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.kairos-site-contact-copy {
+    margin-top: 6px;
+    color: var(--k-muted);
+    font-size: 5.7px;
+    line-height: 1.58;
+}
+
+.kairos-site-contact-info {
+    display: grid;
+    gap: 4px;
+    margin-top: 9px;
+    font-size: 5.7px;
+    line-height: 1.45;
+    color: var(--k-ink);
+}
+
+.kairos-site-contact-info strong {
+    color: var(--k-navy);
+}
+
+.kairos-contact-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 62px;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 5px;
+    background:
+        radial-gradient(circle at 64% 36%, rgba(124, 196, 255, 0.35), transparent 48%),
+        linear-gradient(135deg, #0b1628, #233f68 58%, #0e1c33);
+}
+
+.kairos-contact-visual span {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 4px;
+    transform: rotate(45deg);
+}
+
+.kairos-contact-visual span + span {
+    margin-left: -9px;
+    border-color: rgba(143, 213, 226, 0.75);
+}
+
+.kairos-contact-form {
+    border-radius: 5px;
+    background: var(--k-navy);
+    padding: 11px 12px 12px;
+    color: #fff;
+}
+
+.kairos-form-field + .kairos-form-field {
+    margin-top: 7px;
+}
+
+.kairos-form-field span {
+    display: block;
+    font-size: 4.9px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.kairos-form-field input,
+.kairos-form-field textarea {
+    display: block;
+    width: 100%;
+    margin-top: 2px;
+    border: 0;
+    border-radius: 2px;
+    background: #fff;
+    padding: 0 5px;
+    color: #9aa0a8;
+    font-family: inherit;
+    font-size: 5.2px;
+    line-height: 1.2;
+    pointer-events: none;
+}
+
+.kairos-form-field input {
+    height: 15px;
+}
+
+.kairos-form-field textarea {
+    height: 32px;
+    padding-top: 3px;
+    resize: none;
+}
+
+.kairos-contact-form .kairos-site-btn {
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+    border-color: #fff;
+    background: #fff;
+    color: var(--k-navy);
+}
+
+.kairos-site-privacy {
+    height: 100%;
+    background: #fff;
+}
+
+.kairos-privacy-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--k-navy);
+    padding: 10px;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+}
+
+.kairos-privacy-body {
+    padding: 14px 22px 16px;
+}
+
+.kairos-privacy-item + .kairos-privacy-item {
+    margin-top: 9px;
+}
+
+.kairos-privacy-item h4 {
+    color: var(--k-navy);
+    font-size: 6.6px;
+    font-weight: 650;
+}
+
+.kairos-privacy-item p {
+    margin-top: 2px;
+    color: #5c6370;
+    font-size: 5.6px;
+    line-height: 1.58;
+}
+
+.kairos-privacy-body .kairos-site-btn {
+    margin-top: 11px;
+    border-radius: 0;
+}
+
+.kairos-site-consent {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100%;
+    background: #eef1f5;
+}
+
+.kairos-consent-band {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    background: var(--k-navy);
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 5.4px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.kairos-consent-area {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    padding: 10px 14px;
+}
+
+.kairos-consent-card {
+    position: relative;
+    border-radius: 6px;
+    background: #fff;
+    padding: 10px 12px 9px;
+    box-shadow: 0 8px 24px rgba(22, 45, 82, 0.12);
+}
+
+.kairos-consent-close {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--k-ink);
+    border-radius: 2px;
+    font-size: 7px;
+    line-height: 1;
+    color: var(--k-ink);
+}
+
+.kairos-consent-card h4 {
+    color: #1f2937;
+    font-size: 7.2px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.kairos-consent-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.kairos-consent-copy {
+    max-width: 60%;
+    color: #4b5563;
+    font-size: 5.2px;
+    line-height: 1.55;
+}
+
+.kairos-consent-actions {
+    display: flex;
+    flex: 1;
+    gap: 5px;
+    max-width: 48%;
+}
+
+.kairos-consent-btn {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 17px;
+    border: 1px solid #d7dbe2;
+    border-radius: 2px;
+    background: #f4f5f7;
+    padding: 3px 4px;
+    color: #1f2937;
+    font-size: 5px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.kairos-consent-btn.is-primary {
+    border-color: var(--k-cookie);
+    background: var(--k-cookie);
+    color: #fff;
+}
+
+.kairos-consent-links {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    color: #4f46e5;
+    font-size: 5px;
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+.kairos-site-footer {
+    background: var(--k-navy);
+    padding: 11px 18px 10px;
+    color: rgba(255, 255, 255, 0.84);
+}
+
+.kairos-site-footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.kairos-site-footer-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.kairos-site-footer-brand strong {
+    color: #fff;
+    font-size: 8.2px;
+    font-weight: 650;
+}
+
+.kairos-site-footer-brand span {
+    color: #8fd5e2;
+    font-size: 4.6px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.kairos-site-footer-links {
+    display: flex;
+    gap: 10px;
+    font-size: 4.9px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.kairos-site-footer-copy {
+    margin-top: 9px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 7px;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 4.9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Hero showcase composition */
+.kairos-hero-browser {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: var(--elevation);
+}
+
+.kairos-hero-browser .kairos-screen-viewport {
+    height: 392px;
+}
+
+.kairos-hero-side-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--background);
+    box-shadow: var(--elevation);
+}
+
+.kairos-mini-privacy {
+    background: #fff;
+    color: #1d3557;
+    font-family: "Jost", "Inter Tight", "Inter", sans-serif;
+}
+
+.kairos-mini-privacy-band {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1d3557;
+    padding: 9px 10px;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+}
+
+.kairos-mini-privacy-body {
+    padding: 11px 13px 12px;
+    font-size: 8.6px;
+    line-height: 1.55;
+    color: #5c6370;
+}
+
+.kairos-mini-privacy-body strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #1d3557;
+    font-size: 9.5px;
+    font-weight: 650;
+}
+
+.kairos-mini-privacy-body span {
+    display: inline-flex;
+    margin-top: 8px;
+    border-radius: 2px;
+    background: #1d3557;
+    padding: 4px 8px;
+    color: #fff;
+    font-size: 6.6px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.kairos-mini-letterhead {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 170px;
+    background: #fff;
+    padding: 14px 16px 11px;
+    color: #1d3557;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.kairos-mini-letterhead-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.kairos-mini-wordmark strong {
+    display: block;
+    color: #142b52;
+    font-family: "Inter Tight", "Jost", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.kairos-mini-wordmark span {
+    display: block;
+    margin-top: 4px;
+    color: #7f95b5;
+    font-family: "Inter Tight", Arial, sans-serif;
+    font-size: 5.6px;
+    font-style: italic;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+}
+
+.kairos-mini-letterhead-top .kairos-mark {
+    width: 30px;
+    height: 30px;
+    color: #142b52;
+}
+
+.kairos-mini-letterhead-lines {
+    display: grid;
+    gap: 4px;
+    margin-top: 12px;
+}
+
+.kairos-mini-letterhead-lines span {
+    display: block;
+    height: 3px;
+    border-radius: 9999px;
+    background: #d9dee7;
+}
+
+.kairos-mini-letterhead-lines span:nth-child(1) { width: 100%; }
+.kairos-mini-letterhead-lines span:nth-child(2) { width: 92%; }
+.kairos-mini-letterhead-lines span:nth-child(3) { width: 96%; }
+.kairos-mini-letterhead-lines span:nth-child(4) { width: 58%; }
+
+.kairos-mini-letterhead-footer {
+    margin-top: 12px;
+    border-top: 1px solid #142b52;
+    padding-top: 5px;
+    color: #334155;
+    font-size: 5.2px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.kairos-mini-letterhead-footer strong {
+    color: #142b52;
+}
+
+/* ============================================================
+   4. PRODUCT TOUR GRID
+   ============================================================ */
+.kairos-tour-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .kairos-tour-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kairos-tour-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+.kairos-screen-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--surface);
+    padding: 0.75rem;
+}
+
+.kairos-screen {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--background);
+    box-shadow: var(--elevation);
+}
+
+.kairos-screen-chrome {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 7px 10px;
+}
+
+.kairos-screen-dot {
+    height: 6px;
+    width: 6px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: var(--border);
+}
+
+.kairos-screen-url {
+    min-width: 0;
+    flex: 1;
+    margin-left: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+    padding: 2px 10px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    line-height: 1.3;
+    color: var(--secondary);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kairos-screen-viewport {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.kairos-screen-viewport.is-hero {
+    height: 470px;
+}
+
+.kairos-screen-viewport.is-tall {
+    height: 440px;
+}
+
+.kairos-screen-viewport.is-compact {
+    height: 330px;
+}
+
+.kairos-screen-viewport.is-cookie {
+    height: 250px;
+}
+
+/* ============================================================
+   5. LETTERHEAD DOCUMENT VIEWER
+   ============================================================ */
+.kairos-doc-tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.kairos-doc-stage {
+    container-type: inline-size;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 80% 0%, rgba(31, 95, 158, 0.14), transparent 48%),
+        var(--surface);
+    padding: clamp(0.75rem, 2.5vw, 1.5rem);
+}
+
+.kairos-doc-page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    aspect-ratio: 210 / 297;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #fff;
+    padding: 3.4em 3.7em 2.4em;
+    box-shadow: 0 18px 50px rgba(10, 22, 40, 0.22);
+    color: #111;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(5.2px, 1.62cqw, 10.2px);
+    line-height: 1.55;
+    text-align: left;
+}
+
+.kairos-doc-head {
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.2em;
+}
+
+.kairos-doc-wordmark strong {
+    display: block;
+    color: #142b52;
+    font-family: "Inter Tight", "Jost", Arial, sans-serif;
+    font-size: 2.55em;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 0.98;
+}
+
+.kairos-doc-wordmark span {
+    display: block;
+    margin-top: 0.32em;
+    color: #8398b8;
+    font-family: "Inter Tight", Arial, sans-serif;
+    font-size: 0.72em;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.52em;
+    text-transform: uppercase;
+}
+
+.kairos-doc-head .kairos-mark {
+    width: 4.4em;
+    height: 4.4em;
+    color: #142b52;
+}
+
+.kairos-doc-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    padding: 1.35em 0 1.2em;
+}
+
+.kairos-doc-body.is-top {
+    justify-content: flex-start;
+    padding-top: 1.55em;
+}
+
+.kairos-doc-body p {
+    font-size: 0.93em;
+    line-height: 1.55;
+}
+
+.kairos-doc-body p + p {
+    margin-top: 0.85em;
+}
+
+.kairos-doc-body strong {
+    font-weight: 700;
+}
+
+.kairos-doc-body em {
+    font-style: italic;
+}
+
+.kairos-doc-heading {
+    margin-top: 1.2em;
+    margin-bottom: 0.65em;
+    font-size: 0.95em;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.kairos-doc-list {
+    display: grid;
+    gap: 0.35em;
+    margin-top: 0.5em;
+    padding-left: 1.35em;
+    list-style: disc;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+.kairos-doc-sign {
+    margin-top: 1.4em;
+    font-size: 0.92em;
+}
+
+.kairos-doc-foot {
+    flex-shrink: 0;
+    border-top: 1px solid #142b52;
+    padding-top: 0.55em;
+    color: #1f2937;
+    font-size: 0.62em;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.kairos-doc-foot strong {
+    color: #142b52;
+    font-weight: 700;
+}
+
+/* Document cards: concept diagrams (not site screenshots) in the
+   same card language as the Athena/Easy Work cards. */
+.kairos-spec {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.kairos-spec-canvas {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    padding: 14px;
+}
+
+.kairos-spec-lockup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 2px;
+}
+
+.kairos-spec-line {
+    display: block;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--border);
+}
+
+.kairos-spec-line.is-strong {
+    width: 78px;
+    height: 9px;
+    background: var(--primary);
+}
+
+.kairos-spec-line.is-thin {
+    width: 46px;
+    height: 3px;
+    background: var(--secondary);
+    opacity: 0.6;
+}
+
+.kairos-spec-mark {
+    display: flex;
+    height: 32px;
+    width: 32px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--primary);
+}
+
+.kairos-spec-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.kairos-spec-meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.kairos-spec-meta svg {
+    color: var(--primary);
+}
+
+.kairos-spec-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kairos-spec-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: 8px 10px;
+}
+
+.kairos-spec-row.is-heading {
+    border-color: var(--ring-strong);
+}
+
+.kairos-spec-index {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1;
+    color: var(--secondary);
+}
+
+.kairos-spec-row .kairos-spec-line {
+    flex: 1;
+    min-width: 18px;
+}
+
+.kairos-spec-row.is-heading .kairos-spec-line {
+    height: 6px;
+    background: var(--primary);
+}
+
+.kairos-spec-tag {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.kairos-spec-bullets {
+    display: flex;
+    flex: 1;
+    min-width: 18px;
+    align-items: center;
+    gap: 4px;
+}
+
+.kairos-spec-bullets i {
+    display: block;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--border);
+}
+
+.kairos-spec-bullets i:nth-child(1) { width: 44%; }
+.kairos-spec-bullets i:nth-child(2) { width: 30%; }
+.kairos-spec-bullets i:nth-child(3) { width: 18%; }
+
+.kairos-spec-footrule {
+    height: 1px;
+    background: var(--border);
+}
+
+.kairos-spec-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.kairos-spec-fields span {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: 7px 9px;
+}
+
+.kairos-spec-fields span:last-child {
+    grid-column: 1 / -1;
+}
+
+.kairos-spec-fields em {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.kairos-spec-fields strong {
+    overflow: hidden;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   6. RESPONSIVE & REDUCED MOTION
+   ============================================================ */
+@media (max-width: 639px) {
+    .kairos-mission-panel {
+        padding: 1.25rem;
+        border-radius: 24px;
+    }
+
+    .kairos-hero-browser .kairos-screen-viewport {
+        height: 430px;
+    }
+
+    .kairos-screen-viewport.is-hero {
+        height: 520px;
+    }
+
+    .kairos-screen-viewport.is-tall {
+        height: 440px;
+    }
+
+    .kairos-screen-viewport.is-compact {
+        height: 330px;
+    }
+
+    .kairos-screen-viewport.is-cookie {
+        height: 250px;
+    }
+
+    .kairos-doc-page {
+        padding: 3em 3.2em 2.2em;
+    }
+
+    .kairos-flow-step,
+    .flow-live-dot {
+        transition: none !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .kairos-site-mission {
+        grid-template-columns: 1fr;
+    }
+
+    .kairos-site-mission-card {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .kairos-flow-step,
+    .flow-live-dot {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ============================================================
+   HERO SHOWCASE — conceptual panels (one-page, privacy, letterhead)
+   in the same visual language as the Athena/Easy Work heroes.
+   ============================================================ */
+.kairos-hero-orb {
+    background: radial-gradient(circle at 30% 30%, #7fb0ff, #1d3557 62%, #0f1f3d);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.kairos-hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    padding: 10px 12px;
+}
+
+.kairos-hero-stat-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.kairos-hero-stat-value {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 525;
+    line-height: 1;
+    color: var(--primary);
+}
+
+.kairos-hero-step.is-active {
+    background: var(--wash-1);
+    box-shadow: inset 2px 0 0 var(--brand);
+}
+
+.kairos-hero-step-tag {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+    padding: 2px 7px;
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.kairos-hero-list-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: 6px 9px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: var(--primary);
+}
+
+.kairos-hero-list-num {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1;
+    color: var(--secondary);
+}
+
+/* Hero showcase: cards and rows react on hover/focus like Easy Work / Athena. */
+.kairos-hero-stat,
+.kairos-hero-list-row,
+.kairos-spec-fields span {
+    cursor: default;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kairos-sedi-detail {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 3px;
+    font-size: 9px;
+    line-height: 1.35;
+    color: var(--secondary);
+}
+
+.kairos-sedi-detail svg {
+    flex-shrink: 0;
+    color: var(--primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .kairos-hero-stat:hover,
+    .kairos-hero-list-row:hover,
+    .kairos-spec-fields span:hover,
+    .kairos-hero-stat:focus-visible,
+    .kairos-hero-list-row:focus-visible,
+    .kairos-spec-fields span:focus-visible {
+        background-color: var(--wash-2);
+        border-color: var(--ring-strong);
+        box-shadow: var(--elevation-strong);
+        outline: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kairos-hero-stat,
+    .kairos-hero-list-row,
+    .kairos-spec-fields span {
+        transition: none;
+    }
+}
+

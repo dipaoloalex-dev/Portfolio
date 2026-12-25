@@ -1,0 +1,1875 @@
+/**
+ * File: style.css
+ * Description: Visual system for the portfolio, inspired by Grok's marketing site:
+ *              warm light palette, editorial display type, pill buttons, hairline
+ *              borders, big rounded showcase panels and subtle reveal animations.
+ * Sections: 1. Tokens  2. Base & animations  3. Header & nav  4. Buttons & links
+ *           5. Section rules & cards  6. Tabs & demo windows  7. Feature visuals
+ *           8. Interactive mock-ups  9. Gallery  10. Cards, composer, footer
+ *           11. Responsive & reduced motion
+ */
+
+/* ============================================================
+   1. TOKENS
+   Warm ivory palette sampled from Grok's light theme.
+   ============================================================ */
+:root {
+    /* RGB triplets consumed by Tailwind utilities (rgb(var(--x) / <alpha-value>)) */
+    --rgb-primary: 10 10 10;
+    --rgb-secondary: 126 122 116;
+    --rgb-border: 230 229 227;
+    --rgb-card: 249 248 246;
+    --rgb-background: 253 252 251;
+    --rgb-ivory: 248 248 246;
+    --rgb-surface: 242 240 238;
+    --rgb-surface2: 248 246 244;
+
+    /* Resolved palette (light = Grok light theme) */
+    --primary: #0a0a0a;
+    --secondary: #7e7a74;
+    --background: #fdfcfb;
+    --ivory: #f8f8f6;
+    --card: #f9f8f6;
+    --surface: #f2f0ee;
+    --surface-2: #f8f6f4;
+    --border: #e6e5e3;
+    --brand: #1084fe;
+    --accent: #ff6a00;
+    --success: #047857;
+    --danger: #dc2626;
+
+    /* Chrome / interaction tokens */
+    --header-bg: rgba(249, 248, 246, 0.92);
+    --menu-bg: rgba(254, 254, 252, 0.97);
+    --menu-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.14);
+    --fg-60: rgba(10, 10, 10, 0.6);
+    --fg-70: rgba(10, 10, 10, 0.7);
+    --primary-hover: rgba(10, 10, 10, 0.9);
+    --wash-1: rgba(10, 10, 10, 0.05);
+    --wash-2: rgba(10, 10, 10, 0.07);
+    --wash-card-hover: rgba(10, 10, 10, 0.035);
+    --ring-soft: rgba(10, 10, 10, 0.12);
+    --ring-strong: rgba(10, 10, 10, 0.2);
+    --ring-focus: var(--ring-focus);
+    --surface-translucent: rgba(242, 240, 238, 0.45);
+    --elevation: 0 2px 6px rgba(72, 48, 12, 0.03), 0 8px 12px rgba(72, 48, 12, 0.03);
+    --elevation-strong: 0 2px 6px rgba(72, 48, 12, 0.04), 0 8px 16px rgba(72, 48, 12, 0.04);
+    --approval-hover: #ffffff;
+    --composer-bg: #fefefc;
+
+    /* Liquid Glass material (functional layer only: header, menu, controls, pills).
+       Translucent fill + specular edge + vibrancy is the web adaptation of
+       Apple's Liquid Glass rules; content cards stay opaque. */
+    --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 248, 246, 0.62) 100%);
+    --glass-bg-scrolled: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 248, 246, 0.72) 100%);
+    --glass-border: rgba(255, 255, 255, 0.78);
+    --glass-border-scrolled: rgba(255, 255, 255, 0.92);
+    --glass-edge: rgba(10, 10, 10, 0.07);
+    --glass-highlight: rgba(255, 255, 255, 0.92);
+    --glass-highlight-soft: rgba(255, 255, 255, 0.68);
+    --glass-sheen: rgba(255, 255, 255, 0.55);
+    --glass-hairline: rgba(10, 10, 10, 0.08);
+    --glass-control-fill: rgba(10, 10, 10, 0.045);
+    --glass-control-fill-hover: rgba(10, 10, 10, 0.08);
+    --glass-shadow: 0 1px 2px rgba(72, 48, 12, 0.06), 0 12px 32px -16px rgba(72, 48, 12, 0.22), 0 28px 56px -32px rgba(72, 48, 12, 0.16);
+    --glass-shadow-scrolled: 0 1px 2px rgba(72, 48, 12, 0.07), 0 16px 38px -18px rgba(72, 48, 12, 0.26), 0 32px 64px -36px rgba(72, 48, 12, 0.18);
+    --glass-button-shadow: rgba(72, 48, 12, 0.32);
+    --nav-active-bg: rgba(255, 255, 255, 0.68);
+    --nav-active-ring: rgba(10, 10, 10, 0.1);
+    --btn-primary-sheen: rgba(255, 255, 255, 0.22);
+    --btn-ring-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(248, 248, 246, 0.48) 100%);
+    --btn-ring-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 248, 246, 0.64) 100%);
+    --tab-active-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(10, 10, 10, 0.055) 100%);
+
+    /* App mock-up palette (Grok .grok-home tokens, light) */
+    --app-bg: #fefefc;
+    --app-sidebar: #f9f8f7;
+    --app-surface: #f2f0ee;
+    --app-fg: #2c2c2b;
+    --app-fg-strong: #383836;
+    --app-fg-secondary: #7e7a74;
+    --app-fg-tertiary: #a29e98;
+    --app-border: #e6e5e3;
+    --app-border-soft: #ecebe9;
+    --app-wash: rgba(44, 44, 43, 0.05);
+    --app-wash-strong: rgba(44, 44, 43, 0.06);
+    --app-grid: rgba(44, 44, 43, 0.06);
+
+    --radius-card: 28px;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Inter Tight', 'Inter', ui-sans-serif, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Dark theme: Grok's official dark palette.
+   Page #131211, elevated panels #201f1d, cards #181716, text #fcfcfc / #9e9e9e,
+   borders #2b2927 on the page and rgba(255,255,255,0.06) inside app mock-ups. */
+html[data-theme="dark"] {
+    --rgb-primary: 252 252 252;
+    --rgb-secondary: 158 158 158;
+    --rgb-border: 43 41 39;
+    --rgb-card: 19 18 17;
+    --rgb-background: 32 31 29;
+    --rgb-ivory: 19 18 17;
+    --rgb-surface: 24 23 22;
+    --rgb-surface2: 29 28 27;
+
+    --primary: #fcfcfc;
+    --secondary: #9e9e9e;
+    --background: #201f1d;
+    --ivory: #131211;
+    --card: #131211;
+    --surface: #181716;
+    --surface-2: #1d1c1b;
+    --border: #2b2927;
+
+    --header-bg: rgba(19, 18, 17, 0.92);
+    --menu-bg: rgba(32, 31, 29, 0.97);
+    --menu-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.55);
+    --fg-60: rgba(252, 252, 252, 0.6);
+    --fg-70: rgba(252, 252, 252, 0.7);
+    --primary-hover: rgba(252, 252, 252, 0.9);
+    --wash-1: rgba(255, 255, 255, 0.06);
+    --wash-2: rgba(255, 255, 255, 0.07);
+    --wash-card-hover: rgba(255, 255, 255, 0.04);
+    --ring-soft: rgba(255, 255, 255, 0.12);
+    --ring-strong: rgba(255, 255, 255, 0.25);
+    --ring-focus: rgba(255, 255, 255, 0.35);
+    --surface-translucent: rgba(255, 255, 255, 0.04);
+    --elevation: 0 2px 6px rgba(0, 0, 0, 0.35), 0 8px 12px rgba(0, 0, 0, 0.3);
+    --elevation-strong: 0 2px 6px rgba(0, 0, 0, 0.4), 0 8px 16px rgba(0, 0, 0, 0.35);
+    --approval-hover: #262422;
+    --composer-bg: #201f1d;
+
+    /* Liquid Glass material, dark variant. */
+    --glass-bg: linear-gradient(180deg, rgba(58, 55, 51, 0.78) 0%, rgba(32, 31, 29, 0.64) 100%);
+    --glass-bg-scrolled: linear-gradient(180deg, rgba(58, 55, 51, 0.86) 0%, rgba(28, 27, 25, 0.74) 100%);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-border-scrolled: rgba(255, 255, 255, 0.2);
+    --glass-edge: rgba(0, 0, 0, 0.45);
+    --glass-highlight: rgba(255, 255, 255, 0.18);
+    --glass-highlight-soft: rgba(255, 255, 255, 0.1);
+    --glass-sheen: rgba(255, 255, 255, 0.12);
+    --glass-hairline: rgba(255, 255, 255, 0.1);
+    --glass-control-fill: rgba(255, 255, 255, 0.06);
+    --glass-control-fill-hover: rgba(255, 255, 255, 0.11);
+    --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px -16px rgba(0, 0, 0, 0.62), 0 30px 60px -32px rgba(0, 0, 0, 0.45);
+    --glass-shadow-scrolled: 0 1px 2px rgba(0, 0, 0, 0.45), 0 18px 42px -18px rgba(0, 0, 0, 0.7), 0 36px 72px -36px rgba(0, 0, 0, 0.5);
+    --glass-button-shadow: rgba(0, 0, 0, 0.7);
+    --nav-active-bg: rgba(255, 255, 255, 0.12);
+    --nav-active-ring: rgba(255, 255, 255, 0.15);
+    --btn-primary-sheen: rgba(255, 255, 255, 0.85);
+    --btn-ring-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.035) 100%);
+    --btn-ring-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.07) 100%);
+    --tab-active-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.06) 100%);
+
+    --app-bg: #201f1d;
+    --app-sidebar: #181716;
+    --app-surface: #1d1c1b;
+    --app-fg: #fcfcfc;
+    --app-fg-strong: #fcfcfc;
+    --app-fg-secondary: #9e9e9e;
+    --app-fg-tertiary: #858585;
+    --app-border: rgba(255, 255, 255, 0.06);
+    --app-border-soft: rgba(255, 255, 255, 0.04);
+    --app-wash: rgba(255, 255, 255, 0.055);
+    --app-wash-strong: rgba(255, 255, 255, 0.09);
+    --app-grid: rgba(255, 255, 255, 0.07);
+}
+
+/* ============================================================
+   2. BASE & ANIMATIONS
+   ============================================================ */
+html {
+    scroll-behavior: smooth;
+    background: var(--ivory);
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+body {
+    background-color: var(--ivory);
+    color: var(--primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+    font-family: var(--font-display);
+}
+
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Fade + rise entrance (16px), like Grok's section reveals. */
+@keyframes animationIn {
+    0% {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Added by script.js after the entrance ends: removes the animation layer. */
+.animate-on-scroll.anim-complete {
+    animation: none !important;
+    filter: none !important;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Thin scrollbar inside demo windows. */
+.demo-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.demo-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.demo-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.demo-scroll::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 999px;
+}
+
+/* ============================================================
+   3. HEADER & NAV
+   Liquid Glass floating bar: translucent fill, 24px blur + saturation,
+   a bright specular top edge and a deeper shadow once the page scrolls.
+   Only the functional layer (navigation and controls) gets glass.
+   ============================================================ */
+header.site-header {
+    top: 0.625rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    isolation: isolate;
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    box-shadow:
+        var(--glass-shadow),
+        inset 0 1px 0 var(--glass-highlight),
+        0 0 0 1px var(--glass-edge);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+/* Hidden on scroll down (mirrors the CV toolbar). */
+header.site-header.nav-hidden {
+    transform: translateY(calc(-100% - 1.5rem));
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Never hide from keyboard navigation. */
+header.site-header:has(:focus-visible) {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Specular sheen: light catching the top-left edge of the glass slab. */
+header.site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        radial-gradient(120% 180% at 16% -40%, var(--glass-sheen) 0%, transparent 48%),
+        linear-gradient(180deg, var(--glass-sheen) 0%, transparent 34%);
+    opacity: 0.9;
+}
+
+header.site-header > * {
+    position: relative;
+    z-index: 1;
+}
+
+header.site-header.is-scrolled {
+    border-color: var(--glass-border-scrolled);
+    background: var(--glass-bg-scrolled);
+    box-shadow:
+        var(--glass-shadow-scrolled),
+        inset 0 1px 0 var(--glass-highlight),
+        0 0 0 1px var(--glass-edge);
+}
+
+.header-logo {
+    text-decoration: none;
+}
+
+/* Desktop links sit in one inner capsule (a fill, never a second glass layer). */
+header.site-header > div:first-of-type > nav ul {
+    gap: 2px;
+    padding: 3px;
+    border-radius: 9999px;
+    background: var(--glass-control-fill);
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight-soft),
+        inset 0 0 0 1px var(--glass-hairline);
+}
+
+.nav-item {
+    display: inline-flex;
+    height: 2rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    white-space: nowrap;
+    border-radius: 9999px;
+    padding: 0 0.875rem;
+    font-size: 14px;
+    line-height: 1.5rem;
+    font-weight: 550;
+    letter-spacing: -0.2px;
+    color: var(--fg-60);
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-item:hover {
+    color: var(--primary);
+    background: var(--glass-control-fill-hover);
+    box-shadow: inset 0 1px 0 var(--glass-highlight-soft);
+}
+
+.nav-item.is-active {
+    color: var(--primary);
+    background: var(--nav-active-bg);
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 0 0 1px var(--nav-active-ring),
+        0 1px 2px var(--glass-edge);
+}
+
+.nav-item:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ring-focus);
+}
+
+.icon-pill {
+    display: inline-flex;
+    height: 2.5rem;
+    width: 2.5rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--glass-control-fill);
+    color: var(--primary);
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight-soft),
+        inset 0 0 0 1px var(--glass-hairline);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icon-pill:hover {
+    background: var(--glass-control-fill-hover);
+}
+
+.icon-pill:focus-visible {
+    outline: none;
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight-soft),
+        inset 0 0 0 1px var(--glass-hairline),
+        0 0 0 2px var(--ring-focus);
+}
+
+#langFlag {
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* Theme button: in dark mode show the sun (switch to light), in light mode the moon. */
+#themeBtn .icon-moon {
+    display: none;
+}
+
+#themeBtn .icon-sun {
+    display: block;
+}
+
+html[data-theme="light"] #themeBtn .icon-moon {
+    display: block;
+}
+
+html[data-theme="light"] #themeBtn .icon-sun {
+    display: none;
+}
+
+.mobile-menu-btn {
+    position: relative;
+    display: inline-flex;
+    height: 2.5rem;
+    width: 2.5rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--glass-control-fill);
+    color: var(--primary);
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight-soft),
+        inset 0 0 0 1px var(--glass-hairline);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mobile-menu-btn:hover {
+    background: var(--glass-control-fill-hover);
+}
+
+.mobile-menu-btn:focus-visible {
+    outline: none;
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight-soft),
+        inset 0 0 0 1px var(--glass-hairline),
+        0 0 0 2px var(--ring-focus);
+}
+
+.mobile-bar {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 1.5px;
+    width: 18px;
+    border-radius: 9999px;
+    background: currentColor;
+    transition: transform 0.25s var(--ease-out);
+}
+
+.mobile-bar-top {
+    transform: translate(-50%, calc(-50% - 3.5px));
+}
+
+.mobile-bar-bottom {
+    transform: translate(-50%, calc(-50% + 3.5px));
+}
+
+#mobileMenuBtn[aria-expanded="true"] .mobile-bar-top {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+#mobileMenuBtn[aria-expanded="true"] .mobile-bar-bottom {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* The menu shares the header's glass slab (no glass-on-glass): it only adds
+   a hairline divider and inset margins, while the header clips the surface. */
+.mobile-menu {
+    margin: 0 0.75rem;
+    border-top: 1px solid var(--glass-hairline);
+    background: transparent;
+}
+
+.mobile-nav-link {
+    display: flex;
+    height: 2.75rem;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--fg-70);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.is-active {
+    color: var(--primary);
+}
+
+/* ============================================================
+   4. BUTTONS & LINKS
+   Pill buttons: solid dark primary, hairline ring secondary,
+   plus the label-swap fill used by the header CTA.
+   ============================================================ */
+.btn {
+    display: inline-flex;
+    height: 2.5rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    user-select: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    white-space: nowrap;
+    border: 0;
+    border-radius: 9999px;
+    padding: 0 1rem;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ring-focus);
+}
+
+/* Tactile press response for glass controls (skipped when motion is reduced). */
+@media (prefers-reduced-motion: no-preference) {
+    .btn:active,
+    .icon-pill:active,
+    .mobile-menu-btn:active {
+        transform: scale(0.96);
+    }
+}
+
+/* Primary action: solid tinted capsule (Liquid Glass emphasizes one primary
+   action with color; secondary controls stay neutral). */
+.btn-primary {
+    background: var(--primary);
+    color: var(--ivory);
+    box-shadow:
+        inset 0 1px 0 var(--btn-primary-sheen),
+        0 1px 2px var(--glass-edge),
+        0 8px 18px -12px var(--glass-button-shadow);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    box-shadow:
+        inset 0 1px 0 var(--btn-primary-sheen),
+        0 1px 2px var(--glass-edge),
+        0 10px 22px -12px var(--glass-button-shadow);
+}
+
+/* Secondary action: real glass capsule over the page background. */
+.btn-ring {
+    border: 1px solid var(--glass-border);
+    background: var(--btn-ring-bg);
+    color: var(--primary);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        0 1px 2px var(--glass-edge),
+        0 8px 20px -14px var(--glass-button-shadow);
+}
+
+.btn-ring:hover {
+    border-color: var(--glass-border-scrolled);
+    background: var(--btn-ring-bg-hover);
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        0 1px 2px var(--glass-edge),
+        0 12px 24px -14px var(--glass-button-shadow);
+}
+
+/* Controls already sitting on the header glass use an inner fill instead of
+   a second backdrop blur (no glass on glass). */
+.site-header .btn-ring {
+    border-color: transparent;
+    background: var(--glass-control-fill);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight-soft),
+        inset 0 0 0 1px var(--glass-hairline);
+}
+
+.site-header .btn-ring:hover {
+    border-color: transparent;
+    background: var(--glass-control-fill-hover);
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight-soft),
+        inset 0 0 0 1px var(--glass-hairline);
+}
+
+/* Label-swap fill for the header CTA (group hover). */
+.btn-fill {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--primary);
+    color: var(--ivory);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-out, background-color 0.2s ease;
+}
+
+.group:hover .btn-fill {
+    opacity: 1;
+}
+
+.arrow-link {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.arrow-link:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ring-focus);
+    border-radius: 6px;
+}
+
+.arrow-icon {
+    transition: transform 0.2s ease;
+}
+
+.arrow-link:hover .arrow-icon {
+    transform: translateX(2px);
+}
+
+/* ============================================================
+   5. SECTION RULES & PRODUCT CARDS
+   ============================================================ */
+.section-rule {
+    position: relative;
+    height: 1px;
+    width: 100%;
+    background: var(--border);
+    margin-bottom: 1.5rem;
+}
+
+.section-rule::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 1px;
+    width: 8px;
+    background: var(--primary);
+}
+
+/* Product cards stay still on hover (Athena / Easy Work / Kairos / Akerus);
+   only the interactive elements inside mock-ups react. */
+.product-card {
+    text-decoration: none;
+    color: inherit;
+}
+
+.product-card:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Single-column phones: let project cards grow with their mock-up so the
+   content is never clipped on 320–390px screens. */
+@media (max-width: 639px) {
+    #projects .product-card {
+        height: auto;
+        min-height: 460px;
+        padding-bottom: 1.5rem;
+    }
+}
+
+/* Card titles are the only links inside the project cards, so the
+   interactive mock-ups (tickets, QR, approval, steppers, ESG bars) stay usable. */
+.card-title-link {
+    text-decoration: none;
+    border-radius: 6px;
+    transition: color 0.2s ease;
+}
+
+.card-title-link:focus-visible {
+    outline: 2px solid var(--ring-focus);
+    outline-offset: 4px;
+}
+
+/* Shared surface for the mock-up cards inside the project tiles. */
+.mock-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    box-shadow: var(--elevation);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+/* ============================================================
+   6. TABS & DEMO WINDOWS
+   Pill tabs with a soft dark wash on the selected one; large
+   rounded app windows with sidebar + scrollable main area.
+   ============================================================ */
+.tab-btn {
+    position: relative;
+    display: inline-flex;
+    height: 2.25rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    user-select: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    white-space: nowrap;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    padding: 0 1rem;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.5rem;
+    letter-spacing: -0.2px;
+    color: var(--secondary);
+    transition: color 0.2s ease;
+}
+
+.tab-btn:hover {
+    color: var(--primary);
+}
+
+.tab-btn[aria-selected="true"] {
+    color: var(--primary);
+}
+
+.tab-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ring-focus);
+}
+
+.tab-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: var(--tab-active-bg);
+    box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 0 0 1px var(--glass-hairline),
+        0 1px 3px var(--glass-edge);
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
+}
+
+.tab-btn[aria-selected="true"] .tab-bg {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.demo-window {
+    position: relative;
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: var(--background);
+    box-shadow: var(--elevation);
+}
+
+.demo-sidebar {
+    height: auto;
+    align-self: stretch;
+}
+
+.demo-scroll {
+    min-width: 0;
+    flex: 1;
+    overflow-y: visible;
+}
+
+.side-link {
+    display: flex;
+    height: 2.25rem;
+    align-items: center;
+    gap: 0.625rem;
+    border-radius: 10px;
+    padding: 0 0.625rem;
+    font-size: 13px;
+    color: var(--app-fg-secondary);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.side-link:hover {
+    background: var(--app-wash);
+    color: var(--app-fg);
+}
+/* Suite mock sidebar: clickable modules, active one follows the selected tab. */
+.side-item {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    color: var(--app-fg-secondary);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.side-item:hover {
+    background: var(--app-wash);
+    color: var(--app-fg);
+}
+
+.side-item.is-active {
+    background: var(--app-wash-strong);
+    color: var(--app-fg);
+    font-weight: 500;
+}
+
+.side-item:focus-visible {
+    outline: 2px solid var(--ring-focus);
+    outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+    .demo-window {
+        height: 560px;
+    }
+
+    /* The Portfolio showcase holds richer working sessions: give it Grok Build's 680px height. */
+    .demo-window.demo-window-tall {
+        height: 680px;
+    }
+
+    .demo-scroll {
+        overflow-y: auto;
+    }
+}
+
+/* ============================================================
+   7. FEATURE VISUALS
+   Stage inside the three Method cards (fixed height, clipped).
+   ============================================================ */
+.feature-stage {
+    position: relative;
+    display: flex;
+    min-height: 230px;
+    align-items: center;
+}
+
+.feature-stage > div {
+    width: 100%;
+}
+
+
+/* "All automated" rows: hover highlight (muted row returns to full opacity). */
+.automation-row {
+    transition: background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .automation-row:hover {
+        background-color: var(--wash-2);
+        border-color: var(--ring-strong);
+    }
+
+    .automation-row-muted:hover {
+        opacity: 1;
+    }
+}
+
+/* Athena orb: warm gradient sphere with inner highlights. */
+.athena-orb {
+    position: relative;
+    background:
+        radial-gradient(circle at 34% 30%, #ffe7cf 0%, #ffc07a 18%, #ff7a1a 40%, #d24a08 58%, #6b240b 78%, #241713 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.7),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+        inset 0 0 48px rgba(255, 255, 255, 0.16);
+    animation: orbFloat 9s ease-in-out infinite;
+}
+
+.orb-glow {
+    position: absolute;
+    inset: -12%;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 106, 0, 0.28) 0%, rgba(255, 106, 0, 0) 68%);
+    filter: blur(28px);
+    pointer-events: none;
+}
+
+@keyframes orbFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-6px) scale(1.015);
+    }
+}
+
+/* Athena selectable rows (Grok voice-list style). */
+.feature-row {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: 100%;
+    cursor: pointer;
+    align-items: center;
+    gap: 1rem;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    padding: 0.625rem 0.75rem;
+    transition: color 0.3s ease;
+}
+
+.feature-row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 16px;
+    background: var(--wash-2);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.feature-row:hover::before {
+    opacity: 0.55;
+}
+
+.feature-row.is-active::before {
+    opacity: 1;
+}
+
+.feature-row:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ring-focus);
+}
+
+.feature-dot {
+    display: grid;
+    height: 2rem;
+    width: 2rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 9999px;
+    background: var(--background);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--ring-soft);
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-row.is-active .feature-dot {
+    background: var(--primary);
+    color: var(--ivory);
+    box-shadow: none;
+}
+
+/* "Watch the flow" button: swap play → stop icon while playing. */
+[data-flow-play] .icon-stop {
+    display: none;
+}
+
+[data-flow-play][aria-pressed="true"] .icon-play {
+    display: none;
+}
+
+[data-flow-play][aria-pressed="true"] .icon-stop {
+    display: block;
+}
+
+/* ============================================================
+   8. INTERACTIVE MOCK-UPS
+   QR zoom, approval toggle, Sky Fly steppers, ESG bars.
+   ============================================================ */
+.athena-qr {
+    transition:
+        transform 0.35s var(--ease-out),
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.athena-qr:focus-visible {
+    outline: 2px solid var(--ring-focus);
+    outline-offset: 2px;
+}
+
+.athena-qr svg {
+    transition: transform 0.35s var(--ease-out);
+}
+
+.athena-qr.qr-zoomed {
+    background-color: var(--wash-2);
+    border-color: var(--ring-strong);
+    box-shadow: var(--elevation);
+    cursor: zoom-out;
+}
+
+.athena-qr.qr-zoomed svg {
+    transform: scale(1.3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .athena-qr:hover {
+        border-color: var(--ring-strong);
+    }
+
+    .athena-qr:hover svg {
+        transform: scale(1.12);
+    }
+
+    .athena-qr.qr-zoomed:hover svg {
+        transform: scale(1.3);
+    }
+}
+
+/* Easy Work approval toggle (button keeps its Tailwind surface). */
+.approval-toggle {
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.approval-toggle:hover {
+    background-color: var(--approval-hover);
+}
+
+.approval-toggle:focus-visible {
+    outline: 2px solid var(--ring-focus);
+    outline-offset: 2px;
+}
+
+.approval-toggle .approval-icon {
+    transition:
+        transform 0.3s var(--ease-out),
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.approval-toggle .approval-text,
+.approval-toggle .approval-sub {
+    transition: color 0.3s ease;
+}
+
+.approval-toggle.is-approved .icon-denied {
+    display: none;
+}
+
+.approval-toggle.is-denied .icon-approved {
+    display: none;
+}
+
+.approval-toggle.is-denied .approval-icon {
+    background-color: rgba(248, 113, 113, 0.15);
+    border-color: rgba(248, 113, 113, 0.4);
+    color: var(--danger);
+}
+
+.approval-toggle.is-denied .approval-text {
+    color: var(--danger);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .approval-toggle:hover .approval-icon {
+        transform: scale(1.12);
+    }
+
+    .approval-toggle:active .approval-icon {
+        transform: scale(0.95);
+    }
+}
+
+/* Sky Fly steppers. */
+.sky-controls {
+    gap: 1px;
+}
+
+.sky-btn {
+    display: flex;
+    height: 22px;
+    width: 32px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    padding: 0;
+    color: var(--secondary);
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sky-btn:hover {
+    background-color: var(--wash-2);
+    color: var(--primary);
+}
+
+.sky-btn:active {
+    transform: scale(0.9);
+}
+
+.sky-btn:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 1px;
+}
+
+.sky-value {
+    font-variant-numeric: tabular-nums;
+    transition: color 0.2s ease;
+}
+
+.sky-value.bump {
+    color: var(--brand);
+}
+
+/* ESG bars in the gallery tile. */
+.esg-row {
+    cursor: default;
+    transition: background-color 0.3s ease;
+}
+
+/* Akerus "PDF report generated" row: same hover wash as the ESG rows, no navigation. */
+.pdf-row {
+    cursor: default;
+}
+
+.pdf-row .pdf-icon,
+.pdf-row .pdf-label {
+    transition: color 0.3s ease;
+}
+
+.esg-row .esg-fill {
+    transform-origin: left center;
+    transition: filter 0.3s ease, transform 0.35s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.esg-row .esg-value {
+    transition: color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .esg-row:hover,
+    .esg-row:focus-visible {
+        background-color: var(--wash-1);
+        outline: none;
+    }
+
+    .esg-row:hover .esg-fill,
+    .esg-row:focus-visible .esg-fill {
+        filter: brightness(1.12) saturate(1.12);
+        transform: scaleY(1.6);
+        box-shadow: var(--elevation);
+    }
+
+    .esg-row:hover .esg-value,
+    .esg-row:focus-visible .esg-value {
+        color: var(--primary);
+    }
+
+    .pdf-row:hover .pdf-icon,
+    .pdf-row:hover .pdf-label,
+    .pdf-row:focus-visible .pdf-icon,
+    .pdf-row:focus-visible .pdf-label {
+        color: var(--primary);
+    }
+}
+
+.esg-row:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 2px;
+}
+
+
+/* AutoTriage ticket rows (old portfolio interaction, theme-aware colours). */
+.triage-ticket {
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.triage-ticket .triage-icon {
+    transition: transform 0.35s var(--ease-out), background-color 0.3s ease;
+}
+
+/* Arrow is collapsed until the row is hovered or focused. */
+.triage-ticket .triage-go {
+    opacity: 0;
+    width: 0;
+    margin-left: -0.5rem;
+    transform: translateX(-6px);
+    color: var(--secondary);
+    transition:
+        opacity 0.3s ease,
+        transform 0.35s var(--ease-out),
+        width 0.3s ease,
+        margin 0.3s ease;
+    overflow: hidden;
+}
+
+/* Hidden detail line expands smoothly on hover/focus. */
+.triage-ticket .triage-detail {
+    display: block;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    font-size: 10px;
+    line-height: 1.3;
+    color: var(--brand);
+    margin-top: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: max-height 0.35s ease, opacity 0.3s ease, margin 0.3s ease;
+}
+
+.triage-ticket:focus-visible {
+    outline: 2px solid var(--ring-focus);
+    outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .triage-ticket:hover,
+    .triage-ticket:focus-visible {
+        background-color: var(--background);
+        z-index: 2;
+    }
+
+    .triage-high:hover,
+    .triage-high:focus-visible {
+        border-color: rgba(220, 38, 38, 0.45);
+        box-shadow: 0 10px 24px -12px rgba(220, 38, 38, 0.35);
+    }
+
+    .triage-medium:hover,
+    .triage-medium:focus-visible {
+        border-color: rgba(217, 119, 6, 0.5);
+        box-shadow: 0 10px 24px -12px rgba(217, 119, 6, 0.32);
+    }
+
+    .triage-low:hover,
+    .triage-low:focus-visible {
+        border-color: rgba(5, 150, 105, 0.5);
+        box-shadow: 0 10px 24px -12px rgba(5, 150, 105, 0.32);
+    }
+
+    .triage-ticket:hover .triage-icon,
+    .triage-ticket:focus-visible .triage-icon {
+        transform: scale(1.12) rotate(-5deg);
+    }
+
+    .triage-ticket:hover .triage-go,
+    .triage-ticket:focus-visible .triage-go {
+        opacity: 1;
+        width: 1rem;
+        margin-left: 0;
+        transform: translateX(0);
+    }
+
+    .triage-ticket:hover .triage-detail,
+    .triage-ticket:focus-visible .triage-detail {
+        max-height: 1.4em;
+        opacity: 1;
+        margin-top: 2px;
+    }
+}
+
+/* Kairos home card: selectable service tiles, live URL pill and note line. */
+.kairos-window .kairos-tile {
+    justify-content: flex-start;
+    text-align: left;
+    cursor: pointer;
+    border-color: var(--border);
+    background: var(--background);
+    box-shadow: inset 0 1px 0 var(--glass-highlight-soft);
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.kairos-window .kairos-tile:hover {
+    border-color: rgba(14, 116, 144, 0.35);
+    background: rgba(14, 116, 144, 0.07);
+}
+
+.kairos-window .kairos-tile[aria-pressed="true"] {
+    border-color: rgba(14, 116, 144, 0.45);
+    background: rgba(14, 116, 144, 0.11);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+html[data-theme="dark"] .kairos-window .kairos-tile {
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .kairos-window .kairos-tile:hover {
+    border-color: rgba(34, 211, 238, 0.38);
+    background: rgba(34, 211, 238, 0.1);
+}
+
+html[data-theme="dark"] .kairos-window .kairos-tile[aria-pressed="true"] {
+    border-color: rgba(34, 211, 238, 0.5);
+    background: rgba(34, 211, 238, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.kairos-window .kairos-tile:focus-visible {
+    outline: 2px solid rgba(14, 116, 144, 0.65);
+    outline-offset: 2px;
+}
+
+.kairos-window .kairos-url {
+    text-decoration: none;
+    transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kairos-window .kairos-url:hover {
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--ring-soft);
+}
+
+.kairos-window .kairos-url:focus-visible {
+    outline: 2px solid rgba(14, 116, 144, 0.65);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .kairos-window .kairos-tile:active {
+        transform: scale(0.97);
+    }
+}
+
+/* ============================================================
+   9. GALLERY (More work)
+   Big tile + two small tiles; clicking a small tile swaps it
+   into the main slot (script.js -> initGallery()).
+   ============================================================ */
+.gallery-slot {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.gallery-main {
+    height: 300px;
+}
+
+.gallery-side {
+    height: 170px;
+}
+
+.gallery-tile {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--surface);
+    outline: none;
+}
+
+.gallery-tile > div:first-child {
+    transition: transform 0.7s var(--ease-out);
+}
+
+.gallery-tile:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring-focus);
+}
+
+/* Compact variants for the small side slots. */
+.gallery-side .gallery-tile > div:first-child {
+    padding: 12px;
+}
+
+.gallery-side .tile-kairos .tile-browser {
+    max-width: 100%;
+}
+
+.gallery-side .tile-kairos .tile-browser .grid {
+    display: none;
+}
+
+.gallery-side .tile-kairos .tile-browser > div:last-child {
+    padding: 12px;
+}
+
+.gallery-side .tile-kairos .tile-browser p.font-display {
+    font-size: 17px;
+}
+
+.gallery-side .tile-esgate > div > div,
+.gallery-side .tile-akerus > div > div {
+    max-width: 100%;
+    padding: 12px;
+}
+
+.gallery-side .tile-esgate .esg-row {
+    gap: 8px;
+}
+
+.gallery-side .tile-esgate .esg-row > span:first-child {
+    width: 62px;
+    font-size: 9.5px;
+}
+
+.gallery-side .tile-akerus .font-display {
+    font-size: 24px;
+}
+
+/* Larger presentation when esgate/akerus sit in the main slot. */
+.gallery-main .tile-esgate > div > div,
+.gallery-main .tile-akerus > div > div {
+    max-width: 400px;
+}
+
+@media (min-width: 1024px) {
+    .gallery-main {
+        height: 420px;
+    }
+
+    .gallery-side {
+        height: auto;
+    }
+
+    .gallery-main .tile-kairos .tile-browser {
+        max-width: 640px;
+    }
+}
+
+/* ============================================================
+   10. CARDS, COMPOSER, FOOTER
+   ============================================================ */
+/* Approach gradient tiles. */
+.tile-visual {
+    position: relative;
+    overflow: hidden;
+}
+
+.tile-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 55%);
+    pointer-events: none;
+}
+
+.tile-red {
+    background: linear-gradient(135deg, #ff8a3d 0%, #ff6a00 45%, #b3340a 100%);
+}
+
+.tile-blue {
+    background: linear-gradient(135deg, #4da3ff 0%, #1084fe 45%, #0a3f8f 100%);
+}
+
+.tile-ink {
+    background: linear-gradient(135deg, #4a4743 0%, #2c2c2b 50%, #131211 100%);
+}
+
+/* Capability cards. */
+
+/* Closing CTA composer. */
+.composer {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: var(--composer-bg);
+    color: var(--primary);
+    text-decoration: none;
+    box-shadow: var(--elevation-strong);
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.composer:hover {
+    border-color: var(--ring-strong);
+    box-shadow: var(--elevation-strong);
+}
+
+.composer:focus-visible {
+    outline: none;
+    border-color: var(--ring-strong);
+    box-shadow: 0 0 0 3px var(--wash-1);
+}
+
+.composer-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    transform: translateY(2px);
+    background: var(--secondary);
+    animation: caretPulse 1.1s steps(2, start) infinite;
+}
+
+@keyframes caretPulse {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Contact channel cards. */
+.channel-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface-translucent);
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Iconify icons render at 1em inside the host: force 20px so they fill and
+   centre perfectly inside the 40px circles (WhatsApp, LinkedIn, GitHub). */
+.channel-card iconify-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.channel-card:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ring-focus);
+}
+
+.footer-link {
+    display: inline-block;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.5rem;
+    color: var(--secondary);
+    text-align: left;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+    color: var(--primary);
+}
+
+.footer-link:focus-visible {
+    outline: 2px solid var(--ring-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+
+/* ============================================================
+   10b. THEME-AWARE HELPERS (app mock-ups, gallery tiles, dark tweaks)
+   ============================================================ */
+.tile-bg-kairos {
+    background: linear-gradient(135deg, #efece8 0%, #f8f6f4 55%, #e7e2da 100%);
+}
+
+.tile-bg-esgate {
+    background: linear-gradient(135deg, #e8efe9 0%, #f7f8f5 55%, #e3ebe5 100%);
+}
+
+.tile-bg-akerus {
+    background: linear-gradient(135deg, #e9eef3 0%, #f7f8f9 55%, #e2e8ee 100%);
+}
+
+html[data-theme="dark"] .tile-bg-kairos {
+    background: linear-gradient(135deg, #252321 0%, #1d1c1a 55%, #2a2520 100%);
+}
+
+html[data-theme="dark"] .tile-bg-esgate {
+    background: linear-gradient(135deg, #1e2420 0%, #191b19 55%, #202721 100%);
+}
+
+html[data-theme="dark"] .tile-bg-akerus {
+    background: linear-gradient(135deg, #1e2329 0%, #191b1d 55%, #20262d 100%);
+}
+
+/* "New chat" pill inside the app sidebars. */
+.app-pill {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+html[data-theme="dark"] .app-pill {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.app-shadow-sm {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+html[data-theme="dark"] .app-shadow-sm {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Faint map grid inside the Easy Work mobile mock-up. */
+.app-map-grid {
+    background-image:
+        linear-gradient(var(--app-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--app-grid) 1px, transparent 1px);
+    background-size: 14px 14px;
+}
+
+/* Status/accent text colours that need to be lighter on the dark palette. */
+html[data-theme="dark"] .text-emerald-700 {
+    color: #4ade80;
+}
+
+html[data-theme="dark"] .text-amber-700 {
+    color: #fbbf24;
+}
+
+html[data-theme="dark"] .text-sky-700 {
+    color: #38bdf8;
+}
+
+html[data-theme="dark"] .text-red-600 {
+    color: #f87171;
+}
+
+html[data-theme="dark"] .text-\[\#0a66c2\] {
+    color: #4da3ff;
+}
+
+/* ============================================================
+   10c. LIQUID GLASS FALLBACKS
+   Keep controls readable without blur, and honor reduced transparency
+   / increased contrast preferences.
+   ============================================================ */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    header.site-header {
+        background: var(--header-bg);
+    }
+
+    .btn-ring {
+        background: var(--surface-2);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    header.site-header {
+        background: var(--card);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        border-color: var(--border);
+    }
+
+    .btn-ring {
+        background: var(--surface-2);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+@media (prefers-contrast: more) {
+    header.site-header {
+        background: var(--header-bg);
+        border-color: var(--ring-strong);
+    }
+
+    .nav-item.is-active {
+        box-shadow: inset 0 0 0 1px var(--ring-strong);
+    }
+}
+
+/* ============================================================
+   11. RESPONSIVE & REDUCED MOTION
+   ============================================================ */
+@media (max-width: 639px) {
+    .feature-stage {
+        height: auto;
+        min-height: 0;
+    }
+
+    .gallery-main {
+        height: 280px;
+    }
+
+    .gallery-side {
+        height: 150px;
+    }
+
+    .channel-card {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.5rem;
+        text-align: center;
+    }
+}
+
+@media (max-width: 767px), (hover: none) {
+    .athena-orb {
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .animate-on-scroll {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .athena-orb,
+    .composer-caret {
+        animation: none;
+    }
+
+    .btn,
+    .btn-fill,
+    .tab-bg,
+    .site-header,
+    .nav-item,
+    .arrow-icon,
+    .gallery-tile > div:first-child,
+    .plan-card,
+    .channel-card,
+    .athena-qr,
+    .athena-qr svg,
+    .approval-toggle,
+    .approval-toggle .approval-icon,
+    .sky-btn,
+    .sky-value,
+    .esg-row,
+    .esg-row .esg-fill,
+    .feature-row::before,
+    .feature-dot,
+    .icon-pill,
+    .mobile-menu-btn,
+    .mobile-bar,
+    .mock-card,
+    .kairos-window,
+    .kairos-logo,
+    .kairos-tile,
+    .kairos-url,
+    .method-panel,
+    .automation-row,
+    .card-title-link,
+    .triage-ticket,
+    .triage-ticket .triage-icon,
+    .triage-ticket .triage-go,
+    .triage-ticket .triage-detail {
+        transition: none !important;
+    }
+}
+
+
+/* ============================================================
+   TECHNOLOGY STACK TILES
+   Shared across project pages (#stack / #techstack).
+   ============================================================ */
+
+/* Project headers with many sections: slightly tighter nav on 1024–1279px
+   so the centred links never touch the logo or the right-side controls. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .nav-item {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+}
+
+/* Long section names: below 1280px the header switches to the mobile menu,
+   and between 1280–1439px the desktop links use a slightly tighter scale. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    header nav[aria-label$="sections"] {
+        display: none !important;
+    }
+
+    #mobileMenuBtn {
+        display: inline-flex !important;
+    }
+
+    #mobileMenu {
+        display: block;
+    }
+
+    #mobileMenu[hidden] {
+        display: none;
+    }
+}
+
+@media (min-width: 1280px) and (max-width: 1439px) {
+    .nav-item {
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+        font-size: 13px;
+        letter-spacing: -0.3px;
+    }
+}
+
+/* Management suite tabs: keep them on two rows down to 320px (IT labels included). */
+@media (max-width: 379px) {
+    #suite [role="tablist"] .tab-btn {
+        padding-left: 0.625rem;
+        padding-right: 0.625rem;
+        font-size: 13px;
+    }
+}
+
+
+/* SkyFly home card: document status toggle in the wide transport panel. */
+.sky-doc-toggle {
+    cursor: pointer;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.sky-doc-toggle:hover {
+    background-color: var(--wash-1);
+    border-color: var(--ring-strong);
+    color: var(--primary);
+}
+
+.sky-doc-toggle:focus-visible {
+    outline: 1px solid var(--ring-focus);
+    outline-offset: 1px;
+}
+
+.sky-doc-toggle.is-green {
+    background-color: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #047857;
+}
