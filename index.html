@@ -103,7 +103,7 @@
     <link rel="stylesheet" href="fonts/inter.css">
     <link rel="stylesheet" href="fonts/display.css">
     <!-- Custom design system and cookie banner styles (cache-busted). -->
-    <link rel="stylesheet" href="style.css?v=33">
+    <link rel="stylesheet" href="style.css?v=34">
     <link rel="stylesheet" href="banner/cookie_banner.css?v=6">
     <!-- Main script (deferred): reveal animations, tabs, gallery, nav, language switch. -->
     <script src="script.js?v=27" defer></script>
@@ -241,7 +241,7 @@
                                                 <i data-lucide="printer" class="h-4 w-4" stroke-width="1.6"></i>
                                             </div>
                                             <div class="flex min-w-0 flex-1 flex-col">
-                                                <span class="truncate text-xs font-medium text-primary" data-i18n="card.t1title">Printer not working · Floor 3</span>
+                                                <span class="text-xs font-medium leading-[1.25] text-primary" data-i18n="card.t1title">Printer not working · Floor 3</span>
                                                 <span class="text-[10.5px] text-secondary" data-i18n="card.t1sub">Classified as Hardware</span>
                                                 <span class="triage-detail" data-i18n="card.t1detail">Auto-assign to Hardware queue · 98% confidence</span>
                                             </div>
@@ -254,7 +254,7 @@
                                                 <i data-lucide="key-round" class="h-4 w-4" stroke-width="1.6"></i>
                                             </div>
                                             <div class="flex min-w-0 flex-1 flex-col">
-                                                <span class="truncate text-xs font-medium text-primary" data-i18n="card.t2title">VPN access request</span>
+                                                <span class="text-xs font-medium leading-[1.25] text-primary" data-i18n="card.t2title">VPN access request</span>
                                                 <span class="text-[10.5px] text-secondary" data-i18n="card.t2sub">Classified as IT / Access</span>
                                                 <span class="triage-detail" data-i18n="card.t2detail">Ready for auto-approval · 94% confidence</span>
                                             </div>
@@ -267,7 +267,7 @@
                                                 <i data-lucide="mail" class="h-4 w-4" stroke-width="1.6"></i>
                                             </div>
                                             <div class="flex min-w-0 flex-1 flex-col">
-                                                <span class="truncate text-xs font-medium text-primary" data-i18n="card.t3title">Password reset</span>
+                                                <span class="text-xs font-medium leading-[1.25] text-primary" data-i18n="card.t3title">Password reset</span>
                                                 <span class="text-[10.5px] text-secondary" data-i18n="card.t3sub">Classified as Account</span>
                                                 <span class="triage-detail" data-i18n="card.t3detail">All automated · self-service link sent</span>
                                             </div>
@@ -927,17 +927,17 @@
                                     <div class="method-panel flex flex-col gap-2.5 rounded-2xl border border-border bg-background p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.12)]">
                                         <div class="automation-row flex items-center gap-3 rounded-xl border border-border bg-primary/[0.02] p-3">
                                             <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-white"><iconify-icon icon="solar:widget-5-bold-duotone" class="h-4 w-4"></iconify-icon></span>
-                                            <span class="flex min-w-0 flex-1 flex-col"><span class="truncate text-[13px] font-medium text-primary">Web App</span><span class="truncate text-[11.5px] text-secondary" data-i18n="process.s3webSub">Appointments &amp; purchases</span></span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="text-[13px] font-medium leading-tight text-primary">Web App</span><span class="text-[11.5px] leading-tight text-secondary" data-i18n="process.s3webSub">Appointments &amp; purchases</span></span>
                                             <span class="flex shrink-0 items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700">100% <i data-lucide="check-circle-2" class="h-3 w-3" stroke-width="2"></i></span>
                                         </div>
                                         <div class="automation-row flex items-center gap-3 rounded-xl border border-border bg-primary/[0.02] p-3">
                                             <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-white"><iconify-icon icon="solar:sun-bold-duotone" class="h-4 w-4"></iconify-icon></span>
-                                            <span class="flex min-w-0 flex-1 flex-col"><span class="truncate text-[13px] font-medium text-primary" data-i18n="process.s3site">Website</span><span class="truncate text-[11.5px] text-secondary" data-i18n="process.s3siteSub">Customers from social, phone &amp; web</span></span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="text-[13px] font-medium leading-tight text-primary" data-i18n="process.s3site">Website</span><span class="text-[11.5px] leading-tight text-secondary" data-i18n="process.s3siteSub">Customers from social, phone &amp; web</span></span>
                                             <span class="flex shrink-0 items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700">100% <i data-lucide="check-circle-2" class="h-3 w-3" stroke-width="2"></i></span>
                                         </div>
                                         <div class="automation-row automation-row-muted flex items-center gap-3 rounded-xl border border-border bg-primary/[0.02] p-3 opacity-60">
                                             <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><iconify-icon icon="solar:bolt-bold-duotone" class="h-4 w-4"></iconify-icon></span>
-                                            <span class="flex min-w-0 flex-1 flex-col"><span class="truncate text-[13px] font-medium text-primary" data-i18n="process.s3manual">Manual booking</span><span class="truncate text-[11.5px] text-secondary" data-i18n="process.s3manualSub">No more last-minute chaos</span></span>
+                                            <span class="flex min-w-0 flex-1 flex-col"><span class="text-[13px] font-medium leading-tight text-primary" data-i18n="process.s3manual">Manual booking</span><span class="text-[11.5px] leading-tight text-secondary" data-i18n="process.s3manualSub">No more last-minute chaos</span></span>
                                             <span class="flex shrink-0 items-center gap-1 rounded bg-primary/[0.05] px-2 py-0.5 text-[11px] font-medium text-secondary">0% <i data-lucide="x-circle" class="h-3 w-3" stroke-width="2"></i></span>
                                         </div>
                                     </div>

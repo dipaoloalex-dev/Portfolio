@@ -692,11 +692,11 @@ html[data-theme="light"] #themeBtn .icon-sun {
     outline-offset: 2px;
 }
 
-/* Single-column phones: let project cards grow with their mock-up so the
-   content is never clipped on 320–390px screens. */
-@media (max-width: 639px) {
+/* Phones, tablets and narrow desktops: let project cards grow with their
+   mock-up so content is never clipped and rows keep the same height. */
+@media (max-width: 1199px) {
     #projects .product-card {
-        height: auto;
+        height: 100%;
         min-height: 460px;
         padding-bottom: 1.5rem;
     }
@@ -1147,6 +1147,21 @@ html[data-theme="light"] #themeBtn .icon-sun {
 
 .sky-value.bump {
     color: var(--brand);
+}
+
+/* SkyFly home card counters: compact controls so values stay on one line. */
+.product-card .sky-metric {
+    padding: 0.375rem 0.25rem;
+}
+
+.product-card .sky-metric .sky-btn {
+    width: 24px;
+}
+
+.product-card .sky-metric .sky-value {
+    font-size: 13.5px;
+    line-height: 1.25;
+    white-space: nowrap;
 }
 
 /* ESG bars in the gallery tile. */
@@ -1843,6 +1858,15 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
         padding-left: 0.625rem;
         padding-right: 0.625rem;
         font-size: 13px;
+    }
+
+    #suite [data-panel] .grid.grid-cols-4 {
+        column-gap: 6px;
+    }
+
+    #suite [data-panel] .grid.grid-cols-4.px-4 {
+        padding-left: 10px;
+        padding-right: 10px;
     }
 }
 

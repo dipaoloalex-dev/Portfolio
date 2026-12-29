@@ -609,7 +609,8 @@ html[data-theme="dark"] .kairos-glow {
     font-family: var(--font-mono);
     font-size: 4.6px;
     line-height: 1.7;
-    white-space: pre;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .kairos-site-services {
@@ -1867,6 +1868,13 @@ html[data-theme="dark"] .kairos-glow {
 
     .kairos-site-mission-card {
         display: none;
+    }
+}
+
+/* Very narrow phones (<= 379px, e.g. 360px Android): extra wrapped copy needs a taller preview. */
+@media (max-width: 379px) {
+    .kairos-screen-viewport.is-hero {
+        height: 584px;
     }
 }
 
