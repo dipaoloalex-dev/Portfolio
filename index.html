@@ -81,6 +81,8 @@
                 <ul class="flex items-center">
                     <li><a href="#home" data-nav="home" class="site-nav-link nav-item is-active" data-i18n="nav.home">Home</a></li>
                     <li><a href="#projects" data-nav="projects" class="site-nav-link nav-item" data-i18n="nav.projects">Projects</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link nav-item" data-i18n="nav.journey">Journey</a></li>
+                    <li><a href="#suite" data-nav="suite" class="site-nav-link nav-item" data-i18n="nav.suite">Suite</a></li>
                     <li><a href="#process" data-nav="process" class="site-nav-link nav-item" data-i18n="nav.process">Method</a></li>
                     <li><a href="#contact" data-nav="contact" class="site-nav-link nav-item" data-i18n="nav.contact">Contact</a></li>
                 </ul>
@@ -110,6 +112,8 @@
                 <ul class="flex flex-col">
                     <li><a href="#home" data-nav="home" class="site-nav-link mobile-nav-link" data-i18n="nav.home">Home</a></li>
                     <li><a href="#projects" data-nav="projects" class="site-nav-link mobile-nav-link" data-i18n="nav.projects">Projects</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="nav.journey">Journey</a></li>
+                    <li><a href="#suite" data-nav="suite" class="site-nav-link mobile-nav-link" data-i18n="nav.suite">Suite</a></li>
                     <li><a href="#process" data-nav="process" class="site-nav-link mobile-nav-link" data-i18n="nav.process">Method</a></li>
                     <li><a href="#contact" data-nav="contact" class="site-nav-link mobile-nav-link" data-i18n="nav.contact">Contact</a></li>
                 </ul>
@@ -122,26 +126,33 @@
 
     <main id="main-content">
         <!-- ===== Hero ===== -->
-        <!-- Eyebrow row, asymmetric 12-column headline + paragraph, two pill buttons. -->
+        <!-- Name as headline, role + location, first-person intro, actions and direct contacts. -->
         <header id="home" class="mx-auto w-full max-w-[1200px] scroll-mt-24 px-6 pt-28 sm:px-8 sm:pt-32">
             <div>
-                <div class="reveal mb-7 flex flex-wrap items-center gap-x-2 gap-y-3 text-[13px] text-secondary [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
-                    <span class="font-mono uppercase tracking-[0.02em] text-primary" data-i18n="hero.eyebrowName">Alex Di Paolo</span>
-                    <span class="sm:ml-2 sm:border-l sm:border-border sm:pl-4" data-i18n="hero.eyebrowRole">Software Developer · IT System Designer</span>
+                <div class="reveal mb-5 flex flex-wrap items-center gap-x-2 gap-y-3 text-[13px] text-secondary [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
+                    <span class="font-mono uppercase tracking-[0.02em] text-primary" data-i18n="hero.eyebrowRole">Software Developer · IT System Designer</span>
+                    <span class="sm:ml-2 sm:border-l sm:border-border sm:pl-4" data-i18n="hero.location">Naples, Italy</span>
                 </div>
-                <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-6 lg:gap-y-0 lg:pb-4">
-                    <div class="reveal lg:col-span-7 lg:row-start-1 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
-                        <h1 class="font-display text-[44px] font-[525] leading-[1.02] tracking-[-0.01em] text-primary text-balance sm:text-[60px] lg:pr-10 lg:text-[68px]" data-i18n="hero.title">Software that moves<br class="hidden lg:block"> your business forward.</h1>
-                    </div>
-                    <div class="reveal lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:pt-2 [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
+                <div class="reveal [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                    <h1 class="font-display text-[52px] font-[525] leading-[0.98] tracking-[-0.025em] text-primary sm:text-[80px] lg:text-[104px]">Alex Di Paolo</h1>
+                </div>
+                <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-x-6">
+                    <div class="reveal lg:col-span-5 lg:col-start-8 lg:row-start-1 [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
                         <p class="text-[18px] leading-[30px] text-pretty">
-                            <span class="font-medium text-primary" data-i18n="hero.lead">Software Developer and IT System Designer.</span>
-                            <span class="text-secondary" data-i18n="hero.sub">I manage the entire software development life cycle (SDLC) of complex web ecosystems in professional environments and build custom management platforms that combine structural robustness, scalability, seamless integration and an excellent user experience.</span>
+                            <span class="font-medium text-primary" data-i18n="hero.lead">I'm a Software Developer and IT System Designer at Netcaring in Naples.</span>
+                            <span class="text-secondary" data-i18n="hero.sub">I design custom web platforms and management software for companies and organisations: from design to development, through to release in production.</span>
                         </p>
                     </div>
-                    <div class="reveal flex flex-wrap gap-2 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-8 [&amp;>*]:h-9 [&amp;>*]:px-4 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
-                        <a href="#projects" class="btn btn-primary" data-i18n="hero.cta1">See the projects</a>
-                        <a href="#contact" class="btn btn-ring" data-i18n="hero.cta2">Contact me</a>
+                    <div class="reveal flex flex-col gap-5 lg:col-span-7 lg:col-start-1 lg:row-start-1 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+                        <div class="flex flex-wrap gap-2 [&amp;>*]:h-9 [&amp;>*]:px-4">
+                            <a href="#projects" class="btn btn-primary" data-i18n="hero.cta1">See the projects</a>
+                            <a href="cv/index.html" class="btn btn-ring" data-i18n="hero.cv">Open CV</a>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
+                            <a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer" class="arrow-link"><span>GitHub</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right arrow-icon h-3.5 w-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+                            <a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer" class="arrow-link"><span>LinkedIn</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right arrow-icon h-3.5 w-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+                            <a href="mailto:dipaoloalex.dev@gmail.com" class="arrow-link"><span>Email</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right arrow-icon h-3.5 w-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -170,7 +181,8 @@
                                         AutoTriage NLP
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
                                     </a>
-                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p1.desc">An intelligent assistant that reads support requests, routes them to the right team and highlights the most urgent ones first.</p>
+                                    <p class="mt-1.5 font-mono text-[10.5px] uppercase leading-4 tracking-[0.02em] text-primary/55" data-i18n="p1.status">Thesis project · 2026</p>
+                                    <p class="mt-1.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p1.desc">An intelligent assistant that reads support requests, routes them to the right team and highlights the most urgent ones first.</p>
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">NLP</span>
 
@@ -242,7 +254,8 @@
                                         Athena
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
                                     </a>
-                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p2.desc">A complete solution for managing museum passes, from sale and renewal through to museum entry, with a simple and polished experience for every visitor.</p>
+                                    <p class="mt-1.5 font-mono text-[10.5px] uppercase leading-4 tracking-[0.02em] text-primary/55" data-i18n="p2.status">Netcaring · 2025</p>
+                                    <p class="mt-1.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p2.desc">A complete solution for managing museum passes, from sale and renewal through to museum entry, with a simple and polished experience for every visitor.</p>
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagMuseum">PASSES</span>
 
@@ -282,7 +295,8 @@
                                         Easy Work
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
                                     </a>
-                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p3.desc">Everyday work in one place: time tracking, work orders, orders and documents, with a smooth experience on web and mobile.</p>
+                                    <p class="mt-1.5 font-mono text-[10.5px] uppercase leading-4 tracking-[0.02em] text-primary/55" data-i18n="p3.status">Netcaring · 2025</p>
+                                    <p class="mt-1.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p3.desc">Everyday work in one place: time tracking, work orders, orders and documents, with a smooth experience on web and mobile.</p>
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">HR · WORKFLOW</span>
 
@@ -334,7 +348,8 @@
                                         Akerus S.C.A.R.L.
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
                                     </a>
-                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p4.desc">From paper logbooks to a shared register: readings, signatures and maintenance work for water treatment plants, with every step clear and easy to follow.</p>
+                                    <p class="mt-1.5 font-mono text-[10.5px] uppercase leading-4 tracking-[0.02em] text-primary/55" data-i18n="p4.status">Netcaring · 2026</p>
+                                    <p class="mt-1.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p4.desc">From paper logbooks to a shared register: readings, signatures and maintenance work for water treatment plants, with every step clear and easy to follow.</p>
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagWater">REGISTERS</span>
 
@@ -376,7 +391,8 @@
                                         SkyFly
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
                                     </a>
-                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p5.desc">A tailored management system for the international trade of aeronautical spare parts: quotes, orders and shipments along one clear path, through to delivery.</p>
+                                    <p class="mt-1.5 font-mono text-[10.5px] uppercase leading-4 tracking-[0.02em] text-primary/55" data-i18n="p5.status">Netcaring · 2026</p>
+                                    <p class="mt-1.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p5.desc">A tailored management system for the international trade of aeronautical spare parts: quotes, orders and shipments along one clear path, through to delivery.</p>
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagAviation">WAREHOUSE</span>
 
@@ -467,7 +483,8 @@
                                         ESGATE
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
                                     </a>
-                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p7.desc">A clear way to assess a company's sustainability: it gathers the data, checks it against shared criteria and produces a transparent, verifiable report.</p>
+                                    <p class="mt-1.5 font-mono text-[10.5px] uppercase leading-4 tracking-[0.02em] text-primary/55" data-i18n="p7.status">Netcaring · 2026</p>
+                                    <p class="mt-1.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p7.desc">A clear way to assess a company's sustainability: it gathers the data, checks it against shared criteria and produces a transparent, verifiable report.</p>
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">ESG · CSRD</span>
 
@@ -539,7 +556,8 @@
                                         Kairos Tech Lab
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right h-4 w-4 opacity-70 transition-all duration-300 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
                                     </a>
-                                    <p class="mt-2.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p6.desc">A clear, carefully crafted corporate website: identity, services and contact details, with a focus on privacy and a coordinated look that extends to letterhead.</p>
+                                    <p class="mt-1.5 font-mono text-[10.5px] uppercase leading-4 tracking-[0.02em] text-primary/55" data-i18n="p6.status">Netcaring · 2026</p>
+                                    <p class="mt-1.5 max-w-[30ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="p6.desc">A clear, carefully crafted corporate website: identity, services and contact details, with a focus on privacy and a coordinated look that extends to letterhead.</p>
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">WORDPRESS</span>
 
@@ -596,7 +614,43 @@
         </section>
 
         <!-- ===== Management suite (#suite) — modular ERP showcase with tabs + app window ===== -->
-        <section id="suite" aria-labelledby="suite-title" class="mx-auto mt-24 w-full max-w-[1200px] px-6 sm:mt-32 sm:px-8">
+        <!-- ===== Journey (#journey) ===== -->
+        <!-- Compact timeline: education, current role and what I do today. -->
+        <section id="journey" aria-labelledby="journey-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
+            <div aria-hidden="true" class="section-rule"></div>
+            <div>
+                <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-8 lg:items-baseline">
+                    <p class="reveal col-span-2 mb-4 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="journey.eyebrow">Journey</p>
+                    <h2 id="journey-title" class="reveal col-start-1 max-w-[720px] font-display text-[28px] font-[525] leading-[1.15] tracking-[-0.005em] text-primary text-balance sm:text-[34px] [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="journey.title">From university to Netcaring.</h2>
+                    <p class="reveal col-span-2 mt-4 max-w-[58ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll" data-i18n="journey.intro">The steps that brought me where I am today.</p>
+                </div>
+                <ol class="mt-8 border-t border-border sm:mt-10">
+                    <li class="reveal grid grid-cols-1 gap-2 border-b border-border py-6 sm:grid-cols-12 sm:gap-6 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
+                        <p class="font-mono text-[12px] uppercase leading-5 tracking-[0.02em] text-secondary sm:col-span-3" data-i18n="journey.t1date">2023–2026</p>
+                        <div class="sm:col-span-9">
+                            <h3 class="font-display text-[22px] font-[525] leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="journey.t1title">BSc in Computer Science for Digital Companies (L-31)</h3>
+                            <p class="mt-2 max-w-[68ch] text-[15px] leading-7 text-secondary text-pretty" data-i18n="journey.t1desc">I graduated from Pegaso Telematic University in Computer Science for Digital Companies (L-31) with a score of 110/110 with honors, with a thesis on AutoTriage NLP: a system that classifies and prioritises support tickets using Machine Learning and NLP.</p>
+                        </div>
+                    </li>
+                    <li class="reveal grid grid-cols-1 gap-2 border-b border-border py-6 sm:grid-cols-12 sm:gap-6 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
+                        <p class="font-mono text-[12px] uppercase leading-5 tracking-[0.02em] text-secondary sm:col-span-3" data-i18n="journey.t2date">2025–today</p>
+                        <div class="sm:col-span-9">
+                            <h3 class="font-display text-[22px] font-[525] leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="journey.t2title">Netcaring s.r.l.</h3>
+                            <p class="mt-2 max-w-[68ch] text-[15px] leading-7 text-secondary text-pretty" data-i18n="journey.t2desc">Since September 2025 I have been working at Netcaring as a Software Developer and IT System Designer. I work on custom web platforms and management software: projects include Athena, Easy Work, Akerus, SkyFly, ESGATE and the Kairos Tech Lab corporate website.</p>
+                        </div>
+                    </li>
+                    <li class="reveal grid grid-cols-1 gap-2 border-b border-border py-6 sm:grid-cols-12 sm:gap-6 [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
+                        <p class="font-mono text-[12px] uppercase leading-5 tracking-[0.02em] text-secondary sm:col-span-3" data-i18n="journey.t3date">Today</p>
+                        <div class="sm:col-span-9">
+                            <h3 class="font-display text-[22px] font-[525] leading-[1.2] tracking-[-0.005em] text-primary text-pretty" data-i18n="journey.t3title">Management platforms</h3>
+                            <p class="mt-2 max-w-[68ch] text-[15px] leading-7 text-secondary text-pretty" data-i18n="journey.t3desc">I work on management platforms at every stage, from idea to launch: design, development, integrations and release to production.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="suite" aria-labelledby="suite-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
             <div>
                 <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-8 lg:items-baseline">
@@ -1019,6 +1073,8 @@
                         
                         <li><a href="#home" class="footer-link" data-i18n="nav.home">Home</a></li>
                         <li><a href="#projects" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+                        <li><a href="#journey" class="footer-link" data-i18n="nav.journey">Journey</a></li>
+                        <li><a href="#suite" class="footer-link" data-i18n="nav.suite">Suite</a></li>
                         <li><a href="#process" class="footer-link" data-i18n="nav.process">Method</a></li>
                         <li><a href="#contact" class="footer-link" data-i18n="nav.contact">Contact</a></li>
                         

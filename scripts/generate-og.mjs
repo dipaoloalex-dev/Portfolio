@@ -20,7 +20,7 @@ const avatar = base64("images/avatar.png");
 
 // Add localized entries here when new language variants are needed.
 export const OG_CARDS = [
-    { id: "home", eyebrow: "Portfolio", title: "Software that moves<br>your business forward.", subtitle: "Projects, method and contacts.", url: "dipaoloalex-dev.github.io/Portfolio" },
+    { id: "home", eyebrow: "Portfolio", title: "Alex Di Paolo", subtitle: "Software Developer & IT System Designer based in Naples, Italy.", url: "dipaoloalex-dev.github.io/Portfolio" },
     { id: "athena", eyebrow: "Project · Athena", title: "Athena", subtitle: "Multi-tenant museum pass & access platform", url: "…/Portfolio/projects/athena/" },
     { id: "skyfly", eyebrow: "Project · SkyFly", title: "SkyFly", subtitle: "Vertical ERP for aeronautical spare parts", url: "…/Portfolio/projects/skyfly/" },
     { id: "easywork", eyebrow: "Project · Easy Work", title: "Easy Work", subtitle: "Business management platform", url: "…/Portfolio/projects/easywork/" },

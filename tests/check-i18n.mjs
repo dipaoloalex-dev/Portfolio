@@ -170,8 +170,9 @@ try {
             lang: document.documentElement.getAttribute("lang"),
             h1: document.querySelector("h1").textContent.trim(),
             title: document.title,
+            hero: document.querySelector("#home").textContent.replace(/\s+/g, " "),
         }));
-        check(state.lang === "en" && /Software that moves/.test(state.h1) && /Software Developer/.test(state.title), "URL should decide language, not localStorage");
+        check(state.lang === "en" && state.h1 === "Alex Di Paolo" && /Software Developer/.test(state.title) && /at Netcaring in Naples/.test(state.hero), "URL should decide language, not localStorage");
 
         // Click through EN -> IT -> ES -> EN using the visible language pill.
         const clickTo = async (expectedPath) => {
@@ -180,8 +181,8 @@ try {
             check(url.pathname === `/Portfolio/${expectedPath}`, `language click should land on /Portfolio/${expectedPath} (got ${url.pathname})`);
         };
         await clickTo("it/index.html");
-        let info = await page.evaluate(() => ({ lang: document.documentElement.getAttribute("lang"), h1: document.querySelector("h1").textContent.trim(), title: document.title }));
-        check(info.lang === "it" && /Software che fa crescere|Software che muove|business/.test(info.h1) && /Sviluppatore/.test(info.title), `IT home localized (${info.h1} / ${info.title})`);
+        let info = await page.evaluate(() => ({ lang: document.documentElement.getAttribute("lang"), h1: document.querySelector("h1").textContent.trim(), title: document.title, hero: document.querySelector("#home").textContent.replace(/\s+/g, " ") }));
+        check(info.lang === "it" && info.h1 === "Alex Di Paolo" && /Sviluppatore/.test(info.title) && /in Netcaring a Napoli/.test(info.hero), `IT home localized (${info.h1} / ${info.title})`);
         await clickTo("es/index.html");
         info = await page.evaluate(() => ({ lang: document.documentElement.getAttribute("lang"), title: document.title }));
         check(info.lang === "es" && /Software Developer y IT System Designer/.test(info.title), "ES home localized");

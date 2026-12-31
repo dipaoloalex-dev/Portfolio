@@ -9,7 +9,8 @@
     "test:previews": "node tests/check-previews.mjs",
     "test:selfhosted": "node tests/check-selfhosted.mjs",
     "test:a11y": "node tests/check-a11y-final.mjs",
-    "test:i18n": "node tests/check-i18n.mjs"
+    "test:i18n": "node tests/check-i18n.mjs",
+    "test:home": "node tests/check-home.mjs"
   },
   "repository": {
     "type": "git",

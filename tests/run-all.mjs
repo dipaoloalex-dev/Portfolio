@@ -10,6 +10,7 @@ const suites = [
     "tests/check-selfhosted.mjs",
     "tests/check-a11y-final.mjs",
     "tests/check-i18n.mjs",
+    "tests/check-home.mjs",
 ];
 
 let failed = false;
