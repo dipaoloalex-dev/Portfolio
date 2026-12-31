@@ -47,6 +47,8 @@
     const prefs = document.getElementById("cookiePreferences");
     // Analytics checkbox (#cookiePrefsAnalytics): the on/off switch inside the modal.
     const analyticsToggle = document.getElementById("cookiePrefsAnalytics");
+    // Element that had focus before the modal opened; focus returns there on close.
+    let lastFocused = null;
 
     /**
      * @description Reads the consent record from localStorage.
@@ -224,8 +226,31 @@
         // !! converts the result into a real boolean: false when nothing is
         // saved or when analytics was denied.
         if (analyticsToggle) analyticsToggle.checked = !!(saved && saved.analytics);
+        // Remember where focus was so it can be restored when the modal closes.
+        if (prefs && !prefs.classList.contains("is-visible")) {
+            lastFocused = document.activeElement;
+        }
         // Adding the class makes the overlay visible via CSS.
         if (prefs) prefs.classList.add("is-visible");
+        // Move keyboard focus into the dialog.
+        const first = getFocusable()[0];
+        if (first) {
+            first.focus();
+            if (document.activeElement !== first) {
+                window.requestAnimationFrame(() => first.focus());
+            }
+        }
+    }
+
+    /**
+     * @description Returns the focusable controls currently inside the modal.
+     * @returns {Array<HTMLElement>} Visible, enabled focusable elements.
+     */
+    function getFocusable() {
+        if (!prefs) return [];
+        return Array.from(
+            prefs.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => el.getClientRects().length > 0);
     }
 
     /**
@@ -235,8 +260,14 @@
      * closePrefs();
      */
     function closePrefs() {
+        if (!prefs || !prefs.classList.contains("is-visible")) return;
         // Removing the class triggers the CSS close transition.
-        if (prefs) prefs.classList.remove("is-visible");
+        prefs.classList.remove("is-visible");
+        // Return focus to the control that opened the modal.
+        if (lastFocused && typeof lastFocused.focus === "function" && document.contains(lastFocused)) {
+            lastFocused.focus();
+        }
+        lastFocused = null;
     }
 
     /**
@@ -377,6 +408,35 @@
                 if (e.target === prefs) closePrefs();
             });
         }
+
+        // Keyboard support while the modal is open: Escape closes it and Tab
+        // cycles through its controls without escaping to the page behind.
+        document.addEventListener("keydown", (e) => {
+            if (!prefs || !prefs.classList.contains("is-visible")) return;
+            if (e.key === "Escape") {
+                e.preventDefault();
+                closePrefs();
+                return;
+            }
+            if (e.key !== "Tab") return;
+            const focusable = getFocusable();
+            if (!focusable.length) {
+                e.preventDefault();
+                return;
+            }
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            const active = document.activeElement;
+            if (e.shiftKey) {
+                if (active === first || !prefs.contains(active)) {
+                    e.preventDefault();
+                    last.focus();
+                }
+            } else if (active === last || !prefs.contains(active)) {
+                e.preventDefault();
+                first.focus();
+            }
+        });
     }
 
     /**

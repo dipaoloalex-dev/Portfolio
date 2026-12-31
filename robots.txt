@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dipaoloalex-dev.github.io/Portfolio/sitemap.xml

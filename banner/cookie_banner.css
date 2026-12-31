@@ -199,7 +199,8 @@
     -webkit-backdrop-filter: blur(4px);
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+    /* Keep the overlay visible during the fade-out, but show it immediately on open. */
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
 }
 
 /* Purpose: open state of the overlay, added by cookie_banner.js ->
@@ -207,6 +208,7 @@
 .cookie-prefs.is-visible {
     opacity: 1;
     visibility: visible;
+    transition: opacity 0.3s ease, visibility 0s linear 0s;
 }
 
 /* Purpose: the dark dialog card inside the overlay.

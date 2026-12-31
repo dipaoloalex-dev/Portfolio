@@ -19,3 +19,6 @@ dist/
 # Ambienti e segreti
 .env
 .env.*
+
+# Test artifacts
+tests/.shots/

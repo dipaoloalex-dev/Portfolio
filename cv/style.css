@@ -20,6 +20,32 @@ body {
     font-family: 'Inter', sans-serif;
 }
 
+/* Skip link: hidden until focused with the keyboard, then pinned top-left. */
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-250%);
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+    transition: transform 0.18s ease;
+}
+.skip-link:focus {
+    transform: translateY(0);
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+@media print {
+    .skip-link { display: none !important; }
+}
+
 /* ============================================================
    2. BADGE ROWS
    Single compact grid: all Claude Academy cards live in one

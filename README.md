@@ -27,9 +27,9 @@ Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, sca
 
 ## ✨ Cosa Trovi sul Sito
 
-Appena si apre il sito, la **hero** presenta Alex con nome, ruolo, titolo e due pulsanti per raggiungere i progetti o i contatti. La **navbar** in alto resta sempre a portata di mano e permette di muoversi tra le sezioni, cambiare lingua, passare dal tema chiaro a quello scuro e aprire il menu su mobile. Più in basso, la sezione **Progetti** raccoglie sette card interattive — AutoTriage NLP, Athena, Easy Work, Akerus, Sky Fly, Kairos Tech Lab ed ESGATE — ognuna con una piccola anteprima del sistema. Si prosegue con la **suite gestionale**, un demo a schede con menu laterale, poi con il **Metodo**, tre card che raccontano bisogni, problemi comuni e automazione, e infine con i **Contatti**, un pannello in stile chat con i canali diretti.
+Appena si apre il sito, la **hero** presenta Alex con nome, ruolo, titolo e due pulsanti per raggiungere i progetti o i contatti. La **navbar** in alto resta sempre a portata di mano e permette di muoversi tra le sezioni, cambiare lingua (ogni lingua ha un URL dedicato: `/` per l'inglese, `/it/` per l'italiano, `/es/` per lo spagnolo), passare dal tema chiaro a quello scuro e aprire il menu su mobile. Più in basso, la sezione **Progetti** raccoglie sette card interattive — AutoTriage NLP, Athena, Easy Work, Akerus, Sky Fly, Kairos Tech Lab ed ESGATE — ognuna con una piccola anteprima del sistema. Si prosegue con la **suite gestionale**, un demo a schede con menu laterale, poi con il **Metodo**, tre card che raccontano bisogni, problemi comuni e automazione, e infine con i **Contatti**, un pannello in stile chat con i canali diretti.
 
-Ogni progetto ha poi una pagina dedicata, con tema chiaro/scuro e supporto per italiano, inglese e spagnolo. Qui il lavoro viene raccontato in modo più approfondito: un'anteprima interattiva apre la pagina, seguita dal flusso operativo, dalle funzioni principali, dagli scenari d'uso e dalle tecnologie utilizzate:
+Ogni progetto ha poi una pagina dedicata, con tema chiaro/scuro e tre versioni linguistiche statiche (inglese nella cartella principale, italiano in `it/`, spagnolo in `es/`), collegate tra loro da `hreflang`. Qui il lavoro viene raccontato in modo più approfondito: un'anteprima interattiva apre la pagina, seguita dal flusso operativo, dalle funzioni principali, dagli scenari d'uso e dalle tecnologie utilizzate:
 
 * **Pagina AutoTriage NLP** — `projects/autotriage/autotriage.html` racconta il progetto universitario di classificazione dei ticket: una demo interattiva mostra categoria, priorità e spiegazione della decisione, seguita dal flusso operativo, dalle sei aree funzionali, dagli scenari d'uso e dallo stack tecnologico, da Python e FastAPI a Next.js e Docker.
 * **Pagina Athena** — `projects/athena/athena.html` presenta la piattaforma museale con una dashboard interattiva, il flusso operativo animato, sei card di architettura funzionale, scenari con tab e before/after e l'infrastruttura tecnologica completa, dall'ecosistema Laravel e Vue ai moduli multi-tenant, OAuth2, RBAC e audit log.
@@ -38,7 +38,7 @@ Ogni progetto ha poi una pagina dedicata, con tema chiaro/scuro e supporto per i
 * **Pagina Kairos Tech Lab** — `projects/kairos/kairos.html` è la product page del sito corporate WordPress: hero concettuale, flusso operativo con demo, tour del sito con card interattive, stack e realizzazione, infrastruttura tecnologica e il trust "Utilizzato da Kairos Tech Lab."
 * **Pagina ESGATE** — `projects/esgate/esgate.html` presenta il motore di regole ESG versionato: dashboard interattiva con KPI, regole e snapshot, flusso operativo, architettura funzionale, scenari con card tri-stato, mappa completa del back office, infrastruttura tecnologica e il trust "Utilizzata da Netcaring."
 * **Pagina Akerus** — `projects/akerus/akerus.html` è dedicata alla digitalizzazione dei registri di conduzione e della manutenzione impianti: registro interattivo con toggle firmato/non firmato, flusso operativo, architettura funzionale, scenari con turni, firme e gate, infrastruttura tecnologica e il trust "Utilizzata da Akerus S.c.a.r.l."
-* **CV** — le pagine `cv/` sono disponibili in inglese, italiano e spagnolo (`index.html`, `index_it.html`, `index_es.html`) con selettore a tre bandiere e la sezione Licenze e Certificazioni: 25 badge Claude Academy con anteprime e link alle pagine ufficiali di verifica.
+* **CV** — Disponibile in inglese (`cv/index.html`), italiano (`it/cv/index.html`) e spagnolo (`es/cv/index.html`), con selettore a tre bandiere e la sezione Licenze e Certificazioni: 39 badge di certificazione (OpenAI e Anthropic) con anteprime e link alle pagine ufficiali di verifica. I vecchi indirizzi `cv/index_it.html` e `cv/index_es.html` reindirizzano alle nuove pagine.
 
 ---
 
@@ -47,13 +47,39 @@ Ogni progetto ha poi una pagina dedicata, con tema chiaro/scuro e supporto per i
 | Ambito | Tecnologie |
 |---|---|
 | **Markup** | HTML5 semantico |
-| **Stile** | TailwindCSS (CDN) + `style.css` personalizzato (palette Grok chiara e scura, chrome Liquid Glass, token, animazioni, tab, pannelli demo, gallery), con CSS dedicati per le pagine progetto e per il CV |
-| **Interattività** | JavaScript vanilla (`script.js`: animazioni allo scroll, navbar che si nasconde scorrendo, tab, gallery swap, micro-interazioni e mini-demo nelle card, menu mobile, toggle tema chiaro/scuro e lingua IT/EN/ES con persistenza), più `cv/script.js` per la toolbar del CV |
-| **Tipografia** | Inter (corpo), Inter Tight (display) e Geist Mono (etichette) self-hosted nel sito; il CV carica Inter da Google Fonts |
-| **Icone** | Lucide self-hosted nel sito (da CDN nel CV) + Iconify (CDN) |
-| **CV** | Pagine `cv/` EN/IT/ES con 25 badge Claude Academy (`images/badges/`) e link di verifica, stampa ottimizzata |
+| **Stile** | TailwindCSS precompilato in fase di build (`assets/tailwind.css`, nessun CDN a runtime) + `style.css` personalizzato (palette Grok chiara e scura, chrome Liquid Glass, token, animazioni, tab, pannelli demo), con CSS dedicati per le pagine progetto e per il CV |
+| **Interattività** | JavaScript vanilla modulare in `src/scripts/` (core condiviso + moduli per pagina), compilato in bundle dedicati `assets/js/<pagina>.js`: animazioni allo scroll, navbar, tab, mini-demo interattive, menu mobile e toggle tema; `cv/script.js` per la toolbar del CV. Le traduzioni sono generate in fase di build: nessun dizionario linguistico nel JavaScript |
+| **Tipografia** | Inter (corpo), Inter Tight (display) e Geist Mono (etichette) self-hosted nel sito e nel CV (`fonts/`), nessun Google Fonts a runtime |
+| **Icone** | Solo quelle usate (98 Lucide + 33 Solar/Simple Icons) incorporate come SVG inline in fase di build da `src/icons/`: nessuna libreria o CDN di icone a runtime (`vendor/lucide.min.js` resta solo come sorgente per `scripts/extract-icons.mjs`) |
+| **CV** | Pagine EN/IT/ES (`cv/`, `it/cv/`, `es/cv/`) con 39 badge di certificazione (`images/badges/`), link di verifica e stampa ottimizzata |
+| **Build** | Node.js + Nunjucks (template e partial condivisi) + Tailwind CLI; pagine, bundle JS, `sitemap.xml` e `404.html` sono generati con `npm run build` e committati |
+| **SEO** | URL dedicati per lingua con `hreflang` e `x-default`, `canonical`, Open Graph/Twitter con immagini 1200×630 (`images/og/`), `sitemap.xml`, `robots.txt` e dati strutturati JSON-LD |
 | **Analytics** | Google Analytics 4, caricato solo dopo consenso GDPR esplicito |
-| **Hosting** | GitHub Pages (statico, senza build) |
+| **Hosting** | GitHub Pages (statico: serve l'output già generato e committato) |
+
+---
+
+## 🧭 Sviluppo, build e test
+
+I sorgenti vivono in `src/`:
+
+* `src/templates/` — layout e partial condivisi (header, footer, banner cookie, 404, redirect)
+* `src/pages/` — contenuto delle pagine (inglese) e dei CV nelle tre lingue
+* `src/data/` — metadati delle pagine, URL e dizionari di traduzione
+* `src/scripts/` — moduli JavaScript (core condiviso, moduli condivisi e moduli per pagina)
+* `src/icons/` e `src/styles/` — icone usate e sorgente Tailwind
+
+Le pagine HTML finali (`index.html`, `it/`, `es/`, `projects/`, `cv/`), `assets/tailwind.css`, `assets/js/*.js`, `sitemap.xml` e `404.html` sono **generati** da `npm run build` e committati: non vanno modificati a mano.
+
+```bash
+npm install      # dipendenze di sviluppo (Tailwind CLI, Nunjucks, test)
+npm run build    # rigenera pagine, bundle JS, CSS, sitemap, redirect e 404
+npm test         # smoke test funzionali + controlli anteprime, self-hosting, accessibilità, i18n
+```
+
+I test usano Chrome/Chromium headless (via `puppeteer-core`): su macOS viene rilevato automaticamente Google Chrome, altrimenti impostare `CHROME_PATH`.
+
+Per rigenerare le immagini social: `node scripts/generate-og.mjs`. Per riestrarre le icone usate: `node scripts/extract-icons.mjs`.
 
 ---
 
@@ -62,7 +88,7 @@ Ogni progetto ha poi una pagina dedicata, con tema chiaro/scuro e supporto per i
 * Il sito **non raccoglie dati personali propri** e non usa cookie di profilazione.
 * Le statistiche Google Analytics 4 (ID `G-2M6V79H761`) sono anonime e partono **solo dopo il consenso esplicito** dell'utente, tramite il banner personalizzato in `banner/`.
 * Il consenso è revocabile in qualsiasi momento dal link "Cookie preferences" nel footer del sito.
-* Font (Inter, Inter Tight, Geist Mono) e icone (Lucide) della pagina principale sono self-hosted: nessuna chiamata esterna a Google Fonts o CDN di icone. Le pagine in `cv/` usano invece Tailwind, Lucide e Google Fonts da CDN.
+* Tutte le risorse del sito (font, icone, CSS, JavaScript, immagini) sono servite localmente: aprire una pagina non genera chiamate a CDN, Google Fonts o API di icone. L'unica risorsa esterna è Google Analytics 4, caricata **solo dopo il consenso esplicito**. I link esterni (LinkedIn, GitHub, WhatsApp, email) vengono contattati solo se l'utente ci clicca sopra.
 
 **Licenza:** vedi [LICENSE](LICENSE) per i dettagli.
 

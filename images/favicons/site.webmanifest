@@ -1,6 +1,9 @@
 {
     "name": "Alex Di Paolo — Software Developer & IT System Designer",
     "short_name": "Alex Portfolio",
+    "description": "Portfolio of Alex Di Paolo: projects, method and contacts.",
+    "start_url": "../../",
+    "scope": "../../",
     "icons": [
         {
             "src": "android_chrome_192x192.png",
@@ -13,7 +16,7 @@
             "type": "image/png"
         }
     ],
-    "theme_color": "#09090b",
-    "background_color": "#09090b",
+    "theme_color": "#f8f8f6",
+    "background_color": "#f8f8f6",
     "display": "standalone"
 }

@@ -258,6 +258,29 @@ body {
     border-radius: 999px;
 }
 
+/* Skip link: hidden until focused with the keyboard, then pinned top-left. */
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-250%);
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--ivory);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    box-shadow: var(--elevation-strong);
+    transition: transform 0.18s ease;
+}
+.skip-link:focus {
+    transform: translateY(0);
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+}
+
 /* ============================================================
    3. HEADER & NAV
    Liquid Glass floating bar: translucent fill, 24px blur + saturation,
@@ -380,6 +403,7 @@ header.site-header > div:first-of-type > nav ul {
 
 .icon-pill {
     display: inline-flex;
+    text-decoration: none;
     height: 2.5rem;
     width: 2.5rem;
     flex-shrink: 0;
@@ -1568,7 +1592,7 @@ html[data-theme="dark"] .kairos-window .kairos-tile[aria-pressed="true"] {
 
 /* Iconify icons render at 1em inside the host: force 20px so they fill and
    centre perfectly inside the 40px circles (WhatsApp, LinkedIn, GitHub). */
-.channel-card iconify-icon {
+.channel-card .iconify-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;

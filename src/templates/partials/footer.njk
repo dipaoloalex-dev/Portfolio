@@ -1,0 +1,81 @@
+<!-- ===== Footer ===== -->
+    <footer class="mx-auto mt-20 w-full max-w-[1200px] px-6 pb-10 sm:mt-24 sm:px-8">
+        <div aria-hidden="true" class="section-rule mb-0"></div>
+
+        <!-- Top strip -->
+        <div class="flex flex-col gap-3 border-b border-border py-5 text-[14px] leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+            <p class="min-w-0 text-pretty"><span class="font-medium text-primary" data-i18n="footer.stripTitle">Have a project in mind?</span> <span class="text-secondary" data-i18n="footer.stripSub">Let's talk about your next platform.</span></p>
+            <div class="flex shrink-0 items-center gap-x-6">
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="arrow-link"><span data-i18n="footer.email">Email</span><i data-lucide="arrow-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+                <a href="{{ url('cv') }}" class="arrow-link"><span data-i18n="nav.cv">CV</span><i data-lucide="arrow-up-right" class="arrow-icon h-3.5 w-3.5" stroke-width="2"></i></a>
+            </div>
+        </div>
+
+        <!-- Main footer grid -->
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 pt-10 lg:grid-cols-[minmax(0,1.3fr)_1px_minmax(0,4fr)]">
+            <!-- Brand column -->
+            <div class="flex flex-col gap-6">
+                {% if page.kind == 'home' %}
+                <a href="#home" aria-label="Alex Di Paolo — Home" class="inline-flex items-center gap-2.5 text-primary">
+                {% else %}
+                <a href="{{ url('index') }}" aria-label="Alex Di Paolo — Portfolio" class="inline-flex items-center gap-2.5 text-primary">
+                {% endif %}
+                    <img src="{{ asset('images/avatar.png') }}" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
+                    <span class="font-mono text-[17px] uppercase leading-none tracking-[0.02em]">Alex Di Paolo</span>
+                </a>
+                <p class="max-w-[26ch] text-[14px] leading-6 text-secondary" data-i18n="footer.desc">Software Developer &amp; IT System Designer based in Naples, Italy.</p>
+            </div>
+
+            <div aria-hidden="true" class="hidden bg-border lg:block"></div>
+
+            <!-- Link columns -->
+            <div class="grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col1">Projects</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        {% for pid in PROJECT_ORDER %}
+                        <li><a href="{{ url(pid) }}" class="footer-link">{{ PROJECT_LABELS[pid] }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col4">Contact</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="footer-link">Email</a></li>
+                        <li><a href="https://wa.me/393314643804" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a></li>
+                        <li><a href="https://www.linkedin.com/in/alex-di-paolo" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
+                        <li><a href="https://github.com/dipaoloalex-dev" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[13.5px] font-medium leading-6 text-primary" data-i18n="footer.col5">Site</p>
+                    <ul class="mt-2.5 flex flex-col gap-1">
+                        {% if page.kind == 'home' %}
+                        <li><a href="#home" class="footer-link" data-i18n="nav.home">Home</a></li>
+                        <li><a href="#projects" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+                        <li><a href="#process" class="footer-link" data-i18n="nav.process">Method</a></li>
+                        <li><a href="#contact" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+                        {% else %}
+                        <li><a href="{{ url('index') }}#home" class="footer-link" data-i18n="nav.home">Home</a></li>
+                        <li><a href="{{ url('index') }}#projects" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+                        <li><a href="{{ url('index') }}#process" class="footer-link" data-i18n="nav.process">Method</a></li>
+                        <li><a href="{{ url('index') }}#contact" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-[13px] leading-5 text-secondary sm:flex-row sm:items-center sm:justify-between">
+            <p data-i18n="footer.rights">© 2026 Alex Di Paolo. All rights reserved.</p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <button type="button" class="footer-link cursor-pointer underline underline-offset-2" onclick="window.CookieConsent && window.CookieConsent.openPreferences()" data-i18n="footer.cookies">Cookie preferences</button>
+                {% if page.kind == 'home' %}
+                <a href="#home" class="footer-link inline-flex items-center gap-1" data-i18n="footer.top">Back to top</a>
+                {% else %}
+                <a href="#main-content" class="footer-link inline-flex items-center gap-1" data-i18n="footer.top">Back to top</a>
+                {% endif %}
+            </div>
+        </div>
+    </footer>

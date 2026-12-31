@@ -1,0 +1,100 @@
+/**
+ * Generates 1200x630 social preview images into images/og/.
+ * Cards are rendered with headless Chrome using the same self-hosted fonts
+ * and palette as the site. Run: node scripts/generate-og.mjs
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { launchBrowser } from "../tests/lib/browser.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = path.join(ROOT, "images", "og");
+fs.mkdirSync(OUT, { recursive: true });
+
+const base64 = (file) => fs.readFileSync(path.join(ROOT, file)).toString("base64");
+const inter = base64("fonts/inter-latin.woff2");
+const interTight = base64("fonts/intertight-latin.woff2");
+const geistMono = base64("fonts/geistmono-latin.woff2");
+const avatar = base64("images/avatar.png");
+
+// Add localized entries here when new language variants are needed.
+export const OG_CARDS = [
+    { id: "home", eyebrow: "Portfolio", title: "Software that moves<br>your business forward.", subtitle: "Projects, method and contacts.", url: "dipaoloalex-dev.github.io/Portfolio" },
+    { id: "athena", eyebrow: "Project · Athena", title: "Athena", subtitle: "Multi-tenant museum pass & access platform", url: "…/Portfolio/projects/athena/" },
+    { id: "skyfly", eyebrow: "Project · SkyFly", title: "SkyFly", subtitle: "Vertical ERP for aeronautical spare parts", url: "…/Portfolio/projects/skyfly/" },
+    { id: "easywork", eyebrow: "Project · Easy Work", title: "Easy Work", subtitle: "Business management platform", url: "…/Portfolio/projects/easywork/" },
+    { id: "akerus", eyebrow: "Project · Akerus", title: "Akerus", subtitle: "Digital operating logs & plant maintenance", url: "…/Portfolio/projects/akerus/" },
+    { id: "esgate", eyebrow: "Project · ESGATE", title: "ESGATE", subtitle: "ESG rule engine & verifiable assessment", url: "…/Portfolio/projects/esgate/" },
+    { id: "kairos", eyebrow: "Project · Kairos Tech Lab", title: "Kairos Tech Lab", subtitle: "Corporate website, privacy & ISO 27001 letterhead", url: "…/Portfolio/projects/kairos/" },
+    { id: "autotriage", eyebrow: "Project · AutoTriage NLP", title: "AutoTriage NLP", subtitle: "Intelligent support ticket triage", url: "…/Portfolio/projects/autotriage/" },
+    { id: "cv", eyebrow: "Curriculum Vitae", title: "Alex Di Paolo", subtitle: "Software Developer · IT System Designer", url: "dipaoloalex-dev.github.io/Portfolio/cv/" },
+];
+
+function cardHtml(card) {
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'Inter'; font-weight: 400; src: url(data:font/woff2;base64,${inter}) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 200 800; src: url(data:font/woff2;base64,${interTight}) format('woff2'); }
+@font-face { font-family: 'Geist Mono'; font-weight: 400 600; src: url(data:font/woff2;base64,${geistMono}) format('woff2'); }
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; }
+body {
+  font-family: 'Inter', sans-serif; color: #0a0a0a;
+  background: #f8f8f6; position: relative; overflow: hidden;
+}
+.ring { position: absolute; right: -170px; top: -150px; width: 560px; height: 560px; border-radius: 50%;
+  border: 1px solid rgba(10,10,10,.10); box-shadow: 0 0 0 60px rgba(16,132,254,.035), 0 0 0 120px rgba(255,106,0,.03); }
+.ring::after { content: ""; position: absolute; inset: 150px; border-radius: 50%; border: 1px solid rgba(10,10,10,.09); }
+.frame { position: absolute; inset: 26px; border: 1px solid #e6e5e3; border-radius: 28px; background: rgba(253,252,251,.72); padding: 44px 56px; display: flex; flex-direction: column; justify-content: space-between; }
+.top { display: flex; align-items: center; gap: 14px; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.who { font-family: 'Geist Mono', monospace; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+.role { font-size: 14px; color: #7e7a74; margin-top: 3px; }
+.eyebrow { font-family: 'Geist Mono', monospace; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; color: #7e7a74; margin-bottom: 16px; }
+h1 { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 560; font-size: 78px; line-height: 1.0; letter-spacing: -0.025em; max-width: 900px; }
+h1.small { font-size: 92px; }
+.sub { font-size: 26px; color: #4a4743; margin-top: 20px; max-width: 820px; line-height: 1.32; letter-spacing: -0.01em; }
+.bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e6e5e3; padding-top: 18px; font-family: 'Geist Mono', monospace; font-size: 15px; color: #7e7a74; letter-spacing: .02em; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1084fe; margin-right: 10px; }
+</style>
+</head>
+<body>
+  <div class="ring"></div>
+  <div class="frame">
+    <div class="top">
+      <img class="avatar" src="data:image/png;base64,${avatar}" alt="">
+      <div><div class="who">Alex Di Paolo</div><div class="role">Software Developer · IT System Designer</div></div>
+    </div>
+    <div>
+      <div class="eyebrow">${card.eyebrow}</div>
+      <h1 class="${card.id === "home" ? "" : "small"}">${card.title}</h1>
+      <div class="sub">${card.subtitle}</div>
+    </div>
+    <div class="bottom"><span><span class="dot"></span>${card.url}</span><span>Software · Architecture · SDLC</span></div>
+  </div>
+</body>
+</html>`;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+    const browser = await launchBrowser();
+    try {
+        const page = await browser.newPage();
+        await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
+        for (const card of OG_CARDS) {
+            await page.setContent(cardHtml(card), { waitUntil: "load" });
+            await page.evaluate(() => document.fonts.ready);
+            await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+            await page.screenshot({ path: path.join(OUT, `${card.id}.png`), type: "png" });
+            console.log(`images/og/${card.id}.png`);
+        }
+    } finally {
+        await browser.close();
+    }
+}
+
+export { cardHtml };
