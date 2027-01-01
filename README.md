@@ -19,9 +19,9 @@
 
 ## 👋 Chi Sono
 
-Sono **Alex Di Paolo**, Software Developer e IT System Designer di Napoli, Italia. Progetto e sviluppo ecosistemi web complessi in contesti ingegneristici, gestendo **l'intero ciclo di vita del software (SDLC)** — dall'architettura al rilascio in produzione.
+Sono **Alex Di Paolo**, Software Developer e IT System Designer in **Netcaring** a Napoli. Progetto piattaforme web e software gestionali su misura per aziende ed enti: dalla progettazione allo sviluppo, fino al rilascio in produzione.
 
-Realizzo piattaforme gestionali su misura, coniugando solidità strutturale, scalabilità, interoperabilità e un'ottima esperienza utente finale. Attualmente in **Netcaring s.r.l.**, laureato con **110 e lode** in Informatica per le Aziende Digitali (L-31).
+Mi sono laureato con **110 e lode** in Informatica per le Aziende Digitali (L-31) e dal settembre 2025 lavoro in **Netcaring s.r.l.**
 
 ---
 
@@ -73,9 +73,9 @@ Si modifica solo ciò che sta in `src/` (e gli strumenti in `scripts/`). Tutto i
 * `src/scripts/` — moduli JavaScript (`core/`, `shared/`, `pages/`) e script standalone (`standalone/`: banner cookie e toolbar CV)
 * `src/styles/` — `tailwind.css` (entry Tailwind), `main.css`, `banner/`, `cv/` e `projects/<id>/<id>.css`
 * `src/assets/` — font self-hosted (`fonts/`) e immagini sorgente (`images/`: avatar, badges, favicons)
-* `src/icons/` — dati delle sole icone usate (estratte dai bundle di build)
+* `src/icons/` — dati delle sole icone usate (estratte da Lucide e Iconify)
 * `scripts/vendor/lucide.min.js` — sorgente usata solo da `scripts/extract-icons.mjs`, mai servita dal sito
-* `scripts/` — `build.mjs`, `generate-og.mjs`, `extract-icons.mjs`
+* `scripts/` — `build.mjs`, `generate-og.mjs`, `extract-icons.mjs` e `lib/browser.mjs` (helper per Chrome headless)
 
 **Output generati o copiati dalla build (committati, serviti da GitHub Pages):**
 
