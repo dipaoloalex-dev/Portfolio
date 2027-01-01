@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import nunjucks from "nunjucks";
 import * as cheerio from "cheerio";
-import { SITE, LANGS, LANG_META, PAGES, PROJECT_ORDER, PROJECT_LABELS, pageOutputPath } from "../src/data/pages.mjs";
+import { SITE, LANGS, LANG_META, PAGES, PROJECT_ORDER, PROJECT_LABELS, pageOutputPath, pageOgImage } from "../src/data/pages.mjs";
 import translations from "../src/data/translations.json" with { type: "json" };
 import lucideIcons from "../src/icons/lucide.json" with { type: "json" };
 import iconifyIcons from "../src/icons/iconify.json" with { type: "json" };
@@ -207,7 +207,7 @@ function renderPage(pageId, lang) {
     const outPath = pageOutputPath(page, lang);
     const helpers = makeHelpers(page, lang, outPath);
     const canonicalUrl = canonicalFor(page, lang, outPath);
-    const ogImageUrl = SITE.baseUrl + page.ogImage;
+    const ogImageUrl = SITE.baseUrl + pageOgImage(page, lang);
     const alternateLangs = LANGS.filter((l) => l !== lang);
     const alternates = LANGS.map((l) => ({
         hreflang: l,

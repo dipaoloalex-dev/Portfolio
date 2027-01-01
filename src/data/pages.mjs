@@ -203,9 +203,9 @@ export const PAGES = {
             es: "Alex Di Paolo — Software Developer y IT System Designer",
         },
         descriptions: {
-            en: "Alex Di Paolo — Software Developer and IT System Designer. Full-stack development, software architecture (SDLC) and scalable management platforms: projects, method and contacts.",
-            it: "Alex Di Paolo — Sviluppatore Software e IT System Designer. Sviluppo full-stack, architettura del software (SDLC) e piattaforme gestionali scalabili: progetti, metodo e contatti.",
-            es: "Alex Di Paolo — Software Developer y IT System Designer. Desarrollo full-stack, arquitectura de software (SDLC) y plataformas de gestión escalables: proyectos, método y contactos.",
+            en: "I'm Alex Di Paolo, a Software Developer and IT System Designer at Netcaring in Naples. I design custom web platforms and management software, from planning to release.",
+            it: "Sono Alex Di Paolo, sviluppatore software e IT System Designer in Netcaring a Napoli. Progetto piattaforme web e software gestionali su misura, dalla progettazione al rilascio.",
+            es: "Soy Alex Di Paolo, desarrollador de software e IT System Designer en Netcaring, en Nápoles. Diseño plataformas web y software de gestión a medida, del diseño a la producción.",
         },
     },
     ...Object.fromEntries(
@@ -244,6 +244,11 @@ export const PAGES = {
         },
     },
 };
+
+export function pageOgImage(page, lang) {
+    if (lang === "en") return page.ogImage;
+    return page.ogImage.replace(/\.png$/, `-${lang}.png`);
+}
 
 export function pageOutputPath(page, lang) {
     return lang === "en" ? page.base : `${lang}/${page.base}`;

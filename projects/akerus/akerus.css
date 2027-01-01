@@ -269,7 +269,7 @@ html[data-theme="dark"] .akerus-pill.is-amber { color: #facc15; }
     box-shadow: var(--elevation);
 }
 
-.akerus-side-card h4 {
+.akerus-side-card h2 {
     font-family: var(--font-mono);
     font-size: 9px;
     font-weight: 500;

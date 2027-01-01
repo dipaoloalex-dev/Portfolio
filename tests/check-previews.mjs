@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as cheerio from "cheerio";
-import { PAGES, LANGS, LANG_META, SITE, pageOutputPath } from "../src/data/pages.mjs";
+import { PAGES, LANGS, LANG_META, SITE, pageOutputPath, pageOgImage } from "../src/data/pages.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = SITE.baseUrl;
@@ -72,6 +72,11 @@ for (const page of Object.values(PAGES)) {
         }
         const image = meta(html, "property", "og:image");
         check(!!image && image.startsWith(BASE), `${rel}: og:image not absolute`);
+        const expectedImage = BASE + pageOgImage(page, lang);
+        check(image === expectedImage, `${rel}: og:image should be localized (${expectedImage})`);
+        if (lang !== "en") {
+            check(image !== BASE + pageOgImage(page, "en"), `${rel}: localized page should not reuse the English OG image`);
+        }
         check(meta(html, "property", "og:image:width") === "1200", `${rel}: og:image:width`);
         check(meta(html, "property", "og:image:height") === "630", `${rel}: og:image:height`);
         check(!!meta(html, "property", "og:image:alt"), `${rel}: missing og:image:alt`);

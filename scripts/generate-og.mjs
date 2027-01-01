@@ -1,5 +1,6 @@
 /**
- * Generates 1200x630 social preview images into images/og/.
+ * Generates 1200x630 social preview images into images/og/, one per page
+ * and language (English: <id>.png, Italian: <id>-it.png, Spanish: <id>-es.png).
  * Cards are rendered with headless Chrome using the same self-hosted fonts
  * and palette as the site. Run: node scripts/generate-og.mjs
  */
@@ -18,22 +19,87 @@ const interTight = base64("fonts/intertight-latin.woff2");
 const geistMono = base64("fonts/geistmono-latin.woff2");
 const avatar = base64("images/avatar.png");
 
-// Add localized entries here when new language variants are needed.
-export const OG_CARDS = [
-    { id: "home", eyebrow: "Portfolio", title: "Alex Di Paolo", subtitle: "Software Developer & IT System Designer based in Naples, Italy.", url: "dipaoloalex-dev.github.io/Portfolio" },
-    { id: "athena", eyebrow: "Project · Athena", title: "Athena", subtitle: "Multi-tenant museum pass & access platform", url: "…/Portfolio/projects/athena/" },
-    { id: "skyfly", eyebrow: "Project · SkyFly", title: "SkyFly", subtitle: "Vertical ERP for aeronautical spare parts", url: "…/Portfolio/projects/skyfly/" },
-    { id: "easywork", eyebrow: "Project · Easy Work", title: "Easy Work", subtitle: "Business management platform", url: "…/Portfolio/projects/easywork/" },
-    { id: "akerus", eyebrow: "Project · Akerus", title: "Akerus", subtitle: "Digital operating logs & plant maintenance", url: "…/Portfolio/projects/akerus/" },
-    { id: "esgate", eyebrow: "Project · ESGATE", title: "ESGATE", subtitle: "ESG rule engine & verifiable assessment", url: "…/Portfolio/projects/esgate/" },
-    { id: "kairos", eyebrow: "Project · Kairos Tech Lab", title: "Kairos Tech Lab", subtitle: "Corporate website, privacy & ISO 27001 letterhead", url: "…/Portfolio/projects/kairos/" },
-    { id: "autotriage", eyebrow: "Project · AutoTriage NLP", title: "AutoTriage NLP", subtitle: "Intelligent support ticket triage", url: "…/Portfolio/projects/autotriage/" },
-    { id: "cv", eyebrow: "Curriculum Vitae", title: "Alex Di Paolo", subtitle: "Software Developer · IT System Designer", url: "dipaoloalex-dev.github.io/Portfolio/cv/" },
-];
+const LANGS = ["en", "it", "es"];
+const ROLE = {
+    en: "Software Developer · IT System Designer",
+    it: "Sviluppatore Software · IT System Designer",
+    es: "Software Developer · IT System Designer",
+};
+const FOOTER = {
+    en: "Software · Architecture · SDLC",
+    it: "Software · Architettura · SDLC",
+    es: "Software · Arquitectura · SDLC",
+};
+
+// id -> localized card content. English keeps the original file names,
+// Italian/Spanish use the -it / -es suffix.
+const CARD_TEXT = {
+    home: {
+        large: true,
+        en: { eyebrow: "Portfolio", title: "Alex Di Paolo", subtitle: "Software Developer & IT System Designer based in Naples, Italy.", url: "dipaoloalex-dev.github.io/Portfolio" },
+        it: { eyebrow: "Portfolio", title: "Alex Di Paolo", subtitle: "Sviluppatore Software e IT System Designer a Napoli.", url: "dipaoloalex-dev.github.io/Portfolio/it/" },
+        es: { eyebrow: "Portfolio", title: "Alex Di Paolo", subtitle: "Software Developer y IT System Designer en Nápoles.", url: "dipaoloalex-dev.github.io/Portfolio/es/" },
+    },
+    athena: {
+        en: { eyebrow: "Project · Athena", title: "Athena", subtitle: "Multi-tenant museum pass & access platform", url: "…/Portfolio/projects/athena/" },
+        it: { eyebrow: "Progetto · Athena", title: "Athena", subtitle: "Piattaforma multi-tenant per abbonamenti e accessi museali", url: "…/Portfolio/it/projects/athena/" },
+        es: { eyebrow: "Proyecto · Athena", title: "Athena", subtitle: "Plataforma multiinquilino para abonos y accesos museísticos", url: "…/Portfolio/es/projects/athena/" },
+    },
+    skyfly: {
+        en: { eyebrow: "Project · SkyFly", title: "SkyFly", subtitle: "Vertical ERP for aeronautical spare parts", url: "…/Portfolio/projects/skyfly/" },
+        it: { eyebrow: "Progetto · SkyFly", title: "SkyFly", subtitle: "Gestionale verticale per ricambi aeronautici", url: "…/Portfolio/it/projects/skyfly/" },
+        es: { eyebrow: "Proyecto · SkyFly", title: "SkyFly", subtitle: "ERP vertical para repuestos aeronáuticos", url: "…/Portfolio/es/projects/skyfly/" },
+    },
+    easywork: {
+        en: { eyebrow: "Project · Easy Work", title: "Easy Work", subtitle: "Business management platform", url: "…/Portfolio/projects/easywork/" },
+        it: { eyebrow: "Progetto · Easy Work", title: "Easy Work", subtitle: "Piattaforma gestionale per i processi aziendali", url: "…/Portfolio/it/projects/easywork/" },
+        es: { eyebrow: "Proyecto · Easy Work", title: "Easy Work", subtitle: "Plataforma de gestión para los procesos de empresa", url: "…/Portfolio/es/projects/easywork/" },
+    },
+    akerus: {
+        en: { eyebrow: "Project · Akerus", title: "Akerus", subtitle: "Digital operating logs & plant maintenance", url: "…/Portfolio/projects/akerus/" },
+        it: { eyebrow: "Progetto · Akerus", title: "Akerus", subtitle: "Registri di conduzione e manutenzione impianti", url: "…/Portfolio/it/projects/akerus/" },
+        es: { eyebrow: "Proyecto · Akerus", title: "Akerus", subtitle: "Registros de operación y mantenimiento de plantas", url: "…/Portfolio/es/projects/akerus/" },
+    },
+    esgate: {
+        en: { eyebrow: "Project · ESGATE", title: "ESGATE", subtitle: "ESG rule engine & verifiable assessment", url: "…/Portfolio/projects/esgate/" },
+        it: { eyebrow: "Progetto · ESGATE", title: "ESGATE", subtitle: "Motore di regole ESG e fascicolo verificabile", url: "…/Portfolio/it/projects/esgate/" },
+        es: { eyebrow: "Proyecto · ESGATE", title: "ESGATE", subtitle: "Motor de reglas ESG y expediente verificable", url: "…/Portfolio/es/projects/esgate/" },
+    },
+    kairos: {
+        en: { eyebrow: "Project · Kairos Tech Lab", title: "Kairos Tech Lab", subtitle: "Corporate website, privacy & ISO 27001 letterhead", url: "…/Portfolio/projects/kairos/" },
+        it: { eyebrow: "Progetto · Kairos Tech Lab", title: "Kairos Tech Lab", subtitle: "Sito corporate, privacy e carta intestata ISO 27001", url: "…/Portfolio/it/projects/kairos/" },
+        es: { eyebrow: "Proyecto · Kairos Tech Lab", title: "Kairos Tech Lab", subtitle: "Sitio corporativo, privacidad y membrete ISO 27001", url: "…/Portfolio/es/projects/kairos/" },
+    },
+    autotriage: {
+        en: { eyebrow: "Project · AutoTriage NLP", title: "AutoTriage NLP", subtitle: "Intelligent support ticket triage", url: "…/Portfolio/projects/autotriage/" },
+        it: { eyebrow: "Progetto · AutoTriage NLP", title: "AutoTriage NLP", subtitle: "Classificazione intelligente dei ticket di supporto", url: "…/Portfolio/it/projects/autotriage/" },
+        es: { eyebrow: "Proyecto · AutoTriage NLP", title: "AutoTriage NLP", subtitle: "Clasificación inteligente de tickets de soporte", url: "…/Portfolio/es/projects/autotriage/" },
+    },
+    cv: {
+        en: { eyebrow: "Curriculum Vitae", title: "Alex Di Paolo", subtitle: "Software Developer · IT System Designer", url: "dipaoloalex-dev.github.io/Portfolio/cv/" },
+        it: { eyebrow: "Curriculum Vitae", title: "Alex Di Paolo", subtitle: "Sviluppatore Software · IT System Designer", url: "dipaoloalex-dev.github.io/Portfolio/it/cv/" },
+        es: { eyebrow: "Currículum Vítae", title: "Alex Di Paolo", subtitle: "Software Developer · IT System Designer", url: "dipaoloalex-dev.github.io/Portfolio/es/cv/" },
+    },
+};
+
+export const OG_CARDS = [];
+for (const [id, entry] of Object.entries(CARD_TEXT)) {
+    for (const lang of LANGS) {
+        OG_CARDS.push({
+            id,
+            lang,
+            file: lang === "en" ? `${id}.png` : `${id}-${lang}.png`,
+            large: !!entry.large,
+            role: ROLE[lang],
+            footer: FOOTER[lang],
+            ...entry[lang],
+        });
+    }
+}
 
 function cardHtml(card) {
     return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${card.lang}">
 <head>
 <meta charset="utf-8">
 <style>
@@ -67,14 +133,14 @@ h1.small { font-size: 92px; }
   <div class="frame">
     <div class="top">
       <img class="avatar" src="data:image/png;base64,${avatar}" alt="">
-      <div><div class="who">Alex Di Paolo</div><div class="role">Software Developer · IT System Designer</div></div>
+      <div><div class="who">Alex Di Paolo</div><div class="role">${card.role}</div></div>
     </div>
     <div>
       <div class="eyebrow">${card.eyebrow}</div>
-      <h1 class="${card.id === "home" ? "" : "small"}">${card.title}</h1>
+      <h1 class="${card.large ? "" : "small"}">${card.title}</h1>
       <div class="sub">${card.subtitle}</div>
     </div>
-    <div class="bottom"><span><span class="dot"></span>${card.url}</span><span>Software · Architecture · SDLC</span></div>
+    <div class="bottom"><span><span class="dot"></span>${card.url}</span><span>${card.footer}</span></div>
   </div>
 </body>
 </html>`;
@@ -89,8 +155,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
             await page.setContent(cardHtml(card), { waitUntil: "load" });
             await page.evaluate(() => document.fonts.ready);
             await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-            await page.screenshot({ path: path.join(OUT, `${card.id}.png`), type: "png" });
-            console.log(`images/og/${card.id}.png`);
+            await page.screenshot({ path: path.join(OUT, card.file), type: "png" });
+            console.log(`images/og/${card.file}`);
         }
     } finally {
         await browser.close();

@@ -45,14 +45,21 @@ for (const page of [...PORTFOLIO, ...CVS]) {
     check(skip.length === 1, `${page}: missing skip link as first body child`);
     const target = (skip.attr("href") || "").replace(/^#/, "");
     check(target && $(`#${target}`).length === 1, `${page}: skip link target #${target} missing`);
-    // Heading hierarchy never skips a level (CV pages were the ones with the h1 -> h3 jump).
-    if (page.startsWith("cv/")) {
-        const levels = $("h1,h2,h3,h4,h5,h6").map((_, el) => Number(el.tagName.slice(1))).get();
-        let ok = levels.length > 0 && levels[0] === 1;
-        for (let i = 1; i < levels.length; i += 1) {
-            if (levels[i] > levels[i - 1] + 1) ok = false;
-        }
-        check(ok, `${page}: heading levels jump (${levels.join(",")})`);
+    // Heading hierarchy never skips a level on any page.
+    const levels = $("h1,h2,h3,h4,h5,h6").map((_, el) => Number(el.tagName.slice(1))).get();
+    let ok = levels.length > 0 && levels[0] === 1;
+    for (let i = 1; i < levels.length; i += 1) {
+        if (levels[i] > levels[i - 1] + 1) ok = false;
+    }
+    check(ok, `${page}: heading levels jump (${levels.join(",")})`);
+
+    // Theme control is a labelled switch, not an ambiguous aria-pressed button.
+    const themeBtn = $("#themeBtn");
+    if (themeBtn.length) {
+        check(themeBtn.attr("role") === "switch", `${page}: theme button should be role=switch`);
+        check(["true", "false"].includes(themeBtn.attr("aria-checked") || ""), `${page}: theme switch needs aria-checked`);
+        check((themeBtn.attr("aria-label") || "").trim().length > 0, `${page}: theme switch needs an accessible label`);
+        check(themeBtn.attr("aria-pressed") === undefined, `${page}: theme switch should not use aria-pressed`);
     }
 }
 
@@ -119,6 +126,31 @@ try {
         check(!(await page.$eval("#cookiePreferences", (el) => el.classList.contains("is-visible"))), "Escape should close the cookie dialog");
         const restored = await page.evaluate(() => document.activeElement && document.activeElement.getAttribute("onclick") || "");
         check(restored.includes("openPreferences"), `focus should return to opener (got ${restored})`);
+        await page.close();
+    }
+
+    // Theme switch exposes aria-checked in sync with the active theme.
+    {
+        const { page } = await newTrackedPage(browser, { viewport: { width: 1280, height: 900 } });
+        await page.goto(`${server.base}it/index.html`, { waitUntil: "networkidle0" });
+        const initial = await page.evaluate(() => {
+            const btn = document.getElementById("themeBtn");
+            return { role: btn.getAttribute("role"), checked: btn.getAttribute("aria-checked"), label: btn.getAttribute("aria-label"), theme: document.documentElement.dataset.theme };
+        });
+        check(initial.role === "switch" && initial.checked === "false" && initial.theme === "light", `theme switch initial state ${JSON.stringify(initial)}`);
+        check(initial.label === "Tema scuro", `theme switch label should be localized (${initial.label})`);
+        await page.click("#themeBtn");
+        const dark = await page.evaluate(() => ({
+            checked: document.getElementById("themeBtn").getAttribute("aria-checked"),
+            theme: document.documentElement.dataset.theme,
+        }));
+        check(dark.checked === "true" && dark.theme === "dark", "theme switch aria-checked follows dark mode");
+        await page.click("#themeBtn");
+        const light = await page.evaluate(() => ({
+            checked: document.getElementById("themeBtn").getAttribute("aria-checked"),
+            theme: document.documentElement.dataset.theme,
+        }));
+        check(light.checked === "false" && light.theme === "light", "theme switch aria-checked follows light mode");
         await page.close();
     }
 

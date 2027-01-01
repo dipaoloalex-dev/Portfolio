@@ -61,5 +61,33 @@ for (const lang of ["en", "it", "es"]) {
     check(statuses.filter((s) => s === exp.statusThesis).length === 1, `${rel}: AutoTriage needs "${exp.statusThesis}"`);
 }
 
+// CV badge optimisation: all badges are small WebP files, PNG originals removed.
+const badgeDir = path.join(ROOT, "images/badges");
+const badgeFiles = fs.readdirSync(badgeDir);
+const webpBadges = badgeFiles.filter((f) => f.endsWith(".webp"));
+check(webpBadges.length === 39, `expected 39 WebP badges, found ${webpBadges.length}`);
+check(badgeFiles.filter((f) => f.endsWith(".png")).length === 0, "old PNG badges should be removed");
+check(badgeFiles.filter((f) => f.endsWith(".pdf")).length === 0, "PDF certificates should not be needed once cards link to official verification pages");
+const badgeBytes = webpBadges.reduce((sum, f) => sum + fs.statSync(path.join(badgeDir, f)).size, 0);
+check(badgeBytes < 1.5 * 1024 * 1024, `WebP badges should stay under 1.5 MB (got ${Math.round(badgeBytes / 1024)} KB)`);
+for (const lang of ["en", "it", "es"]) {
+    const rel = pageOutputPath({ id: "cv", base: "cv/index.html" }, lang);
+    const $cv = cheerio.load(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+    const imgs = $cv("img[src*='images/badges/']");
+    check(imgs.length === 39, `${rel}: expected 39 badge images`);
+    check(imgs.toArray().every((el) => ($cv(el).attr("src") || "").endsWith(".webp")), `${rel}: badge images should all be WebP`);
+    check(imgs.toArray().every((el) => $cv(el).attr("loading") === "lazy"), `${rel}: badges should keep lazy loading`);
+    check($cv("a.badge-card").length === 39, `${rel}: all 39 badge cards should be clickable links`);
+    const verificationLinks = {
+        "openai_apply_ai_at_work": "https://oaiacademy.credential.net/fa5e0483-0b27-4c0d-97fd-e6374a6395a6#acc.2Oj7ZPox",
+        "openai_openai_api": "https://oaiacademy.credential.net/826cff2f-f0a8-4b2a-8efa-e69c1d0621b1#acc.BGJwrzoS",
+    };
+    for (const [badge, url] of Object.entries(verificationLinks)) {
+        const link = $cv(`a.badge-card[href="${url}"]`);
+        check(link.length === 1 && link.attr("target") === "_blank" && (link.attr("rel") || "").includes("noopener"), `${rel}: ${badge} card should link to its oaiacademy credential page`);
+        check(link.find(`img[src$="${badge}.webp"]`).length === 1, `${rel}: ${badge} card should keep the lightweight WebP preview`);
+    }
+}
+
 console.log(`\n${passed} checks passed, ${failures.length} failed`);
 if (failures.length) process.exit(1);

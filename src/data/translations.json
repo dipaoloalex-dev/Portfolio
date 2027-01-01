@@ -1592,7 +1592,8 @@
     "short.architecture": "Architettura",
     "short.scenarios": "Scenari",
     "short.infrastructure": "Infrastruttura",
-    "short.contact": "Contatti"
+    "short.contact": "Contatti",
+    "theme.label": "Tema scuro"
   },
   "es": {
     "nav.home": "Inicio",
@@ -3187,7 +3188,8 @@
     "short.architecture": "Arquitectura",
     "short.scenarios": "Escenarios",
     "short.infrastructure": "Infraestructura",
-    "short.contact": "Contacto"
+    "short.contact": "Contacto",
+    "theme.label": "Tema oscuro"
   },
   "en_extra": {
     "theme.toLight": "Switch to light theme",
@@ -4594,6 +4596,7 @@
     "short.architecture": "Architecture",
     "short.scenarios": "Scenarios",
     "short.infrastructure": "Infrastructure",
-    "short.contact": "Contact"
+    "short.contact": "Contact",
+    "theme.label": "Dark theme"
   }
 }

@@ -668,7 +668,7 @@ html[data-theme="dark"] .kairos-glow {
     stroke-width: 1.8;
 }
 
-.kairos-service-card h4 {
+.kairos-service-card h3 {
     margin-top: 5px;
     color: var(--k-navy);
     font-size: 7.2px;
@@ -1060,7 +1060,7 @@ html[data-theme="dark"] .kairos-glow {
     margin-top: 9px;
 }
 
-.kairos-privacy-item h4 {
+.kairos-privacy-item h3 {
     color: var(--k-navy);
     font-size: 6.6px;
     font-weight: 650;

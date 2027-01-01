@@ -2,8 +2,8 @@
    THEME TOGGLE (dark / light)
    Uses the light and dark palettes via <html data-theme="...">.
    Light is the default; the choice is persisted in localStorage
-   ("portfolio-theme-v2"). Labels are localized at build time via
-   data-label-light / data-label-dark on the button.
+   ("portfolio-theme-v2"). The button is a switch ("Dark theme")
+   whose aria-checked state follows the active theme.
    ============================================================ */
 (function () {
     var STORAGE_KEY = "portfolio-theme-v2";
@@ -17,12 +17,11 @@
         try { window.__portfolioTheme = theme; } catch (e) { /* ignore */ }
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute("content", theme === "light" ? "#f8f8f6" : "#131211");
-        var isLight = theme === "light";
-        btn.setAttribute("aria-pressed", String(isLight));
-        var label = isLight
-            ? btn.getAttribute("data-label-dark") || "Switch to dark theme"
-            : btn.getAttribute("data-label-light") || "Switch to light theme";
-        btn.setAttribute("aria-label", label);
+        var isDark = theme === "dark";
+        btn.setAttribute("aria-checked", String(isDark));
+        if (btn.getAttribute("aria-label")) {
+            btn.setAttribute("title", btn.getAttribute("aria-label"));
+        }
         try {
             localStorage.setItem(STORAGE_KEY, theme);
         } catch (e) {

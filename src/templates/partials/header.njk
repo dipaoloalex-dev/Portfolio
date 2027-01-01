@@ -21,7 +21,7 @@
                 <a id="langBtn" class="icon-pill ml-1" href="{{ langNextUrl }}" aria-label="{{ t('lang.action') }}" title="{{ t('lang.action') }}">
                     <span id="langFlag" aria-hidden="true">{{ LANG_META[lang].flag }}</span>
                 </a>
-                <button type="button" id="themeBtn" class="icon-pill ml-1" aria-label="{{ t('theme.toDark') }}" aria-pressed="false" data-label-dark="{{ t('theme.toDark') }}" data-label-light="{{ t('theme.toLight') }}">
+                <button type="button" id="themeBtn" class="icon-pill ml-1" role="switch" aria-checked="false" aria-label="{{ t('theme.label') }}">
                     <i data-lucide="sun" class="icon-sun h-[18px] w-[18px]" stroke-width="1.8"></i>
                     <i data-lucide="moon" class="icon-moon h-[18px] w-[18px]" stroke-width="1.8"></i>
                 </button>
