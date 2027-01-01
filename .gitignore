@@ -20,5 +20,3 @@ dist/
 .env
 .env.*
 
-# Test artifacts
-tests/.shots/

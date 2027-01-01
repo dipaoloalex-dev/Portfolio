@@ -5,11 +5,6 @@ module.exports = {
         "./src/pages/**/*.njk",
         "./src/data/translations.json",
         "./src/scripts/**/*.js",
-        "./cv/*.html",
-        "./cv/*.js",
-        "./banner/*.js",
-        "./src/templates/404.njk",
-        "./404.html",
     ],
     theme: {
         extend: {

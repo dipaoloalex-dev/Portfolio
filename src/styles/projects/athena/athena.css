@@ -1,0 +1,906 @@
+/**
+ * File: athena.css
+ * Description: Page-specific visuals for athena.html, built on top of the shared
+ *              design tokens in style.css (warm dark/light palette, hairline borders,
+ *              rounded showcase panels, Grok-inspired typography).
+ * Sections: 1. Hero stage & glow  2. Journey flow demo  3. Capability mock-ups
+ *           4. Modules, chips, operations panels  5. Suggestion widget
+ *           6. Responsive & reduced motion
+ */
+
+/* ============================================================
+   1. HERO STAGE & GLOW
+   ============================================================ */
+.hero-stage {
+    background:
+        radial-gradient(circle at 85% 0%, rgba(255, 106, 0, 0.08), transparent 55%),
+        var(--surface);
+}
+
+.athena-glow {
+    position: absolute;
+    right: -120px;
+    top: -160px;
+    width: 420px;
+    height: 420px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 106, 0, 0.22) 0%, rgba(255, 106, 0, 0) 68%);
+    filter: blur(30px);
+    pointer-events: none;
+}
+
+html[data-theme="dark"] .athena-glow {
+    background: radial-gradient(circle, rgba(255, 106, 0, 0.3) 0%, rgba(255, 106, 0, 0) 68%);
+}
+
+/* ============================================================
+   2. JOURNEY FLOW DEMO
+   ============================================================ */
+.athena-flow-step {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 0.875rem;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.35s var(--ease-out),
+        opacity 0.3s ease;
+}
+
+.athena-flow-step.is-active {
+    border-color: var(--ring-strong);
+    background: var(--background);
+    box-shadow: var(--elevation);
+    transform: translateY(-2px);
+}
+
+.athena-flow-step.is-done {
+    opacity: 0.72;
+}
+
+.flow-live-dot {
+    opacity: 0.45;
+    transition: opacity 0.2s ease;
+}
+
+[data-athena-flow].is-playing .flow-live-dot {
+    opacity: 1;
+    animation: athenaPulse 0.95s ease-in-out infinite;
+}
+
+@keyframes athenaPulse {
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* ============================================================
+   3. CAPABILITY MOCK-UPS
+   ============================================================ */
+/* Selectable channel rows reuse .feature-row / .feature-dot from style.css. */
+.feature-row {
+    font: inherit;
+    color: var(--primary);
+    text-align: left;
+}
+
+.feature-row .feature-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.touch-tile {
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s var(--ease-out);
+}
+
+/* ============================================================
+   4. MODULES, CHIPS, OPERATIONS PANELS
+   ============================================================ */
+.module-card {
+    text-decoration: none;
+    color: inherit;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.module-card:focus-visible {
+    outline: 2px solid var(--ring-focus);
+    outline-offset: 2px;
+}
+
+.module-arrow {
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.athena-chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+    padding: 0.25rem 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    line-height: 1rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.ops-panel {
+    animation: athenaPanelIn 0.35s var(--ease-out) both;
+}
+
+@keyframes athenaPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ============================================================
+   5. SUGGESTION WIDGET
+   ============================================================ */
+[data-athena-suggestion] [data-suggestion-action] {
+    cursor: pointer;
+}
+
+/* ============================================================
+   6. HOVER EFFECTS (fine pointers only)
+   ============================================================ */
+
+/* ============================================================
+   6b. PRODUCT TOUR SCREENS (portfolio-styled Athena UI)
+   Live mini-screens inspired by the Athena backoffice and API
+   portal, redrawn with portfolio tokens and sample data only.
+   ============================================================ */
+.athena-tour-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .athena-tour-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .athena-tour-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+.athena-screen-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--surface);
+    padding: 0.75rem;
+}
+
+.athena-screen {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--background);
+    box-shadow: var(--elevation);
+}
+
+.athena-screen-chrome {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 7px 10px;
+}
+
+.athena-screen-dot {
+    height: 6px;
+    width: 6px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: var(--border);
+}
+
+.athena-screen-url {
+    min-width: 0;
+    flex: 1;
+    margin-left: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+    padding: 2px 10px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    line-height: 1.3;
+    color: var(--secondary);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.athena-screen-viewport {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.athena-screen-viewport.is-compact {
+    height: 300px;
+}
+
+.athena-app-topbar {
+    display: flex;
+    height: 28px;
+    align-items: center;
+    justify-content: space-between;
+    background: #17365d;
+    padding: 0 10px;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+html[data-theme="dark"] .athena-app-topbar {
+    background: #10233d;
+}
+
+.athena-app-avatar {
+    display: flex;
+    height: 15px;
+    width: 15px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.2);
+    font-family: var(--font-mono);
+    font-size: 6px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.athena-app-shell {
+    display: flex;
+    height: calc(100% - 28px);
+}
+
+.athena-app-sidebar {
+    display: none;
+    width: 104px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+    background: var(--background);
+    padding: 6px 5px;
+}
+
+@media (min-width: 640px) {
+    .athena-app-sidebar {
+        display: block;
+    }
+}
+
+.athena-side-heading {
+    margin: 5px 4px 1px;
+    font-family: var(--font-mono);
+    font-size: 5.8px;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.athena-side-item {
+    display: block;
+    overflow: hidden;
+    border-radius: 4px;
+    padding: 1.5px 4px;
+    font-size: 7px;
+    line-height: 1.45;
+    color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.athena-side-item.is-active {
+    background: rgba(23, 54, 93, 0.12);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+html[data-theme="dark"] .athena-side-item.is-active {
+    background: rgba(16, 132, 254, 0.18);
+}
+
+.athena-app-main {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    padding: 9px;
+    background: var(--surface);
+}
+
+.athena-app-title {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--primary);
+}
+
+.athena-app-section-title {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--primary);
+}
+
+.athena-app-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 6px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.athena-app-input {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--background);
+    padding: 3px 5px;
+    font-size: 7px;
+    line-height: 1.35;
+    color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.athena-app-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    background: #17365d;
+    padding: 3px 7px;
+    font-size: 6.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.athena-app-btn.is-ghost {
+    background: transparent;
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--ring-soft);
+}
+
+html[data-theme="dark"] .athena-app-btn:not(.is-ghost) {
+    background: #2f6fb8;
+}
+
+.athena-app-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    padding: 7px;
+}
+
+.athena-app-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.athena-app-table th {
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 3px 4px;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 5.8px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.athena-app-table td {
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    padding: 4px;
+    font-size: 7px;
+    line-height: 1.35;
+    color: var(--primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.athena-app-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.athena-app-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    background: var(--surface);
+    padding: 1px 5px;
+    font-size: 6px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
+.athena-app-pill.is-blue {
+    background: rgba(16, 132, 254, 0.12);
+    color: #1084fe;
+}
+
+.athena-app-pill.is-green {
+    background: rgba(16, 185, 129, 0.14);
+    color: #047857;
+}
+
+html[data-theme="dark"] .athena-app-pill.is-green {
+    color: #4ade80;
+}
+
+.athena-app-pill.is-amber {
+    background: rgba(245, 158, 11, 0.15);
+    color: #b45309;
+}
+
+html[data-theme="dark"] .athena-app-pill.is-amber {
+    color: #fbbf24;
+}
+
+.athena-app-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+}
+
+.athena-app-tab {
+    border-radius: 5px;
+    padding: 2.5px 6px;
+    font-size: 7px;
+    line-height: 1.4;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
+.athena-app-tab.is-active {
+    background: #17365d;
+    color: #fff;
+    font-weight: 600;
+}
+
+html[data-theme="dark"] .athena-app-tab.is-active {
+    background: #2f6fb8;
+}
+
+.athena-app-chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 2px 5px;
+    font-size: 6.5px;
+    line-height: 1.3;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
+.athena-app-thumb {
+    display: flex;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+}
+
+.athena-app-monogram {
+    display: flex;
+    height: 24px;
+    width: 24px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    background: #0f766e;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.athena-app-modal-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 10, 10, 0.38);
+    padding: 12px;
+}
+
+.athena-app-modal {
+    width: min(300px, 92%);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    padding: 10px;
+    box-shadow: var(--elevation-strong);
+}
+
+.athena-app-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 7px;
+    line-height: 1.4;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.athena-app-radio::before {
+    content: "";
+    height: 7px;
+    width: 7px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--background);
+}
+
+.athena-app-radio.is-checked::before {
+    border-color: #1084fe;
+    background: radial-gradient(circle, #1084fe 0 42%, transparent 46%);
+}
+
+.athena-app-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 7px;
+    line-height: 1.4;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.athena-app-check::before {
+    content: "";
+    height: 7px;
+    width: 7px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--background);
+}
+
+.athena-app-divider {
+    height: 1px;
+    width: 100%;
+    background: var(--border);
+}
+
+.athena-app-select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--background);
+    padding: 3px 5px;
+    font-size: 7px;
+    line-height: 1.35;
+    color: var(--primary);
+}
+
+.athena-app-select::after {
+    content: "▾";
+    font-size: 6px;
+    color: var(--secondary);
+}
+
+/* API portal mini-screen */
+.athena-api-topbar {
+    display: flex;
+    height: 28px;
+    align-items: center;
+    gap: 8px;
+    background: #131211;
+    padding: 0 10px;
+    color: #fff;
+}
+
+.athena-api-brand {
+    font-family: var(--font-display);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.athena-api-badge {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 9999px;
+    padding: 1px 6px;
+    font-family: var(--font-mono);
+    font-size: 6px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.athena-api-body {
+    display: grid;
+    height: calc(100% - 28px);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 8px;
+    overflow: hidden;
+    background: var(--background);
+    padding: 10px;
+}
+
+@media (max-width: 520px) {
+    .athena-api-body {
+        grid-template-columns: 1fr;
+    }
+
+    .athena-api-detail {
+        display: none;
+    }
+}
+
+.athena-api-version {
+    border-radius: 4px;
+    background: rgba(16, 132, 254, 0.12);
+    padding: 1px 5px;
+    font-family: var(--font-mono);
+    font-size: 6px;
+    color: #1084fe;
+}
+
+.athena-api-group {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.athena-api-group-title {
+    border-bottom: 1px solid var(--border);
+    background: var(--background);
+    padding: 4px 6px;
+    font-size: 7.5px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.athena-api-endpoint {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-bottom: 1px solid var(--border);
+    padding: 3px 6px;
+    font-size: 7px;
+}
+
+.athena-api-endpoint:last-child {
+    border-bottom: 0;
+}
+
+.athena-method {
+    display: inline-flex;
+    width: 31px;
+    flex-shrink: 0;
+    justify-content: center;
+    border-radius: 3px;
+    padding: 1px 0;
+    font-family: var(--font-mono);
+    font-size: 5.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #fff;
+}
+
+.athena-method-get {
+    background: #2563eb;
+}
+
+.athena-method-post {
+    background: #059669;
+}
+
+.athena-method-put {
+    background: #d97706;
+}
+
+.athena-method-delete {
+    background: #dc2626;
+}
+
+.athena-api-path {
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 6.5px;
+    color: var(--primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.athena-api-desc {
+    max-width: 44%;
+    margin-left: auto;
+    overflow: hidden;
+    font-size: 6.5px;
+    color: var(--secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.athena-api-detail {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    padding: 7px;
+}
+
+.athena-api-code {
+    overflow: hidden;
+    border-radius: 6px;
+    background: #131211;
+    padding: 6px;
+    font-family: var(--font-mono);
+    font-size: 6px;
+    line-height: 1.5;
+    color: #d4d4d4;
+    white-space: pre;
+}
+
+/* ============================================================
+   7. RESPONSIVE & REDUCED MOTION
+   ============================================================ */
+@media (max-width: 639px) {
+    .athena-glow {
+        right: -180px;
+        top: -200px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .athena-flow-step,
+    .touch-tile,
+    .module-card,
+    .module-arrow,
+    .flow-live-dot {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .ops-panel {
+        animation: none !important;
+    }
+
+    [data-athena-flow].is-playing .flow-live-dot {
+        animation: none !important;
+        opacity: 1;
+    }
+}
+
+
+/* ============================================================
+   INTERACTIVE ATHENA WIDGETS
+   Dashboard/KPI steppers, hoverable integration rows, selectable
+   voucher card and QR zoom tweaks.
+   ============================================================ */
+.hero-stat .sky-btn {
+    width: 22px;
+    height: 18px;
+}
+
+@media (max-width: 639px) {
+    .hero-stat {
+        padding: 0.6rem;
+    }
+
+    .hero-stat .sky-value {
+        font-size: 22px;
+    }
+}
+
+/* Hover/focus highlight for integration rows (mirrors AutoTriage rows). */
+.athena-hover-row {
+    cursor: default;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s var(--ease-out);
+}
+
+.athena-hover-row:not(li) {
+    border: 1px solid transparent;
+    border-radius: 14px;
+    padding: 0.35rem 0.45rem;
+    margin: -0.35rem -0.45rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .athena-hover-row:hover,
+    .athena-hover-row:focus-visible {
+        background-color: var(--wash-2);
+        border-color: var(--ring-strong);
+        box-shadow: var(--elevation-strong);
+        outline: none;
+    }
+}
+
+.athena-hover-row:focus-visible {
+    background-color: var(--wash-2);
+    border-color: var(--ring-strong);
+    outline: none;
+}
+
+/* Voucher code card: looks selected on hover/focus. */
+.athena-select {
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s var(--ease-out);
+}
+
+.athena-select:hover,
+.athena-select:focus-visible {
+    background-color: var(--wash-2);
+    border-color: var(--ring-strong);
+    box-shadow: var(--elevation-strong);
+    outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .athena-hover-row,
+    .athena-select {
+        transition: none;
+    }
+}

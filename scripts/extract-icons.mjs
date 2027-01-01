@@ -38,7 +38,7 @@ for (const file of files) {
 }
 
 // Lucide: extract nodes from the local pinned bundle.
-const lucide = require(path.join(ROOT, "vendor", "lucide.min.js"));
+const lucide = require(path.join(ROOT, "scripts", "vendor", "lucide.min.js"));
 const toPascal = (name) => name.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
 const lucideOut = {};
 const missingLucide = [];

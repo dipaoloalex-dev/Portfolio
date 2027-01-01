@@ -1,5 +1,5 @@
 /**
- * Generates 1200x630 social preview images into images/og/, one per page
+ * Generates 1200x630 social preview images into assets/og/, one per page
  * and language (English: <id>.png, Italian: <id>-it.png, Spanish: <id>-es.png).
  * Cards are rendered with headless Chrome using the same self-hosted fonts
  * and palette as the site. Run: node scripts/generate-og.mjs
@@ -7,17 +7,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { launchBrowser } from "../tests/lib/browser.mjs";
+import { launchBrowser } from "./lib/browser.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = path.join(ROOT, "images", "og");
+const OUT = path.join(ROOT, "assets", "og");
 fs.mkdirSync(OUT, { recursive: true });
 
 const base64 = (file) => fs.readFileSync(path.join(ROOT, file)).toString("base64");
-const inter = base64("fonts/inter-latin.woff2");
-const interTight = base64("fonts/intertight-latin.woff2");
-const geistMono = base64("fonts/geistmono-latin.woff2");
-const avatar = base64("images/avatar.png");
+const inter = base64("src/assets/fonts/inter-latin.woff2");
+const interTight = base64("src/assets/fonts/intertight-latin.woff2");
+const geistMono = base64("src/assets/fonts/geistmono-latin.woff2");
+const avatar = base64("src/assets/images/avatar.png");
 
 const LANGS = ["en", "it", "es"];
 const ROLE = {
@@ -156,7 +156,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
             await page.evaluate(() => document.fonts.ready);
             await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
             await page.screenshot({ path: path.join(OUT, card.file), type: "png" });
-            console.log(`images/og/${card.file}`);
+            console.log(`assets/og/${card.file}`);
         }
     } finally {
         await browser.close();

@@ -5,14 +5,18 @@
  *   src/templates/      Nunjucks layouts and shared partials
  *   src/pages/          page content templates (English source + localized CVs)
  *   src/data/           page metadata, translations and URLs
- *   src/scripts/        JavaScript modules bundled per page
+ *   src/scripts/        JavaScript modules bundled per page + standalone scripts
  *   src/icons/          only the icons used by the site (inlined at build time)
- *   src/styles/         Tailwind entry file
- * Root assets (style.css, images/, fonts/, banner/, cv/) are served as-is.
+ *   src/styles/         Tailwind entry, global CSS, cookie banner, CV and project CSS
+ *   src/assets/         self-hosted fonts and source images (avatar, badges, favicons)
+ * Everything else at the repo root (HTML pages, style.css, banner/, cv/style.css,
+ * cv/script.js, projects/<id>/<id>.css, fonts/, images/, assets/) is generated
+ * or copied by this build. Edit the sources in src/ and run npm run build.
  *
  * Outputs (committed, served by GitHub Pages):
  *   English pages at the repo root, Italian under it/, Spanish under es/,
  *   per-page JS bundles in assets/js/, compiled Tailwind in assets/tailwind.css,
+ *   localized OG images in assets/og/, copied fonts/images/CSS/standalone JS,
  *   legacy CV redirects, 404.html, sitemap.xml.
  *
  * Usage: node scripts/build.mjs   (or npm run build)
@@ -279,6 +283,30 @@ export function buildJs() {
     }
 }
 
+export function buildStatic() {
+    const copyFile = (fromRel, toRel) => {
+        const from = path.join(ROOT, fromRel);
+        const to = path.join(ROOT, toRel);
+        fs.mkdirSync(path.dirname(to), { recursive: true });
+        fs.copyFileSync(from, to);
+    };
+    // Self-hosted fonts and source images (social images live in assets/og/).
+    fs.cpSync(path.join(ROOT, "src", "assets", "fonts"), path.join(ROOT, "fonts"), { recursive: true });
+    fs.cpSync(path.join(ROOT, "src", "assets", "images"), path.join(ROOT, "images"), { recursive: true });
+    // Global CSS, cookie banner, CV stylesheet and standalone scripts.
+    copyFile("src/styles/main.css", "style.css");
+    copyFile("src/styles/banner/cookie_banner.css", "banner/cookie_banner.css");
+    copyFile("src/scripts/standalone/cookie_banner.js", "banner/cookie_banner.js");
+    copyFile("src/styles/cv/style.css", "cv/style.css");
+    copyFile("src/scripts/standalone/cv.js", "cv/script.js");
+    // Per-project stylesheets live next to their generated HTML pages.
+    const projectStyles = path.join(ROOT, "src", "styles", "projects");
+    for (const id of fs.readdirSync(projectStyles)) {
+        const file = path.join(projectStyles, id, `${id}.css`);
+        if (fs.existsSync(file)) copyFile(path.join("src", "styles", "projects", id, `${id}.css`), path.join("projects", id, `${id}.css`));
+    }
+}
+
 export function buildPages() {
     const outputs = [];
     for (const id of Object.keys(PAGES)) {
@@ -333,11 +361,12 @@ export function buildAll() {
     const pages = buildPages();
     buildRedirects();
     buildSitemap();
+    buildStatic();
     return pages;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
     const written = buildAll();
-    console.log(`Built ${written.length} pages + 404.html, CV redirects, sitemap.xml, assets/tailwind.css, ${Object.keys(JS_BUNDLES).length} JS bundles:`);
+    console.log(`Built ${written.length} pages + 404.html, CV redirects, sitemap.xml, assets/tailwind.css, ${Object.keys(JS_BUNDLES).length} JS bundles, fonts/images/CSS/standalone scripts:`);
     for (const f of written) console.log(`  ${f}`);
 }

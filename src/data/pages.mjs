@@ -191,7 +191,7 @@ export const PAGES = {
         id: "index",
         kind: "home",
         base: "index.html",
-        ogImage: "images/og/home.png",
+        ogImage: "assets/og/home.png",
         ogAlt: {
             en: "Alex Di Paolo — Software Developer & IT System Designer",
             it: "Alex Di Paolo — Sviluppatore Software e IT System Designer",
@@ -217,7 +217,7 @@ export const PAGES = {
                 base: `projects/${id}/${id}.html`,
                 ...PROJECTS[id],
                 projectNav: PROJECT_NAV[id],
-                ogImage: `images/og/${id}.png`,
+                ogImage: `assets/og/${id}.png`,
                 titles: translations.titles[id],
             },
         ])
@@ -226,7 +226,7 @@ export const PAGES = {
         id: "cv",
         kind: "cv",
         base: "cv/index.html",
-        ogImage: "images/og/cv.png",
+        ogImage: "assets/og/cv.png",
         ogAlt: {
             en: "Alex Di Paolo — Curriculum Vitae",
             it: "Alex Di Paolo — Curriculum Vitae",

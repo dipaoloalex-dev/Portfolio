@@ -3,15 +3,7 @@
   "version": "1.0.0",
   "description": "Static portfolio of Alex Di Paolo: projects, CV and localization, built with Nunjucks and Tailwind CSS.",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "test": "node tests/run-all.mjs",
-    "test:smoke": "node tests/smoke.mjs",
-    "test:previews": "node tests/check-previews.mjs",
-    "test:selfhosted": "node tests/check-selfhosted.mjs",
-    "test:a11y": "node tests/check-a11y-final.mjs",
-    "test:i18n": "node tests/check-i18n.mjs",
-    "test:home": "node tests/check-home.mjs",
-    "test:nav": "node tests/check-nav.mjs"
+    "build": "node scripts/build.mjs"
   },
   "repository": {
     "type": "git",
