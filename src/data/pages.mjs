@@ -82,7 +82,6 @@ export const PROJECTS = {
     athena: {
         name: "Athena",
         css: "projects/athena/athena.css",
-        cssVersion: "1",
         ogAlt: {
             en: "Athena — Multi-tenant museum pass and access platform",
             it: "Athena — Piattaforma multi-tenant per abbonamenti e accessi museali",
@@ -97,7 +96,6 @@ export const PROJECTS = {
     skyfly: {
         name: "SkyFly",
         css: "projects/skyfly/skyfly.css",
-        cssVersion: "2",
         ogAlt: {
             en: "SkyFly — Vertical ERP for aeronautical spare parts",
             it: "SkyFly — Gestionale verticale per ricambi aeronautici",
@@ -112,7 +110,6 @@ export const PROJECTS = {
     easywork: {
         name: "Easy Work",
         css: "projects/easywork/easywork.css",
-        cssVersion: "1",
         ogAlt: {
             en: "Easy Work — Business management platform",
             it: "Easy Work — Piattaforma gestionale",
@@ -127,7 +124,6 @@ export const PROJECTS = {
     akerus: {
         name: "Akerus",
         css: "projects/akerus/akerus.css",
-        cssVersion: "1",
         ogAlt: {
             en: "Akerus — Digital operating logs and plant maintenance",
             it: "Akerus — Registri di conduzione e manutenzione impianti",
@@ -142,7 +138,6 @@ export const PROJECTS = {
     esgate: {
         name: "ESGATE",
         css: "projects/esgate/esgate.css",
-        cssVersion: "1",
         ogAlt: {
             en: "ESGATE — ESG rule engine and verifiable assessment",
             it: "ESGATE — Motore di regole ESG e fascicolo verificabile",
@@ -157,7 +152,6 @@ export const PROJECTS = {
     kairos: {
         name: "Kairos Tech Lab",
         css: "projects/kairos/kairos.css",
-        cssVersion: "2",
         ogAlt: {
             en: "Kairos Tech Lab — Corporate website, privacy and ISO 27001 letterhead",
             it: "Kairos Tech Lab — Sito corporate, privacy e carta intestata ISO 27001",
@@ -172,7 +166,6 @@ export const PROJECTS = {
     autotriage: {
         name: "AutoTriage NLP",
         css: "projects/autotriage/autotriage.css",
-        cssVersion: "1",
         ogAlt: {
             en: "AutoTriage NLP — Intelligent support ticket triage",
             it: "AutoTriage NLP — Classificazione intelligente dei ticket di supporto",

@@ -47,11 +47,11 @@
     <link rel="preload" href="{{ asset('fonts/inter-latin.woff2') }}" as="font" type="font/woff2" crossorigin="">
     <link rel="stylesheet" href="{{ asset('fonts/inter.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/display.css') }}">
-    <link rel="stylesheet" href="{{ asset('style.css') }}?v=34">
+    <link rel="stylesheet" href="{{ asset('style.css') }}">
     {% if page.css %}
-    <link rel="stylesheet" href="{{ asset(page.css) }}?v={{ page.cssVersion }}">
+    <link rel="stylesheet" href="{{ asset(page.css) }}">
     {% endif %}
-    <link rel="stylesheet" href="{{ asset('banner/cookie_banner.css') }}?v=6">
+    <link rel="stylesheet" href="{{ asset('banner/cookie_banner.css') }}">
     <!-- Compiled Tailwind CSS: loaded last, like the previous runtime CDN style tag, so its utilities keep precedence. -->
     <link rel="stylesheet" href="{{ asset('assets/tailwind.css') }}">
     <script type="application/ld+json">{{ jsonLd }}</script>
@@ -82,7 +82,7 @@
 {% include "partials/footer.njk" %}
 {% include "partials/cookie.njk" %}
 
-    <script src="{{ asset('banner/cookie_banner.js') }}?v=5"></script>
+    <script src="{{ asset('banner/cookie_banner.js') }}"></script>
 
 </body>
 </html>

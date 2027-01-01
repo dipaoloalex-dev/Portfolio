@@ -8,12 +8,12 @@
     <meta name="description" content="The page you are looking for does not exist.">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#f8f8f6">
-    <link rel="icon" href="{{ base }}images/favicons/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ base }}images/favicons/favicon_32x32.png">
-    <link rel="stylesheet" href="{{ base }}fonts/inter.css">
-    <link rel="stylesheet" href="{{ base }}fonts/display.css">
-    <link rel="stylesheet" href="{{ base }}style.css?v=34">
-    <link rel="stylesheet" href="{{ base }}assets/tailwind.css">
+    <link rel="icon" href="{{ v('images/favicons/favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ v('images/favicons/favicon_32x32.png') }}">
+    <link rel="stylesheet" href="{{ v('fonts/inter.css') }}">
+    <link rel="stylesheet" href="{{ v('fonts/display.css') }}">
+    <link rel="stylesheet" href="{{ v('style.css') }}">
+    <link rel="stylesheet" href="{{ v('assets/tailwind.css') }}">
 </head>
 <body class="min-h-screen bg-ivory text-primary font-sans antialiased">
     <main class="mx-auto flex min-h-screen w-full max-w-[1200px] flex-col items-center justify-center px-6 text-center">
@@ -25,8 +25,8 @@
             La página que buscas no existe o se ha movido.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-2">
-            <a href="{{ base }}index.html" class="btn btn-primary">Back to home</a>
-            <a href="{{ base }}index.html#projects" class="btn btn-ring">See the projects</a>
+            <a href="{{ v('index.html') }}" class="btn btn-primary">Back to home</a>
+            <a href="{{ v('index.html') }}#projects" class="btn btn-ring">See the projects</a>
         </div>
     </main>
 </body>

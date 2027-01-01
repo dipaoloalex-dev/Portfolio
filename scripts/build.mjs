@@ -25,6 +25,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import crypto from "node:crypto";
 import nunjucks from "nunjucks";
 import * as cheerio from "cheerio";
 import { SITE, LANGS, LANG_META, PAGES, PROJECT_ORDER, PROJECT_LABELS, pageOutputPath, pageOgImage } from "../src/data/pages.mjs";
@@ -61,9 +62,20 @@ function posixRel(fromFile, toFile) {
     return rel === "" ? "." : rel;
 }
 
+/** Content-hash query (?v=…) for local CSS/JS files so browsers never keep stale copies. */
+function assetQuery(target) {
+    const file = path.join(ROOT, target);
+    if (!/\.(css|js)$/.test(target) || !fs.existsSync(file)) return "";
+    const hash = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 10);
+    return `?v=${hash}`;
+}
+
 function makeHelpers(page, lang, outPath) {
     return {
-        asset: (target) => posixRel(outPath, target.replace(/^\/+/, "")),
+        asset: (target) => {
+            const clean = target.replace(/^\/+/, "");
+            return posixRel(outPath, clean) + assetQuery(clean);
+        },
         url: (pageId, targetLang = lang) => {
             const target = PAGES[pageId];
             if (!target) throw new Error(`Unknown page id: ${pageId}`);
@@ -261,7 +273,8 @@ function writeFile(rel, content) {
 }
 
 export function build404() {
-    writeFile("404.html", env.render("404.njk", { base: SITE.basePath }));
+    const v = (target) => SITE.basePath + target + assetQuery(target);
+    writeFile("404.html", env.render("404.njk", { base: SITE.basePath, v }));
 }
 
 export function buildCss() {
@@ -355,13 +368,13 @@ export function buildSitemap() {
 }
 
 export function buildAll() {
-    build404();
     buildCss();
     buildJs();
+    buildStatic();
+    build404();
     const pages = buildPages();
     buildRedirects();
     buildSitemap();
-    buildStatic();
     return pages;
 }
 

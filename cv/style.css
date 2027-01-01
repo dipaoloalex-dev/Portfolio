@@ -261,11 +261,32 @@ body {
     }
 }
 
-/* Right-aligned: stays at top-right like the old toolbar.
-   Only top/opacity animate when .nav-hidden is toggled. */
+/* Floating glass capsule that mirrors the portfolio navbar slab:
+   same material, same height, same pill controls inside. */
 #cvNav {
-    right: 1.5rem;
-    transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    top: 0.625rem;
+    right: 0.75rem;
+    padding: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 248, 246, 0.8) 100%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    box-shadow:
+        0 1px 2px rgba(72, 48, 12, 0.06),
+        0 12px 32px -16px rgba(72, 48, 12, 0.22),
+        0 28px 56px -32px rgba(72, 48, 12, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 0 0 1px rgba(10, 10, 10, 0.07);
+    transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, box-shadow 0.25s ease;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    #cvNav {
+        background: #ffffff;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
 }
 
 /* Hidden state: moved above the viewport, transparent, non-interactive. */
@@ -275,85 +296,62 @@ body {
     pointer-events: none;
 }
 
-/* Toolbar wrapper: just the two round controls. */
+/* Toolbar wrapper: same spacing as the main navbar icon pills. */
 .cv-nav-shell {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.25rem;
 }
 
-/* Round glass controls shared by language flag and print button. */
+/* Round glass controls shared by language flag and print button.
+   Same visual language as the .icon-pill controls in the portfolio navbar. */
 .cv-nav-flag,
 .cv-nav-print {
     display: inline-flex;
-    height: 44px;
-    width: 44px;
+    height: 2.5rem;
+    width: 2.5rem;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.72);
+    border: 0;
     border-radius: 9999px;
-    background:
-        linear-gradient(150deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.28) 48%, rgba(219, 234, 254, 0.42) 100%);
-    color: #0f172a;
+    background: rgba(10, 10, 10, 0.045);
+    color: #0a0a0a;
     cursor: pointer;
     text-decoration: none;
-    -webkit-backdrop-filter: blur(20px) saturate(190%);
-    backdrop-filter: blur(20px) saturate(190%);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.06),
-        0 0 0 1px rgba(15, 23, 42, 0.07),
-        0 2px 4px rgba(15, 23, 42, 0.06),
-        0 10px 26px -10px rgba(15, 23, 42, 0.3);
-    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        inset 0 1px 0 rgba(255, 255, 255, 0.68),
+        inset 0 0 0 1px rgba(10, 10, 10, 0.08);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .cv-nav-flag:hover,
 .cv-nav-print:hover {
-    background:
-        linear-gradient(150deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.44) 48%, rgba(219, 234, 254, 0.58) 100%);
+    background: rgba(10, 10, 10, 0.08);
     box-shadow:
-        inset 0 1px 0 #ffffff,
-        inset 0 -1px 0 rgba(15, 23, 42, 0.05),
-        0 0 0 1px rgba(15, 23, 42, 0.1),
-        0 2px 4px rgba(15, 23, 42, 0.06),
-        0 14px 30px -10px rgba(15, 23, 42, 0.36);
-    transform: translateY(-1px);
+        inset 0 1px 0 rgba(255, 255, 255, 0.68),
+        inset 0 0 0 1px rgba(10, 10, 10, 0.08);
 }
 
-@media (prefers-reduced-transparency: reduce) {
-    .cv-nav-flag,
-    .cv-nav-print {
-        background: #ffffff;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
+@media (prefers-reduced-motion: no-preference) {
+    .cv-nav-flag:active,
+    .cv-nav-print:active {
+        transform: scale(0.96);
     }
-}
-
-.cv-nav-flag:active,
-.cv-nav-print:active {
-    transform: scale(0.94);
 }
 
 .cv-nav-flag:focus-visible,
 .cv-nav-print:focus-visible {
-    outline: 2px solid rgba(37, 99, 235, 0.6);
-    outline-offset: 2px;
+    outline: none;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.68),
+        inset 0 0 0 1px rgba(10, 10, 10, 0.08),
+        0 0 0 2px rgba(37, 99, 235, 0.6);
 }
 
 .cv-flag {
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1;
-}
-
-/* Smaller hit areas on very narrow screens. */
-@media (max-width: 420px) {
-    .cv-nav-flag,
-    .cv-nav-print {
-        height: 40px;
-        width: 40px;
-    }
 }
 
 /* ============================================================

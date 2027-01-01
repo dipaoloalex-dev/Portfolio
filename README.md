@@ -99,6 +99,8 @@ npm install      # dipendenze di sviluppo (Tailwind CLI, Nunjucks, generazione i
 npm run build    # rigenera pagine, bundle JS, CSS, sitemap, redirect, 404 e copia gli asset statici
 ```
 
+La build aggiunge automaticamente un parametro `?v=<hash>` ai collegamenti locali di CSS e JavaScript (in base al contenuto del file), così dopo un aggiornamento il browser non usa versioni vecchie in cache.
+
 Per rigenerare le immagini social in `assets/og/`: `node scripts/generate-og.mjs` (usa Chrome/Chromium headless tramite `puppeteer-core`; su macOS viene rilevato automaticamente Google Chrome, altrimenti impostare `CHROME_PATH`). Per riestrarre le icone usate: `node scripts/extract-icons.mjs`.
 
 ---
