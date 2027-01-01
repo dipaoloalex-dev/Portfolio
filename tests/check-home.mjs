@@ -11,9 +11,9 @@ import { pageOutputPath } from "../src/data/pages.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const EXPECT = {
-    en: { statusThesis: "Thesis project · 2026", intro: /at Netcaring in Naples/, date: "2025–today" },
-    it: { statusThesis: "Progetto di tesi · 2026", intro: /in Netcaring a Napoli/, date: "2025–oggi" },
-    es: { statusThesis: "Proyecto de tesis · 2026", intro: /en Netcaring, en Nápoles/, date: "2025–hoy" },
+    en: { navSuite: "Platform", statusThesis: "Thesis project · 2026", intro: /at Netcaring in Naples/, date: "2025–today" },
+    it: { navSuite: "Gestionale", statusThesis: "Progetto di tesi · 2026", intro: /in Netcaring a Napoli/, date: "2025–oggi" },
+    es: { navSuite: "Gestión", statusThesis: "Proyecto de tesis · 2026", intro: /en Netcaring, en Nápoles/, date: "2025–hoy" },
 };
 let passed = 0;
 const failures = [];
@@ -51,7 +51,7 @@ for (const lang of ["en", "it", "es"]) {
     check(journey.text().includes("Netcaring") && /AutoTriage NLP/.test(journey.text()), `${rel}: journey facts`);
     check($('nav a[href="#journey"]').length >= 1, `${rel}: nav link to #journey`);
     check($('nav a[href="#suite"]').length >= 1, `${rel}: nav link to #suite`);
-    check($('nav a[href="#suite"]').first().text().trim() === "Suite", `${rel}: suite nav label`);
+    check($('nav a[href="#suite"]').first().text().trim() === exp.navSuite, `${rel}: suite nav label should be ${exp.navSuite}`);
 
     // 3. Project status labels.
     const statuses = $('[data-i18n$=".status"]').map((_, el) => $(el).text().trim()).get();

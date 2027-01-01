@@ -89,7 +89,7 @@
 
 
 
-<!-- ===== Fixed Header (#siteHeader) ===== -->
+<!-- ===== Fixed Header (#siteHeader): short project menu (Home, section anchors, Contact) ===== -->
     <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50">
         <div class="relative flex h-14 items-center justify-between gap-2 px-3">
             <a href="../../index.html" aria-label="Alex Di Paolo — Portfolio" class="header-logo flex shrink-0 items-center gap-2.5 px-2 text-primary">
@@ -99,19 +99,17 @@
 
             <nav aria-label="Kairos Tech Lab sections" class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
                 <ul class="flex items-center">
+                    <li><a href="../../index.html" class="site-nav-link nav-item" data-i18n="short.home">Home</a></li>
                     
-                    <li><a href="#overview" data-nav="overview" class="site-nav-link nav-item is-active" data-i18n="kairos.nav.overview">Presentazione</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link nav-item is-active" data-i18n="short.flow">Flusso</a></li>
                     
-                    <li><a href="#journey" data-nav="journey" class="site-nav-link nav-item" data-i18n="kairos.nav.journey">Flusso operativo</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="short.architecture">Architettura</a></li>
                     
-                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="kairos.nav.delivery">Architettura funzionale</a></li>
+                    <li><a href="#tour" data-nav="tour" class="site-nav-link nav-item" data-i18n="short.scenarios">Scenari</a></li>
                     
-                    <li><a href="#tour" data-nav="tour" class="site-nav-link nav-item" data-i18n="kairos.nav.tour">Scenari operativi</a></li>
+                    <li><a href="#techstack" data-nav="techstack" class="site-nav-link nav-item" data-i18n="short.infrastructure">Infrastruttura</a></li>
                     
-                    <li><a href="#techstack" data-nav="techstack" class="site-nav-link nav-item" data-i18n="kairos.nav.stack">Infrastruttura tecnologica</a></li>
-                    
-                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link nav-item" data-i18n="kairos.nav.project">Approfondimenti</a></li>
-                    
+                    <li><a href="../../index.html#contact" class="site-nav-link nav-item" data-i18n="short.contact">Contatti</a></li>
                 </ul>
             </nav>
 
@@ -123,9 +121,9 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lucide="sun" aria-hidden="true" class="lucide lucide-sun icon-sun h-[18px] w-[18px]"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" aria-hidden="true" class="lucide lucide-moon icon-moon h-[18px] w-[18px]"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
                 </button>
-                <a href="../../index.html#contact" class="btn btn-ring group relative ml-3.5 hidden sm:inline-flex">
-                    <span data-i18n="kairos.nav.contact">Contattami</span>
-                    <span aria-hidden="true" class="btn-fill" data-i18n="kairos.nav.contact">Contattami</span>
+                <a href="../../cv/index.html" class="btn btn-ring group relative ml-3.5 hidden sm:inline-flex">
+                    <span data-i18n="nav.cv">CV</span>
+                    <span aria-hidden="true" class="btn-fill" data-i18n="nav.cv">CV</span>
                 </a>
                 <button type="button" id="mobileMenuBtn" class="mobile-menu-btn ml-1 lg:hidden" aria-label="Apri menu" aria-expanded="false" aria-controls="mobileMenu" data-label-open="Apri menu" data-label-close="Chiudi menu">
                     <span aria-hidden="true" class="mobile-bar mobile-bar-top"></span>
@@ -137,22 +135,19 @@
         <div id="mobileMenu" class="mobile-menu lg:hidden" hidden="">
             <nav aria-label="Mobile sections" class="mx-auto w-full max-w-[1200px] px-6 pb-5 pt-1 sm:px-8">
                 <ul class="flex flex-col">
+                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="short.home">Home</a></li>
                     
-                    <li><a href="#overview" data-nav="overview" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.overview">Presentazione</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="short.flow">Flusso</a></li>
                     
-                    <li><a href="#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.journey">Flusso operativo</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="short.architecture">Architettura</a></li>
                     
-                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.delivery">Architettura funzionale</a></li>
+                    <li><a href="#tour" data-nav="tour" class="site-nav-link mobile-nav-link" data-i18n="short.scenarios">Scenari</a></li>
                     
-                    <li><a href="#tour" data-nav="tour" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.tour">Scenari operativi</a></li>
+                    <li><a href="#techstack" data-nav="techstack" class="site-nav-link mobile-nav-link" data-i18n="short.infrastructure">Infrastruttura</a></li>
                     
-                    <li><a href="#techstack" data-nav="techstack" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.stack">Infrastruttura tecnologica</a></li>
-                    
-                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.project">Approfondimenti</a></li>
-                    
-                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="kairos.nav.back">Torna alla home</a></li>
+                    <li><a href="../../index.html#contact" class="site-nav-link mobile-nav-link" data-i18n="short.contact">Contatti</a></li>
                 </ul>
-                <a href="../../index.html#contact" class="btn btn-primary mt-4 w-full" data-i18n="kairos.nav.contact">Contattami</a>
+                <a href="../../cv/index.html" class="btn btn-primary mt-4 w-full" data-i18n="nav.cv">CV</a>
             </nav>
         </div>
     </header>
@@ -859,7 +854,7 @@ return explain(risk);</code></div>
                         <li><a href="../../index.html#home" class="footer-link" data-i18n="nav.home">Home</a></li>
                         <li><a href="../../index.html#projects" class="footer-link" data-i18n="nav.projects">Progetti</a></li>
                         <li><a href="../../index.html#journey" class="footer-link" data-i18n="nav.journey">Percorso</a></li>
-                        <li><a href="../../index.html#suite" class="footer-link" data-i18n="nav.suite">Suite</a></li>
+                        <li><a href="../../index.html#suite" class="footer-link" data-i18n="nav.suite">Gestionale</a></li>
                         <li><a href="../../index.html#process" class="footer-link" data-i18n="nav.process">Metodo</a></li>
                         <li><a href="../../index.html#contact" class="footer-link" data-i18n="nav.contact">Contatti</a></li>
                         

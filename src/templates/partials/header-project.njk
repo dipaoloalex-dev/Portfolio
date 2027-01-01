@@ -1,4 +1,4 @@
-<!-- ===== Fixed Header (#siteHeader) ===== -->
+<!-- ===== Fixed Header (#siteHeader): short project menu (Home, section anchors, Contact) ===== -->
     <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50">
         <div class="relative flex h-14 items-center justify-between gap-2 px-3">
             <a href="{{ url('index') }}" aria-label="Alex Di Paolo — Portfolio" class="header-logo flex shrink-0 items-center gap-2.5 px-2 text-primary">
@@ -8,9 +8,11 @@
 
             <nav aria-label="{{ page.name }} sections" class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
                 <ul class="flex items-center">
-                    {% for item in page.nav %}
+                    <li><a href="{{ url('index') }}" class="site-nav-link nav-item" data-i18n="short.home">{{ t('short.home') }}</a></li>
+                    {% for item in page.projectNav %}
                     <li><a href="#{{ item.id }}" data-nav="{{ item.id }}" class="site-nav-link nav-item{% if loop.first %} is-active{% endif %}" data-i18n="{{ item.key }}">{{ t(item.key) }}</a></li>
                     {% endfor %}
+                    <li><a href="{{ url('index') }}#contact" class="site-nav-link nav-item" data-i18n="short.contact">{{ t('short.contact') }}</a></li>
                 </ul>
             </nav>
 
@@ -22,9 +24,9 @@
                     <i data-lucide="sun" class="icon-sun h-[18px] w-[18px]" stroke-width="1.8"></i>
                     <i data-lucide="moon" class="icon-moon h-[18px] w-[18px]" stroke-width="1.8"></i>
                 </button>
-                <a href="{{ url('index') }}#contact" class="btn btn-ring group relative ml-3.5 hidden sm:inline-flex">
-                    <span data-i18n="{{ page.id }}.nav.contact">{{ t(page.id + '.nav.contact') }}</span>
-                    <span aria-hidden="true" class="btn-fill" data-i18n="{{ page.id }}.nav.contact">{{ t(page.id + '.nav.contact') }}</span>
+                <a href="{{ url('cv') }}" class="btn btn-ring group relative ml-3.5 hidden sm:inline-flex">
+                    <span data-i18n="nav.cv">CV</span>
+                    <span aria-hidden="true" class="btn-fill" data-i18n="nav.cv">CV</span>
                 </a>
                 <button type="button" id="mobileMenuBtn" class="mobile-menu-btn ml-1 lg:hidden" aria-label="{{ t('menu.open') }}" aria-expanded="false" aria-controls="mobileMenu" data-label-open="{{ t('menu.open') }}" data-label-close="{{ t('menu.close') }}">
                     <span aria-hidden="true" class="mobile-bar mobile-bar-top"></span>
@@ -36,12 +38,13 @@
         <div id="mobileMenu" class="mobile-menu lg:hidden" hidden>
             <nav aria-label="Mobile sections" class="mx-auto w-full max-w-[1200px] px-6 pb-5 pt-1 sm:px-8">
                 <ul class="flex flex-col">
-                    {% for item in page.nav %}
+                    <li><a href="{{ url('index') }}" class="site-nav-link mobile-nav-link" data-i18n="short.home">{{ t('short.home') }}</a></li>
+                    {% for item in page.projectNav %}
                     <li><a href="#{{ item.id }}" data-nav="{{ item.id }}" class="site-nav-link mobile-nav-link" data-i18n="{{ item.key }}">{{ t(item.key) }}</a></li>
                     {% endfor %}
-                    <li><a href="{{ url('index') }}" class="site-nav-link mobile-nav-link" data-i18n="{{ page.id }}.nav.back">{{ t(page.id + '.nav.back') }}</a></li>
+                    <li><a href="{{ url('index') }}#contact" class="site-nav-link mobile-nav-link" data-i18n="short.contact">{{ t('short.contact') }}</a></li>
                 </ul>
-                <a href="{{ url('index') }}#contact" class="btn btn-primary mt-4 w-full" data-i18n="{{ page.id }}.nav.contact">{{ t(page.id + '.nav.contact') }}</a>
+                <a href="{{ url('cv') }}" class="btn btn-primary mt-4 w-full" data-i18n="nav.cv">CV</a>
             </nav>
         </div>
     </header>

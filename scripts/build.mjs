@@ -231,6 +231,8 @@ function renderPage(pageId, lang) {
         bundle: `assets/js/${page.id}.js`,
         langNextUrl: helpers.url(page.id, nextLang),
         nextLang,
+        homePrefix: page.kind === "home" ? "" : helpers.url("index"),
+        homeLink: page.kind === "home" ? "#home" : helpers.url("index"),
     };
 
     if (page.kind === "cv") {

@@ -71,7 +71,7 @@
 
 
 
-<!-- ===== Fixed Header (#siteHeader) ===== -->
+<!-- ===== Fixed Header (#siteHeader): short project menu (Home, section anchors, Contact) ===== -->
     <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50">
         <div class="relative flex h-14 items-center justify-between gap-2 px-3">
             <a href="../../index.html" aria-label="Alex Di Paolo — Portfolio" class="header-logo flex shrink-0 items-center gap-2.5 px-2 text-primary">
@@ -81,19 +81,17 @@
 
             <nav aria-label="SkyFly sections" class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
                 <ul class="flex items-center">
+                    <li><a href="../../index.html" class="site-nav-link nav-item" data-i18n="short.home">Inicio</a></li>
                     
-                    <li><a href="#overview" data-nav="overview" class="site-nav-link nav-item is-active" data-i18n="skyfly.nav.overview">Presentación</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link nav-item is-active" data-i18n="short.flow">Flujo</a></li>
                     
-                    <li><a href="#journey" data-nav="journey" class="site-nav-link nav-item" data-i18n="skyfly.nav.journey">Flujo operativo</a></li>
+                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link nav-item" data-i18n="short.architecture">Arquitectura</a></li>
                     
-                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link nav-item" data-i18n="skyfly.nav.capabilities">Arquitectura funcional</a></li>
+                    <li><a href="#operations" data-nav="operations" class="site-nav-link nav-item" data-i18n="short.scenarios">Escenarios</a></li>
                     
-                    <li><a href="#operations" data-nav="operations" class="site-nav-link nav-item" data-i18n="skyfly.nav.operations">Escenarios operativos</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="short.infrastructure">Infraestructura</a></li>
                     
-                    <li><a href="#stack" data-nav="stack" class="site-nav-link nav-item" data-i18n="skyfly.nav.stack">Infraestructura tecnológica</a></li>
-                    
-                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link nav-item" data-i18n="skyfly.nav.project">Perspectivas</a></li>
-                    
+                    <li><a href="../../index.html#contact" class="site-nav-link nav-item" data-i18n="short.contact">Contacto</a></li>
                 </ul>
             </nav>
 
@@ -105,9 +103,9 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lucide="sun" aria-hidden="true" class="lucide lucide-sun icon-sun h-[18px] w-[18px]"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" aria-hidden="true" class="lucide lucide-moon icon-moon h-[18px] w-[18px]"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
                 </button>
-                <a href="../../index.html#contact" class="btn btn-ring group relative ml-3.5 hidden sm:inline-flex">
-                    <span data-i18n="skyfly.nav.contact">Contáctame</span>
-                    <span aria-hidden="true" class="btn-fill" data-i18n="skyfly.nav.contact">Contáctame</span>
+                <a href="../../cv/index.html" class="btn btn-ring group relative ml-3.5 hidden sm:inline-flex">
+                    <span data-i18n="nav.cv">CV</span>
+                    <span aria-hidden="true" class="btn-fill" data-i18n="nav.cv">CV</span>
                 </a>
                 <button type="button" id="mobileMenuBtn" class="mobile-menu-btn ml-1 lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" data-label-open="Abrir menú" data-label-close="Cerrar menú">
                     <span aria-hidden="true" class="mobile-bar mobile-bar-top"></span>
@@ -119,22 +117,19 @@
         <div id="mobileMenu" class="mobile-menu lg:hidden" hidden="">
             <nav aria-label="Mobile sections" class="mx-auto w-full max-w-[1200px] px-6 pb-5 pt-1 sm:px-8">
                 <ul class="flex flex-col">
+                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="short.home">Inicio</a></li>
                     
-                    <li><a href="#overview" data-nav="overview" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.overview">Presentación</a></li>
+                    <li><a href="#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="short.flow">Flujo</a></li>
                     
-                    <li><a href="#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.journey">Flujo operativo</a></li>
+                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link mobile-nav-link" data-i18n="short.architecture">Arquitectura</a></li>
                     
-                    <li><a href="#capabilities" data-nav="capabilities" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.capabilities">Arquitectura funcional</a></li>
+                    <li><a href="#operations" data-nav="operations" class="site-nav-link mobile-nav-link" data-i18n="short.scenarios">Escenarios</a></li>
                     
-                    <li><a href="#operations" data-nav="operations" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.operations">Escenarios operativos</a></li>
+                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="short.infrastructure">Infraestructura</a></li>
                     
-                    <li><a href="#stack" data-nav="stack" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.stack">Infraestructura tecnológica</a></li>
-                    
-                    <li><a href="#get-started" data-nav="get-started" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.project">Perspectivas</a></li>
-                    
-                    <li><a href="../../index.html" class="site-nav-link mobile-nav-link" data-i18n="skyfly.nav.back">Volver al inicio</a></li>
+                    <li><a href="../../index.html#contact" class="site-nav-link mobile-nav-link" data-i18n="short.contact">Contacto</a></li>
                 </ul>
-                <a href="../../index.html#contact" class="btn btn-primary mt-4 w-full" data-i18n="skyfly.nav.contact">Contáctame</a>
+                <a href="../../cv/index.html" class="btn btn-primary mt-4 w-full" data-i18n="nav.cv">CV</a>
             </nav>
         </div>
     </header>
@@ -887,7 +882,7 @@
                         <li><a href="../../index.html#home" class="footer-link" data-i18n="nav.home">Inicio</a></li>
                         <li><a href="../../index.html#projects" class="footer-link" data-i18n="nav.projects">Proyectos</a></li>
                         <li><a href="../../index.html#journey" class="footer-link" data-i18n="nav.journey">Trayectoria</a></li>
-                        <li><a href="../../index.html#suite" class="footer-link" data-i18n="nav.suite">Suite</a></li>
+                        <li><a href="../../index.html#suite" class="footer-link" data-i18n="nav.suite">Gestión</a></li>
                         <li><a href="../../index.html#process" class="footer-link" data-i18n="nav.process">Método</a></li>
                         <li><a href="../../index.html#contact" class="footer-link" data-i18n="nav.contact">Contactos</a></li>
                         

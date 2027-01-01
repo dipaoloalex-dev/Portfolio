@@ -1586,7 +1586,13 @@
     "p5.status": "Netcaring · 2026",
     "p6.status": "Netcaring · 2026",
     "p7.status": "Netcaring · 2026",
-    "nav.suite": "Suite"
+    "nav.suite": "Gestionale",
+    "short.home": "Home",
+    "short.flow": "Flusso",
+    "short.architecture": "Architettura",
+    "short.scenarios": "Scenari",
+    "short.infrastructure": "Infrastruttura",
+    "short.contact": "Contatti"
   },
   "es": {
     "nav.home": "Inicio",
@@ -3175,7 +3181,13 @@
     "p5.status": "Netcaring · 2026",
     "p6.status": "Netcaring · 2026",
     "p7.status": "Netcaring · 2026",
-    "nav.suite": "Suite"
+    "nav.suite": "Gestión",
+    "short.home": "Inicio",
+    "short.flow": "Flujo",
+    "short.architecture": "Arquitectura",
+    "short.scenarios": "Escenarios",
+    "short.infrastructure": "Infraestructura",
+    "short.contact": "Contacto"
   },
   "en_extra": {
     "theme.toLight": "Switch to light theme",
@@ -4576,6 +4588,12 @@
     "p5.status": "Netcaring · 2026",
     "p6.status": "Netcaring · 2026",
     "p7.status": "Netcaring · 2026",
-    "nav.suite": "Suite"
+    "nav.suite": "Platform",
+    "short.home": "Home",
+    "short.flow": "Flow",
+    "short.architecture": "Architecture",
+    "short.scenarios": "Scenarios",
+    "short.infrastructure": "Infrastructure",
+    "short.contact": "Contact"
   }
 }

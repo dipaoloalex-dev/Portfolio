@@ -31,27 +31,58 @@ export const PROJECT_LABELS = {
     kairos: "Kairos Tech Lab",
 };
 
-const NAV_STANDARD_KEYS = {
-    overview: "overview",
-    journey: "journey",
-    capabilities: "capabilities",
-    operations: "operations",
-    method: "method",
-    stack: "stack",
-    tour: "tour",
-    "get-started": "project",
+// Short in-page menu shown in the header of every project page:
+// Home (site home) + four section anchors + Contact (site contact section).
+const PROJECT_NAV = {
+    athena: [
+        { id: "journey", key: "short.flow" },
+        { id: "capabilities", key: "short.architecture" },
+        { id: "operations", key: "short.scenarios" },
+        { id: "stack", key: "short.infrastructure" },
+    ],
+    autotriage: [
+        { id: "journey", key: "short.flow" },
+        { id: "capabilities", key: "short.architecture" },
+        { id: "operations", key: "short.scenarios" },
+        { id: "stack", key: "short.infrastructure" },
+    ],
+    easywork: [
+        { id: "journey", key: "short.flow" },
+        { id: "capabilities", key: "short.architecture" },
+        { id: "operations", key: "short.scenarios" },
+        { id: "stack", key: "short.infrastructure" },
+    ],
+    skyfly: [
+        { id: "journey", key: "short.flow" },
+        { id: "capabilities", key: "short.architecture" },
+        { id: "operations", key: "short.scenarios" },
+        { id: "stack", key: "short.infrastructure" },
+    ],
+    akerus: [
+        { id: "journey", key: "short.flow" },
+        { id: "capabilities", key: "short.architecture" },
+        { id: "method", key: "short.scenarios" },
+        { id: "stack", key: "short.infrastructure" },
+    ],
+    esgate: [
+        { id: "journey", key: "short.flow" },
+        { id: "capabilities", key: "short.architecture" },
+        { id: "method", key: "short.scenarios" },
+        { id: "stack", key: "short.infrastructure" },
+    ],
+    kairos: [
+        { id: "journey", key: "short.flow" },
+        { id: "stack", key: "short.architecture" },
+        { id: "tour", key: "short.scenarios" },
+        { id: "techstack", key: "short.infrastructure" },
+    ],
 };
-
-function nav(id, ids, extra = {}) {
-    return ids.map((section) => ({ id: section, key: `${id}.nav.${(extra[section] || NAV_STANDARD_KEYS[section])}` }));
-}
 
 export const PROJECTS = {
     athena: {
         name: "Athena",
         css: "projects/athena/athena.css",
         cssVersion: "1",
-        nav: nav("athena", ["overview", "journey", "capabilities", "operations", "stack", "get-started"]),
         ogAlt: {
             en: "Athena — Multi-tenant museum pass and access platform",
             it: "Athena — Piattaforma multi-tenant per abbonamenti e accessi museali",
@@ -67,7 +98,6 @@ export const PROJECTS = {
         name: "SkyFly",
         css: "projects/skyfly/skyfly.css",
         cssVersion: "2",
-        nav: nav("skyfly", ["overview", "journey", "capabilities", "operations", "stack", "get-started"]),
         ogAlt: {
             en: "SkyFly — Vertical ERP for aeronautical spare parts",
             it: "SkyFly — Gestionale verticale per ricambi aeronautici",
@@ -83,7 +113,6 @@ export const PROJECTS = {
         name: "Easy Work",
         css: "projects/easywork/easywork.css",
         cssVersion: "1",
-        nav: nav("easywork", ["overview", "journey", "capabilities", "operations", "stack", "get-started"]),
         ogAlt: {
             en: "Easy Work — Business management platform",
             it: "Easy Work — Piattaforma gestionale",
@@ -99,7 +128,6 @@ export const PROJECTS = {
         name: "Akerus",
         css: "projects/akerus/akerus.css",
         cssVersion: "1",
-        nav: nav("akerus", ["overview", "journey", "capabilities", "method", "stack", "get-started"]),
         ogAlt: {
             en: "Akerus — Digital operating logs and plant maintenance",
             it: "Akerus — Registri di conduzione e manutenzione impianti",
@@ -115,7 +143,6 @@ export const PROJECTS = {
         name: "ESGATE",
         css: "projects/esgate/esgate.css",
         cssVersion: "1",
-        nav: nav("esgate", ["overview", "journey", "capabilities", "method", "stack", "get-started"]),
         ogAlt: {
             en: "ESGATE — ESG rule engine and verifiable assessment",
             it: "ESGATE — Motore di regole ESG e fascicolo verificabile",
@@ -131,10 +158,6 @@ export const PROJECTS = {
         name: "Kairos Tech Lab",
         css: "projects/kairos/kairos.css",
         cssVersion: "2",
-        nav: nav("kairos", ["overview", "journey", "stack", "tour", "techstack", "get-started"], {
-            stack: "delivery",
-            techstack: "stack",
-        }),
         ogAlt: {
             en: "Kairos Tech Lab — Corporate website, privacy and ISO 27001 letterhead",
             it: "Kairos Tech Lab — Sito corporate, privacy e carta intestata ISO 27001",
@@ -150,7 +173,6 @@ export const PROJECTS = {
         name: "AutoTriage NLP",
         css: "projects/autotriage/autotriage.css",
         cssVersion: "1",
-        nav: nav("autotriage", ["overview", "journey", "capabilities", "operations", "stack", "get-started"]),
         ogAlt: {
             en: "AutoTriage NLP — Intelligent support ticket triage",
             it: "AutoTriage NLP — Classificazione intelligente dei ticket di supporto",
@@ -194,6 +216,7 @@ export const PAGES = {
                 kind: "project",
                 base: `projects/${id}/${id}.html`,
                 ...PROJECTS[id],
+                projectNav: PROJECT_NAV[id],
                 ogImage: `images/og/${id}.png`,
                 titles: translations.titles[id],
             },

@@ -1,19 +1,19 @@
-<!-- ===== Fixed Header (#siteHeader) ===== -->
+<!-- ===== Fixed Header (#siteHeader): main site navigation shared by every portfolio page ===== -->
     <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50">
         <div class="relative flex h-14 items-center justify-between gap-2 px-3">
-            <a href="#home" aria-label="Alex Di Paolo — Home" class="header-logo flex shrink-0 items-center gap-2.5 px-2 text-primary">
+            <a href="{{ homeLink }}" aria-label="{% if page.kind == 'home' %}Alex Di Paolo — Home{% else %}Alex Di Paolo — Portfolio{% endif %}" class="header-logo flex shrink-0 items-center gap-2.5 px-2 text-primary">
                 <img src="{{ asset('images/avatar.png') }}" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full object-cover">
                 <span class="font-mono text-[13px] uppercase leading-none tracking-[0.02em] hidden sm:inline">Alex Di Paolo</span>
             </a>
 
             <nav aria-label="Sections" class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
                 <ul class="flex items-center">
-                    <li><a href="#home" data-nav="home" class="site-nav-link nav-item is-active" data-i18n="nav.home">Home</a></li>
-                    <li><a href="#projects" data-nav="projects" class="site-nav-link nav-item" data-i18n="nav.projects">Projects</a></li>
-                    <li><a href="#journey" data-nav="journey" class="site-nav-link nav-item" data-i18n="nav.journey">Journey</a></li>
-                    <li><a href="#suite" data-nav="suite" class="site-nav-link nav-item" data-i18n="nav.suite">Suite</a></li>
-                    <li><a href="#process" data-nav="process" class="site-nav-link nav-item" data-i18n="nav.process">Method</a></li>
-                    <li><a href="#contact" data-nav="contact" class="site-nav-link nav-item" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="{{ homePrefix }}#home" data-nav="home" class="site-nav-link nav-item{% if page.kind == 'home' %} is-active{% endif %}" data-i18n="nav.home">Home</a></li>
+                    <li><a href="{{ homePrefix }}#projects" data-nav="projects" class="site-nav-link nav-item{% if page.kind == 'project' %} is-active{% endif %}" data-i18n="nav.projects">Projects</a></li>
+                    <li><a href="{{ homePrefix }}#journey" data-nav="journey" class="site-nav-link nav-item" data-i18n="nav.journey">Journey</a></li>
+                    <li><a href="{{ homePrefix }}#suite" data-nav="suite" class="site-nav-link nav-item" data-i18n="nav.suite">Platform</a></li>
+                    <li><a href="{{ homePrefix }}#process" data-nav="process" class="site-nav-link nav-item" data-i18n="nav.process">Method</a></li>
+                    <li><a href="{{ homePrefix }}#contact" data-nav="contact" class="site-nav-link nav-item" data-i18n="nav.contact">Contact</a></li>
                 </ul>
             </nav>
 
@@ -39,12 +39,12 @@
         <div id="mobileMenu" class="mobile-menu lg:hidden" hidden>
             <nav aria-label="Mobile sections" class="mx-auto w-full max-w-[1200px] px-6 pb-5 pt-1 sm:px-8">
                 <ul class="flex flex-col">
-                    <li><a href="#home" data-nav="home" class="site-nav-link mobile-nav-link" data-i18n="nav.home">Home</a></li>
-                    <li><a href="#projects" data-nav="projects" class="site-nav-link mobile-nav-link" data-i18n="nav.projects">Projects</a></li>
-                    <li><a href="#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="nav.journey">Journey</a></li>
-                    <li><a href="#suite" data-nav="suite" class="site-nav-link mobile-nav-link" data-i18n="nav.suite">Suite</a></li>
-                    <li><a href="#process" data-nav="process" class="site-nav-link mobile-nav-link" data-i18n="nav.process">Method</a></li>
-                    <li><a href="#contact" data-nav="contact" class="site-nav-link mobile-nav-link" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="{{ homePrefix }}#home" data-nav="home" class="site-nav-link mobile-nav-link" data-i18n="nav.home">Home</a></li>
+                    <li><a href="{{ homePrefix }}#projects" data-nav="projects" class="site-nav-link mobile-nav-link" data-i18n="nav.projects">Projects</a></li>
+                    <li><a href="{{ homePrefix }}#journey" data-nav="journey" class="site-nav-link mobile-nav-link" data-i18n="nav.journey">Journey</a></li>
+                    <li><a href="{{ homePrefix }}#suite" data-nav="suite" class="site-nav-link mobile-nav-link" data-i18n="nav.suite">Platform</a></li>
+                    <li><a href="{{ homePrefix }}#process" data-nav="process" class="site-nav-link mobile-nav-link" data-i18n="nav.process">Method</a></li>
+                    <li><a href="{{ homePrefix }}#contact" data-nav="contact" class="site-nav-link mobile-nav-link" data-i18n="nav.contact">Contact</a></li>
                 </ul>
                 <a href="{{ url('cv') }}" class="btn btn-primary mt-4 w-full" data-i18n="nav.cv">CV</a>
             </nav>

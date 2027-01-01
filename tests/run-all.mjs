@@ -11,6 +11,7 @@ const suites = [
     "tests/check-a11y-final.mjs",
     "tests/check-i18n.mjs",
     "tests/check-home.mjs",
+    "tests/check-nav.mjs",
 ];
 
 let failed = false;
