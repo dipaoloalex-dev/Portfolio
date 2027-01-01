@@ -445,3 +445,38 @@ window.__CONFIG = Object.assign(
         if (initial) select(initial.dataset.kairosService);
     });
 })();
+
+/* ============================================================
+   MANAGEMENT PLATFORM DEMO (#suite)
+   - Registry: status pill toggles Active <-> Lead
+   - Purchases & Sales: status pill cycles Draft -> Confirmed -> Shipped -> Invoiced
+   ============================================================ */
+(function () {
+    document.querySelectorAll("[data-suite-customer-status]").forEach((btn) => {
+        const spans = btn.querySelectorAll("[data-i18n]");
+        btn.addEventListener("click", () => {
+            const nextActive = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(nextActive));
+            btn.classList.toggle("is-active", nextActive);
+            btn.classList.toggle("is-lead", !nextActive);
+            if (spans.length >= 2) {
+                spans[0].hidden = !nextActive;
+                spans[1].hidden = nextActive;
+            }
+        });
+    });
+
+    const DOC_STATES = ["is-draft", "is-confirmed", "is-shipped", "is-invoiced"];
+    document.querySelectorAll("[data-suite-doc-status]").forEach((btn) => {
+        const spans = Array.from(btn.querySelectorAll("[data-i18n]"));
+        if (!spans.length) return;
+        btn.addEventListener("click", () => {
+            const next = (parseInt(btn.dataset.state || "0", 10) + 1) % spans.length;
+            btn.dataset.state = String(next);
+            DOC_STATES.forEach((cls, i) => btn.classList.toggle(cls, i === next));
+            spans.forEach((span, i) => {
+                span.hidden = i !== next;
+            });
+        });
+    });
+})();

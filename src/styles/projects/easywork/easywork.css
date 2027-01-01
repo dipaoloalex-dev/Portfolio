@@ -1531,7 +1531,7 @@ button.easywork-pill:focus-visible {
     color: var(--brand);
 }
 
-/* Order status pill: toggles between Draft and Completed. */
+/* Order status pill: toggles between Draft and Confirmed. */
 .easywork-status-toggle {
     cursor: pointer;
     transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;

@@ -160,3 +160,24 @@
         });
     });
 })();
+
+/* ============================================================
+   EDITABLE TICKET MOCK (capabilities card)
+   The ticket text in "One ticket at a time" is editable for demo
+   purposes only; keep the character counter in sync.
+   ============================================================ */
+(function () {
+    var editable = document.querySelector("[data-at-editable-ticket]");
+    if (!editable) return;
+    var counter = document.querySelector("[data-at-edit-count]");
+    function updateCount() {
+        if (counter) counter.textContent = editable.textContent.length + " / 10.000";
+    }
+    editable.addEventListener("input", updateCount);
+    editable.addEventListener("paste", function (e) {
+        e.preventDefault();
+        var text = (e.clipboardData || window.clipboardData).getData("text");
+        if (text) document.execCommand("insertText", false, text);
+    });
+    updateCount();
+})();

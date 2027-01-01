@@ -1587,7 +1587,11 @@ html[data-theme="dark"] .kairos-window .kairos-tile[aria-pressed="true"] {
     background: var(--surface-translucent);
     padding: 0.75rem 1rem;
     text-decoration: none;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
 }
 
 /* Iconify icons render at 1em inside the host: force 20px so they fill and
@@ -1605,6 +1609,15 @@ html[data-theme="dark"] .kairos-window .kairos-tile[aria-pressed="true"] {
 .channel-card:focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px var(--ring-focus);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .channel-card:hover {
+        background-color: var(--card);
+        border-color: var(--ring-strong);
+        box-shadow: var(--elevation);
+        transform: translateY(-2px);
+    }
 }
 
 .footer-link {
@@ -1823,6 +1836,8 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
     .kairos-url,
     .method-panel,
     .automation-row,
+    .suite-status-toggle,
+    .suite-job-row,
     .card-title-link,
     .triage-ticket,
     .triage-ticket .triage-icon,
@@ -1900,4 +1915,93 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
     background-color: rgba(16, 185, 129, 0.12);
     border-color: rgba(16, 185, 129, 0.35);
     color: #047857;
+}
+
+/* Management platform demo: interactive status pills and hoverable job rows. */
+.suite-status-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-height: 22px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 0.2rem 0.55rem;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    background: transparent;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.suite-status-toggle:active {
+    transform: scale(0.96);
+}
+
+.suite-status-toggle:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ring-focus);
+}
+
+.suite-status-toggle.is-active,
+.suite-status-toggle.is-invoiced {
+    color: #047857;
+    background-color: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.suite-status-toggle.is-lead,
+.suite-status-toggle.is-shipped {
+    color: #b45309;
+    background-color: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.suite-status-toggle.is-confirmed {
+    color: #1084fe;
+    background-color: rgba(16, 132, 254, 0.12);
+    border-color: rgba(16, 132, 254, 0.3);
+}
+
+.suite-status-toggle.is-draft {
+    color: var(--app-fg-secondary);
+    background-color: var(--app-wash);
+    border-color: var(--app-border);
+}
+
+html[data-theme="dark"] .suite-status-toggle.is-active,
+html[data-theme="dark"] .suite-status-toggle.is-invoiced {
+    color: #34d399;
+}
+
+html[data-theme="dark"] .suite-status-toggle.is-lead,
+html[data-theme="dark"] .suite-status-toggle.is-shipped {
+    color: #fbbf24;
+}
+
+.suite-job-row {
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .suite-status-toggle:hover {
+        transform: translateY(-1px);
+    }
+
+    .suite-job-row:hover {
+        background-color: var(--app-surface);
+        border-color: var(--app-fg-tertiary);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        transform: translateY(-1px);
+    }
 }

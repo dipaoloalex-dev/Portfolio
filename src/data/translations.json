@@ -376,7 +376,6 @@
     "skyfly.f3.title": "DDT in uscita e in entrata",
     "skyfly.f3.desc": "I DDT in uscita e in entrata accompagnano la merce per tutto il viaggio: stato dei beni, motivo del trasporto, tipo di spedizione, Incoterms, vettore, data, peso, volume e valuta. Righe, totali e allegati restano sempre uniti al documento.",
     "skyfly.f3.panel": "DDT in uscita · Bozza",
-    "skyfly.f3.statusShipped": "Spedito",
     "skyfly.f3.warning": "Verifica numerazione e dati destinatario prima della stampa.",
     "skyfly.f3.carrierLabel": "Vettore",
     "skyfly.f3.carrier": "Vettore Demo",
@@ -562,7 +561,6 @@
     "easywork.f4.desc": "Ordini fornitore e ordini cliente seguono lo stesso filo: dalla richiesta di acquisto all'invio, fino a righe, IVA, totali e quantità evase. L'ordine fornitore conserva condizioni e allegati dell'offerta, mentre quello cliente aggiunge costi, margine e ricarico per mostrare subito la redditività.",
     "easywork.f4.panel": "Ordine fornitore #9",
     "easywork.f4.orderStatus": "Bozza",
-    "easywork.f4.orderStatusDone": "Completato",
     "easywork.f4.supplierLabel": "Fornitore",
     "easywork.f4.supplier": "Fornitore Demo S.R.L.",
     "easywork.f4.projectLabel": "Commessa",
@@ -1577,7 +1575,7 @@
     "journey.t2title": "Netcaring s.r.l.",
     "journey.t2desc": "Dal settembre 2025 lavoro in Netcaring come Software Developer e IT System Designer. Mi occupo di piattaforme web e software gestionali su misura: tra i progetti Athena, Easy Work, Akerus, SkyFly, ESGATE e il sito corporate di Kairos Tech Lab.",
     "journey.t3date": "Oggi",
-    "journey.t3title": "Piattaforme gestionali",
+    "journey.t3title": "Piattaforma gestionale",
     "journey.t3desc": "Mi occupo di piattaforme gestionali in ogni fase, dall'idea alla messa online: progettazione, sviluppo, integrazioni e rilascio in produzione.",
     "p1.status": "Progetto di tesi · 2026",
     "p2.status": "Netcaring · 2025",
@@ -1593,7 +1591,11 @@
     "short.scenarios": "Scenari",
     "short.infrastructure": "Infrastruttura",
     "short.contact": "Contatti",
-    "theme.label": "Tema scuro"
+    "theme.label": "Tema scuro",
+    "suite.stLead": "Lead",
+    "autotriage.f1.editHint": "Clicca per modificare",
+    "autotriage.f1.editLabel": "Modifica il testo del ticket",
+    "easywork.f4.orderStatusConfirmed": "Confermato"
   },
   "es": {
     "nav.home": "Inicio",
@@ -1972,7 +1974,6 @@
     "skyfly.f3.title": "DDT saliente y entrante",
     "skyfly.f3.desc": "Los albaranes de salida y entrada acompañan la mercancía durante todo el viaje: estado de los bienes, motivo del transporte, tipo de envío, Incoterms, transportista, fecha, peso, volumen y moneda. Líneas, totales y adjuntos permanecen siempre unidos al documento.",
     "skyfly.f3.panel": "DDT saliente · Borrador",
-    "skyfly.f3.statusShipped": "Enviado",
     "skyfly.f3.warning": "Verifique la numeración y los datos del destinatario antes de imprimir.",
     "skyfly.f3.carrierLabel": "Vector",
     "skyfly.f3.carrier": "Vector de demostración",
@@ -2158,7 +2159,6 @@
     "easywork.f4.desc": "Los pedidos de proveedores y los pedidos de clientes siguen el mismo hilo: desde la solicitud de compra hasta el envío, pasando por líneas, IVA, totales y cantidades servidas. El pedido de proveedor conserva condiciones y anexos de la oferta, mientras que el pedido de cliente añade costes, margen y recargo para mostrar de inmediato la rentabilidad.",
     "easywork.f4.panel": "Orden de compra #9",
     "easywork.f4.orderStatus": "Borrador",
-    "easywork.f4.orderStatusDone": "Terminado",
     "easywork.f4.supplierLabel": "Proveedor",
     "easywork.f4.supplier": "Proveedor Demo S.R.L.",
     "easywork.f4.projectLabel": "Oficinista",
@@ -3173,7 +3173,7 @@
     "journey.t2title": "Netcaring s.r.l.",
     "journey.t2desc": "Desde septiembre de 2025 trabajo en Netcaring como Software Developer e IT System Designer. Me ocupo de plataformas web y software de gestión a medida: entre los proyectos, Athena, Easy Work, Akerus, SkyFly, ESGATE y el sitio corporativo de Kairos Tech Lab.",
     "journey.t3date": "Hoy",
-    "journey.t3title": "Plataformas de gestión",
+    "journey.t3title": "Plataforma de gestión",
     "journey.t3desc": "Me ocupo de plataformas de gestión en todas sus fases, de la idea a la publicación: diseño, desarrollo, integraciones y puesta en producción.",
     "p1.status": "Proyecto de tesis · 2026",
     "p2.status": "Netcaring · 2025",
@@ -3189,7 +3189,11 @@
     "short.scenarios": "Escenarios",
     "short.infrastructure": "Infraestructura",
     "short.contact": "Contacto",
-    "theme.label": "Tema oscuro"
+    "theme.label": "Tema oscuro",
+    "suite.stLead": "Lead",
+    "autotriage.f1.editHint": "Haz clic para editar",
+    "autotriage.f1.editLabel": "Edita el texto del ticket",
+    "easywork.f4.orderStatusConfirmed": "Confirmado"
   },
   "en_extra": {
     "theme.toLight": "Switch to light theme",
@@ -3993,7 +3997,6 @@
     "easywork.f4.desc": "Supplier and customer orders follow the same thread: from purchase request to sending, down to rows, VAT, totals and fulfilled quantities. Supplier orders keep conditions and offer attachments, while customer orders add costs, margin and markup so profitability is clear at a glance.",
     "easywork.f4.panel": "Supplier order #9",
     "easywork.f4.orderStatus": "Draft",
-    "easywork.f4.orderStatusDone": "Completed",
     "easywork.f4.supplierLabel": "Supplier",
     "easywork.f4.supplier": "Demo supplier S.R.L.",
     "easywork.f4.projectLabel": "Project",
@@ -4450,7 +4453,6 @@
     "skyfly.f3.title": "Outbound and inbound delivery notes",
     "skyfly.f3.desc": "Outbound and inbound delivery notes follow the goods through the whole journey: condition of the goods, transport reason, shipping type, Incoterms, carrier, date, weight, volume and currency. Lines, totals and attachments always stay with the document.",
     "skyfly.f3.panel": "Outbound DDT · Draft",
-    "skyfly.f3.statusShipped": "Shipped",
     "skyfly.f3.warning": "Check numbering and customer data before printing.",
     "skyfly.f3.carrierLabel": "Carrier",
     "skyfly.f3.carrier": "Demo carrier",
@@ -4581,7 +4583,7 @@
     "journey.t2title": "Netcaring s.r.l.",
     "journey.t2desc": "Since September 2025 I have been working at Netcaring as a Software Developer and IT System Designer. I work on custom web platforms and management software: projects include Athena, Easy Work, Akerus, SkyFly, ESGATE and the Kairos Tech Lab corporate website.",
     "journey.t3date": "Today",
-    "journey.t3title": "Management platforms",
+    "journey.t3title": "Management platform",
     "journey.t3desc": "I work on management platforms at every stage, from idea to launch: design, development, integrations and release to production.",
     "p1.status": "Thesis project · 2026",
     "p2.status": "Netcaring · 2025",
@@ -4597,6 +4599,10 @@
     "short.scenarios": "Scenarios",
     "short.infrastructure": "Infrastructure",
     "short.contact": "Contact",
-    "theme.label": "Dark theme"
+    "theme.label": "Dark theme",
+    "suite.stLead": "Lead",
+    "autotriage.f1.editHint": "Click to edit",
+    "autotriage.f1.editLabel": "Edit the ticket text",
+    "easywork.f4.orderStatusConfirmed": "Confirmed"
   }
 }

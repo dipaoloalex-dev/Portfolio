@@ -44,3 +44,23 @@
         });
     });
 })();
+
+/* ============================================================
+   SUPPLIER ORDER STATUS (Purchasing & sales card)
+   Clicking the pill toggles Draft <-> Confirmed.
+   ============================================================ */
+(function () {
+    document.querySelectorAll("[data-easywork-order-status]").forEach((btn) => {
+        const spans = btn.querySelectorAll("[data-i18n]");
+        btn.addEventListener("click", () => {
+            const confirmed = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(confirmed));
+            btn.classList.toggle("is-green", confirmed);
+            btn.classList.toggle("is-amber", !confirmed);
+            if (spans.length >= 2) {
+                spans[0].hidden = confirmed;
+                spans[1].hidden = !confirmed;
+            }
+        });
+    });
+})();
