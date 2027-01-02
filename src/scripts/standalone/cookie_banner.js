@@ -1,238 +1,213 @@
 /**
  * @file cookie_banner.js
- * @brief GDPR cookie consent logic for the portfolio.
- * @details Shows a cookie banner until the visitor makes a choice, stores that
- *          choice in localStorage with an expiry date, loads Google Analytics 4
- *          only after explicit opt-in, and lets the visitor change or withdraw
- *          consent at any time. The script exposes a small public API through
- *          window.CookieConsent.
+ * @brief Gestione del consenso cookie GDPR per il portfolio.
+ * @details Mostra il banner finché il visitatore non sceglie, salva la scelta
+ *          in localStorage con una data di scadenza, carica Google Analytics 4
+ *          solo dopo consenso esplicito e permette di modificare o revocare il
+ *          consenso in qualsiasi momento. Espone una piccola API pubblica
+ *          tramite window.CookieConsent.
  *
- *          Dependencies: the banner/modal markup must exist in the main HTML
- *          page (e.g. index.html) with the IDs referenced below, and the
- *          "is-visible" classes are styled in banner/cookie_banner.css.
- *
- *          Note: the site itself does not collect personal data. The only data
- *          possibly shared is the phone number the user sends via WhatsApp.
+ *          Il sito non raccoglie dati personali propri: l'unico dato condiviso
+ *          è quello inviato volontariamente via WhatsApp o email.
  * @author Alex Di Paolo
  * @date 2026-11-26
  */
 
 /*
- * IIFE (Immediately Invoked Function Expression): wrapping all the code in a
- * function keeps every helper private, so only window.CookieConsent is exposed
- * to the rest of the page and global scope pollution is avoided.
+ * IIFE (funzione eseguita subito): racchiudere il codice in una funzione rende
+ * private tutte le funzioni di supporto, così l'unica cosa esposta alla pagina è
+ * window.CookieConsent e non si sporca lo scope globale.
  */
 (function () {
-    /**
+        /**
      * @constant {Object} CONFIG
-     * @description Central place for the values that configure the consent
-     *              flow: the localStorage key, how long a choice lasts, and the
-     *              Google Analytics 4 measurement ID.
+     * @description Punto unico per i valori del consenso: chiave localStorage,
+     *              durata della scelta e ID di Google Analytics 4.
      */
     const CONFIG = {
-        // localStorage key used to save the visitor's cookie preferences.
+        // Chiave localStorage usata per salvare le preferenze cookie del visitatore.
         storageKey: "alexdipaolo_cookie_consent",
-        // How many days a stored consent remains valid before the banner reappears.
+        // Giorni di validità del consenso prima che il banner ricompaia.
         expiryDays: 365,
-        // Google Analytics 4 property ID (anonymous, aggregated measurement).
+        // ID della proprietà Google Analytics 4 (misurazione anonima e aggregata).
         gaMeasurementId: "G-2M6V79H761"
     };
 
-    // Cached DOM references (the elements are defined in index.html).
-    // Caching them avoids repeated getElementById calls on every interaction.
+    // Riferimenti DOM memorizzati (gli elementi sono definiti in index.html).
+    // Memorizzarli evita di ripetere getElementById a ogni interazione.
 
-    // Banner container (#cookieBanner): the small card shown on first visit.
+    // Contenitore del banner (#cookieBanner): la scheda mostrata alla prima visita.
     const banner = document.getElementById("cookieBanner");
-    // Preferences overlay (#cookiePreferences): the modal with the category switches.
+    // Overlay delle preferenze (#cookiePreferences): la finestra con gli interruttori.
     const prefs = document.getElementById("cookiePreferences");
-    // Analytics checkbox (#cookiePrefsAnalytics): the on/off switch inside the modal.
+    // Casella Analytics (#cookiePrefsAnalytics): l'interruttore dentro la finestra.
     const analyticsToggle = document.getElementById("cookiePrefsAnalytics");
-    // Element that had focus before the modal opened; focus returns there on close.
+    // Elemento che aveva il focus prima di aprire la finestra; ci torna alla chiusura.
     let lastFocused = null;
 
-    /**
-     * @description Reads the consent record from localStorage.
-     *   Returns null when no record exists, when the stored JSON is invalid,
-     *   or when the saved consent has expired. An expired record is deleted.
-     * @returns {Object|null} The consent object ({ necessary, analytics,
-     *   createdAt, expiresAt }) or null when there is no valid consent.
-     * @example
-     * const consent = readConsent();
-     * if (!consent) showBanner();
+        /**
+     * @description Legge il consenso da localStorage. Restituisce null se non esiste
+     *   un record, se il JSON salvato non è valido o se il consenso è scaduto.
+     *   Un record scaduto viene eliminato.
+     * @returns {Object|null} Il consenso ({ necessary, analytics, createdAt, expiresAt }) oppure null.
      */
     function readConsent() {
         try {
-            // localStorage stores strings, so read the raw JSON text first.
+            // localStorage salva stringhe: legge prima il testo JSON grezzo.
             const raw = localStorage.getItem(CONFIG.storageKey);
-            // No stored value means the visitor has not made a choice yet.
+            // Nessun valore salvato: il visitatore non ha ancora scelto.
             if (!raw) return null;
 
-            // Convert the JSON string back into a JavaScript object.
+            // Converte la stringa JSON in un oggetto JavaScript.
             const consent = JSON.parse(raw);
-            // Guard against corrupted data or old records without an expiry date.
+            // Protezione da dati corrotti o vecchi record senza data di scadenza.
             if (!consent || !consent.expiresAt) return null;
-            // Date.now() is in milliseconds; expiresAt was stored the same way.
+            // Date.now() è in millisecondi; expiresAt è stato salvato allo stesso modo.
             if (Date.now() > consent.expiresAt) {
-                // The consent is too old: remove it so the visitor is asked again.
+                // Consenso troppo vecchio: lo rimuove per richiedere di nuovo la scelta.
                 localStorage.removeItem(CONFIG.storageKey);
                 return null;
             }
-            // The record exists and is still valid; return it to the caller.
+            // Il record esiste ed è valido: lo restituisce al chiamante.
             return consent;
         } catch (e) {
-            // localStorage or JSON.parse can throw (e.g. blocked storage or
-            // malformed JSON). Treat any error as "no valid consent".
+            // localStorage o JSON.parse possono fallire (storage bloccato o
+            // JSON malformato). Qualsiasi errore equivale a "nessun consenso valido".
             return null;
         }
     }
 
-    /**
-     * @description Saves the consent choice to localStorage and adds the
-     *   createdAt/expiresAt timestamps used by readConsent().
-     * @param {Object} consent - The visitor's choice, for example
-     *   { necessary: true, analytics: false }.
-     * @returns {void} Nothing. Storage errors are ignored on purpose.
-     * @example
-     * writeConsent({ necessary: true, analytics: true });
+        /**
+     * @description Salva la scelta di consenso in localStorage e aggiunge i timestamp
+     *   createdAt/expiresAt usati da readConsent().
+     * @param {Object} consent - Scelta del visitatore, es. { necessary: true, analytics: false }.
+     * @returns {void} Niente. Gli errori di storage vengono ignorati di proposito.
      */
     function writeConsent(consent) {
-        // Current time in milliseconds, used as the creation date and expiry base.
+        // Ora attuale in millisecondi, usata come data di creazione e base di scadenza.
         const now = Date.now();
-        // Copy the incoming choice and add the metadata fields. Object.assign
-        // avoids mutating the object passed by the caller.
+        // Copia la scelta ricevuta e aggiunge i campi di metadati. Object.assign
+        // evita di modificare l'oggetto passato dal chiamante.
         const record = Object.assign({}, consent, {
             createdAt: now,
-            // Convert expiryDays into milliseconds:
-            // days * 24 hours * 60 minutes * 60 seconds * 1000 milliseconds.
+            // Converte expiryDays in millisecondi:
+            // giorni * 24 ore * 60 minuti * 60 secondi * 1000 millisecondi.
             expiresAt: now + CONFIG.expiryDays * 24 * 60 * 60 * 1000
         });
         try {
-            // localStorage only accepts strings, so serialise the record to JSON.
+            // localStorage accetta solo stringhe: serializza il record in JSON.
             localStorage.setItem(CONFIG.storageKey, JSON.stringify(record));
         } catch (e) {
-            // Storage may be full or disabled (private mode). In that case the
-            // consent still applies to the current page session, it just is not saved.
+            // Lo storage può essere pieno o disabilitato (modalità privata). In quel caso
+            // il consenso vale comunque per la sessione corrente, semplicemente non viene salvato.
         }
     }
 
-    /**
-     * @description Loads the Google Analytics 4 script and configures gtag.
-     *   The function is idempotent: calling it twice will not inject the
-     *   external script twice.
-     * @returns {void} Nothing.
-     * @example
-     * initializeGoogleAnalytics();
+        /**
+     * @description Carica lo script di Google Analytics 4 e configura gtag.
+     *   La funzione è idempotente: chiamarla due volte non inserisce due volte lo script.
+     * @returns {void} Niente.
      */
     function initializeGoogleAnalytics() {
-        // If GA was already initialised, do not add the script again: just
-        // refresh the consent state and stop here.
+        // Se GA è già inizializzato non aggiunge di nuovo lo script:
+        // aggiorna solo lo stato del consenso e termina.
         if (window.__gaInitialized) {
             updateGAConsent(true);
             return;
         }
-        // Custom flag that makes this function safe to call more than once.
+        // Flag personalizzato che rende la funzione sicura da chiamare più volte.
         window.__gaInitialized = true;
 
-        // Create the external gtag.js script element.
+        // Crea l'elemento script esterno gtag.js.
         const script = document.createElement("script");
-        // async: true lets the browser keep parsing the page while GA loads.
+        // async: true permette al browser di continuare a leggere la pagina mentre GA si carica.
         script.async = true;
-        // Build the script URL with the measurement ID from CONFIG.
+        // Costruisce l'URL dello script con l'ID di misurazione da CONFIG.
         script.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.gaMeasurementId;
-        // Append it to <head> so the browser starts downloading it.
+        // Lo aggiunge a <head> così il browser inizia a scaricarlo.
         document.head.appendChild(script);
 
-        // Standard gtag bootstrap: create the dataLayer queue if it is missing.
+        // Bootstrap standard di gtag: crea la coda dataLayer se manca.
         window.dataLayer = window.dataLayer || [];
-        // gtag is a tiny wrapper that pushes its arguments into dataLayer.
-        // It must use the arguments object (not a rest array) because that is
-        // the format the Google Tag script expects to find in the queue.
+        // gtag è un piccolo wrapper che spinge i suoi argomenti in dataLayer.
+        // Deve usare l'oggetto arguments (non un array rest) perché è il
+        // formato che lo script di Google Tag si aspetta nella coda.
         window.gtag = function () { window.dataLayer.push(arguments); };
-        // Register the current timestamp (required by the gtag setup).
+        // Registra il timestamp corrente (richiesto dalla configurazione di gtag).
         window.gtag("js", new Date());
-        // Configure the GA4 property; anonymize_ip masks the visitor's IP address.
+        // Configura la proprietà GA4; anonymize_ip maschera l'indirizzo IP del visitatore.
         window.gtag("config", CONFIG.gaMeasurementId, { anonymize_ip: true });
     }
 
-    /**
-     * @description Updates Google's consent mode after the visitor grants or
-     *   withdraws analytics consent.
-     * @param {boolean} granted - true allows analytics storage, false denies it.
-     * @returns {void} Nothing.
-     * @example
-     * updateGAConsent(false); // withdraw analytics consent
+        /**
+     * @description Aggiorna la modalità consenso di Google dopo che il visitatore
+     *   concede o revoca il consenso analytics.
+     * @param {boolean} granted - true consente lo storage analytics, false lo nega.
+     * @returns {void} Niente.
      */
     function updateGAConsent(granted) {
-        // gtag only exists after initializeGoogleAnalytics() has run, so check first.
+        // gtag esiste solo dopo initializeGoogleAnalytics(): controlla prima.
         if (typeof window.gtag === "function") {
             window.gtag("consent", "update", {
-                // The ternary converts the boolean into the string Google expects.
+                // La condizione ternaria converte il booleano nella stringa attesa da Google.
                 analytics_storage: granted ? "granted" : "denied"
             });
         }
     }
 
-    /**
-     * @description Applies a stored choice: loads Google Analytics when
-     *   analytics was accepted, otherwise denies analytics storage.
-     * @param {Object} consent - Consent object with a boolean `analytics` field.
-     * @returns {void} Nothing.
-     * @example
-     * applyConsent({ necessary: true, analytics: true });
+        /**
+     * @description Applica una scelta salvata: carica Google Analytics se il consenso
+     *   analytics è stato accettato, altrimenti nega lo storage analytics.
+     * @param {Object} consent - Oggetto consenso con campo booleano `analytics`.
+     * @returns {void} Niente.
      */
     function applyConsent(consent) {
-        // Truthy check: only explicit opt-in loads the analytics script.
+        // Controllo di verità: solo un consenso esplicito carica lo script analytics.
         if (consent.analytics) {
             initializeGoogleAnalytics();
         } else {
-            // No consent: make sure GA does not store anything for this visitor.
+            // Nessun consenso: assicura che GA non memorizzi nulla per questo visitatore.
             updateGAConsent(false);
         }
     }
 
-    /**
-     * @description Reveals the cookie banner by adding the CSS class that
-     *   animates it into view (see .cookie-banner.is-visible in the stylesheet).
-     * @returns {void} Nothing.
-     * @example
-     * showBanner();
+        /**
+     * @description Mostra il banner cookie aggiungendo la classe CSS che lo anima
+     *   in entrata (vedi .cookie-banner.is-visible nel foglio di stile).
+     * @returns {void} Niente.
      */
     function showBanner() {
-        // The null check prevents a crash if the banner markup is missing.
+        // Il controllo su null evita errori se il markup del banner manca.
         if (banner) banner.classList.add("is-visible");
     }
 
-    /**
-     * @description Hides the cookie banner by removing its visible-state class.
-     * @returns {void} Nothing.
-     * @example
-     * hideBanner();
+        /**
+     * @description Nasconde il banner cookie rimuovendo la classe di visibilità.
+     * @returns {void} Niente.
      */
     function hideBanner() {
-        // Null check as above; the banner simply stays hidden if missing.
+        // Controllo su null come sopra: se manca, il banner resta semplicemente nascosto.
         if (banner) banner.classList.remove("is-visible");
     }
 
-    /**
-     * @description Opens the preferences modal and pre-selects the analytics
-     *   switch from the saved consent (unchecked when nothing is saved).
-     * @returns {void} Nothing.
-     * @example
-     * openPrefs();
+        /**
+     * @description Apre la finestra preferenze e preseleziona l'interruttore analytics
+     *   in base al consenso salvato (non selezionato se non c'è nulla di salvato).
+     * @returns {void} Niente.
      */
     function openPrefs() {
-        // Read the current stored choice so the switch reflects reality.
+        // Legge la scelta attualmente salvata così l'interruttore riflette la realtà.
         const saved = readConsent();
-        // !! converts the result into a real boolean: false when nothing is
-        // saved or when analytics was denied.
+        // !! converte il risultato in un vero booleano: false se non c'è nulla
+        // di salvato o se analytics è stato negato.
         if (analyticsToggle) analyticsToggle.checked = !!(saved && saved.analytics);
-        // Remember where focus was so it can be restored when the modal closes.
+        // Ricorda dov'era il focus per ripristinarlo alla chiusura della finestra.
         if (prefs && !prefs.classList.contains("is-visible")) {
             lastFocused = document.activeElement;
         }
-        // Adding the class makes the overlay visible via CSS.
+        // Aggiungere la classe rende visibile l'overlay tramite CSS.
         if (prefs) prefs.classList.add("is-visible");
-        // Move keyboard focus into the dialog.
+        // Sposta il focus della tastiera dentro la finestra di dialogo.
         const first = getFocusable()[0];
         if (first) {
             first.focus();
@@ -242,9 +217,9 @@
         }
     }
 
-    /**
-     * @description Returns the focusable controls currently inside the modal.
-     * @returns {Array<HTMLElement>} Visible, enabled focusable elements.
+        /**
+     * @description Restituisce i controlli focalizzabili attualmente dentro la finestra.
+     * @returns {Array<HTMLElement>} Elementi focalizzabili visibili e abilitati.
      */
     function getFocusable() {
         if (!prefs) return [];
@@ -253,164 +228,149 @@
         ).filter((el) => el.getClientRects().length > 0);
     }
 
-    /**
-     * @description Closes the preferences modal by removing its visible class.
-     * @returns {void} Nothing.
-     * @example
-     * closePrefs();
+        /**
+     * @description Chiude la finestra preferenze rimuovendo la classe di visibilità.
+     * @returns {void} Niente.
      */
     function closePrefs() {
         if (!prefs || !prefs.classList.contains("is-visible")) return;
-        // Removing the class triggers the CSS close transition.
+        // Rimuovere la classe avvia la transizione CSS di chiusura.
         prefs.classList.remove("is-visible");
-        // Return focus to the control that opened the modal.
+        // Riporta il focus al controllo che aveva aperto la finestra.
         if (lastFocused && typeof lastFocused.focus === "function" && document.contains(lastFocused)) {
             lastFocused.focus();
         }
         lastFocused = null;
     }
 
-    /**
-     * @description Accepts every cookie category, saves the choice, applies it,
-     *   and hides both the banner and the modal.
-     * @returns {void} Nothing.
-     * @example
-     * acceptAll();
+        /**
+     * @description Accetta tutte le categorie di cookie, salva la scelta, la applica
+     *   e nasconde sia il banner sia la finestra.
+     * @returns {void} Niente.
      */
     function acceptAll() {
-        // necessary is always true (the site cannot work without it);
-        // analytics is true because the visitor clicked "Accept all".
+        // necessary è sempre true (il sito non può funzionare senza);
+        // analytics è true perché il visitatore ha cliccato "Accetta tutto".
         const consent = { necessary: true, analytics: true };
-        // Persist the choice so it survives page reloads.
+        // Salva la scelta così sopravvive ai ricaricamenti della pagina.
         writeConsent(consent);
-        // Load GA immediately, without waiting for a reload.
+        // Carica subito GA, senza aspettare un ricaricamento.
         applyConsent(consent);
-        // Close the UI now that a choice has been made.
+        // Chiude l'interfaccia ora che la scelta è stata fatta.
         hideBanner();
         closePrefs();
     }
 
-    /**
-     * @description Accepts only the strictly necessary cookies, saves the
-     *   choice, denies analytics, and hides both the banner and the modal.
-     * @returns {void} Nothing.
-     * @example
-     * acceptNecessary();
+        /**
+     * @description Accetta solo i cookie strettamente necessari, salva la scelta,
+     *   nega analytics e nasconde sia il banner sia la finestra.
+     * @returns {void} Niente.
      */
     function acceptNecessary() {
-        // The visitor refused optional cookies: analytics stays false.
+        // Il visitatore ha rifiutato i cookie opzionali: analytics resta false.
         const consent = { necessary: true, analytics: false };
-        // Persist the choice.
+        // Salva la scelta.
         writeConsent(consent);
-        // Make sure analytics storage is denied.
+        // Assicura che lo storage analytics sia negato.
         applyConsent(consent);
-        // Close the UI.
+        // Chiude l'interfaccia.
         hideBanner();
         closePrefs();
     }
 
-    /**
-     * @description Saves the categories selected in the preferences modal
-     *   (necessary cookies are always enabled).
-     * @returns {void} Nothing.
-     * @example
-     * savePreferences();
+        /**
+     * @description Salva le categorie selezionate nella finestra preferenze
+     *   (i cookie necessari sono sempre attivi).
+     * @returns {void} Niente.
      */
     function savePreferences() {
-        // Build the consent object from the switch state. The double negation
-        // handles a missing element and converts the checkbox value to boolean.
+        // Costruisce l'oggetto consenso dallo stato dell'interruttore. La doppia negazione
+        // gestisce un elemento mancante e converte il valore della checkbox in booleano.
         const consent = {
             necessary: true,
             analytics: !!(analyticsToggle && analyticsToggle.checked)
         };
-        // Persist, apply, and close the UI.
+        // Salva, applica e chiude l'interfaccia.
         writeConsent(consent);
         applyConsent(consent);
         hideBanner();
         closePrefs();
     }
 
-    /**
-     * @description Withdraws consent completely: deletes the stored record,
-     *   denies analytics storage, closes the modal, and shows the banner again.
-     * @returns {void} Nothing.
-     * @example
-     * withdraw();
+        /**
+     * @description Revoca completamente il consenso: elimina il record salvato,
+     *   nega lo storage analytics, chiude la finestra e mostra di nuovo il banner.
+     * @returns {void} Niente.
      */
     function withdraw() {
         try {
-            // Deleting the key means the next page load counts as a first visit.
+            // Eliminare la chiave fa sì che il prossimo caricamento conti come prima visita.
             localStorage.removeItem(CONFIG.storageKey);
         } catch (e) {
-            // Ignore storage errors: the UI and analytics state still change.
+            // Ignora gli errori di storage: UI e stato analytics cambiano comunque.
         }
-        // Tell Google to stop using analytics storage for this visitor.
+        // Dichiara a Google di smettere di usare lo storage analytics per questo visitatore.
         updateGAConsent(false);
-        // Close the modal and ask the visitor to choose again.
+        // Chiude la finestra e chiede di nuovo al visitatore di scegliere.
         closePrefs();
         showBanner();
     }
 
-    /**
-     * @description Returns the current consent record, or null when the
-     *   visitor has not chosen yet (or the record expired).
-     * @returns {Object|null} The stored consent object or null.
-     * @example
-     * const status = getStatus();
-     * console.log(status && status.analytics);
+        /**
+     * @description Restituisce il record di consenso corrente, o null se il visitatore
+     *   non ha ancora scelto (o il record è scaduto).
+     * @returns {Object|null} L'oggetto consenso salvato oppure null.
      */
     function getStatus() {
-        // Delegate to readConsent so expiry and parsing logic live in one place.
+        // Delega a readConsent così scadenza e parsing vivono in un unico punto.
         return readConsent();
     }
 
-    /**
-     * @description Wires every banner/modal button to its handler and makes a
-     *   click on the dark backdrop close the preferences modal.
-     * @returns {void} Nothing.
-     * @example
-     * wireEvents();
+        /**
+     * @description Collega ogni pulsante di banner e finestra al proprio gestore e
+     *   fa chiudere la finestra anche cliccando sullo sfondo scuro.
+     * @returns {void} Niente.
      */
     function wireEvents() {
-        // Look up the buttons here (not at module load) so the DOM is ready.
-        // "Accept all" button in the banner.
+        // Cerca i pulsanti qui (non al caricamento del modulo) così il DOM è pronto.
+        // Pulsante "Accetta tutto" nel banner.
         const acceptAllBtn = document.getElementById("cookieBannerAcceptAll");
-        // "Only necessary" button in the banner.
+        // Pulsante "Solo necessari" nel banner.
         const necessaryBtn = document.getElementById("cookieBannerNecessary");
-        // "Manage preferences" button in the banner.
+        // Pulsante "Gestisci preferenze" nel banner.
         const manageBtn = document.getElementById("cookieBannerManage");
-        // "x" close button in the modal header.
+        // Pulsante "x" di chiusura nell'intestazione della finestra.
         const prefsClose = document.getElementById("cookiePrefsClose");
-        // "Save preferences" button in the modal footer.
+        // Pulsante "Salva preferenze" nel piè di pagina della finestra.
         const prefsSave = document.getElementById("cookiePrefsSave");
-        // "Accept all" button in the modal footer.
+        // Pulsante "Accetta tutto" nel piè di pagina della finestra.
         const prefsAcceptAll = document.getElementById("cookiePrefsAcceptAll");
 
-        // Click "Accept all" -> enable every category and close the UI.
+        // Clic su "Accetta tutto" -> abilita ogni categoria e chiude l'interfaccia.
         if (acceptAllBtn) acceptAllBtn.addEventListener("click", acceptAll);
-        // Click "Only necessary" -> reject optional cookies and close the UI.
+        // Clic su "Solo necessari" -> rifiuta i cookie opzionali e chiude l'interfaccia.
         if (necessaryBtn) necessaryBtn.addEventListener("click", acceptNecessary);
-        // Click "Manage preferences" -> open the modal with the saved switch state.
+        // Clic su "Gestisci preferenze" -> apre la finestra con lo stato salvato.
         if (manageBtn) manageBtn.addEventListener("click", openPrefs);
-        // Click the "x" -> close the modal without saving.
+        // Clic sulla "x" -> chiude la finestra senza salvare.
         if (prefsClose) prefsClose.addEventListener("click", closePrefs);
-        // Click "Save preferences" -> persist only the selected categories.
+        // Clic su "Salva preferenze" -> salva solo le categorie selezionate.
         if (prefsSave) prefsSave.addEventListener("click", savePreferences);
-        // Click "Accept all" inside the modal -> same behaviour as the banner button.
+        // Clic su "Accetta tutto" nella finestra -> stesso comportamento del pulsante nel banner.
         if (prefsAcceptAll) prefsAcceptAll.addEventListener("click", acceptAll);
 
-        // Clicking the dark area around the dialog closes the modal. The dialog
-        // itself is a child, so clicks inside it have a different e.target and
-        // do not trigger this handler.
+        // Cliccare l'area scura attorno alla finestra la chiude. La finestra
+        // stessa è un figlio, quindi i clic al suo interno hanno un e.target diverso
+        // e non attivano questo gestore.
         if (prefs) {
             prefs.addEventListener("click", (e) => {
-                // e.target === prefs means the click landed on the overlay backdrop.
+                // e.target === prefs significa che il clic è arrivato sullo sfondo dell'overlay.
                 if (e.target === prefs) closePrefs();
             });
         }
 
-        // Keyboard support while the modal is open: Escape closes it and Tab
-        // cycles through its controls without escaping to the page behind.
+        // Supporto tastiera con la finestra aperta: Escape la chiude e Tab
+        // scorre i controlli senza uscire nella pagina sottostante.
         document.addEventListener("keydown", (e) => {
             if (!prefs || !prefs.classList.contains("is-visible")) return;
             if (e.key === "Escape") {
@@ -439,33 +399,31 @@
         });
     }
 
-    /**
-     * @description Boots the consent flow: connects the buttons, then either
-     *   shows the banner (no valid consent) or silently applies the stored one.
-     * @returns {void} Nothing.
-     * @example
-     * init();
+        /**
+     * @description Avvia il flusso di consenso: collega i pulsanti, poi mostra il
+     *   banner (nessun consenso valido) oppure applica silenziosamente quello salvato.
+     * @returns {void} Niente.
      */
     function init() {
-        // Attach all click handlers before showing anything.
+        // Collega tutti i gestori di clic prima di mostrare qualsiasi cosa.
         wireEvents();
 
-        // Check for an existing, non-expired consent record.
+        // Controlla se esiste un consenso già salvato e non scaduto.
         const consent = readConsent();
         if (!consent) {
-            // First visit (or expired consent): ask the visitor for a choice.
+            // Prima visita (o consenso scaduto): chiede al visitatore di scegliere.
             showBanner();
             return;
         }
 
-        // Returning visitor with a valid choice: apply it and keep the banner hidden.
+        // Visitatore di ritorno con una scelta valida: la applica e tiene nascosto il banner.
         applyConsent(consent);
         hideBanner();
     }
 
-    // Public API: lets other scripts (or the browser console) reopen the banner,
-    // read the current status, or withdraw consent. Functions are exposed by
-    // reference, so calling them keeps the same closure scope as internal code.
+    // API pubblica: permette ad altri script (o alla console) di riaprire il banner,
+    // leggere lo stato corrente o revocare il consenso. Le funzioni sono esposte
+    // per riferimento, così mantengono lo stesso scope interno.
     window.CookieConsent = {
         acceptAll,
         acceptNecessary,
@@ -475,9 +433,9 @@
         openPreferences: openPrefs
     };
 
-    // Start the script as soon as the DOM is ready.
-    // If the document is still parsing, wait for DOMContentLoaded; otherwise
-    // (e.g. script loaded with defer or placed at the end of <body>) run now.
+    // Avvia lo script appena il DOM è pronto.
+    // Se il documento è ancora in caricamento, attende DOMContentLoaded; altrimenti
+    // (script con defer o in fondo a <body>) parte subito.
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", init);
     } else {

@@ -1,7 +1,7 @@
 /* ============================================================
-   TABS (showcase, Easy Work, Sky Fly)
-   Generic controller: every [data-tabs] wrapper contains
-   [role="tab"][data-tab] buttons and [data-panel] panels.
+   SCHEDE (showcase, Easy Work, SkyFly)
+   Controller generico: ogni wrapper [data-tabs] contiene pulsanti
+   [role="tab"][data-tab] e pannelli [data-panel].
    ============================================================ */
 (function () {
     document.querySelectorAll("[data-tabs]").forEach((root) => {
@@ -11,6 +11,7 @@
 
         const sideItems = Array.from(root.querySelectorAll("[data-side]"));
 
+        // Attiva la scheda richiesta, mostra il pannello corrispondente e allinea la barra laterale.
         function select(name, focusTab) {
             tabs.forEach((tab) => {
                 const on = tab.dataset.tab === name;

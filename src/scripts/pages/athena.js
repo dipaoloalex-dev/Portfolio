@@ -1,5 +1,6 @@
 /* ============================================================
-   ATHENA PAGE: selectable feature rows + audit suggestion widget
+   PAGINA ATHENA: righe funzionalità selezionabili + widget
+   suggerimento audit.
    ============================================================ */
 (function () {
     const list = document.querySelector("[data-feature-list]");

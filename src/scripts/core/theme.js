@@ -1,9 +1,9 @@
 /* ============================================================
-   THEME TOGGLE (dark / light)
-   Uses the light and dark palettes via <html data-theme="...">.
-   Light is the default; the choice is persisted in localStorage
-   ("portfolio-theme-v2"). The button is a switch ("Dark theme")
-   whose aria-checked state follows the active theme.
+   INTERRUTTORE TEMA (scuro / chiaro)
+   Usa le palette chiara e scura tramite <html data-theme="...">.
+   Il tema chiaro è il predefinito; la scelta viene salvata in localStorage
+   ("portfolio-theme-v2"). Il pulsante è un interruttore ("Tema scuro")
+   il cui stato aria-checked segue il tema attivo.
    ============================================================ */
 (function () {
     var STORAGE_KEY = "portfolio-theme-v2";
@@ -14,7 +14,7 @@
     function applyTheme(theme) {
         if (theme !== "dark" && theme !== "light") theme = "light";
         root.setAttribute("data-theme", theme);
-        try { window.__portfolioTheme = theme; } catch (e) { /* ignore */ }
+        try { window.__portfolioTheme = theme; } catch (e) { /* ignora */ }
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute("content", theme === "light" ? "#f8f8f6" : "#131211");
         var isDark = theme === "dark";
@@ -25,7 +25,7 @@
         try {
             localStorage.setItem(STORAGE_KEY, theme);
         } catch (e) {
-            // Ignore storage errors: the theme still applies to this session.
+            // Ignora gli errori di storage: il tema vale comunque per questa sessione.
         }
     }
 
@@ -34,6 +34,6 @@
     });
 
     var saved = "light";
-    try { saved = localStorage.getItem(STORAGE_KEY) || "light"; } catch (e) { /* ignore */ }
+    try { saved = localStorage.getItem(STORAGE_KEY) || "light"; } catch (e) { /* ignora */ }
     applyTheme(saved);
 })();

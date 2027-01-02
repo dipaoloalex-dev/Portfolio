@@ -1,3 +1,6 @@
+/* Punto di ingresso di Tailwind CSS.
+   La build compila questo file in assets/tailwind.css: qui vanno solo le direttive
+   di base, i componenti e le utility; gli stili personalizzati stanno in main.css. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

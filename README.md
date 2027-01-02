@@ -47,7 +47,7 @@ Ogni progetto ha poi una pagina dedicata, con tema chiaro/scuro e tre versioni l
 | Ambito | Tecnologie |
 |---|---|
 | **Markup** | HTML5 semantico |
-| **Stile** | TailwindCSS precompilato in fase di build (`assets/tailwind.css`, nessun CDN a runtime) + CSS personalizzato in `src/styles/` (palette Grok chiara e scura, chrome Liquid Glass, token, animazioni, tab, pannelli demo), con CSS dedicati per le pagine progetto e per il CV, copiati in `style.css`, `banner/`, `cv/` e `projects/` dalla build |
+| **Stile** | TailwindCSS precompilato in fase di build (`assets/tailwind.css`, nessun CDN a runtime) + CSS personalizzato in `src/styles/` (palette chiara e scura, chrome Liquid Glass, token, animazioni, tab, pannelli demo), con CSS dedicati per le pagine progetto e per il CV, copiati in `style.css`, `banner/`, `cv/` e `projects/` dalla build |
 | **Interattività** | JavaScript vanilla modulare in `src/scripts/` (core condiviso + moduli per pagina + script standalone), compilato in bundle dedicati `assets/js/<pagina>.js`: animazioni allo scroll, navbar, tab, mini-demo interattive, menu mobile e toggle tema; `cv/script.js` e `banner/cookie_banner.js` sono copiati da `src/scripts/standalone/`. Le traduzioni sono generate in fase di build: nessun dizionario linguistico nel JavaScript |
 | **Tipografia** | Inter (corpo), Inter Tight (display) e Geist Mono (etichette) self-hosted nel sito e nel CV (`fonts/`, sorgenti in `src/assets/fonts/`), nessun Google Fonts a runtime |
 | **Icone** | Solo quelle usate (98 Lucide + 33 Solar/Simple Icons) incorporate come SVG inline in fase di build da `src/icons/`: nessuna libreria o CDN di icone a runtime (`scripts/vendor/lucide.min.js` resta solo come sorgente per `scripts/extract-icons.mjs`, mai servito al browser) |

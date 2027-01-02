@@ -1,26 +1,25 @@
 /**
- * File: style.css
- * Description: Global styles shared by the English and Italian CV pages
- *              (index.html and index_it.html). It sets the Inter typeface,
- *              the compact badge grid, the centred pill toolbar and
- *              the print rules that turn the on-screen CV sheet into a
- *              clean paper/PDF document without shadows or screen-only controls.
- * Sections: 1. Base typography  2. Badge rows  3. Print layout
- *           4. Mobile typography  5. CV toolbar  6. Utilities (timeline dot)
+ * File: style.css (copiato in cv/style.css dalla build)
+ * Descrizione: stili globali condivisi dalle tre pagine CV (inglese, italiano,
+ *              spagnolo). Imposta il carattere Inter, la griglia compatta dei
+ *              badge, la toolbar a pillola e le regole di stampa che trasformano
+ *              il foglio a schermo in un PDF/pagina pulita senza ombre né controlli.
+ * Sezioni: 1. Tipografia base  2. Righe dei badge  3. Layout di stampa
+ *          4. Tipografia mobile  5. Toolbar del CV  6. Utility (punto timeline)
  */
 
 /* ============================================================
-   1. BASE TYPOGRAPHY
+   1. TIPOGRAFIA DI BASE
    ============================================================ */
 
-/* Purpose: apply the Inter font to the whole page.
-   Inter is loaded from Google Fonts in the HTML <head>; sans-serif is the
-   fallback so text stays readable if the web font fails to load. */
+/* Scopo: applica il carattere Inter a tutta la pagina.
+   Inter è caricato in locale da fonts/cv-inter.css; sans-serif è il fallback
+   così il testo resta leggibile se il font non si carica. */
 body {
     font-family: 'Inter', sans-serif;
 }
 
-/* Skip link: hidden until focused with the keyboard, then pinned top-left. */
+/* Link di salto: nascosto finché non riceve focus da tastiera, poi fissato in alto a sinistra. */
 .skip-link {
     position: fixed;
     top: 0.75rem;
@@ -47,10 +46,10 @@ body {
 }
 
 /* ============================================================
-   2. BADGE ROWS
-   Single compact grid: all Claude Academy cards live in one
-   .badge-row, 7 per row on desktop (3 per row on small screens).
-   Every card keeps the same width so thumbnails stay identical.
+   2. RIGHE DEI BADGE
+   Griglia compatta unica: tutte le card di certificazione stanno in un solo
+   .badge-row, 7 per riga su desktop (3 per riga su schermi piccoli).
+   Ogni card ha la stessa larghezza così le anteprime restano identiche.
    ============================================================ */
 
 .badge-row {
@@ -65,8 +64,8 @@ body {
     width: calc((100% - 1rem) / 3);
 }
 
-/* Compact caption: smaller padding + smaller title so the whole card
-   stays much smaller than before. */
+/* Didascalia compatta: padding e titolo più piccoli per rendere la card
+   molto più contenuta rispetto a prima. */
 .badge-card > div:last-child {
     padding: 0.45rem 0.5rem;
 }
@@ -76,8 +75,8 @@ body {
     line-height: 1.3;
 }
 
-/* Reserve two lines for the title so every card has the same height,
-   even when a long course name wraps on several lines. */
+/* Riserva due righe al titolo così ogni card ha la stessa altezza,
+   anche quando il nome di un corso va a capo più volte. */
 .badge-card__title {
     min-height: 2.5rem;
     font-size: 11px;
@@ -88,7 +87,7 @@ body {
     display: none;
 }
 
-/* On very narrow screens keep titles tiny so 3 cards always fit per row. */
+/* Su schermi molto stretti mantieni i titoli piccoli così stanno sempre 3 card per riga. */
 @media (max-width: 480px) {
     .badge-card > div:last-child {
         padding: 0.35rem 0.4rem;
@@ -109,50 +108,46 @@ body {
         width: calc((100% - 3.6rem) / 7);
     }
 
-    /* Empty slots only make sense in the desktop seven-column layout. */
+    /* Gli spazi vuoti hanno senso solo nel layout desktop a sette colonne. */
     .badge-slot {
         display: block;
     }
 }
 
 /* ============================================================
-   3. PRINT LAYOUT
-   Everything inside @media print applies only when the user prints the page
-   or saves it as PDF (Ctrl/Cmd + P). It does not affect the screen version.
+   3. LAYOUT DI STAMPA
+   Tutto dentro @media print vale solo quando si stampa la pagina o si salva
+   in PDF (Ctrl/Cmd + P) e non cambia la versione a schermo.
    ============================================================ */
 
 @media print {
 
-    /* Purpose: configure the physical printed page box.
-       margin: 0 removes the browser's default page margins so the CV can use
-       the full paper area; size: auto keeps the paper size chosen by the user
-       in the print dialog (A4, Letter, etc.). */
+    /* Scopo: configura il riquadro fisico della pagina stampata.
+   margin: 0 elimina i margini predefiniti del browser; size: auto mantiene
+   il formato carta scelto nel dialogo di stampa (A4, Letter, ecc.). */
     @page {
         margin: 0;
         size: auto;
     }
 
-    /* Purpose: force a white page background when printing.
-       -webkit-print-color-adjust: exact tells WebKit/Chromium browsers to
-       keep the specified colours instead of applying "ink saving" adjustments,
-       so the text/background contrast matches what was designed. */
+    /* Scopo: forza lo sfondo bianco in stampa.
+   -webkit-print-color-adjust: exact dice a WebKit/Chromium di mantenere i colori
+   scelti invece di applicare il risparmio inchiostro, così il contrasto resta
+   quello progettato. */
     body {
         background-color: white;
         -webkit-print-color-adjust: exact;
     }
 
-    /* Purpose: hide screen-only controls (the language switch and the Print
-       button in the top-right toolbar).
-       !important is needed because those elements also carry Tailwind display
-       utilities; it guarantees this rule wins in the print stylesheet.
-       Controlled by: .print-hidden on the toolbar in index.html / index_it.html. */
+    /* Scopo: nasconde i controlli solo a schermo (bandiera lingua e pulsante Stampa).
+   !important serve perché quegli elementi hanno anche utility Tailwind di display;
+   così questa regola vince nel foglio di stampa. Controllato da: .print-hidden. */
     .print-hidden {
         display: none !important;
     }
 
-    /* Purpose: keep the Claude Academy badges compact on paper. These
-       overrides make each row seven cards wide too. Captions are
-       slightly smaller and rows stay together. */
+    /* Scopo: mantiene compatti i badge in stampa. Anche qui ogni riga è larga
+   sette card; le didascalie sono un po' più piccole e le righe restano unite. */
     .badge-row {
         gap: 0.4rem;
         break-inside: avoid;
@@ -181,20 +176,16 @@ body {
         font-size: 7px;
     }
 
-    /* Purpose: avoid leaving the "Licenses & Certifications" heading alone at
-       the bottom of a page, separated from the first badge row. */
+    /* Scopo: evita che il titolo "Licenze e certificazioni" resti da solo in fondo
+   alla pagina, separato dalla prima riga di badge. */
     .badge-section-header {
         break-after: avoid;
     }
 
-    /* Purpose: make the CV sheet fill the printed page.
-       The screen version is a centred card with a shadow and rounded corners;
-       for paper those decorations are meaningless, so they are removed.
-       width/max-width: 100% and margin: 0 remove the desktop width limit and
-       centring gap; border-radius: 0 removes the rounded paper corners.
-       !important overrides the Tailwind utility classes (max-w-5xl, mx-auto,
-       shadow-2xl, rounded-lg) applied to the same element in the HTML.
-       Controlled by: .resume-sheet in index.html / index_it.html. */
+    /* Scopo: fa occupare al foglio del CV l'intera pagina stampata.
+   A schermo è una card centrata con ombra e angoli arrotondati; in stampa
+   queste decorazioni non servono e vengono rimosse. width/max-width al 100%
+   e margin 0 eliminano il limite di larghezza e il centraggio. */
     .resume-sheet {
         box-shadow: none !important;
         margin: 0 !important;
@@ -205,39 +196,39 @@ body {
 }
 
 /* ============================================================
-   4. MOBILE TYPOGRAPHY
-   Slightly smaller text under 768px so the CV reads less like
-   a wall of text. Desktop sizes are untouched. Higher
-   specificity (.resume-sheet ...) wins over Tailwind utilities.
+   4. TIPOGRAFIA MOBILE
+   Testo un po' più piccolo sotto 768px per evitare un muro di testo.
+   Le dimensioni desktop restano invariate. La specificità (.resume-sheet ...)
+   vince sulle utility Tailwind.
    ============================================================ */
 
 @media (max-width: 767px) {
-    /* Body copy: bullets + summary go from 16px to 13px. */
+    /* Testo del corpo: elenchi e riepilogo da 16px a 13px. */
     .resume-sheet .text-base {
         font-size: 0.8125rem;
         line-height: 1.65;
     }
-    /* Company / school names: 18px to 15px. */
+    /* Nomi di aziende/scuole: da 18px a 15px. */
     .resume-sheet h4.text-lg {
         font-size: 0.9375rem;
         line-height: 1.4;
     }
-    /* Section titles (Work Experience, Education, ...): 18px to 15px. */
+    /* Titoli di sezione (Esperienze, Formazione, ...): da 18px a 15px. */
     .resume-sheet h3.text-lg {
         font-size: 0.9375rem;
     }
-    /* Candidate name: 36px to 28px. */
+    /* Nome del candidato: da 36px a 28px. */
     .resume-sheet h1 {
         font-size: 1.75rem;
     }
-    /* Small labels (Project - ..., degree info, contacts): 14px to 12px. */
+    /* Etichette piccole (Progetto, info laurea, contatti): da 14px a 12px. */
     .resume-sheet .text-sm {
         font-size: 0.75rem;
     }
 }
 
-/* On very narrow screens the phone+date row shrinks a touch more
-   so it always stays on a single line without overflowing. */
+/* Su schermi molto stretti la riga telefono+data si restringe ancora un po'
+   per restare sempre su una riga senza andare a capo. */
 @media (max-width: 400px) {
     .resume-sheet .contact-row {
         font-size: 11px;
@@ -245,13 +236,13 @@ body {
 }
 
 /* ============================================================
-   5. CV TOOLBAR (Liquid Glass floating controls)
-   Right-aligned pair of round glass buttons: single flag language
-   switch and icon-only print button. #cvNav hides on scroll down
-   and reappears on scroll up via .nav-hidden toggled by script.js.
+   5. TOOLBAR DEL CV (controlli flottanti in stile Liquid Glass)
+   Coppia di pulsanti tondi allineati a destra: cambio lingua con bandiera e
+   stampa con sola icona. #cvNav si nasconde scorrendo in basso e ricompare
+   risalendo tramite .nav-hidden gestito dai moduli in src/scripts/.
    ============================================================ */
 
-/* Subtle ambient colour behind the toolbar so the glass has light to sample. */
+/* Leggero colore d'ambiente dietro la toolbar così il vetro ha luce da riflettere. */
 @media screen {
     body.bg-slate-100 {
         background:
@@ -261,8 +252,8 @@ body {
     }
 }
 
-/* Floating glass capsule that mirrors the portfolio navbar slab:
-   same material, same height, same pill controls inside. */
+/* Capsula di vetro flottante che rispecchia la lastra della navbar del portfolio:
+   stesso materiale, stessa altezza, stessi controlli a pillola all'interno. */
 #cvNav {
     top: 0.625rem;
     right: 0.75rem;
@@ -289,22 +280,22 @@ body {
     }
 }
 
-/* Hidden state: moved above the viewport, transparent, non-interactive. */
+/* Stato nascosto: spostata sopra il bordo visibile, trasparente e non cliccabile. */
 #cvNav.nav-hidden {
     top: -90px;
     opacity: 0;
     pointer-events: none;
 }
 
-/* Toolbar wrapper: same spacing as the main navbar icon pills. */
+/* Contenitore della toolbar: stessa spaziatura delle pillole icona della navbar. */
 .cv-nav-shell {
     display: flex;
     align-items: center;
     gap: 0.25rem;
 }
 
-/* Round glass controls shared by language flag and print button.
-   Same visual language as the .icon-pill controls in the portfolio navbar. */
+/* Pulsanti tondi condivisi da bandiera lingua e pulsante stampa.
+   Stesso linguaggio visivo dei controlli .icon-pill della navbar del portfolio. */
 .cv-nav-flag,
 .cv-nav-print {
     display: inline-flex;
@@ -355,14 +346,14 @@ body {
 }
 
 /* ============================================================
-   6. UTILITIES
+   6. UTILITY
    ============================================================ */
 
-/* Purpose: reusable helper for a timeline dot.
-   A negative left offset pulls the dot out of the content column and onto the
-   vertical timeline line drawn by the parent container.
-   Note: the current CV pages use Tailwind's arbitrary -left-[37px] value
-   instead, so this class is kept as an optional utility for other pages. */
+/* Scopo: helper riutilizzabile per un punto della timeline.
+   Un offset negativo a sinistra porta il punto fuori dalla colonna di contenuto,
+   sulla linea verticale disegnata dal contenitore padre.
+   Nota: le pagine CV usano il valore arbitrario -left-[37px] di Tailwind, quindi
+   questa classe resta come utility opzionale per altre pagine. */
 .timeline-dot {
     left: -33px;
 }

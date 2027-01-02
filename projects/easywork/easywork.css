@@ -1,16 +1,12 @@
 /**
- * File: easywork.css
- * Description: Page-specific visuals for easywork.html. Reuses the shared tokens
- *              and components from style.css, and renders the easywork screens
- *              as live mini-app mock-ups with portfolio typography, warm
- *              light/dark surfaces and easywork's blue/green/amber accents.
- * Sections: 1. Hero & flow  2. Tour grid  3. Mini-app chrome & sidebar
- *           4. Controls, cards, tables  5. Dashboard & calendar  6. Modals
- *           7. Responsive & reduced motion
+ * File: easywork.css (copiato in projects/easywork/easywork.css dalla build)
+ * Descrizione: stili specifici della pagina Easy Work. Riusa i token e i
+ *              componenti condivisi e mostra le schermate Easy Work come
+ *              mini-applicazioni dal vivo con la tipografia del portfolio.
  */
 
 /* ============================================================
-   1. HERO & FLOW
+   1. HERO E FLUSSO
    ============================================================ */
 .easywork-hero-stage {
     background:
@@ -105,7 +101,7 @@ html[data-theme="dark"] .easywork-glow {
 }
 
 /* ============================================================
-   2. TOUR GRID
+   2. GRIGLIA DEL TOUR
    ============================================================ */
 .easywork-tour-grid {
     display: grid;
@@ -192,7 +188,7 @@ html[data-theme="dark"] .easywork-glow {
 }
 
 /* ============================================================
-   3. MINI-APP CHROME & SIDEBAR
+   3. CHROME DELLA MINI-APP E BARRA LATERALE
    ============================================================ */
 .easywork-app-shell {
     display: flex;
@@ -360,7 +356,7 @@ html[data-theme="dark"] .easywork-app-sidebar {
 }
 
 /* ============================================================
-   4. CONTROLS, CARDS, TABLES
+   4. CONTROLLI, CARD, TABELLE
    ============================================================ */
 .easywork-app-head {
     display: flex;
@@ -878,7 +874,7 @@ html[data-theme="dark"] .easywork-alert.is-red {
 }
 
 /* ============================================================
-   5. DASHBOARD & CALENDAR
+   5. DASHBOARD E CALENDARIO
    ============================================================ */
 .easywork-kpi-grid {
     display: grid;
@@ -1075,7 +1071,7 @@ html[data-theme="dark"] .easywork-cal-event {
 }
 
 /* ============================================================
-   6. MODALS
+   6. FINESTRE MODALI
    ============================================================ */
 .easywork-modal-wrap {
     position: absolute;
@@ -1114,7 +1110,7 @@ html[data-theme="dark"] .easywork-cal-event {
 }
 
 /* ============================================================
-   7. RESPONSIVE & REDUCED MOTION
+   7. RESPONSIVE E MOVIMENTO RIDOTTO
    ============================================================ */
 @media (max-width: 639px) {
     .easywork-glow {
@@ -1146,7 +1142,7 @@ html[data-theme="dark"] .easywork-cal-event {
 }
 
 /* ============================================================
-   8. EASYWORK DEVOPS SECTION
+   8. SEZIONE DEVOPS DI EASYWORK
    ============================================================ */
 .easywork-pipeline {
     display: grid;
@@ -1363,7 +1359,7 @@ html[data-theme="dark"] .easywork-cal-event {
     white-space: pre;
 }
 
-/* Tech chips in the DevOps stack block */
+/* Etichette tecnologiche nel blocco stack DevOps */
 .easywork-chip {
     display: inline-flex;
     align-items: center;
@@ -1380,7 +1376,7 @@ html[data-theme="dark"] .easywork-cal-event {
 }
 
 
-/* Hero dashboard KPI cards as interactive steppers (mirrors Athena hero). */
+/* Card KPI della dashboard hero come stepper interattivi (come la hero di Athena). */
 .easywork-hero-stage .easywork-kpi-card {
     align-items: center;
     gap: 8px;
@@ -1436,12 +1432,12 @@ html[data-theme="dark"] .easywork-cal-event {
 
 
 /* ============================================================
-   INTERACTIVE CARD DEMOS
-   Clock-in toggle, ESG-style progress hover, work-hours stepper,
-   order status toggle, hoverable rows and counter tiles.
+   DEMO INTERATTIVE DELLE CARD
+   Interruttore timbratura, hover barra avanzamento in stile ESG, stepper ore,
+   interruttore stato ordine, righe e riquadri contatore con hover.
    ============================================================ */
 
-/* Mock UI buttons should feel clickable. */
+/* I pulsanti del mock-up devono sembrare cliccabili. */
 button.easywork-btn,
 button.easywork-pill {
     border: 0;
@@ -1467,7 +1463,7 @@ button.easywork-pill:focus-visible {
     outline-offset: 2px;
 }
 
-/* "Avanzamento" meter: same hover language as the ESG rows. */
+/* Indicatore "Avanzamento": stesso linguaggio hover delle righe ESG. */
 .easywork-meter {
     cursor: default;
     transition: background-color 0.3s ease;
@@ -1511,7 +1507,7 @@ button.easywork-pill:focus-visible {
     outline-offset: 2px;
 }
 
-/* Work hours stepper inside the ticket card. */
+/* Stepper delle ore lavorate nella card del ticket. */
 .easywork-hours {
     border-radius: 5px;
 }
@@ -1531,7 +1527,7 @@ button.easywork-pill:focus-visible {
     color: var(--brand);
 }
 
-/* Order status pill: toggles between Draft and Confirmed. */
+/* Pillola stato ordine: alterna Bozza e Confermato. */
 .easywork-status-toggle {
     cursor: pointer;
     transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
@@ -1541,7 +1537,7 @@ button.easywork-pill:focus-visible {
     box-shadow: 0 0 0 1px var(--ring-strong);
 }
 
-/* Hoverable rows inside the assets card and counter tiles in the dashboard card. */
+/* Righe con hover nella card asset e riquadri contatore nella card dashboard. */
 .easywork-hover-row,
 .easywork-counter {
     cursor: default;

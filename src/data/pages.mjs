@@ -1,6 +1,7 @@
 /**
- * Single source of truth for page metadata, translations and URLs.
- * Consumed by scripts/build.mjs (Nunjucks rendering) and by the test suite.
+ * Unica fonte di verità per metadati, traduzioni e URL delle pagine.
+ * Usato da scripts/build.mjs durante il rendering Nunjucks e dalla generazione
+ * di sitemap, dati strutturati e anteprime social.
  */
 import translations from "./translations.json" with { type: "json" };
 
@@ -31,8 +32,8 @@ export const PROJECT_LABELS = {
     kairos: "Kairos Tech Lab",
 };
 
-// Short in-page menu shown in the header of every project page:
-// Home (site home) + four section anchors + Contact (site contact section).
+// Menu breve mostrato nell'header di ogni pagina progetto:
+// Home (home del sito) + quattro ancore alle sezioni + Contatti (sezione contatti della home).
 const PROJECT_NAV = {
     athena: [
         { id: "journey", key: "short.flow" },

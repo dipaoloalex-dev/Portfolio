@@ -1,16 +1,12 @@
 /**
- * File: skyfly.css
- * Description: Page-specific visuals for skyfly.html. Reuses the shared tokens
- *              and components from style.css, and renders the SkyFly screens
- *              as live mini-app mock-ups with portfolio typography, warm
- *              light/dark surfaces and SkyFly's blue/green/amber accents.
- * Sections: 1. Hero & flow  2. Tour grid  3. Mini-app chrome & sidebar
- *           4. Controls, cards, tables  5. Dashboard & calendar  6. Modals
- *           7. Responsive & reduced motion
+ * File: skyfly.css (copiato in projects/skyfly/skyfly.css dalla build)
+ * Descrizione: stili specifici della pagina SkyFly. Riusa i token e i componenti
+ *              condivisi e mostra le schermate SkyFly come mini-applicazioni dal
+ *              vivo con la tipografia del portfolio.
  */
 
 /* ============================================================
-   1. HERO & FLOW
+   1. HERO E FLUSSO
    ============================================================ */
 .skyfly-hero-stage {
     background:
@@ -105,7 +101,7 @@ html[data-theme="dark"] .skyfly-glow {
 }
 
 /* ============================================================
-   2. TOUR GRID
+   2. GRIGLIA DEL TOUR
    ============================================================ */
 .skyfly-tour-grid {
     display: grid;
@@ -192,7 +188,7 @@ html[data-theme="dark"] .skyfly-glow {
 }
 
 /* ============================================================
-   3. MINI-APP CHROME & SIDEBAR
+   3. CHROME DELLA MINI-APP E BARRA LATERALE
    ============================================================ */
 .skyfly-app-shell {
     display: flex;
@@ -360,7 +356,7 @@ html[data-theme="dark"] .skyfly-app-sidebar {
 }
 
 /* ============================================================
-   4. CONTROLS, CARDS, TABLES
+   4. CONTROLLI, CARD, TABELLE
    ============================================================ */
 .skyfly-app-head {
     display: flex;
@@ -878,7 +874,7 @@ html[data-theme="dark"] .skyfly-alert.is-red {
 }
 
 /* ============================================================
-   5. DASHBOARD & CALENDAR
+   5. DASHBOARD E CALENDARIO
    ============================================================ */
 .skyfly-kpi-grid {
     display: grid;
@@ -1075,7 +1071,7 @@ html[data-theme="dark"] .skyfly-cal-event {
 }
 
 /* ============================================================
-   6. MODALS
+   6. FINESTRE MODALI
    ============================================================ */
 .skyfly-modal-wrap {
     position: absolute;
@@ -1114,7 +1110,7 @@ html[data-theme="dark"] .skyfly-cal-event {
 }
 
 /* ============================================================
-   7. RESPONSIVE & REDUCED MOTION
+   7. RESPONSIVE E MOVIMENTO RIDOTTO
    ============================================================ */
 @media (max-width: 639px) {
     .skyfly-glow {
@@ -1138,9 +1134,9 @@ html[data-theme="dark"] .skyfly-cal-event {
 }
 
 /* ============================================================
-   8. INTERACTIVE DEMOS
-   Hero steppers, recent rows, selectable cards, pills, calendar,
-   workflow rows and connected tools.
+   8. DEMO INTERATTIVE
+   Stepper hero, righe recenti, card selezionabili, pillole, calendario,
+   righe del flusso e strumenti collegati.
    ============================================================ */
 .skyfly-step-btn {
     display: inline-flex;

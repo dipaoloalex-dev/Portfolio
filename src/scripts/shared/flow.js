@@ -1,7 +1,7 @@
 /* ============================================================
-   OPERATIONAL FLOW DEMO (all project pages)
-   "Watch the flow" cycles the journey steps while playing and
-   swaps its label between Watch / Stop.
+   DEMO FLUSSO OPERATIVO (tutte le pagine progetto)
+   "Guarda il flusso" fa scorrere le fasi mentre è in riproduzione e
+   cambia etichetta tra Guarda / Ferma.
    ============================================================ */
 (function () {
     const flow = document.querySelector("[data-flow-demo], [data-athena-flow]");

@@ -1,7 +1,7 @@
 /* ============================================================
-   ATHENA QR ZOOM
-   Every .js-qr-zoom button toggles .qr-zoomed and keeps ARIA
-   state + localized label in sync.
+   ZOOM QR DI ATHENA
+   Ogni pulsante .js-qr-zoom attiva/disattiva .qr-zoomed e mantiene
+   sincronizzati stato ARIA ed etichetta localizzata.
    ============================================================ */
 (function () {
     document.querySelectorAll(".js-qr-zoom").forEach((btn) => {

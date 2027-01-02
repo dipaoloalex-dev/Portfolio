@@ -1,6 +1,6 @@
 /* ============================================================
-   AUTOTRIAGE NLP PAGE: hero classifier demo, priority stepper,
-   unified-priority pill and hybrid-priority tokens.
+   PAGINA AUTOTRIAGE NLP: demo classificatore hero, stepper priorità,
+   pillola priorità unificata e token priorità ibrida.
    ============================================================ */
 (function () {
     var LABELS = {
@@ -136,7 +136,7 @@
         renderSample(0, false);
     }
 
-    // Unified-classification card: priority pill toggles High <-> Low.
+    // Card classificazione unificata: la pillola priorità alterna Alta <-> Bassa.
     document.querySelectorAll("[data-at-f3-priority]").forEach(function (btn) {
         btn.addEventListener("click", function () {
             var low = btn.getAttribute("aria-pressed") !== "true";
@@ -151,7 +151,7 @@
         });
     });
 
-    // Hybrid-priority token buttons in the capability card.
+    // Pulsanti token della priorità ibrida nella card funzionalità.
     document.querySelectorAll("[data-at-token]").forEach(function (btn) {
         btn.addEventListener("click", function () {
             const on = btn.getAttribute("aria-pressed") !== "true";
@@ -162,9 +162,9 @@
 })();
 
 /* ============================================================
-   EDITABLE TICKET MOCK (capabilities card)
-   The ticket text in "One ticket at a time" is editable for demo
-   purposes only; keep the character counter in sync.
+   TESTO TICKET MODIFICABILE (card funzionalità)
+   Il testo del ticket in "Un ticket alla volta" è modificabile solo
+   a scopo dimostrativo; mantiene aggiornato il contatore caratteri.
    ============================================================ */
 (function () {
     var editable = document.querySelector("[data-at-editable-ticket]");

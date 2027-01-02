@@ -1,7 +1,7 @@
 /* ============================================================
-   1. REVEAL-ON-SCROLL ANIMATIONS
-   Elements marked .animate-on-scroll stay paused until an
-   IntersectionObserver adds .animate when they enter the viewport.
+   1. ANIMAZIONI DI COMPARSA ALLO SCROLL
+   Gli elementi con .animate-on-scroll restano in pausa finché un
+   IntersectionObserver aggiunge .animate quando entrano nel viewport.
    ============================================================ */
 (function () {
     const style = document.createElement("style");
@@ -32,6 +32,7 @@
         }, { threshold: window.__CONFIG.inViewThreshold, rootMargin: window.__CONFIG.inViewRootMargin });
     }
 
+    // Avvia l'osservazione di tutti gli elementi che corrispondono al selettore.
     window.initInViewAnimations = function (selector = ".animate-on-scroll") {
         document.querySelectorAll(selector).forEach((el) => {
             window.__inViewIO.observe(el);

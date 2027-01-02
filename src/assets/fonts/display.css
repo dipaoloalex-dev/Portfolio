@@ -1,6 +1,6 @@
-/* Self-hosted display fonts (SIL Open Font License):
-   - Inter Tight (variable 200-800) for headlines and display numbers
-   - Geist Mono (variable 400-600) for uppercase eyebrow labels and code */
+/* Font display self-hosted (licenza SIL Open Font License):
+   - Inter Tight (variabile 200-800) per titoli e numeri in evidenza
+   - Geist Mono (variabile 400-600) per etichette maiuscole e codice */
 @font-face {
     font-family: 'Inter Tight';
     font-style: normal;

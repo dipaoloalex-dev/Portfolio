@@ -1,6 +1,6 @@
 /* ============================================================
-   AKERUS PAGE: signed register toggle, shift slots, method rows
-   and the closure checklist.
+   PAGINA AKERUS: interruttore firma registro, fasce turni, righe
+   metodo e checklist di chiusura.
    ============================================================ */
 (function () {
     function akerusUiStrings() {

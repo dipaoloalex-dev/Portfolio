@@ -1,20 +1,20 @@
 /**
- * File: style.css
- * Description: Visual system for the portfolio, inspired by Grok's marketing site:
- *              warm light palette, editorial display type, pill buttons, hairline
- *              borders, big rounded showcase panels and subtle reveal animations.
- * Sections: 1. Tokens  2. Base & animations  3. Header & nav  4. Buttons & links
- *           5. Section rules & cards  6. Tabs & demo windows  7. Feature visuals
- *           8. Interactive mock-ups  9. Gallery  10. Cards, composer, footer
- *           11. Responsive & reduced motion
+ * File: main.css (copiato in style.css dalla build)
+ * Descrizione: sistema visivo del portfolio:
+ *              palette chiara calda, tipografia editoriale, pulsanti a pillola,
+ *              bordi sottili, grandi pannelli arrotondati e animazioni delicate.
+ * Sezioni: 1. Token  2. Base e animazioni  3. Header e navigazione  4. Pulsanti e link
+ *          5. Regole di sezione e card  6. Schede e finestre demo  7. Visual delle funzionalità
+ *          8. Mock-up interattivi  9. Gallery  10. Card, composer, footer
+ *          11. Responsive e movimento ridotto
  */
 
 /* ============================================================
-   1. TOKENS
-   Warm ivory palette sampled from Grok's light theme.
+   1. TOKEN
+   Palette avorio calda del tema chiaro.
    ============================================================ */
 :root {
-    /* RGB triplets consumed by Tailwind utilities (rgb(var(--x) / <alpha-value>)) */
+    /* Terne RGB usate dalle utility Tailwind (rgb(var(--x) / <alpha-value>)) */
     --rgb-primary: 10 10 10;
     --rgb-secondary: 126 122 116;
     --rgb-border: 230 229 227;
@@ -24,7 +24,7 @@
     --rgb-surface: 242 240 238;
     --rgb-surface2: 248 246 244;
 
-    /* Resolved palette (light = Grok light theme) */
+    /* Palette risolta (tema chiaro) */
     --primary: #0a0a0a;
     --secondary: #7e7a74;
     --background: #fdfcfb;
@@ -38,7 +38,7 @@
     --success: #047857;
     --danger: #dc2626;
 
-    /* Chrome / interaction tokens */
+    /* Token per chrome e interazioni */
     --header-bg: rgba(249, 248, 246, 0.92);
     --menu-bg: rgba(254, 254, 252, 0.97);
     --menu-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.14);
@@ -57,9 +57,9 @@
     --approval-hover: #ffffff;
     --composer-bg: #fefefc;
 
-    /* Liquid Glass material (functional layer only: header, menu, controls, pills).
-       Translucent fill + specular edge + vibrancy is the web adaptation of
-       Apple's Liquid Glass rules; content cards stay opaque. */
+    /* Materiale Liquid Glass (solo livello funzionale: header, menu, controlli, pillole).
+       Riempimento traslucido + bordo speculare + vibranza: adattamento web delle
+       regole Liquid Glass di Apple; le card di contenuto restano opache. */
     --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 248, 246, 0.62) 100%);
     --glass-bg-scrolled: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 248, 246, 0.72) 100%);
     --glass-border: rgba(255, 255, 255, 0.78);
@@ -81,7 +81,7 @@
     --btn-ring-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 248, 246, 0.64) 100%);
     --tab-active-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(10, 10, 10, 0.055) 100%);
 
-    /* App mock-up palette (Grok .grok-home tokens, light) */
+    /* Palette dei mock-up applicativi (tema chiaro) */
     --app-bg: #fefefc;
     --app-sidebar: #f9f8f7;
     --app-surface: #f2f0ee;
@@ -102,9 +102,9 @@
     --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Dark theme: Grok's official dark palette.
-   Page #131211, elevated panels #201f1d, cards #181716, text #fcfcfc / #9e9e9e,
-   borders #2b2927 on the page and rgba(255,255,255,0.06) inside app mock-ups. */
+/* Tema scuro: palette scura del sito.
+   Pagina #131211, pannelli rialzati #201f1d, card #181716, testo #fcfcfc / #9e9e9e,
+   bordi #2b2927 sulla pagina e rgba(255,255,255,0.06) nei mock-up applicativi. */
 html[data-theme="dark"] {
     --rgb-primary: 252 252 252;
     --rgb-secondary: 158 158 158;
@@ -142,7 +142,7 @@ html[data-theme="dark"] {
     --approval-hover: #262422;
     --composer-bg: #201f1d;
 
-    /* Liquid Glass material, dark variant. */
+    /* Materiale Liquid Glass, variante scura. */
     --glass-bg: linear-gradient(180deg, rgba(58, 55, 51, 0.78) 0%, rgba(32, 31, 29, 0.64) 100%);
     --glass-bg-scrolled: linear-gradient(180deg, rgba(58, 55, 51, 0.86) 0%, rgba(28, 27, 25, 0.74) 100%);
     --glass-border: rgba(255, 255, 255, 0.14);
@@ -179,7 +179,7 @@ html[data-theme="dark"] {
 }
 
 /* ============================================================
-   2. BASE & ANIMATIONS
+   2. BASE E ANIMAZIONI
    ============================================================ */
 html {
     scroll-behavior: smooth;
@@ -211,7 +211,7 @@ body {
     display: none !important;
 }
 
-/* Fade + rise entrance (16px), like Grok's section reveals. */
+/* Ingresso con dissolvenza + risalita (16px) per le sezioni. */
 @keyframes animationIn {
     0% {
         opacity: 0;
@@ -224,7 +224,7 @@ body {
     }
 }
 
-/* Added by script.js after the entrance ends: removes the animation layer. */
+/* Aggiunta dai moduli JS a fine animazione: rimuove il livello di animazione. */
 .animate-on-scroll.anim-complete {
     animation: none !important;
     filter: none !important;
@@ -239,7 +239,7 @@ body {
     display: none;
 }
 
-/* Thin scrollbar inside demo windows. */
+/* Barra di scorrimento sottile dentro le finestre demo. */
 .demo-scroll {
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
@@ -258,7 +258,7 @@ body {
     border-radius: 999px;
 }
 
-/* Skip link: hidden until focused with the keyboard, then pinned top-left. */
+/* Link di salto: nascosto finché non riceve focus da tastiera, poi fissato in alto a sinistra. */
 .skip-link {
     position: fixed;
     top: 0.75rem;
@@ -282,10 +282,10 @@ body {
 }
 
 /* ============================================================
-   3. HEADER & NAV
-   Liquid Glass floating bar: translucent fill, 24px blur + saturation,
-   a bright specular top edge and a deeper shadow once the page scrolls.
-   Only the functional layer (navigation and controls) gets glass.
+   3. HEADER E NAVIGAZIONE
+   Barra flottante Liquid Glass: riempimento traslucido, blur 24px + saturazione,
+   bordo superiore luminoso e ombra più profonda quando la pagina scorre.
+   Solo il livello funzionale (navigazione e controlli) usa il vetro.
    ============================================================ */
 header.site-header {
     top: 0.625rem;
@@ -304,21 +304,21 @@ header.site-header {
     transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
 }
 
-/* Hidden on scroll down (mirrors the CV toolbar). */
+/* Nascosto scorrendo in basso (come la toolbar del CV). */
 header.site-header.nav-hidden {
     transform: translateY(calc(-100% - 1.5rem));
     opacity: 0;
     pointer-events: none;
 }
 
-/* Never hide from keyboard navigation. */
+/* Non nascondere mai durante la navigazione da tastiera. */
 header.site-header:has(:focus-visible) {
     transform: none;
     opacity: 1;
     pointer-events: auto;
 }
 
-/* Specular sheen: light catching the top-left edge of the glass slab. */
+/* Riflesso speculare: luce sul bordo superiore sinistro della lastra di vetro. */
 header.site-header::before {
     content: "";
     position: absolute;
@@ -350,7 +350,7 @@ header.site-header.is-scrolled {
     text-decoration: none;
 }
 
-/* Desktop links sit in one inner capsule (a fill, never a second glass layer). */
+/* I link desktop stanno in una capsula interna (riempimento, mai un secondo strato di vetro). */
 header.site-header > div:first-of-type > nav ul {
     gap: 2px;
     padding: 3px;
@@ -437,7 +437,7 @@ header.site-header > div:first-of-type > nav ul {
     line-height: 1;
 }
 
-/* Theme button: in dark mode show the sun (switch to light), in light mode the moon. */
+/* Pulsante tema: in tema scuro mostra il sole (passa al chiaro), in tema chiaro la luna. */
 #themeBtn .icon-moon {
     display: none;
 }
@@ -512,8 +512,8 @@ html[data-theme="light"] #themeBtn .icon-sun {
     transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-/* The menu shares the header's glass slab (no glass-on-glass): it only adds
-   a hairline divider and inset margins, while the header clips the surface. */
+/* Il menu condivide la lastra di vetro dell'header (niente vetro su vetro): aggiunge
+   solo un divisore sottile e margini interni, mentre l'header ritaglia la superficie. */
 .mobile-menu {
     margin: 0 0.75rem;
     border-top: 1px solid var(--glass-hairline);
@@ -538,9 +538,9 @@ html[data-theme="light"] #themeBtn .icon-sun {
 }
 
 /* ============================================================
-   4. BUTTONS & LINKS
-   Pill buttons: solid dark primary, hairline ring secondary,
-   plus the label-swap fill used by the header CTA.
+   4. PULSANTI E LINK
+   Pulsanti a pillola: primario scuro pieno, secondario con anello sottile,
+   più il riempimento con cambio etichetta usato dalla CTA dell'header.
    ============================================================ */
 .btn {
     display: inline-flex;
@@ -569,7 +569,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
     box-shadow: 0 0 0 2px var(--ring-focus);
 }
 
-/* Tactile press response for glass controls (skipped when motion is reduced). */
+/* Risposta tattile alla pressione per i controlli in vetro (disattivata se il movimento è ridotto). */
 @media (prefers-reduced-motion: no-preference) {
     .btn:active,
     .icon-pill:active,
@@ -578,8 +578,8 @@ html[data-theme="light"] #themeBtn .icon-sun {
     }
 }
 
-/* Primary action: solid tinted capsule (Liquid Glass emphasizes one primary
-   action with color; secondary controls stay neutral). */
+/* Azione primaria: capsula piena colorata (Liquid Glass evidenzia una sola azione
+   primaria con il colore; i controlli secondari restano neutri). */
 .btn-primary {
     background: var(--primary);
     color: var(--ivory);
@@ -597,7 +597,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
         0 10px 22px -12px var(--glass-button-shadow);
 }
 
-/* Secondary action: real glass capsule over the page background. */
+/* Azione secondaria: vera capsula di vetro sullo sfondo della pagina. */
 .btn-ring {
     border: 1px solid var(--glass-border);
     background: var(--btn-ring-bg);
@@ -619,8 +619,8 @@ html[data-theme="light"] #themeBtn .icon-sun {
         0 12px 24px -14px var(--glass-button-shadow);
 }
 
-/* Controls already sitting on the header glass use an inner fill instead of
-   a second backdrop blur (no glass on glass). */
+/* I controlli già sulla lastra dell'header usano un riempimento interno invece di
+   un secondo blur (niente vetro su vetro). */
 .site-header .btn-ring {
     border-color: transparent;
     background: var(--glass-control-fill);
@@ -639,7 +639,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
         inset 0 0 0 1px var(--glass-hairline);
 }
 
-/* Label-swap fill for the header CTA (group hover). */
+/* Riempimento con cambio etichetta per la CTA dell'header (hover del gruppo). */
 .btn-fill {
     position: absolute;
     inset: 0;
@@ -684,7 +684,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
 }
 
 /* ============================================================
-   5. SECTION RULES & PRODUCT CARDS
+   5. REGOLE DI SEZIONE E CARD PROGETTO
    ============================================================ */
 .section-rule {
     position: relative;
@@ -704,8 +704,8 @@ html[data-theme="light"] #themeBtn .icon-sun {
     background: var(--primary);
 }
 
-/* Product cards stay still on hover (Athena / Easy Work / Kairos / Akerus);
-   only the interactive elements inside mock-ups react. */
+/* Le card progetto restano ferme all'hover (Athena / Easy Work / Kairos / Akerus);
+   reagiscono solo gli elementi interattivi dentro i mock-up. */
 .product-card {
     text-decoration: none;
     color: inherit;
@@ -716,8 +716,8 @@ html[data-theme="light"] #themeBtn .icon-sun {
     outline-offset: 2px;
 }
 
-/* Phones, tablets and narrow desktops: let project cards grow with their
-   mock-up so content is never clipped and rows keep the same height. */
+/* Telefoni, tablet e desktop stretti: le card progetto crescono con il proprio
+   mock-up così il contenuto non viene mai tagliato e le righe restano alte uguali. */
 @media (max-width: 1199px) {
     #projects .product-card {
         height: 100%;
@@ -726,8 +726,8 @@ html[data-theme="light"] #themeBtn .icon-sun {
     }
 }
 
-/* Card titles are the only links inside the project cards, so the
-   interactive mock-ups (tickets, QR, approval, steppers, ESG bars) stay usable. */
+/* I titoli delle card sono gli unici link dentro le card progetto, così i mock-up
+   interattivi (ticket, QR, approvazioni, stepper, barre ESG) restano utilizzabili. */
 .card-title-link {
     text-decoration: none;
     border-radius: 6px;
@@ -739,7 +739,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
     outline-offset: 4px;
 }
 
-/* Shared surface for the mock-up cards inside the project tiles. */
+/* Superficie condivisa per le card mock-up dentro i riquadri dei progetti. */
 .mock-card {
     background: var(--background);
     border: 1px solid var(--border);
@@ -748,9 +748,9 @@ html[data-theme="light"] #themeBtn .icon-sun {
 }
 
 /* ============================================================
-   6. TABS & DEMO WINDOWS
-   Pill tabs with a soft dark wash on the selected one; large
-   rounded app windows with sidebar + scrollable main area.
+   6. SCHEDE E FINESTRE DEMO
+   Schede a pillola con velatura scura sulla selezionata; grandi finestre
+   applicative arrotondate con barra laterale e area principale scorrevole.
    ============================================================ */
 .tab-btn {
     position: relative;
@@ -847,7 +847,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
     background: var(--app-wash);
     color: var(--app-fg);
 }
-/* Suite mock sidebar: clickable modules, active one follows the selected tab. */
+/* Barra laterale del mock-up della suite: moduli cliccabili, quello attivo segue la scheda selezionata. */
 .side-item {
     width: 100%;
     border: 0;
@@ -880,7 +880,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
         height: 560px;
     }
 
-    /* The Portfolio showcase holds richer working sessions: give it Grok Build's 680px height. */
+    /* La vetrina del portfolio contiene sessioni di lavoro più ricche: le diamo 680px di altezza. */
     .demo-window.demo-window-tall {
         height: 680px;
     }
@@ -891,8 +891,8 @@ html[data-theme="light"] #themeBtn .icon-sun {
 }
 
 /* ============================================================
-   7. FEATURE VISUALS
-   Stage inside the three Method cards (fixed height, clipped).
+   7. VISUAL DELLE FUNZIONALITÀ
+   Palco dentro le tre card Metodo (altezza fissa, contenuto ritagliato).
    ============================================================ */
 .feature-stage {
     position: relative;
@@ -906,7 +906,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
 }
 
 
-/* "All automated" rows: hover highlight (muted row returns to full opacity). */
+/* Righe "Tutto automatizzato": evidenziazione all'hover (la riga attenuata torna a piena opacità). */
 .automation-row {
     transition: background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
 }
@@ -922,7 +922,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
     }
 }
 
-/* Athena orb: warm gradient sphere with inner highlights. */
+/* Sfera Athena: gradiente caldo con luci interne. */
 .athena-orb {
     position: relative;
     background:
@@ -956,7 +956,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
     }
 }
 
-/* Athena selectable rows (Grok voice-list style). */
+/* Righe selezionabili di Athena (stile elenco a voce). */
 .feature-row {
     position: relative;
     isolation: isolate;
@@ -1015,7 +1015,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
     box-shadow: none;
 }
 
-/* "Watch the flow" button: swap play → stop icon while playing. */
+/* Pulsante "Guarda il flusso": scambia icona play → stop durante la riproduzione. */
 [data-flow-play] .icon-stop {
     display: none;
 }
@@ -1029,8 +1029,8 @@ html[data-theme="light"] #themeBtn .icon-sun {
 }
 
 /* ============================================================
-   8. INTERACTIVE MOCK-UPS
-   QR zoom, approval toggle, Sky Fly steppers, ESG bars.
+   8. MOCK-UP INTERATTIVI
+   Zoom QR, interruttore approvazioni, stepper SkyFly, barre ESG.
    ============================================================ */
 .athena-qr {
     transition:
@@ -1074,7 +1074,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
     }
 }
 
-/* Easy Work approval toggle (button keeps its Tailwind surface). */
+/* Interruttore approvazione Easy Work (il pulsante conserva la superficie Tailwind). */
 .approval-toggle {
     cursor: pointer;
     transition: background-color 0.3s ease, border-color 0.3s ease;
@@ -1130,7 +1130,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
     }
 }
 
-/* Sky Fly steppers. */
+/* Stepper SkyFly. */
 .sky-controls {
     gap: 1px;
 }
@@ -1173,7 +1173,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
     color: var(--brand);
 }
 
-/* SkyFly home card counters: compact controls so values stay on one line. */
+/* Contatori della card SkyFly della home: controlli compatti per tenere i valori su una riga. */
 .product-card .sky-metric {
     padding: 0.375rem 0.25rem;
 }
@@ -1188,13 +1188,13 @@ html[data-theme="light"] #themeBtn .icon-sun {
     white-space: nowrap;
 }
 
-/* ESG bars in the gallery tile. */
+/* Barre ESG nel riquadro della gallery. */
 .esg-row {
     cursor: default;
     transition: background-color 0.3s ease;
 }
 
-/* Akerus "PDF report generated" row: same hover wash as the ESG rows, no navigation. */
+/* Riga "PDF report generato" di Akerus: stessa velatura all'hover delle righe ESG, senza navigazione. */
 .pdf-row {
     cursor: default;
 }
@@ -1246,7 +1246,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
 }
 
 
-/* AutoTriage ticket rows (old portfolio interaction, theme-aware colours). */
+/* Righe ticket di AutoTriage (vecchia interazione del portfolio, colori adattati al tema). */
 .triage-ticket {
     position: relative;
     cursor: pointer;
@@ -1257,7 +1257,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
     transition: transform 0.35s var(--ease-out), background-color 0.3s ease;
 }
 
-/* Arrow is collapsed until the row is hovered or focused. */
+/* La freccia resta nascosta finché la riga non è in hover o riceve focus. */
 .triage-ticket .triage-go {
     opacity: 0;
     width: 0;
@@ -1272,7 +1272,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
     overflow: hidden;
 }
 
-/* Hidden detail line expands smoothly on hover/focus. */
+/* La riga di dettaglio nascosta si espande con fluidità su hover/focus. */
 .triage-ticket .triage-detail {
     display: block;
     max-height: 0;
@@ -1338,7 +1338,7 @@ html[data-theme="light"] #themeBtn .icon-sun {
     }
 }
 
-/* Kairos home card: selectable service tiles, live URL pill and note line. */
+/* Card Kairos della home: riquadri servizio selezionabili, pillola URL e riga di nota. */
 .kairos-window .kairos-tile {
     justify-content: flex-start;
     text-align: left;
@@ -1403,9 +1403,9 @@ html[data-theme="dark"] .kairos-window .kairos-tile[aria-pressed="true"] {
 }
 
 /* ============================================================
-   9. GALLERY (More work)
-   Big tile + two small tiles; clicking a small tile swaps it
-   into the main slot (script.js -> initGallery()).
+   9. GALLERY (Altri lavori)
+   Riquadro grande + due piccoli; cliccando un riquadro piccolo questo
+   prende il posto del principale (moduli in src/scripts/).
    ============================================================ */
 .gallery-slot {
     position: relative;
@@ -1441,7 +1441,7 @@ html[data-theme="dark"] .kairos-window .kairos-tile[aria-pressed="true"] {
     box-shadow: 0 0 0 2px var(--ring-focus);
 }
 
-/* Compact variants for the small side slots. */
+/* Varianti compatte per i piccoli spazi laterali. */
 .gallery-side .gallery-tile > div:first-child {
     padding: 12px;
 }
@@ -1481,7 +1481,7 @@ html[data-theme="dark"] .kairos-window .kairos-tile[aria-pressed="true"] {
     font-size: 24px;
 }
 
-/* Larger presentation when esgate/akerus sit in the main slot. */
+/* Presentazione più grande quando esgate/akerus sono nel riquadro principale. */
 .gallery-main .tile-esgate > div > div,
 .gallery-main .tile-akerus > div > div {
     max-width: 400px;
@@ -1502,9 +1502,9 @@ html[data-theme="dark"] .kairos-window .kairos-tile[aria-pressed="true"] {
 }
 
 /* ============================================================
-   10. CARDS, COMPOSER, FOOTER
+   10. CARD, COMPOSER, FOOTER
    ============================================================ */
-/* Approach gradient tiles. */
+/* Riquadri con gradiente per la sezione Approccio. */
 .tile-visual {
     position: relative;
     overflow: hidden;
@@ -1530,9 +1530,9 @@ html[data-theme="dark"] .kairos-window .kairos-tile[aria-pressed="true"] {
     background: linear-gradient(135deg, #4a4743 0%, #2c2c2b 50%, #131211 100%);
 }
 
-/* Capability cards. */
+/* Card delle funzionalità. */
 
-/* Closing CTA composer. */
+/* Composer della CTA finale. */
 .composer {
     position: relative;
     isolation: isolate;
@@ -1576,7 +1576,7 @@ html[data-theme="dark"] .kairos-window .kairos-tile[aria-pressed="true"] {
     }
 }
 
-/* Contact channel cards. */
+/* Card dei canali di contatto. */
 .channel-card {
     display: flex;
     align-items: center;
@@ -1594,8 +1594,8 @@ html[data-theme="dark"] .kairos-window .kairos-tile[aria-pressed="true"] {
         transform 0.3s ease;
 }
 
-/* Iconify icons render at 1em inside the host: force 20px so they fill and
-   centre perfectly inside the 40px circles (WhatsApp, LinkedIn, GitHub). */
+/* Le icone Iconify sono a 1em nell'host: forziamo 20px così riempiono e si centrano
+   perfettamente nei cerchi da 40px (WhatsApp, LinkedIn, GitHub). */
 .channel-card .iconify-icon {
     display: inline-flex;
     align-items: center;
@@ -1646,7 +1646,7 @@ html[data-theme="dark"] .kairos-window .kairos-tile[aria-pressed="true"] {
 
 
 /* ============================================================
-   10b. THEME-AWARE HELPERS (app mock-ups, gallery tiles, dark tweaks)
+   10b. HELPER ADATTATI AL TEMA (mock-up applicativi, gallery, ritocchi scuri)
    ============================================================ */
 .tile-bg-kairos {
     background: linear-gradient(135deg, #efece8 0%, #f8f6f4 55%, #e7e2da 100%);
@@ -1672,7 +1672,7 @@ html[data-theme="dark"] .tile-bg-akerus {
     background: linear-gradient(135deg, #1e2329 0%, #191b1d 55%, #20262d 100%);
 }
 
-/* "New chat" pill inside the app sidebars. */
+/* Pillola "Nuova chat" nelle barre laterali applicative. */
 .app-pill {
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
 }
@@ -1689,7 +1689,7 @@ html[data-theme="dark"] .app-shadow-sm {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
-/* Faint map grid inside the Easy Work mobile mock-up. */
+/* Griglia leggera della mappa nel mock-up mobile di Easy Work. */
 .app-map-grid {
     background-image:
         linear-gradient(var(--app-grid) 1px, transparent 1px),
@@ -1697,7 +1697,7 @@ html[data-theme="dark"] .app-shadow-sm {
     background-size: 14px 14px;
 }
 
-/* Status/accent text colours that need to be lighter on the dark palette. */
+/* Colori di stato/accento che devono essere più chiari sulla palette scura. */
 html[data-theme="dark"] .text-emerald-700 {
     color: #4ade80;
 }
@@ -1719,9 +1719,9 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
 }
 
 /* ============================================================
-   10c. LIQUID GLASS FALLBACKS
-   Keep controls readable without blur, and honor reduced transparency
-   / increased contrast preferences.
+   10c. FALLBACK LIQUID GLASS
+   Mantieni i controlli leggibili senza blur e rispetta le preferenze di
+   trasparenza ridotta / contrasto aumentato.
    ============================================================ */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     header.site-header {
@@ -1760,7 +1760,7 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
 }
 
 /* ============================================================
-   11. RESPONSIVE & REDUCED MOTION
+   11. RESPONSIVE E MOVIMENTO RIDOTTO
    ============================================================ */
 @media (max-width: 639px) {
     .feature-stage {
@@ -1849,12 +1849,12 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
 
 
 /* ============================================================
-   TECHNOLOGY STACK TILES
-   Shared across project pages (#stack / #techstack).
+   RIQUADRI DELLO STACK TECNOLOGICO
+   Condivisi tra le pagine progetto (#stack / #techstack).
    ============================================================ */
 
-/* Slightly tighter nav on 1024–1279px so the centred links never touch the
-   logo or the right-side controls. */
+/* Navigazione leggermente più compatta tra 1024 e 1279px, così i link centrali
+   non toccano mai il logo o i controlli a destra. */
 @media (min-width: 1024px) and (max-width: 1279px) {
     .nav-item {
         padding-left: 0.5rem;
@@ -1871,7 +1871,7 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
     }
 }
 
-/* Management suite tabs: keep them on two rows down to 320px (IT labels included). */
+/* Schede della suite gestionale: restano su due righe fino a 320px (incluse le etichette IT). */
 @media (max-width: 379px) {
     #suite [role="tablist"] .tab-btn {
         padding-left: 0.625rem;
@@ -1890,7 +1890,7 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
 }
 
 
-/* SkyFly home card: document status toggle in the wide transport panel. */
+/* Card SkyFly della home: interruttore stato documento nel pannello trasporto largo. */
 .sky-doc-toggle {
     cursor: pointer;
     transition:
@@ -1917,7 +1917,7 @@ html[data-theme="dark"] .text-\[\#0a66c2\] {
     color: #047857;
 }
 
-/* Management platform demo: interactive status pills and hoverable job rows. */
+/* Demo della piattaforma gestionale: pillole di stato interattive e righe commesse con hover. */
 .suite-status-toggle {
     display: inline-flex;
     align-items: center;

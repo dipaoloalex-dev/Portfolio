@@ -1,15 +1,12 @@
 /**
- * File: athena.css
- * Description: Page-specific visuals for athena.html, built on top of the shared
- *              design tokens in style.css (warm dark/light palette, hairline borders,
- *              rounded showcase panels, Grok-inspired typography).
- * Sections: 1. Hero stage & glow  2. Journey flow demo  3. Capability mock-ups
- *           4. Modules, chips, operations panels  5. Suggestion widget
- *           6. Responsive & reduced motion
+ * File: athena.css (copiato in projects/athena/athena.css dalla build)
+ * Descrizione: stili specifici della pagina Athena, costruiti sopra i token di
+ *              design condivisi (palette chiara/scura calda, bordi sottili,
+ *              pannelli arrotondati, tipografia editoriale).
  */
 
 /* ============================================================
-   1. HERO STAGE & GLOW
+   1. PALCO HERO E BAGLIORE
    ============================================================ */
 .hero-stage {
     background:
@@ -34,7 +31,7 @@ html[data-theme="dark"] .athena-glow {
 }
 
 /* ============================================================
-   2. JOURNEY FLOW DEMO
+   2. DEMO DEL FLUSSO OPERATIVO
    ============================================================ */
 .athena-flow-step {
     position: relative;
@@ -85,9 +82,9 @@ html[data-theme="dark"] .athena-glow {
 }
 
 /* ============================================================
-   3. CAPABILITY MOCK-UPS
+   3. MOCK-UP DELLE FUNZIONALITÀ
    ============================================================ */
-/* Selectable channel rows reuse .feature-row / .feature-dot from style.css. */
+/* Le righe dei canali selezionabili riusano .feature-row / .feature-dot dal CSS condiviso. */
 .feature-row {
     font: inherit;
     color: var(--primary);
@@ -109,7 +106,7 @@ html[data-theme="dark"] .athena-glow {
 }
 
 /* ============================================================
-   4. MODULES, CHIPS, OPERATIONS PANELS
+   4. MODULI, ETICHETTE E PANNELLI OPERATIVI
    ============================================================ */
 .module-card {
     text-decoration: none;
@@ -161,20 +158,20 @@ html[data-theme="dark"] .athena-glow {
 }
 
 /* ============================================================
-   5. SUGGESTION WIDGET
+   5. WIDGET SUGGERIMENTO
    ============================================================ */
 [data-athena-suggestion] [data-suggestion-action] {
     cursor: pointer;
 }
 
 /* ============================================================
-   6. HOVER EFFECTS (fine pointers only)
+   6. EFFETTI HOVER (solo puntatori precisi)
    ============================================================ */
 
 /* ============================================================
-   6b. PRODUCT TOUR SCREENS (portfolio-styled Athena UI)
-   Live mini-screens inspired by the Athena backoffice and API
-   portal, redrawn with portfolio tokens and sample data only.
+   6b. SCHERMATE DEL TOUR PRODOTTO (interfaccia Athena in stile portfolio)
+   Mini-schermate ispirate al backoffice Athena e al portale API, ridisegnate
+   con i token del portfolio e solo dati di esempio.
    ============================================================ */
 .athena-tour-grid {
     display: grid;
@@ -650,7 +647,7 @@ html[data-theme="dark"] .athena-app-tab.is-active {
     color: var(--secondary);
 }
 
-/* API portal mini-screen */
+/* Mini-schermata del portale API */
 .athena-api-topbar {
     display: flex;
     height: 28px;
@@ -805,7 +802,7 @@ html[data-theme="dark"] .athena-app-tab.is-active {
 }
 
 /* ============================================================
-   7. RESPONSIVE & REDUCED MOTION
+   7. RESPONSIVE E MOVIMENTO RIDOTTO
    ============================================================ */
 @media (max-width: 639px) {
     .athena-glow {
@@ -836,9 +833,9 @@ html[data-theme="dark"] .athena-app-tab.is-active {
 
 
 /* ============================================================
-   INTERACTIVE ATHENA WIDGETS
-   Dashboard/KPI steppers, hoverable integration rows, selectable
-   voucher card and QR zoom tweaks.
+   WIDGET INTERATTIVI DI ATHENA
+   Stepper dashboard/KPI, righe integrazioni con hover, card voucher
+   selezionabile e ritocchi allo zoom QR.
    ============================================================ */
 .hero-stat .sky-btn {
     width: 22px;
@@ -855,7 +852,7 @@ html[data-theme="dark"] .athena-app-tab.is-active {
     }
 }
 
-/* Hover/focus highlight for integration rows (mirrors AutoTriage rows). */
+/* Evidenziazione hover/focus per le righe delle integrazioni (come le righe AutoTriage). */
 .athena-hover-row {
     cursor: default;
     transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s var(--ease-out);
@@ -884,7 +881,7 @@ html[data-theme="dark"] .athena-app-tab.is-active {
     outline: none;
 }
 
-/* Voucher code card: looks selected on hover/focus. */
+/* Card del codice voucher: sembra selezionata su hover/focus. */
 .athena-select {
     cursor: pointer;
     transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s var(--ease-out);

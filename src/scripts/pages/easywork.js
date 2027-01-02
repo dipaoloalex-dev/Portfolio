@@ -1,5 +1,5 @@
 /* ============================================================
-   EASY WORK PAGE: clock-in toggle and work-hours stepper
+   PAGINA EASY WORK: interruttore timbratura e stepper ore lavorate
    ============================================================ */
 (function () {
     document.querySelectorAll("[data-easywork-clock]").forEach((btn) => {
@@ -46,8 +46,8 @@
 })();
 
 /* ============================================================
-   SUPPLIER ORDER STATUS (Purchasing & sales card)
-   Clicking the pill toggles Draft <-> Confirmed.
+   STATO ORDINE FORNITORE (card Acquisti e vendite)
+   Un clic sulla pillola alterna Bozza <-> Confermato.
    ============================================================ */
 (function () {
     document.querySelectorAll("[data-easywork-order-status]").forEach((btn) => {

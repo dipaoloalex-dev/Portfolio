@@ -1,6 +1,6 @@
 /**
- * Minimal headless Chrome launcher used by scripts/generate-og.mjs.
- * Chrome/Chromium is detected automatically; override with CHROME_PATH.
+ * Avvio minimale di Chrome headless, usato da scripts/generate-og.mjs.
+ * Chrome/Chromium viene rilevato automaticamente; per forzare un percorso usare CHROME_PATH.
  */
 import puppeteer from "puppeteer-core";
 import fs from "node:fs";

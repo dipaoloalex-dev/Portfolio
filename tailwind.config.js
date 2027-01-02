@@ -1,5 +1,11 @@
+/**
+ * Configurazione di Tailwind CSS.
+ * La build genera assets/tailwind.css leggendo le classi usate in template,
+ * pagine, traduzioni e script; qui sono definiti colori, font e breakpoint.
+ */
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+    // File analizzati da Tailwind per trovare le classi da generare.
     content: [
         "./src/templates/**/*.njk",
         "./src/pages/**/*.njk",
@@ -7,6 +13,7 @@ module.exports = {
         "./src/scripts/**/*.js",
     ],
     theme: {
+        // Estensioni del tema: token colore, famiglie tipografiche e breakpoint del sito.
         extend: {
             colors: {
                 primary: 'rgb(var(--rgb-primary) / <alpha-value>)',

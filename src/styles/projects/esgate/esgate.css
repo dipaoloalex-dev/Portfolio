@@ -1,16 +1,12 @@
 /**
- * File: esgate.css
- * Description: Page-specific visuals for esgate.html. Reuses the shared portfolio
- *              tokens from ../../style.css and renders the ESGATE back office,
- *              dashboard, KPI catalogue, permissions, settings and report screens
- *              as live HTML/CSS mock-ups (dark sidebar, blue bars, teal alerts).
- * Sections: 1. Hero & flow  2. Page components  3. ESGATE UI mock-ups
- *           4. Dashboard widgets  5. KPI report & forms  6. Product tour grid
- *           7. Responsive & reduced motion
+ * File: esgate.css (copiato in projects/esgate/esgate.css dalla build)
+ * Descrizione: stili specifici della pagina ESGATE. Riusa i token condivisi del
+ *              portfolio e disegna back office, dashboard, catalogo KPI, permessi
+ *              e impostazioni dell'applicazione ESGATE.
  */
 
 /* ============================================================
-   1. HERO & FLOW
+   1. HERO E FLUSSO
    ============================================================ */
 .esgate-hero-stage {
     background:
@@ -85,7 +81,7 @@ html[data-theme="dark"] .esgate-glow {
 }
 
 /* ============================================================
-   2. PAGE COMPONENTS
+   2. COMPONENTI DELLA PAGINA
    ============================================================ */
 .esgate-chip {
     display: inline-flex;
@@ -239,7 +235,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
 }
 
 /* ============================================================
-   3. ESGATE UI MOCK-UPS
+   3. MOCK-UP DELL'INTERFACCIA ESGATE
    ============================================================ */
 .esgate-ui {
     --e-side: #3c4045;
@@ -275,7 +271,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
     box-sizing: border-box;
 }
 
-/* Sidebar */
+/* Barra laterale */
 .esgate-side {
     display: none;
     flex-direction: column;
@@ -423,7 +419,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
     opacity: 0.75;
 }
 
-/* Main shell */
+/* Contenitore principale */
 .esgate-main {
     display: flex;
     flex: 1;
@@ -530,7 +526,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
     color: #6c757d;
 }
 
-/* Bars, cards, forms */
+/* Barre, card e moduli */
 .esgate-bar {
     display: flex;
     align-items: center;
@@ -802,7 +798,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
 .esgate-badge.is-blue { background: #dbeafe; color: #0b5ed7; }
 .esgate-badge.is-grey { background: #e9ecef; color: #495057; }
 
-/* Tables */
+/* Tabelle */
 .esgate-table {
     width: 100%;
     border-collapse: collapse;
@@ -851,7 +847,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
 }
 
 /* ============================================================
-   4. DASHBOARD WIDGETS
+   4. WIDGET DELLA DASHBOARD
    ============================================================ */
 .esgate-company-bar {
     display: flex;
@@ -1256,7 +1252,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
 }
 
 /* ============================================================
-   5. KPI REPORT & FORMS
+   5. REPORT KPI E MODULI
    ============================================================ */
 .esgate-filter-card {
     border: 1px solid #e6e9ee;
@@ -1916,7 +1912,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* Hero showcase composition */
+/* Composizione della vetrina hero */
 .esgate-hero-browser {
     overflow: hidden;
     border: 1px solid var(--border);
@@ -2061,7 +2057,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
 }
 
 /* ============================================================
-   6. PRODUCT TOUR GRID
+   6. GRIGLIA DEL TOUR PRODOTTO
    ============================================================ */
 .esgate-tour-grid {
     display: grid;
@@ -2152,7 +2148,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
 }
 
 /* ============================================================
-   7. RESPONSIVE & REDUCED MOTION
+   7. RESPONSIVE E MOVIMENTO RIDOTTO
    ============================================================ */
 @media (max-width: 639px) {
     .esgate-hero-browser .esgate-screen-viewport {
@@ -2192,7 +2188,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
 }
 
 /* ============================================================
-   8. HERO PANELS & METHOD INTERACTIONS
+   8. PANNELLI HERO E INTERAZIONI DEL METODO
    ============================================================ */
 .esgate-hero-orb {
     background: radial-gradient(circle at 30% 30%, #6fb6ff, #0057b8 62%, #0b2545);
@@ -2316,7 +2312,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
     }
 }
 
-/* Capability chips behave like pill buttons on hover. */
+/* Le etichette funzionalità si comportano come pulsanti a pillola all'hover. */
 .esgate-chip {
     transition:
         background-color 0.25s ease,
@@ -2342,7 +2338,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
 }
 
 /* ============================================================
-   9. DASHBOARD STEPPERS & HERO ROW HOVER
+   9. STEPPER DASHBOARD E HOVER RIGHE HERO
    ============================================================ */
 .esgate-step-btn {
     display: inline-flex;
@@ -2429,7 +2425,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
 }
 
 /* ============================================================
-   10. CAPABILITY MOCK CARDS (subtle motion & depth)
+   10. CARD MOCK-UP DELLE FUNZIONALITÀ (movimento e profondità lievi)
    ============================================================ */
 #capabilities .mock-card.esgate-cap-mock {
     position: relative;
@@ -2545,7 +2541,7 @@ html[data-theme="dark"] .esgate-state.is-unknown { color: #facc15; }
 }
 
 
-/* Colored badges and data pills inside ESGATE capability mock cards. */
+/* Badge colorati e pillole dati dentro le card mock-up delle funzionalità ESGATE. */
 .esgate-cap-pill {
     display: inline-flex;
     align-items: center;

@@ -1,8 +1,8 @@
 /**
- * Generates 1200x630 social preview images into assets/og/, one per page
- * and language (English: <id>.png, Italian: <id>-it.png, Spanish: <id>-es.png).
- * Cards are rendered with headless Chrome using the same self-hosted fonts
- * and palette as the site. Run: node scripts/generate-og.mjs
+ * Genera le immagini di anteprima social 1200x630 in assets/og/, una per pagina
+ * e per lingua (inglese: <id>.png, italiano: <id>-it.png, spagnolo: <id>-es.png).
+ * Le card vengono disegnate con Chrome headless usando gli stessi font self-hosted
+ * e la stessa palette del sito. Uso: node scripts/generate-og.mjs
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -31,8 +31,8 @@ const FOOTER = {
     es: "Software · Arquitectura · SDLC",
 };
 
-// id -> localized card content. English keeps the original file names,
-// Italian/Spanish use the -it / -es suffix.
+// id -> contenuto localizzato della card. L'inglese mantiene i nomi originali,
+// italiano e spagnolo usano il suffisso -it / -es.
 const CARD_TEXT = {
     home: {
         large: true,

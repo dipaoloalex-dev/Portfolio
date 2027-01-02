@@ -1,6 +1,6 @@
 /* ============================================================
-   ESGATE PAGE: tri-state rows, selectable rows, emission gate
-   conditions and dashboard metric steppers.
+   PAGINA ESGATE: righe tri-stato, righe selezionabili, condizioni
+   del gate di emissione e stepper KPI della dashboard.
    ============================================================ */
 (function () {
     function esgateLang() {

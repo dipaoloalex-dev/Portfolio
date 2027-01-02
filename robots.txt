@@ -1,3 +1,5 @@
+# robots.txt del portfolio: consente la scansione di tutte le pagine
+# e indica ai motori di ricerca dove trovare la sitemap.
 User-agent: *
 Allow: /
 

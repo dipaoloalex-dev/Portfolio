@@ -1,5 +1,6 @@
+        <!-- Contenuto della home: hero, progetti, percorso, piattaforma gestionale, metodo e contatti. -->
         <!-- ===== Hero ===== -->
-        <!-- Name as headline, role + location, first-person intro, actions and direct contacts. -->
+        <!-- Nome come titolo, ruolo + città, presentazione in prima persona, azioni e contatti diretti. -->
         <header id="home" class="mx-auto w-full max-w-[1200px] scroll-mt-24 px-6 pt-28 sm:px-8 sm:pt-32">
             <div>
                 <div class="reveal mb-5 flex flex-wrap items-center gap-x-2 gap-y-3 text-[13px] text-secondary [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
@@ -31,11 +32,11 @@
             </div>
         </header>
 
-        <!-- ===== Projects Grid (#projects) ===== -->
-        <!-- Section rule, "Projects" label and 7 tall showcase cards (3 + 3 + 1 grid).
-             Each card keeps the interactive mock-up from the original portfolio, restyled
-             with the warm theme tokens (light/dark). Titles are the only links so the
-             mock-ups (QR, approval toggle, steppers, tickets, ESG bars) stay interactive. -->
+        <!-- ===== Griglia Progetti (#projects) ===== -->
+        <!-- Regola di sezione, etichetta "Progetti" e 7 card alte (griglia 3 + 3 + 1).
+             Ogni card mantiene il mock-up interattivo del portfolio originale, ridisegnato
+             con i token del tema chiaro/scuro. I titoli sono gli unici link, così i mock-up
+             (QR, approvazioni, stepper, ticket, barre ESG) restano interattivi. -->
         <section id="projects" aria-label="Projects" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
             <div>
@@ -46,7 +47,7 @@
                     <ul aria-label="Selected projects" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:gap-6">
 
 
-                        <!-- Card 1: AutoTriage NLP (interactive ticket triage) -->
+                        <!-- Card 1: AutoTriage NLP (classificazione ticket interattiva) -->
                         <li class="reveal [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll">
                             <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
                                 <div class="relative z-[1] block pr-24">
@@ -59,7 +60,7 @@
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">NLP</span>
 
-                                <!-- Live ticket-classification mock-up (old portfolio visual, theme-aware). -->
+                                <!-- Mock-up dal vivo della classificazione ticket (grafica del vecchio portfolio, adattata al tema). -->
                                 <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
                                     <div class="triage-live flex w-full flex-col gap-2.5">
                                         <div class="flex w-full flex-col gap-2.5">
@@ -73,7 +74,7 @@
                                             <span class="ml-auto rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700">NLP</span>
                                         </div>
 
-                                        <!-- Ticket rows are focusable so keyboard users get the hover expansion. -->
+                                        <!-- Le righe ticket sono focalizzabili, così chi usa la tastiera ottiene l'espansione all'hover. -->
                                         <div tabindex="0" role="button" aria-label="Ticket Printer not working, high priority" class="triage-ticket triage-high mock-card flex items-center gap-3 rounded-xl p-3">
                                             <div class="triage-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-blue-500/20 bg-blue-500/10 text-blue-500">
                                                 <i data-lucide="printer" class="h-4 w-4" stroke-width="1.6"></i>
@@ -119,7 +120,7 @@
                         </li>
 
 
-                        <!-- Card 2: Athena (interactive QR zoom) -->
+                        <!-- Card 2: Athena (zoom QR interattivo) -->
                         <li class="reveal [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
                             <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
                                 <div class="relative z-[1] block pr-24">
@@ -132,7 +133,7 @@
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagMuseum">PASSES</span>
 
-                                <!-- Museum Pass mock-up with zoomable QR (old portfolio visual). -->
+                                <!-- Mock-up Museum Pass con QR ingrandibile (grafica del vecchio portfolio). -->
                                 <div class="relative z-[1] mt-6 flex min-h-0 flex-1 flex-col items-center justify-center gap-3 overflow-hidden">
                                     <div class="mock-card flex w-[92%] max-w-[280px] flex-col gap-3 rounded-2xl p-4">
                                         <div class="flex items-center justify-between">
@@ -140,7 +141,7 @@
                                             <span class="font-mono text-[10.5px] text-secondary">#01842</span>
                                         </div>
                                         <div class="flex items-center gap-3">
-                                            <!-- Card QR zoom button (script.js binds every .js-qr-zoom). -->
+                                            <!-- Pulsante zoom QR della card (i moduli in src/scripts/ gestiscono ogni .js-qr-zoom). -->
                                             <button type="button" id="athenaQrBtnCard" class="athena-qr js-qr-zoom flex h-14 w-14 shrink-0 cursor-zoom-in items-center justify-center rounded-xl border border-border bg-primary/[0.03]" aria-pressed="false" aria-label="Zoom Museum Pass QR">
                                                 <i data-lucide="qr-code" class="h-8 w-8 text-primary pointer-events-none" stroke-width="1.5"></i>
                                             </button>
@@ -160,7 +161,7 @@
                         </li>
 
 
-                        <!-- Card 3: Easy Work (interactive approval toggle) -->
+                        <!-- Card 3: Easy Work (interruttore approvazione interattivo) -->
                         <li class="reveal [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
                             <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
                                 <div class="relative z-[1] block pr-24">
@@ -173,7 +174,7 @@
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">HR · WORKFLOW</span>
 
-                                <!-- Leave request mock-up with approval toggle (old portfolio visual). -->
+                                <!-- Mock-up richiesta ferie con interruttore approvazione (grafica del vecchio portfolio). -->
                                 <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
                                     <div class="flex w-[92%] max-w-[300px] flex-col" data-approval-demo>
                                         <div class="mock-card flex flex-col gap-3.5 rounded-2xl p-4">
@@ -213,7 +214,7 @@
                         </li>
 
 
-                        <!-- Card 4: Akerus (plant reading mock-up) -->
+                        <!-- Card 4: Akerus (mock-up lettura impianto) -->
                         <li class="reveal [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
                             <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
                                 <div class="relative z-[1] block pr-24">
@@ -226,7 +227,7 @@
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagWater">REGISTERS</span>
 
-                                <!-- Plant reading mock-up (old portfolio visual). -->
+                                <!-- Mock-up lettura impianto (grafica del vecchio portfolio). -->
                                 <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
                                     <div class="mock-card flex w-[92%] max-w-[300px] flex-col gap-3 rounded-2xl p-4">
                                         <div class="flex items-center justify-between">
@@ -244,7 +245,7 @@
                                             <span data-i18n="card.operator">Operator · Alex Di Paolo</span>
                                             <span class="font-mono" data-i18n="card.dateTime">09 Jun 14:22</span>
                                         </div>
-                                        <!-- "PDF report generated" row: decorative, hover effect only (no CV link). -->
+                                        <!-- Riga "PDF report generato": decorativa, solo effetto hover (nessun link al CV). -->
                                         <div tabindex="0" class="esg-row pdf-row flex min-h-[40px] w-full items-center gap-2 rounded-lg border border-border bg-primary/[0.02] px-2.5 py-1.5 text-left text-[11px] text-secondary" aria-label="PDF report generated">
                                             <i data-lucide="file-text" class="pdf-icon h-3.5 w-3.5 shrink-0 text-secondary" stroke-width="1.6"></i>
                                             <span class="pdf-label" data-i18n="card.pdfReport">PDF report generated</span>
@@ -256,7 +257,7 @@
                         </li>
 
 
-                        <!-- Card 5: SkyFly (interactive LLP steppers) -->
+                        <!-- Card 5: SkyFly (stepper LLP interattivi) -->
                         <li class="reveal sm:col-span-2 [animation:animationIn_0.7s_ease-out_0.25s_both] animate-on-scroll">
                             <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
                                 <div class="relative z-[1] block pr-24">
@@ -269,7 +270,7 @@
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50" data-i18n="card.tagAviation">WAREHOUSE</span>
 
-                                <!-- Life-Limited Part mock-up with editable counters (old portfolio visual). -->
+                                <!-- Mock-up Life-Limited Part con contatori modificabili (grafica del vecchio portfolio). -->
                                 <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
                                     <div class="grid w-full grid-cols-1 items-stretch gap-4 sm:grid-cols-2">
                                     <div class="mock-card flex w-full flex-col gap-3 rounded-2xl p-4">
@@ -309,7 +310,7 @@
                                             <span data-i18n="card.earItar">EAR / ITAR compliant</span>
                                         </div>
                                     </div>
-                                    <!-- Transport document side panel (fills the wide card on larger screens). -->
+                                    <!-- Pannello laterale documento di trasporto (riempie la card larga su schermi grandi). -->
                                     <div class="mock-card hidden w-full flex-col gap-3 rounded-2xl p-4 sm:flex">
                                         <div class="flex items-center justify-between">
                                             <span class="text-[12.5px] font-medium text-primary" data-i18n="skyfly.hero.docTitle">Transport document</span>
@@ -348,7 +349,7 @@
                         </li>
 
 
-                        <!-- Card 6: ESGATE (interactive ESG bars) -->
+                        <!-- Card 6: ESGATE (barre ESG interattive) -->
                         <li class="reveal sm:col-span-2 [animation:animationIn_0.7s_ease-out_0.3s_both] animate-on-scroll">
                             <div class="product-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
                                 <div class="relative z-[1] block pr-24">
@@ -361,7 +362,7 @@
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">ESG · CSRD</span>
 
-                                <!-- ESG assessment mock-up with hoverable KPI bars (old portfolio visual). -->
+                                <!-- Mock-up valutazione ESG con barre KPI in hover (grafica del vecchio portfolio). -->
                                 <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
                                     <div class="grid w-full grid-cols-1 items-stretch gap-4 sm:grid-cols-2">
                                     <div class="mock-card flex w-full flex-col gap-3 rounded-2xl p-4">
@@ -391,7 +392,7 @@
                                             <span data-i18n="card.dossier">Technical dossier · versioned KPIs</span>
                                         </div>
                                     </div>
-                                    <!-- Immutable snapshot side panel (fills the wide card on larger screens). -->
+                                    <!-- Pannello laterale snapshot immutabile (riempie la card larga su schermi grandi). -->
                                     <div class="mock-card hidden w-full flex-col gap-3 rounded-2xl p-4 sm:flex">
                                         <div class="flex items-center justify-between">
                                             <span class="text-[12.5px] font-medium text-primary" data-i18n="esgate.hero.snapTitle">Immutable snapshot</span>
@@ -421,7 +422,7 @@
                                 </div>
                             </div>
                         </li>
-                        <!-- Card 7: Kairos Tech Lab (Kairos website mock-up) -->
+                        <!-- Card 7: Kairos Tech Lab (mock-up del sito Kairos) -->
                         <li class="reveal [animation:animationIn_0.7s_ease-out_0.35s_both] animate-on-scroll">
                             <div class="product-card kairos-card group relative flex h-[460px] flex-col overflow-hidden rounded-[28px] bg-surface p-6 pb-0 sm:p-7 sm:pb-0">
                                 <div class="relative z-[1] block pr-24">
@@ -434,7 +435,7 @@
                                 </div>
                                 <span class="absolute right-7 top-[30px] z-[1] font-mono text-[11px] uppercase leading-4 tracking-[0.02em] text-primary/50">WORDPRESS</span>
 
-                                <!-- Live Kairos website mock-up (anonymised structure, brand palette). -->
+                                <!-- Mock-up dal vivo del sito Kairos (struttura anonimizzata, palette del brand). -->
                                 <div class="relative z-[1] mt-6 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
                                     <div class="kairos-window mock-card w-[92%] max-w-[300px] overflow-hidden rounded-2xl" data-kairos-card>
                                         <div class="flex items-center gap-1.5 border-b border-border bg-primary/[0.02] px-3 py-2">
@@ -486,9 +487,9 @@
             </div>
         </section>
 
-        <!-- ===== Management suite (#suite) — modular ERP showcase with tabs + app window ===== -->
-        <!-- ===== Journey (#journey) ===== -->
-        <!-- Compact timeline: education, current role and what I do today. -->
+        
+        <!-- ===== Percorso (#journey) ===== -->
+        <!-- Timeline compatta: formazione, ruolo attuale e attività di oggi. -->
         <section id="journey" aria-labelledby="journey-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
             <div>
@@ -523,6 +524,7 @@
             </div>
         </section>
 
+        <!-- ===== Piattaforma gestionale (#suite) — vetrina modulare con schede + finestra applicativa ===== -->
         <section id="suite" aria-labelledby="suite-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
             <div>
@@ -548,7 +550,7 @@
                     </div>
 
                     <div class="demo-window mt-4" role="tabpanel" aria-label="Management suite demo">
-                        <!-- Sidebar -->
+                        <!-- Barra laterale della piattaforma -->
                         <aside aria-label="Suite sidebar" class="demo-sidebar hidden w-[220px] shrink-0 flex-col border-r border-[var(--app-border-soft)] bg-[var(--app-sidebar)] text-[14px] leading-[22px] md:flex">
                             <div class="flex h-14 shrink-0 items-center gap-2 pl-5 pr-3">
                                 <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-accent text-white"><i data-lucide="layout-grid" class="h-3.5 w-3.5" stroke-width="2"></i></span>
@@ -567,7 +569,7 @@
                             </div>
                         </aside>
 
-                        <!-- Main -->
+                        <!-- Area principale della piattaforma -->
                         <div class="demo-scroll min-w-0 flex-1 overflow-y-auto bg-[var(--app-bg)]">
                             <div class="flex h-12 items-center justify-between border-b border-[var(--app-border-soft)] px-5 text-[12px] text-[var(--app-fg-secondary)] sm:px-6">
                                 <span class="font-mono text-[10.5px] uppercase tracking-[0.02em]" data-i18n="suite.breadcrumb">Dashboard / Operations</span>
@@ -575,7 +577,7 @@
                             </div>
                             <div class="p-5 sm:p-6">
 
-                                <!-- Panel: Customers & CRM -->
+                                <!-- Pannello: Anagrafiche e CRM -->
                                 <div data-panel="customers" class="demo-panel">
                                     <div class="flex flex-wrap items-start justify-between gap-3">
                                         <div>
@@ -607,7 +609,7 @@
                                     </div>
                                 </div>
 
-                                <!-- Panel: Sales & Purchasing -->
+                                <!-- Pannello: Acquisti e Vendite -->
                                 <div data-panel="sales" class="demo-panel" hidden>
                                     <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab2">Purchases &amp; Sales</h3>
                                     <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.salesDesc">From quote to invoice, one document flow.</p>
@@ -630,7 +632,7 @@
                                     <p class="mt-3 text-[12px] leading-5 text-[var(--app-fg-secondary)]" data-i18n="suite.salesNote">Linked documents: each step keeps prices, quantities and customer data in sync.</p>
                                 </div>
 
-                                <!-- Panel: Inventory & Assets (interactive steppers) -->
+                                <!-- Pannello: Magazzino e asset (stepper interattivi) -->
                                 <div data-panel="inventory" class="demo-panel" hidden>
                                     <div class="flex flex-wrap items-start justify-between gap-3">
                                         <div>
@@ -677,7 +679,7 @@
                                     <p class="mt-3 text-[12px] leading-5 text-[var(--app-fg-secondary)]" data-i18n="suite.invNote">Use the arrows to update remaining life — values flash blue on change.</p>
                                 </div>
 
-                                <!-- Panel: Work Orders -->
+                                <!-- Pannello: Commesse -->
                                 <div data-panel="workorders" class="demo-panel" hidden>
                                     <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab4">Jobs</h3>
                                     <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.woDesc">Plan, assign and track every job.</p>
@@ -700,7 +702,7 @@
                                     </ul>
                                 </div>
 
-                                <!-- Panel: Reports & Compliance -->
+                                <!-- Pannello: Report e conformità -->
                                 <div data-panel="reports" class="demo-panel" hidden>
                                     <h3 class="text-[15px] font-medium text-[var(--app-fg)]" data-i18n="suite.tab5">Reports</h3>
                                     <p class="mt-1 text-[12px] text-[var(--app-fg-secondary)]" data-i18n="suite.repDesc">KPIs, exports and audit trail.</p>
@@ -731,7 +733,7 @@
             </div>
         </section>
 
-        <!-- ===== Method (#process) — 3 feature cards (Grok Bot style) ===== -->
+        <!-- ===== Metodo (#process) — 3 card funzionalità ===== -->
         <section id="process" aria-labelledby="process-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
             <div>
@@ -750,7 +752,7 @@
                 <div class="mt-8 sm:mt-10">
                     <div class="grid grid-cols-1 gap-3 lg:grid-cols-3 xl:gap-6">
 
-                        <!-- Card 1: Benefits of going online -->
+                        <!-- Card 1: Vantaggi dell'andare online -->
                         <article class="group reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
                             <h3 class="text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="process.s1title">Benefits of going online</h3>
                             <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="process.s1tag">Why do you need a website?</p>
@@ -775,7 +777,7 @@
                             </figure>
                         </article>
 
-                        <!-- Card 2: Common problems -->
+                        <!-- Card 2: Problemi comuni -->
                         <article class="group reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
                             <h3 class="text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty" data-i18n="process.s2title">Common problems</h3>
                             <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="process.s2tag">Managing a service business?</p>
@@ -798,7 +800,7 @@
                             </figure>
                         </article>
 
-                        <!-- Card 3: All automated -->
+                        <!-- Card 3: Tutto automatizzato -->
                         <article class="group reveal flex flex-col overflow-hidden rounded-[28px] bg-surface p-6 sm:p-7 [animation:animationIn_0.7s_ease-out_0.2s_both] animate-on-scroll">
                             <h3 class="text-[24px] font-medium leading-[1.15] tracking-[-0.005em] text-primary text-pretty"><span data-i18n="process.s3titleA">All</span> <span data-i18n="process.s3titleB">automated</span></h3>
                             <p class="mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-primary/75 text-pretty" data-i18n="process.s3tag">Ready to automate?</p>
@@ -829,7 +831,7 @@
             </div>
         </section>
 
-        <!-- ===== Contact CTA (#contact) — centered panel + composer + channels (Grok closing CTA style) ===== -->
+        <!-- ===== Contatti (#contact) — pannello centrato + composer + canali (stile CTA finale) ===== -->
         <section id="contact" aria-labelledby="contact-title" class="mx-auto mt-24 w-full max-w-[1200px] scroll-mt-20 px-6 sm:mt-32 sm:px-8">
             <div aria-hidden="true" class="section-rule"></div>
             <p class="reveal mb-8 font-mono text-[13px] uppercase leading-4 tracking-[0.02em] text-secondary text-pretty sm:mb-10 [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="contact.eyebrow">Contact</p>
@@ -837,7 +839,7 @@
                 <h2 id="contact-title" class="reveal font-display text-[32px] font-[525] leading-[1.1] tracking-[-0.005em] text-primary text-balance sm:text-[40px] [animation:animationIn_0.7s_ease-out_0.05s_both] animate-on-scroll" data-i18n="contact.title">Let's build something together.</h2>
                 <p class="reveal mt-4 max-w-[52ch] text-[15px] leading-7 text-secondary text-pretty [animation:animationIn_0.7s_ease-out_0.08s_both] animate-on-scroll" data-i18n="contact.sub">Whether it's a project, a collaboration, or a proposal, I'd love to hear from you.</p>
 
-                <!-- Composer-style mailto link -->
+                <!-- Link in stile composer per scrivere una email -->
                 <div class="reveal mt-8 w-full [animation:animationIn_0.7s_ease-out_0.1s_both] animate-on-scroll">
                     <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dipaoloalex.dev@gmail.com&amp;su=Let%27s%20work%20together" target="_blank" rel="noopener noreferrer" class="composer mx-auto block w-full max-w-[684px] text-left" aria-label="Send me an email">
                         <span class="flex min-h-[52px] items-center px-4 pb-2 pt-4 text-[15px] leading-6 text-primary/45">
@@ -856,7 +858,7 @@
                     </a>
                 </div>
 
-                <!-- Contact channels -->
+                <!-- Canali di contatto -->
                 <div class="reveal mt-8 grid w-full max-w-[760px] grid-cols-2 gap-3 lg:grid-cols-4 [animation:animationIn_0.7s_ease-out_0.15s_both] animate-on-scroll">
                     <a href="https://wa.me/393314643804?text=Hi%20Alex!%20I%20visited%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener noreferrer" class="channel-card group">
                         <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-[#25D366]"><iconify-icon icon="simple-icons:whatsapp" class="h-5 w-5 text-[20px] leading-none"></iconify-icon></span>

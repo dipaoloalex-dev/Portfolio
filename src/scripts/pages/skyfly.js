@@ -1,6 +1,6 @@
 /* ============================================================
-   SKYFLY PAGE: metric steppers, selectable rows, calendar days,
-   workflow steps and connected tools.
+   PAGINA SKYFLY: stepper metriche, righe selezionabili, giorni
+   calendario, fasi del flusso e strumenti collegati.
    ============================================================ */
 (function () {
     document.querySelectorAll("[data-skyfly-metric]").forEach((metric) => {

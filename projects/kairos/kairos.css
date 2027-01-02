@@ -1,16 +1,12 @@
 /**
- * File: kairos.css
- * Description: Page-specific visuals for kairos.html. Reuses the shared portfolio
- *              tokens from style.css and renders the Kairos Tech Lab website,
- *              privacy policy, cookie consent and ISO/IEC 27001 letterhead as
- *              live HTML/CSS mock-ups (white, deep navy and blue accents).
- * Sections: 1. Hero & flow  2. Page components  3. Kairos site mock-ups
- *           4. Product tour grid  5. Letterhead document viewer
- *           6. Responsive & reduced motion
+ * File: kairos.css (copiato in projects/kairos/kairos.css dalla build)
+ * Descrizione: stili specifici della pagina Kairos Tech Lab. Riusa i token
+ *              condivisi del portfolio e mostra sito, privacy policy, consenso
+ *              cookie e carta intestata ISO/IEC 27001 come mock-up dal vivo.
  */
 
 /* ============================================================
-   1. HERO & FLOW
+   1. HERO E FLUSSO
    ============================================================ */
 .kairos-hero-stage {
     background:
@@ -85,7 +81,7 @@ html[data-theme="dark"] .kairos-glow {
 }
 
 /* ============================================================
-   2. PAGE COMPONENTS
+   2. COMPONENTI DELLA PAGINA
    ============================================================ */
 .kairos-chip {
     display: inline-flex;
@@ -271,7 +267,7 @@ html[data-theme="dark"] .kairos-glow {
 }
 
 /* ============================================================
-   3. KAIROS SITE MOCK-UPS
+   3. MOCK-UP DEL SITO KAIROS
    ============================================================ */
 .kairos-site {
     --k-navy: #1d3557;
@@ -1246,7 +1242,7 @@ html[data-theme="dark"] .kairos-glow {
     text-transform: uppercase;
 }
 
-/* Hero showcase composition */
+/* Composizione della vetrina hero */
 .kairos-hero-browser {
     overflow: hidden;
     border: 1px solid var(--border);
@@ -1391,7 +1387,7 @@ html[data-theme="dark"] .kairos-glow {
 }
 
 /* ============================================================
-   4. PRODUCT TOUR GRID
+   4. GRIGLIA DEL TOUR PRODOTTO
    ============================================================ */
 .kairos-tour-grid {
     display: grid;
@@ -1486,7 +1482,7 @@ html[data-theme="dark"] .kairos-glow {
 }
 
 /* ============================================================
-   5. LETTERHEAD DOCUMENT VIEWER
+   5. VISUALIZZATORE DELLA CARTA INTESTATA
    ============================================================ */
 .kairos-doc-tabs {
     display: flex;
@@ -1629,8 +1625,8 @@ html[data-theme="dark"] .kairos-glow {
     font-weight: 700;
 }
 
-/* Document cards: concept diagrams (not site screenshots) in the
-   same card language as the Athena/Easy Work cards. */
+/* Card documento: schemi concettuali (non screenshot del sito) nello stesso
+   linguaggio delle card Athena/Easy Work. */
 .kairos-spec {
     display: flex;
     flex-direction: column;
@@ -1823,7 +1819,7 @@ html[data-theme="dark"] .kairos-glow {
 }
 
 /* ============================================================
-   6. RESPONSIVE & REDUCED MOTION
+   6. RESPONSIVE E MOVIMENTO RIDOTTO
    ============================================================ */
 @media (max-width: 639px) {
     .kairos-mission-panel {
@@ -1871,7 +1867,7 @@ html[data-theme="dark"] .kairos-glow {
     }
 }
 
-/* Very narrow phones (<= 379px, e.g. 360px Android): extra wrapped copy needs a taller preview. */
+/* Telefoni molto stretti (<= 379px, es. Android 360px): il testo va a capo e serve un'anteprima più alta. */
 @media (max-width: 379px) {
     .kairos-screen-viewport.is-hero {
         height: 584px;
@@ -1888,8 +1884,8 @@ html[data-theme="dark"] .kairos-glow {
 }
 
 /* ============================================================
-   HERO SHOWCASE — conceptual panels (one-page, privacy, letterhead)
-   in the same visual language as the Athena/Easy Work heroes.
+   VETRINA HERO — pannelli concettuali (one-page, privacy, carta intestata)
+   nello stesso linguaggio visivo delle hero di Athena/Easy Work.
    ============================================================ */
 .kairos-hero-orb {
     background: radial-gradient(circle at 30% 30%, #7fb0ff, #1d3557 62%, #0f1f3d);
@@ -1963,7 +1959,7 @@ html[data-theme="dark"] .kairos-glow {
     color: var(--secondary);
 }
 
-/* Hero showcase: cards and rows react on hover/focus like Easy Work / Athena. */
+/* Vetrina hero: card e righe reagiscono su hover/focus come Easy Work / Athena. */
 .kairos-hero-stat,
 .kairos-hero-list-row,
 .kairos-spec-fields span {

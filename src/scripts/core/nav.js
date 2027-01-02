@@ -1,7 +1,7 @@
 /* ============================================================
-   ACTIVE NAVIGATION LINK
-   Highlights the nav link whose section crosses the middle band
-   of the viewport. Desktop and mobile links share data-nav.
+   LINK ATTIVO DELLA NAVIGAZIONE
+   Evidenzia il link della navbar la cui sezione attraversa la fascia
+   centrale della finestra. I link desktop e mobile condividono data-nav.
    ============================================================ */
 (function () {
     const links = Array.from(document.querySelectorAll(".site-nav-link"));
@@ -37,11 +37,10 @@
 })();
 
 /* ============================================================
-   HEADER SCROLL BORDER + HIDE ON SCROLL + MOBILE MENU
-   The fixed header gains .is-scrolled after 8px, hides while
-   scrolling down past 120px, comes back on any upward scroll,
-   while the mobile menu is open, or when keyboard focus lands
-   inside it.
+   BORDO HEADER ALLO SCROLL + NASCONDI ALLO SCROLL + MENU MOBILE
+   L'header fisso riceve .is-scrolled dopo 8px, si nasconde scorrendo
+   in basso oltre 120px, riappare risalendo, quando il menu mobile è
+   aperto o quando il focus da tastiera entra al suo interno.
    ============================================================ */
 (function () {
     const header = document.getElementById("siteHeader");
@@ -84,12 +83,14 @@
             },
             { passive: true }
         );
+        // Mostra di nuovo la barra quando il focus da tastiera entra nell'header.
         header.addEventListener("focusin", () => header.classList.remove("nav-hidden"));
         update();
     }
 
     if (!btn || !menu) return;
 
+    // Apre o chiude il menu mobile aggiornando stato ARIA ed etichetta accessibile.
     function setMenu(open) {
         btn.setAttribute("aria-expanded", String(open));
         const label = open

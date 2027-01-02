@@ -1,25 +1,25 @@
 /**
- * Static site build.
+ * Build del sito statico.
  *
- * Sources:
- *   src/templates/      Nunjucks layouts and shared partials
- *   src/pages/          page content templates (English source + localized CVs)
- *   src/data/           page metadata, translations and URLs
- *   src/scripts/        JavaScript modules bundled per page + standalone scripts
- *   src/icons/          only the icons used by the site (inlined at build time)
- *   src/styles/         Tailwind entry, global CSS, cookie banner, CV and project CSS
- *   src/assets/         self-hosted fonts and source images (avatar, badges, favicons)
- * Everything else at the repo root (HTML pages, style.css, banner/, cv/style.css,
- * cv/script.js, projects/<id>/<id>.css, fonts/, images/, assets/) is generated
- * or copied by this build. Edit the sources in src/ and run npm run build.
+ * Sorgenti:
+ *   src/templates/      layout Nunjucks e partial condivisi
+ *   src/pages/          contenuti delle pagine (inglese + CV localizzati)
+ *   src/data/           metadati, traduzioni e URL delle pagine
+ *   src/scripts/        moduli JavaScript per pagina + script standalone
+ *   src/icons/          solo le icone usate dal sito (incorporate nella build)
+ *   src/styles/         entry Tailwind, CSS globale, banner cookie, CSS di CV e progetti
+ *   src/assets/         font self-hosted e immagini sorgente (avatar, badge, favicon)
+ * Tutto il resto nella radice (pagine HTML, style.css, banner/, cv/style.css,
+ * cv/script.js, projects/<id>/<id>.css, fonts/, images/, assets/) viene generato
+ * o copiato da questa build. Modifica i sorgenti in src/ e lancia npm run build.
  *
- * Outputs (committed, served by GitHub Pages):
- *   English pages at the repo root, Italian under it/, Spanish under es/,
- *   per-page JS bundles in assets/js/, compiled Tailwind in assets/tailwind.css,
- *   localized OG images in assets/og/, copied fonts/images/CSS/standalone JS,
- *   legacy CV redirects, 404.html, sitemap.xml.
+ * Output (committati, serviti da GitHub Pages):
+ *   pagine inglesi nella radice, italiane sotto it/, spagnole sotto es/,
+ *   bundle JS per pagina in assets/js/, Tailwind compilato in assets/tailwind.css,
+ *   immagini social localizzate in assets/og/, font/immagini/CSS/script copiati,
+ *   redirect dei vecchi CV, 404.html e sitemap.xml.
  *
- * Usage: node scripts/build.mjs   (or npm run build)
+ * Uso: node scripts/build.mjs   (oppure npm run build)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -62,7 +62,7 @@ function posixRel(fromFile, toFile) {
     return rel === "" ? "." : rel;
 }
 
-/** Content-hash query (?v=…) for local CSS/JS files so browsers never keep stale copies. */
+/** Aggiunge ?v=<hash> ai file CSS/JS locali, così il browser non usa copie vecchie in cache. */
 function assetQuery(target) {
     const file = path.join(ROOT, target);
     if (!/\.(css|js)$/.test(target) || !fs.existsSync(file)) return "";
@@ -99,7 +99,7 @@ function attrsToString(attrs) {
         .join(" ");
 }
 
-/** Renders a Lucide icon as inline SVG, matching what lucide.createIcons() produced. */
+/** Converte un'icona Lucide in SVG inline, con lo stesso risultato di lucide.createIcons(). */
 function renderLucideSvg(name, elementAttrs, defaultStrokeWidth) {
     const nodes = lucideIcons[name];
     if (!nodes) throw new Error(`Lucide icon not extracted: ${name}`);
@@ -117,7 +117,7 @@ function renderLucideSvg(name, elementAttrs, defaultStrokeWidth) {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${escapeAttr(strokeWidth)}" stroke-linecap="round" stroke-linejoin="round" data-lucide="${escapeAttr(name)}" aria-hidden="true" class="${escapeAttr(cls)}"${extraStr}>${children}</svg>`;
 }
 
-/** Renders a Solar/Simple Icons glyph as inline SVG, matching the iconify-icon host styles. */
+/** Converte un'icona Solar/Simple Icons in SVG inline, con gli stessi stili del componente iconify-icon. */
 function renderIconifySvg(attrs, icon) {
     const data = iconifyIcons[icon];
     if (!data) throw new Error(`Iconify icon not extracted: ${icon}`);
@@ -132,8 +132,8 @@ function renderIconifySvg(attrs, icon) {
 }
 
 /**
- * Applies build-time translation (for non-English pages) and replaces every
- * <i data-lucide> / <iconify-icon> placeholder with a self-contained inline SVG.
+ * Applica le traduzioni in fase di build (per le pagine non inglesi) e sostituisce
+ * ogni segnaposto <i data-lucide> / <iconify-icon> con un SVG inline autonomo.
  */
 function postprocessHtml(html, lang, defaultStrokeWidth) {
     const $ = cheerio.load(html);
@@ -291,7 +291,7 @@ export function buildJs() {
     fs.mkdirSync(outDir, { recursive: true });
     for (const [id, files] of Object.entries(JS_BUNDLES)) {
         const parts = files.map((rel) => fs.readFileSync(path.join(SRC, "scripts", rel), "utf8"));
-        const content = `/* Generated by scripts/build.mjs for ${id} — edit the modules in src/scripts/. */\n"use strict";\n\n${parts.join("\n")}`;
+        const content = `/* Generato da scripts/build.mjs per ${id} — modifica i moduli in src/scripts/. */\n"use strict";\n\n${parts.join("\n")}`;
         fs.writeFileSync(path.join(outDir, `${id}.js`), content);
     }
 }
@@ -303,16 +303,16 @@ export function buildStatic() {
         fs.mkdirSync(path.dirname(to), { recursive: true });
         fs.copyFileSync(from, to);
     };
-    // Self-hosted fonts and source images (social images live in assets/og/).
+    // Font self-hosted e immagini sorgente (le immagini social stanno in assets/og/).
     fs.cpSync(path.join(ROOT, "src", "assets", "fonts"), path.join(ROOT, "fonts"), { recursive: true });
     fs.cpSync(path.join(ROOT, "src", "assets", "images"), path.join(ROOT, "images"), { recursive: true });
-    // Global CSS, cookie banner, CV stylesheet and standalone scripts.
+    // CSS globale, banner cookie, CSS del CV e script standalone.
     copyFile("src/styles/main.css", "style.css");
     copyFile("src/styles/banner/cookie_banner.css", "banner/cookie_banner.css");
     copyFile("src/scripts/standalone/cookie_banner.js", "banner/cookie_banner.js");
     copyFile("src/styles/cv/style.css", "cv/style.css");
     copyFile("src/scripts/standalone/cv.js", "cv/script.js");
-    // Per-project stylesheets live next to their generated HTML pages.
+    // I CSS dei singoli progetti vengono copiati accanto alle relative pagine HTML generate.
     const projectStyles = path.join(ROOT, "src", "styles", "projects");
     for (const id of fs.readdirSync(projectStyles)) {
         const file = path.join(projectStyles, id, `${id}.css`);
@@ -363,7 +363,7 @@ export function buildSitemap() {
             urls.push(`  <url>\n    <loc>${xmlEscape(loc)}</loc>\n${alternates}\n  </url>`);
         }
     }
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Sitemap del portfolio: tutte le pagine nelle tre lingue con i link alternativi hreflang. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
     writeFile("sitemap.xml", xml);
 }
 

@@ -1,12 +1,12 @@
 /**
- * File: autotriage.css
- * Description: Page-specific visuals for autotriage.html. Reuses the shared
- *              portfolio tokens from style.css and adds the interactive ticket
- *              classifier demo, animated capability mock-ups and screenshot viewer.
+ * File: autotriage.css (copiato in projects/autotriage/autotriage.css dalla build)
+ * Descrizione: stili specifici della pagina AutoTriage. Riusa i token condivisi
+ *              del portfolio e aggiunge la demo interattiva di classificazione
+ *              ticket, i mock-up animati delle funzionalità e le card scenario.
  */
 
 /* ============================================================
-   1. HERO SHOWCASE
+   1. VETRINA HERO
    ============================================================ */
 .at-hero-stage {
     background:
@@ -205,7 +205,7 @@ html[data-theme="dark"] .at-prio.is-low { color: #6ee7a8; }
 }
 
 /* ============================================================
-   2. OPERATIONAL FLOW
+   2. FLUSSO OPERATIVO
    ============================================================ */
 .at-flow-step {
     position: relative;
@@ -246,7 +246,7 @@ html[data-theme="dark"] .at-prio.is-low { color: #6ee7a8; }
 }
 
 /* ============================================================
-   3. CAPABILITY MOCK CARDS
+   3. CARD MOCK-UP DELLE FUNZIONALITÀ
    ============================================================ */
 .at-cap-mock {
     position: relative;
@@ -424,7 +424,7 @@ html[data-theme="dark"] .at-prio.is-low { color: #6ee7a8; }
 }
 
 /* ============================================================
-   4. SCENARIO MOCK CARDS
+   4. CARD MOCK-UP DEGLI SCENARI
    ============================================================ */
 .at-ops-mock .at-result-tile {
     background: var(--background);
@@ -448,7 +448,7 @@ html[data-theme="dark"] .at-prio.is-low { color: #6ee7a8; }
 }
 
 
-/* Priority switch inside the unified-classification capability card. */
+/* Interruttore priorità nella card della classificazione unificata. */
 .at-prio-switch {
     cursor: pointer;
     font-family: var(--font-sans);

@@ -1,14 +1,12 @@
 /**
- * File: projects/akerus/akerus.css
- * Description: Page-specific visuals for akerus.html. Reuses the shared portfolio
- *              tokens from ../../style.css and renders the Akerus operating-log
- *              preview, workflow steps and method tabs in the portfolio style.
- * Sections: 1. Hero & register preview  2. Workflow & cards  3. Method tabs
- *           4. Responsive & reduced motion
+ * File: akerus.css (copiato in projects/akerus/akerus.css dalla build)
+ * Descrizione: stili specifici della pagina Akerus. Riusa i token condivisi del
+ *              portfolio e disegna l'anteprima del registro di conduzione, i passi
+ *              del flusso, le schede del metodo e i mock-up dell'applicazione.
  */
 
 /* ============================================================
-   1. HERO & REGISTER PREVIEW
+   1. HERO E ANTEPRIMA DEL REGISTRO
    ============================================================ */
 .akerus-hero-stage {
     background:
@@ -324,7 +322,7 @@ html[data-theme="dark"] .akerus-pill.is-amber { color: #facc15; }
 }
 
 /* ============================================================
-   2. WORKFLOW & CARDS
+   2. FLUSSO E CARD
    ============================================================ */
 .akerus-flow-step {
     position: relative;
@@ -416,7 +414,7 @@ html[data-theme="dark"] .akerus-pill.is-amber { color: #facc15; }
 }
 
 /* ============================================================
-   3. METHOD TABS
+   3. SCHEDE DEL METODO
    ============================================================ */
 .akerus-method-panel {
     animation: akerusPanelIn 0.35s var(--ease-out) both;
@@ -569,7 +567,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
 }
 
 /* ============================================================
-   4. RESPONSIVE & REDUCED MOTION
+   4. RESPONSIVE E MOVIMENTO RIDOTTO
    ============================================================ */
 @media (max-width: 639px) {
     .akerus-register-meta {
@@ -602,7 +600,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
 }
 
 /* ============================================================
-   5. PRODUCT TOUR GRID
+   5. GRIGLIA DEL TOUR PRODOTTO
    ============================================================ */
 .akerus-tour-grid {
     display: grid;
@@ -709,7 +707,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
 }
 
 /* ============================================================
-   6. EASYWORK / AKERUS APP MOCK-UP
+   6. MOCK-UP APPLICATIVO EASYWORK / AKERUS
    ============================================================ */
 .ak-ui {
     --ak-top: #00a7ee;
@@ -743,7 +741,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
     box-sizing: border-box;
 }
 
-/* Sidebar */
+/* Barra laterale */
 .ak-side {
     display: none;
     flex-direction: column;
@@ -879,7 +877,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
     opacity: 0.7;
 }
 
-/* Main shell */
+/* Contenitore principale */
 .ak-main {
     display: flex;
     flex: 1;
@@ -991,7 +989,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
     color: var(--ak-muted);
 }
 
-/* Generic panels, buttons, forms */
+/* Pannelli, pulsanti e moduli generici */
 .ak-panel {
     overflow: hidden;
     border: 1px solid var(--ak-line);
@@ -1135,7 +1133,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
     background: #fff;
 }
 
-/* Dashboard widgets */
+/* Widget della dashboard */
 .ak-widgets {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1350,7 +1348,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
     text-align: center;
 }
 
-/* Lists & tables */
+/* Elenchi e tabelle */
 .ak-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -1468,7 +1466,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
 .ak-pill.is-blue { background: var(--ak-blue-soft); color: #1c67b5; }
 .ak-pill.is-amber { background: var(--ak-amber-soft); color: #8a5a00; }
 
-/* Register pages */
+/* Pagine del registro */
 .ak-register-banner {
     display: flex;
     flex-wrap: wrap;
@@ -1695,7 +1693,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
     gap: 5px;
 }
 
-/* Counters, notes, totalizers */
+/* Contatori, note e totali */
 .ak-green-bar {
     display: flex;
     align-items: center;
@@ -1862,7 +1860,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
     gap: 4px;
 }
 
-/* Request form */
+/* Modulo della richiesta */
 .ak-request-grid {
     display: grid;
     grid-template-columns: 1fr 1.15fr 1fr;
@@ -1894,7 +1892,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
     font-weight: 500;
 }
 
-/* Plant sections tree */
+/* Albero delle sezioni impianto */
 .ak-tree {
     border: 1px solid var(--ak-line);
     border-radius: 2px;
@@ -1940,7 +1938,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
 .ak-tree-row.l4 { padding-left: 18px; }
 .ak-tree-row.l5 { padding-left: 24px; }
 
-/* Assets / machine detail */
+/* Dettaglio cespiti e macchine */
 .ak-asset-list {
     border: 1px solid var(--ak-line);
     border-radius: 2px;
@@ -2018,7 +2016,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
     margin-top: 0;
 }
 
-/* PDF A3 preview */
+/* Anteprima del PDF A3 */
 .ak-pdf-stage {
     display: flex;
     align-items: center;
@@ -2163,7 +2161,7 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
 }
 
 /* ============================================================
-   7. RESPONSIVE & REDUCED MOTION
+   7. RESPONSIVE E MOVIMENTO RIDOTTO
    ============================================================ */
 @media (max-width: 639px) {
     .akerus-screen-viewport {
@@ -2212,8 +2210,8 @@ html[data-theme="dark"] .akerus-state.is-open { color: #7cc4ff; }
 }
 
 /* ============================================================
-   HERO SHOWCASE — INTERACTIVE DEMOS
-   Signed toggle, hoverable register models, intervention checklist
+   VETRINA HERO — DEMO INTERATTIVE
+   Interruttore firma, modelli di registro con hover, checklist interventi
    ============================================================ */
 .akerus-pill.is-red {
     border-color: rgba(239, 68, 68, 0.3);
@@ -2302,8 +2300,8 @@ html[data-theme="dark"] .akerus-flow-status.is-done {
 }
 
 /* ============================================================
-   METHOD TABS — INTERACTIVE DEMOS
-   Selectable shift slots and hoverable detail rows
+   SCHEDE METODO — DEMO INTERATTIVE
+   Fasce turni selezionabili e righe di dettaglio con hover
    ============================================================ */
 button.akerus-shift-cell {
     display: block;
@@ -2367,7 +2365,7 @@ button.akerus-shift-cell:focus-visible {
 }
 
 
-/* Capability chips behave like pill buttons on hover. */
+/* Le etichette funzionalità si comportano come pulsanti a pillola all'hover. */
 .akerus-chip {
     transition:
         background-color 0.25s ease,
@@ -2394,7 +2392,7 @@ button.akerus-shift-cell:focus-visible {
 
 
 /* ============================================================
-   10. CAPABILITY MOCK CARDS (motion & interaction)
+   10. CARD MOCK-UP DELLE FUNZIONALITÀ (movimento e interazione)
    ============================================================ */
 #capabilities .mock-card.akerus-cap-mock {
     position: relative;
@@ -2469,7 +2467,7 @@ button.akerus-shift-cell:focus-visible {
 }
 
 
-/* Colored badges and data pills inside Akerus capability mock cards. */
+/* Badge colorati e pillole dati dentro le card mock-up delle funzionalità Akerus. */
 .akerus-cap-pill {
     display: inline-flex;
     align-items: center;

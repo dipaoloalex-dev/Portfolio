@@ -1,6 +1,6 @@
 /* ============================================================
-   SHARED COUNTER STEPPERS (.sky-metric)
-   Each .sky-metric is an independent counter with its own limits.
+   STEPPER CONTATORE CONDIVISI (.sky-metric)
+   Ogni .sky-metric è un contatore indipendente con i propri limiti.
    ============================================================ */
 (function () {
     function formatSky(value, unit) {

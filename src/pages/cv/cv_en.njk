@@ -1,18 +1,18 @@
+<!-- Contenuto del CV in inglese: profilo, esperienze, formazione, certificazioni e lingue. -->
 <div id="cv-main-content" class="resume-sheet max-w-5xl mx-auto bg-white shadow-2xl rounded-lg overflow-hidden min-h-[1200px]">
-        <!-- Inner padding: smaller on mobile (p-8), larger on desktop (md:p-12). -->
+        <!-- Padding interno: più piccolo su mobile (p-8), più ampio su desktop (md:p-12). -->
         <div class="w-full p-8 md:p-12">
 
-            <!-- ===== Profile Header Section: name, contacts, summary and soft skills ===== -->
+            <!-- ===== Sezione Intestazione Profilo: nome, contatti, riepilogo e soft skills ===== -->
             <div class="mb-10 pb-6">
 
-                <!-- Full name: main page heading, centred and responsive (text-4xl -> md:text-5xl). -->
+                <!-- Nome completo: titolo principale della pagina, centrato e responsive (text-4xl -> md:text-5xl). -->
                 <h1 class="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-2 text-center">
                     Alex Di Paolo
                 </h1>
 
-                <!-- Primary contacts: 4 rows on mobile (email / phone+date),
-                     one wrapped row from sm upwards. Each row is an explicit
-                     block div so separators can never end up on their own line. -->
+                <!-- Contatti principali: 4 righe su mobile (email / telefono+data), una sola riga da sm in su.
+                     Ogni voce è un blocco div esplicito così i separatori non restano mai da soli su una riga. -->
                 <div
                     class="mt-3 text-sm text-slate-600 text-center sm:flex sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-3">
                     <div>
@@ -20,20 +20,20 @@
                             dipaoloalex.dev@gmail.com
                         </a>
                     </div>
-                    <!-- Visual separator between contact items (desktop only). -->
+                    <!-- Separatore visivo tra i contatti (solo desktop). -->
                     <span class="hidden sm:inline text-slate-300">|</span>
                     <div class="contact-row flex items-center justify-center gap-x-2 whitespace-nowrap">
                         <a href="tel:+393314643804" class="hover:text-blue-600 transition-colors">
                             (+39) 331 464 3804
                         </a>
 
-                        <!-- Another decorative separator. -->
+                        <!-- Altro separatore decorativo. -->
                         <span class="text-slate-300">|</span>
                         <span>03/11/1999 - Naples, Italy</span>
                     </div>
                 </div>
 
-                <!-- Social profiles: one per row on mobile, one row from sm upwards. -->
+                <!-- Profili social: uno per riga su mobile, una sola riga da sm in su. -->
                 <div
                     class="mt-3 text-sm text-slate-600 text-center sm:flex sm:flex-row sm:items-center sm:justify-center sm:gap-x-3">
                     <div>
@@ -42,7 +42,7 @@
                             linkedin.com/in/alex-di-paolo
                         </a>
                     </div>
-                    <!-- Decorative separator (desktop only). -->
+                    <!-- Separatore decorativo (solo desktop). -->
                     <span class="hidden sm:inline text-slate-300">|</span>
                     <div>
                         <a href="https://github.com/dipaoloalex-dev" class="hover:text-blue-600 transition-colors">
@@ -51,8 +51,8 @@
                     </div>
                 </div>
 
-                <!-- Professional summary: a short paragraph recruiters can scan quickly.
-                     leading-relaxed improves readability; text-center matches the header. -->
+                <!-- Riepilogo professionale: breve paragrafo facile da scorrere per chi seleziona.
+                     leading-relaxed migliora la leggibilità; text-center lo allinea all'intestazione. -->
                 <p class="mt-4 text-base leading-relaxed text-slate-600 text-center">
                     Software Developer and IT System Designer with experience in designing and developing complex web
                     ecosystems within engineering environments. Backed by a strong academic and professional background,
@@ -61,8 +61,8 @@
                     interoperability with an excellent end-user experience.
                 </p>
 
-                <!-- Soft skills: small badge-style chips. flex-wrap lets them flow
-                     onto multiple lines on narrow screens instead of overflowing. -->
+                <!-- Soft skills: piccole etichette a pillola. flex-wrap permette di andare a capo su
+                     schermi stretti invece di uscire dal contenitore. -->
                 <div class="mt-4 flex flex-wrap justify-center gap-2">
                     <span
                         class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-medium text-slate-700">
@@ -99,11 +99,11 @@
                 </div>
             </div>
 
-            <!-- ===== Work Experience Section: timeline of jobs and projects ===== -->
+            <!-- ===== Sezione Esperienze: timeline di lavori e progetti ===== -->
             <div class="mb-12">
 
-                <!-- Section header: dark rounded icon box + title. The icon placeholder
-                     is turned into an SVG by script.js -> lucide.createIcons(). -->
+                <!-- Intestazione di sezione: riquadro scuro arrotondato con icona + titolo.
+                     L'icona è già un SVG inline generato dalla build. -->
                 <div class="flex items-center gap-3 mb-8">
                     <div class="p-1.5 bg-slate-900 text-white rounded-md">
                         <i data-lucide="briefcase" class="w-4 h-4"></i>
@@ -111,21 +111,19 @@
                     <h2 class="text-lg font-bold text-slate-900 tracking-tight">Work Experience</h2>
                 </div>
 
-                <!-- Timeline container: border-l draws the vertical line; ml-3.5 + pl-8
-                     place the content to the right of it; position: relative lets each
-                     child position its dot on the line with absolute coordinates. -->
+                <!-- Contenitore timeline: border-l disegna la linea verticale; ml-3.5 + pl-8 mettono il
+                     contenuto a destra; position: relative permette a ogni voce di posizionare il punto sulla linea. -->
                 <div class="space-y-5 border-l border-slate-200 ml-3.5 pl-8 relative">
-                    <!-- Job entry: "relative group" lets the dot use absolute positioning
-                         and lets group-hover enlarge the dot when the entry is hovered. -->
+                    <!-- Voce di lavoro: "relative group" permette al punto il posizionamento assoluto
+                         e a group-hover di ingrandirlo al passaggio del mouse. -->
                     <div class="relative group">
 
-                        <!-- Timeline dot: absolute, shifted left onto the vertical border.
-                             -left-[37px] is an arbitrary Tailwind value (negative left offset);
-                             group-hover:scale-125 animates it when the entry is hovered. -->
+                        <!-- Punto timeline: assoluto, spostato a sinistra sulla linea verticale.
+                             -left-[37px] è un valore arbitrario Tailwind; group-hover:scale-125 lo anima in hover. -->
                         <span
                             class="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-blue-600 shadow-sm group-hover:scale-125 transition-transform"></span>
 
-                        <!-- Company and period: company left, period right on every screen. -->
+                        <!-- Azienda e periodo: azienda a sinistra, periodo a destra su ogni schermo. -->
                         <div class="flex flex-row justify-between items-baseline gap-3 mb-1">
                             <h3 class="text-lg font-semibold text-slate-800">Netcaring s.r.l.</h3>
                             <span class="shrink-0 text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
@@ -133,11 +131,11 @@
                             </span>
                         </div>
 
-                        <!-- Project: Athena - multi-level museum ticketing and access platform. -->
+                        <!-- Progetto: Athena - piattaforma multi-livello per biglietteria e accessi museali. -->
                         <div class="relative group mb-6">
                             <div class="text-sm font-medium text-slate-700 mb-2">Project - Athena</div>
-                            <!-- Bullet list: list-disc + list-outside keep standard ATS-friendly
-                                 bullets; marker:text-slate-300 softens the bullet colour. -->
+                            <!-- Elenco puntato: list-disc + list-outside mantengono i punti standard adatti all'ATS;
+                                 marker:text-slate-300 schiarisce il colore dei punti. -->
                             <ul
                                 class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
                                 <li class="pl-1">Design and development of a multi-level web-based platform for
@@ -157,7 +155,7 @@
                             </ul>
                         </div>
 
-                        <!-- Project: Easy Work - all-in-one cloud platform for HR and company workflows. -->
+                        <!-- Progetto: Easy Work - piattaforma cloud tutto-in-uno per HR e processi aziendali. -->
                         <div class="relative group mb-6">
                             <div class="text-sm font-medium text-slate-700 mb-2">Project - Easy Work</div>
                             <ul
@@ -179,7 +177,7 @@
                             </ul>
                         </div>
 
-                        <!-- Project: Akerus - digital operational logs for a wastewater treatment plant. -->
+                        <!-- Progetto: Akerus - registri operativi digitali per un impianto di depurazione. -->
                         <div class="relative group mb-6">
                             <div class="text-sm font-medium text-slate-700 mb-2">Project - Akerus S.C.A.R.L.</div>
                             <ul
@@ -200,7 +198,7 @@
                             </ul>
                         </div>
 
-                        <!-- Project: SkyFly - aviation spare-parts trading management system. -->
+                        <!-- Progetto: SkyFly - gestionale per il commercio di ricambi aeronautici. -->
                         <div class="relative group mb-6">
                             <div class="text-sm font-medium text-slate-700 mb-2">Project - SkyFly</div>
                             <ul
@@ -223,9 +221,9 @@
                             </ul>
                         </div>
 
-                        <!-- Project: ESGATE - ESG data collection, scoring and reporting platform.
-                             This entry has no mb-6; the <br> right after it adds spacing before the
-                             next visible project (MAGIS is temporarily commented out). -->
+                        <!-- Progetto: ESGATE - piattaforma di raccolta, valutazione e reportistica ESG.
+                             Questa voce non ha mb-6; il <br> subito dopo aggiunge spazio prima del
+                             prossimo progetto visibile (MAGIS è temporaneamente commentato). -->
                         <div class="relative group">
                             <div class="text-sm font-medium text-slate-700 mb-2">Project - ESGATE</div>
                             <ul
@@ -244,8 +242,8 @@
                             </ul>
                         </div><br>
 
-                        <!-- Project: MAGIS - multi-tenant IoT platform with live telemetry and maps.
-                             Temporarily commented out: remove the markers around the block below to restore it. -->
+                        <!-- Progetto: MAGIS - piattaforma IoT multi-tenant con telemetria e mappe dal vivo.
+                             Temporaneamente commentato: rimuovi i marcatori attorno al blocco sottostante per ripristinarlo. -->
                         <!--
                         <div class="relative group mb-6">
                             <div class="text-sm font-medium text-slate-700 mb-2">Project - MAGIS</div>
@@ -268,7 +266,7 @@
                         </div>
                         -->
 
-                        <!-- Project: Kairos Tech Lab - WordPress corporate website (last project entry). -->
+                        <!-- Progetto: Kairos Tech Lab - sito corporate WordPress (ultima voce della sezione lavori). -->
                         <div class="relative group mb-6">
                             <div class="text-sm font-medium text-slate-700 mb-2">Project - Kairos Tech Lab</div>
                             <ul
@@ -289,10 +287,10 @@
                 </div>
             </div>
 
-            <!-- ===== Education Section: university degree and high-school diploma ===== -->
+            <!-- ===== Sezione Formazione: laurea universitaria e diploma ===== -->
             <div class="mb-12">
 
-                <!-- Section header: dark icon box + title; icon handled by script.js. -->
+                <!-- Intestazione di sezione: riquadro scuro con icona + titolo; icona gestita dalla build. -->
                 <div class="flex items-center gap-3 mb-8">
                     <div class="p-1.5 bg-slate-900 text-white rounded-md">
                         <i data-lucide="book-open" class="w-4 h-4"></i>
@@ -300,33 +298,33 @@
                     <h2 class="text-lg font-bold text-slate-900 tracking-tight">Education</h2>
                 </div>
 
-                <!-- Education timeline: same border-left line and relative positioning pattern
-                     used by the work experience section. -->
+                <!-- Timeline formazione: stessa linea a sinistra e posizionamento relativo
+                     della sezione esperienze. -->
                 <div class="space-y-5 border-l border-slate-200 ml-3.5 pl-8 relative">
 
-                    <!-- University degree entry. The dot is grey (bg-slate-300) instead of blue
-                         to visually separate education from work experience. -->
+                    <!-- Voce laurea universitaria. Il punto è grigio (bg-slate-300) invece che blu
+                         per distinguere visivamente formazione e lavoro. -->
                     <div class="relative group mb-6">
-                        <!-- Timeline dot: absolute on the border; hover changes its colour. -->
+                        <!-- Punto timeline: assoluto sul bordo; l'hover ne cambia il colore. -->
                         <span
                             class="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-slate-300 shadow-sm group-hover:bg-slate-400 transition-colors"></span>
 
-                        <!-- University name and study period: name left, period right on every screen. -->
+                        <!-- Nome università e periodo di studio: nome a sinistra, periodo a destra su ogni schermo. -->
                         <div class="flex flex-row justify-between items-baseline gap-3 mb-1">
                             <h3 class="text-lg font-semibold text-slate-800">Telematic University - Pegaso di Napoli
                             </h3>
                             <span class="shrink-0 text-xs font-medium text-slate-400">09/2023 - 04/2026</span>
                         </div>
 
-                        <!-- Degree name and final grade. -->
+                        <!-- Nome del corso di laurea e voto finale. -->
                         <div class="text-sm font-medium text-slate-700 mb-2">
                             Bachelor's Degree in Computer Science for Digital Companies (L-31) -> Grade: 110/110
                             with
                             honors
                         </div>
 
-                        <!-- Thesis project link: opens the public GitHub repository in a new
-                             tab. The arrow icon mirrors the portfolio project card. -->
+                        <!-- Link al progetto di tesi: apre il repository pubblico GitHub in una nuova
+                             scheda. La freccia richiama le card progetto del portfolio. -->
                         <div class="text-sm font-medium text-slate-700 mb-2">
                             <a href="https://github.com/dipaoloalex-dev/AutoTriageNLP" target="_blank"
                                 rel="noopener noreferrer"
@@ -335,7 +333,7 @@
                                 <i data-lucide="arrow-up-right"
                                     class="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i></a>
                         </div>
-                        <!-- Thesis details, written as ATS-friendly bullet points. -->
+                        <!-- Dettagli della tesi, scritti come elenco puntato adatto all'ATS. -->
                         <ul
                             class="list-disc list-outside ml-4 space-y-1.5 text-base text-slate-600 marker:text-slate-300">
                             <li class="pl-1">University thesis project focused on engineering a full-stack solution for
@@ -353,20 +351,20 @@
                         </ul>
                     </div>
 
-                    <!-- High-school diploma entry (no mb-6 because it is the last timeline item). -->
+                    <!-- Voce diploma (senza mb-6 perché è l'ultimo elemento della timeline). -->
                     <div class="relative group">
-                        <!-- Timeline dot with the same grey hover effect as the degree entry. -->
+                        <!-- Punto timeline con lo stesso effetto grigio all'hover della voce laurea. -->
                         <span
                             class="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-slate-300 shadow-sm group-hover:bg-slate-400 transition-colors"></span>
 
-                        <!-- School name and attendance period: name left, period right on every screen. -->
+                        <!-- Nome scuola e periodo di frequenza: nome a sinistra, periodo a destra su ogni schermo. -->
                         <div class="flex flex-row justify-between items-baseline gap-3 mb-1">
                             <h3 class="text-lg font-semibold text-slate-800">Technical Commercial Institute - Enrico
                                 Caruso</h3>
                             <span class="shrink-0 text-xs font-medium text-slate-400">09/2013 - 07/2018</span>
                         </div>
 
-                        <!-- Diploma title. -->
+                        <!-- Titolo di studio. -->
                         <div class="text-sm font-medium text-slate-700">
                             Secondary education diploma in Business Information Systems
                         </div>
@@ -375,15 +373,13 @@
                 </div>
             </div>
 
-            <!-- ===== Licenses & Certifications Section: Claude Academy + OpenAI Academy badges ===== -->
-            <!-- Single compact grid: all 39 badges (25 Claude Academy + 14 OpenAI Academy)
-                 live in one .badge-row, 7 per row on desktop (3 per row on mobile).
-                 Each card links to its verification page (Claude Academy / OpenAI Academy)
-                 or, for pathway certificates, to the PDF certificate, and avoids
-                 breaking across printed pages. -->
+            <!-- ===== Sezione Licenze e Certificazioni: badge Claude Academy + OpenAI Academy ===== -->
+            <!-- Griglia compatta unica: tutti i 39 badge (25 Claude Academy + 14 OpenAI Academy)
+                 stanno in una sola .badge-row, 7 per riga su desktop (3 per riga su mobile).
+                 Ogni card rimanda alla pagina ufficiale di verifica (Claude Academy / OpenAI Academy). -->
             <div class="mb-12">
 
-                <!-- Section header: dark icon box + title; icon handled by script.js. -->
+                <!-- Intestazione di sezione: riquadro scuro con icona + titolo; icona gestita dalla build. -->
                 <div class="badge-section-header flex items-center gap-3 mb-8">
                     <div class="p-1.5 bg-slate-900 text-white rounded-md">
                         <i data-lucide="award" class="w-4 h-4"></i>
@@ -391,13 +387,12 @@
                     <h2 class="text-lg font-bold text-slate-900 tracking-tight">Licenses &amp; Certifications</h2>
                 </div>
 
-                <!-- Badge rows. Thumbnails are first-page PNG renders stored in
-                     ../images/badges/; the PDF certificates keep the same base name.
-                     Course names stay in English: they are the official titles. -->
+                <!-- Righe dei badge. Le anteprime sono immagini WebP in images/badges/ (sorgenti in
+                     src/assets/images/badges/); i nomi dei corsi restano in inglese perché sono i titoli ufficiali. -->
                 <div class="max-w-4xl mx-auto">
 
                     <div class="badge-row">
-                        <!-- Claude 101. -->
+                        <!-- Badge: Claude 101. -->
                         <a href="https://academy.claude.com/verify/209958066115889149c8ee74c128492c" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -412,7 +407,7 @@
                             </div>
                         </a>
 
-                        <!-- Claude Code 101. -->
+                        <!-- Badge: Claude Code 101. -->
                         <a href="https://academy.claude.com/verify/9776b976b4a5ee666b985ea6e47d0a92" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -427,7 +422,7 @@
                             </div>
                         </a>
 
-                        <!-- Introduction to Claude Cowork. -->
+                        <!-- Badge: Introduction to Claude Cowork. -->
                         <a href="https://academy.claude.com/verify/92d29ceda853bcd8eebad776080ce004" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -442,7 +437,7 @@
                             </div>
                         </a>
 
-                        <!-- Introduction to Claude Tag. -->
+                        <!-- Badge: Introduction to Claude Tag. -->
                         <a href="https://academy.claude.com/verify/d0141f727ca81ff1c2b982fd0a882a59" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -457,7 +452,7 @@
                             </div>
                         </a>
 
-                        <!-- Claude Platform 101. -->
+                        <!-- Badge: Claude Platform 101. -->
                         <a href="https://academy.claude.com/verify/8dafaa52c8ecf1ce963c1c7d32a5f7dc" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -472,7 +467,7 @@
                             </div>
                         </a>
 
-                        <!-- Claude Code in Action. -->
+                        <!-- Badge: Claude Code in Action. -->
                         <a href="https://academy.claude.com/verify/8b5a08574629bf9d19ba335ad6d1b1eb" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -487,7 +482,7 @@
                             </div>
                         </a>
 
-                        <!-- Introduction to Model Context Protocol. -->
+                        <!-- Badge: Introduction to Model Context Protocol. -->
                         <a href="https://academy.claude.com/verify/9227e6559b9147ce2b48236658c6c5cc" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -502,7 +497,7 @@
                             </div>
                         </a>
 
-                        <!-- Model Context Protocol: Advanced Topics. -->
+                        <!-- Badge: Model Context Protocol: Advanced Topics. -->
                         <a href="https://academy.claude.com/verify/da5df9629191cba5c169bc5d6c861544" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -517,7 +512,7 @@
                             </div>
                         </a>
 
-                        <!-- Deploying Claude Enterprise with Confidence. -->
+                        <!-- Badge: Deploying Claude Enterprise with Confidence. -->
                         <a href="https://academy.claude.com/verify/3e3b5d82dcb64a445ac4dc109c985214" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -532,7 +527,7 @@
                             </div>
                         </a>
 
-                        <!-- AI Fluency: Framework and Foundations. -->
+                        <!-- Badge: AI Fluency: Framework and Foundations. -->
                         <a href="https://academy.claude.com/verify/7fb9e6bf7bcd888eeb39fae325ff043f" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -547,7 +542,7 @@
                             </div>
                         </a>
 
-                        <!-- AI Capabilities and Limitations. -->
+                        <!-- Badge: AI Capabilities and Limitations. -->
                         <a href="https://academy.claude.com/verify/981ce918a9ebbd85bc7c95cca8c53f18" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -562,7 +557,7 @@
                             </div>
                         </a>
 
-                        <!-- Building Effective Human-Agent Teams. -->
+                        <!-- Badge: Building Effective Human-Agent Teams. -->
                         <a href="https://academy.claude.com/verify/88435737a1fff029c0385f4e7c125c7c" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -577,7 +572,7 @@
                             </div>
                         </a>
 
-                        <!-- AI Fluency for Builders. -->
+                        <!-- Badge: AI Fluency for Builders. -->
                         <a href="https://academy.claude.com/verify/d87958c007a0c9cc4843cb23d72a506e" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -592,7 +587,7 @@
                             </div>
                         </a>
 
-                        <!-- AI Fluency for Creative Work. -->
+                        <!-- Badge: AI Fluency for Creative Work. -->
                         <a href="https://academy.claude.com/verify/1a69548e982a2e44ed8e0af0637bb1bf" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -607,7 +602,7 @@
                             </div>
                         </a>
 
-                        <!-- AI Fluency for Educators. -->
+                        <!-- Badge: AI Fluency for Educators. -->
                         <a href="https://academy.claude.com/verify/aef7e19be41d80cf192c1b992ced3dd1" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -622,7 +617,7 @@
                             </div>
                         </a>
 
-                        <!-- AI Fluency for K-12 Educators. -->
+                        <!-- Badge: AI Fluency for K-12 Educators. -->
                         <a href="https://academy.claude.com/verify/f42d2d76835ceea03affc483af96672d" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -637,7 +632,7 @@
                             </div>
                         </a>
 
-                        <!-- Teaching AI Fluency. -->
+                        <!-- Badge: Teaching AI Fluency. -->
                         <a href="https://academy.claude.com/verify/e33bbb921f39fd0aa1d82e0896ca4fa6" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -652,7 +647,7 @@
                             </div>
                         </a>
 
-                        <!-- AI Fluency for Nonprofits. -->
+                        <!-- Badge: AI Fluency for Nonprofits. -->
                         <a href="https://academy.claude.com/verify/44a151ea0201f508f148593249aeac15" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -667,7 +662,7 @@
                             </div>
                         </a>
 
-                        <!-- AI Fluency for Small Businesses. -->
+                        <!-- Badge: AI Fluency for Small Businesses. -->
                         <a href="https://academy.claude.com/verify/161b9e44b2f16080ce9fb3d46f47a4d3" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -682,7 +677,7 @@
                             </div>
                         </a>
 
-                        <!-- AI Fluency for students. -->
+                        <!-- Badge: AI Fluency for students. -->
                         <a href="https://academy.claude.com/verify/9084fbeb0e6b975d22ded21f3fc6d862" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -697,7 +692,7 @@
                             </div>
                         </a>
 
-                        <!-- Building with the Claude API. -->
+                        <!-- Badge: Building with the Claude API. -->
                         <a href="https://academy.claude.com/verify/5078aaa507143e99f43960f3a918f7d7" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -712,7 +707,7 @@
                             </div>
                         </a>
 
-                        <!-- Tool Use with the Messages API. -->
+                        <!-- Badge: Tool Use with the Messages API. -->
                         <a href="https://academy.claude.com/verify/c2ca2f0426595b9ccc13ae4143d31aca" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -727,7 +722,7 @@
                             </div>
                         </a>
 
-                        <!-- Introduction to Evals. -->
+                        <!-- Badge: Introduction to Evals. -->
                         <a href="https://academy.claude.com/verify/002485037fcf74dc125c51c3fe33096e" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -742,7 +737,7 @@
                             </div>
                         </a>
 
-                        <!-- Claude with Amazon Bedrock. -->
+                        <!-- Badge: Claude with Amazon Bedrock. -->
                         <a href="https://academy.claude.com/verify/785e1d49d5ea66d38a6b484a2204dedb" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -757,7 +752,7 @@
                             </div>
                         </a>
 
-                        <!-- Claude on Google Cloud. -->
+                        <!-- Badge: Claude on Google Cloud. -->
                         <a href="https://academy.claude.com/verify/4b65101e6890b3e195c6b0ce76d74c59" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -772,7 +767,7 @@
                             </div>
                         </a>
 
-                        <!-- AI Foundations. -->
+                        <!-- Badge: AI Foundations. -->
                         <a href="https://oaiacademy.credential.net/dc5c3272-7f8e-4857-b5ba-96bfc713df97" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -787,7 +782,7 @@
                             </div>
                         </a>
 
-                        <!-- Applied AI Foundations. -->
+                        <!-- Badge: Applied AI Foundations. -->
                         <a href="https://oaiacademy.credential.net/d2eb6549-5bd4-4b18-b05f-68e4b0daae6f" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -802,7 +797,7 @@
                             </div>
                         </a>
 
-                        <!-- Agents and Workflows. -->
+                        <!-- Badge: Agents and Workflows. -->
                         <a href="https://oaiacademy.credential.net/cff64326-60e1-4ea5-a463-6bd3e7b79616" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -817,7 +812,7 @@
                             </div>
                         </a>
 
-                        <!-- Apply AI at Work Pathway Completion. -->
+                        <!-- Badge: Apply AI at Work Pathway Completion. -->
                         <a href="https://oaiacademy.credential.net/fa5e0483-0b27-4c0d-97fd-e6374a6395a6#acc.2Oj7ZPox" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -832,7 +827,7 @@
                             </div>
                         </a>
 
-                        <!-- Evaluate AI Applications. -->
+                        <!-- Badge: Evaluate AI Applications. -->
                         <a href="https://oaiacademy.credential.net/e14a84b6-fc8c-49b4-be74-549c56759511" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -847,7 +842,7 @@
                             </div>
                         </a>
 
-                        <!-- Design and Build Agentic Systems. -->
+                        <!-- Badge: Design and Build Agentic Systems. -->
                         <a href="https://oaiacademy.credential.net/435a32f8-c78f-4acc-948a-5163e58b6f6b" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -862,7 +857,7 @@
                             </div>
                         </a>
 
-                        <!-- Build with Retrieval-Augmented Generation. -->
+                        <!-- Badge: Build with Retrieval-Augmented Generation. -->
                         <a href="https://oaiacademy.credential.net/64517d3f-f93e-44e2-8a7d-674a151243d3" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -877,7 +872,7 @@
                             </div>
                         </a>
 
-                        <!-- Optimize AI Application Performance. -->
+                        <!-- Badge: Optimize AI Application Performance. -->
                         <a href="https://oaiacademy.credential.net/64a34536-6773-4ca4-89c4-7f521336c2d2" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -892,7 +887,7 @@
                             </div>
                         </a>
 
-                        <!-- Build with SAI - OpenAI API Pathway Completion. -->
+                        <!-- Badge: Build with SAI - OpenAI API Pathway Completion. -->
                         <a href="https://oaiacademy.credential.net/826cff2f-f0a8-4b2a-8efa-e69c1d0621b1#acc.BGJwrzoS" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -907,7 +902,7 @@
                             </div>
                         </a>
 
-                        <!-- Extend Codex Workflows. -->
+                        <!-- Badge: Extend Codex Workflows. -->
                         <a href="https://oaiacademy.credential.net/00118f21-e1b3-4308-97b5-067f26a8e006" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -922,7 +917,7 @@
                             </div>
                         </a>
 
-                        <!-- Scale Codex Across Teams and Systems. -->
+                        <!-- Badge: Scale Codex Across Teams and Systems. -->
                         <a href="https://oaiacademy.credential.net/8aa5ddb8-f383-4e06-939e-d90fb15dee9f" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -937,7 +932,7 @@
                             </div>
                         </a>
 
-                        <!-- AI Leadership. -->
+                        <!-- Badge: AI Leadership. -->
                         <a href="https://oaiacademy.credential.net/e905058f-e9df-405e-8dbd-836ecf7863cc" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -952,7 +947,7 @@
                             </div>
                         </a>
 
-                        <!-- AI for Educators. -->
+                        <!-- Badge: AI for Educators. -->
                         <a href="https://oaiacademy.credential.net/82b558d9-feb2-4e05-9260-0c69bed60542" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -967,7 +962,7 @@
                             </div>
                         </a>
 
-                        <!-- AI for College Students. -->
+                        <!-- Badge: AI for College Students. -->
                         <a href="https://oaiacademy.credential.net/1c24143f-f494-40dc-9648-ab8748906955" target="_blank"
                             rel="noopener noreferrer"
                             class="badge-card group block rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all break-inside-avoid">
@@ -985,10 +980,10 @@
                 </div>
             </div>
 
-            <!-- ===== Languages Section: language names with a 5-dot proficiency scale ===== -->
+            <!-- ===== Sezione Lingue: nomi delle lingue con scala di competenza a 5 punti ===== -->
             <div>
 
-                <!-- Section header: dark icon box + title; icon handled by script.js. -->
+                <!-- Intestazione di sezione: riquadro scuro con icona + titolo; icona gestita dalla build. -->
                 <div class="flex items-center gap-3 mb-8">
                     <div class="p-1.5 bg-slate-900 text-white rounded-md">
                         <i data-lucide="globe" class="w-4 h-4"></i>
@@ -996,13 +991,13 @@
                     <h2 class="text-lg font-bold text-slate-900 tracking-tight">Languages</h2>
                 </div>
 
-                <!-- Language list: single row, grouped on the left with small gaps.
-                     Each language has five dots; dark dots (bg-slate-800) = level
-                     reached, light dots (bg-slate-200) = missing. -->
+                <!-- Elenco lingue: una riga, raggruppate a sinistra con piccoli spazi.
+                     Ogni lingua ha cinque punti; punti scuri (bg-slate-800) = livello
+                     raggiunto, punti chiari (bg-slate-200) = mancanti. -->
                 <div
                     class="flex flex-wrap items-center justify-start gap-x-4 gap-y-3 text-xs sm:gap-x-8 sm:text-sm">
 
-                    <!-- Italian: 5 filled dots out of 5 (native level). -->
+                    <!-- Italiano: 5 punti pieni su 5 (madrelingua). -->
                     <div class="flex items-center gap-1 sm:gap-2">
                         <span class="font-medium text-slate-700">Italian</span>
                         <div class="flex gap-0.5">
@@ -1014,7 +1009,7 @@
                         </div>
                     </div>
 
-                    <!-- Spanish: 4 filled dots out of 5. -->
+                    <!-- Spagnolo: 4 punti pieni su 5. -->
                     <div class="flex items-center gap-1 sm:gap-2">
                         <span class="font-medium text-slate-700">Spanish</span>
                         <div class="flex gap-0.5">
@@ -1026,7 +1021,7 @@
                         </div>
                     </div>
 
-                    <!-- English: 3 filled dots out of 5. -->
+                    <!-- Inglese: 3 punti pieni su 5. -->
                     <div class="flex items-center gap-1 sm:gap-2">
                         <span class="font-medium text-slate-700">English</span>
                         <div class="flex gap-0.5">

@@ -1,59 +1,59 @@
 /**
- * @file script.js
- * @brief Hides the CV toolbar while scrolling down and shows it again when scrolling up.
- * @details Icons are inlined at build time by scripts/build.mjs, so no runtime
- *          icon library is required. Loaded at the end of the three CV pages.
+ * @file cv.js
+ * @brief Nasconde la toolbar del CV scorrendo in basso e la mostra risalendo.
+ * @details Le icone sono incorporate dalla build con scripts/build.mjs, quindi
+ *          non serve una libreria di icone a runtime. Caricato in fondo alle tre pagine CV.
  * @author Alex Di Paolo
  * @date 2026-11-26
  */
 
 /* ============================================================
-   HIDE TOOLBAR ON SCROLL DOWN (same as portfolio navbar)
-   The pill stays visible near the top; below 120px it hides
-   while scrolling down and returns when scrolling up.
+   NASCONDI LA TOOLBAR ALLO SCROLL IN BASSO (come la navbar del portfolio)
+   La capsula resta visibile vicino alla cima; sotto i 120px si nasconde
+   scorrendo in basso e ricompare risalendo.
    ============================================================ */
 (function () {
-    // The fixed header that receives .nav-hidden.
+    // L'header fisso che riceve .nav-hidden.
     var nav = document.getElementById("cvNav");
-    // Skip if this page has no toolbar.
+    // Esci se la pagina non ha la toolbar.
     if (!nav) return;
-    // Keep the toolbar visible for the first 120 pixels of the page.
+    // Mantieni la toolbar visibile per i primi 120 pixel della pagina.
     var HIDE_AFTER = 120;
-    // Remember the previous scroll position to detect direction.
+    // Ricorda la posizione precedente per rilevare la direzione.
     var lastY = window.scrollY || 0;
-    // Prevents scheduling more than one animation-frame update at a time.
+    // Evita di programmare più di un aggiornamento per frame.
     var ticking = false;
 
-    /**
-     * @description Reads the current scroll position and toggles .nav-hidden:
-     *   hidden when scrolling down after the threshold, visible otherwise.
-     * @returns {void} Nothing.
+        /**
+     * @description Legge la posizione di scroll corrente e aggiorna .nav-hidden:
+     *   nascosta scorrendo in basso oltre la soglia, visibile altrimenti.
+     * @returns {void} Niente.
      */
     function update() {
-        // Release the frame lock so the next scroll event can schedule again.
+        // Rilascia il blocco del frame così il prossimo evento scroll può riprogrammare.
         ticking = false;
-        // Current vertical scroll offset.
+        // Offset verticale corrente dello scroll.
         var y = window.scrollY || 0;
-        // Direction: true when the user moved down since the last update.
+        // Direzione: true se l'utente è andato in basso dall'ultimo aggiornamento.
         var goingDown = y > lastY;
-        // Hide only below the threshold AND while moving down; otherwise show.
+        // Nascondi solo oltre la soglia E se si sta scorrendo in basso; altrimenti mostra.
         if (y > HIDE_AFTER && goingDown) nav.classList.add("nav-hidden");
         else nav.classList.remove("nav-hidden");
-        // Store the position for the next comparison.
+        // Salva la posizione per il confronto successivo.
         lastY = y;
     }
 
     window.addEventListener(
         "scroll",
         function () {
-            // Throttle with requestAnimationFrame: at most one update per frame.
+            // Limita gli aggiornamenti con requestAnimationFrame: al massimo uno per frame.
             if (!ticking) {
                 ticking = true;
                 window.requestAnimationFrame(update);
             }
         },
-        // passive: true tells the browser this listener never calls preventDefault(),
-        // which keeps scrolling smooth.
+        // passive: true dice al browser che il listener non chiama preventDefault(),
+        // così lo scorrimento resta fluido.
         { passive: true }
     );
 })();

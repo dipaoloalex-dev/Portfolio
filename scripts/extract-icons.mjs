@@ -1,10 +1,10 @@
 /**
- * One-off icon extraction tool: keeps only the icons actually used by the
- * site, so the build can inline them without shipping the full Lucide bundle
- * or calling the Iconify API at runtime.
+ * Strumento una tantum per estrarre solo le icone realmente usate dal sito:
+ * la build può incorporarle senza caricare l'intero bundle Lucide né chiamare
+ * l'API di Iconify a runtime.
  *
- * Usage: node scripts/extract-icons.mjs
- * Output: src/icons/lucide.json and src/icons/iconify.json
+ * Uso: node scripts/extract-icons.mjs
+ * Output: src/icons/lucide.json e src/icons/iconify.json
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -30,14 +30,14 @@ for (const file of files) {
     const text = fs.readFileSync(file, "utf8");
     for (const m of text.matchAll(/data-lucide="([^"]+)"/g)) lucideUsed.add(m[1]);
     for (const m of text.matchAll(/<iconify-icon[^>]*\bicon="([^"]+)"/g)) iconifyUsed.add(m[1]);
-    // Multiline iconify tags: catch icon="..." when the opening tag spans lines.
+    // Tag iconify-icon su più righe: intercetta icon="..." anche quando il tag si sviluppa su più righe.
     for (const m of text.matchAll(/<iconify-icon\b[\s\S]*?>/g)) {
         const icon = m[0].match(/\bicon="([^"]+)"/);
         if (icon) iconifyUsed.add(icon[1]);
     }
 }
 
-// Lucide: extract nodes from the local pinned bundle.
+// Lucide: estrae i nodi dal bundle locale con versione fissata.
 const lucide = require(path.join(ROOT, "scripts", "vendor", "lucide.min.js"));
 const toPascal = (name) => name.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
 const lucideOut = {};
@@ -52,7 +52,7 @@ if (missingLucide.length) {
     process.exit(1);
 }
 
-// Iconify (Solar + Simple Icons): fetch each icon once and store its SVG body.
+// Iconify (Solar + Simple Icons): scarica ogni icona una sola volta e ne salva il corpo SVG.
 const iconifyOut = {};
 for (const key of [...iconifyUsed].sort()) {
     const [prefix, name] = key.split(":");

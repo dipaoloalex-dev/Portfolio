@@ -1,6 +1,6 @@
 /* ============================================================
-   SKYFLY STATUS TOGGLES (index card + skyfly page)
-   Toggles aria-pressed and the paired label spans.
+   INTERRUTTORI STATO SKYFLY (card della home + pagina SkyFly)
+   Alternano aria-pressed e le due etichette abbinate.
    ============================================================ */
 (function () {
     document.querySelectorAll("[data-skyfly-toggle]").forEach((btn) => {

@@ -1,10 +1,10 @@
 /* ============================================================
-   HOME PAGE DEMOS
-   Easy Work approval toggle, SkyFly transport total, Kairos card.
+   DEMO DELLA HOME
+   Interruttore approvazione Easy Work, totale documento SkyFly, card Kairos.
    ============================================================ */
 (function () {
-    // Easy Work approval demo: every .approval-toggle works inside its own
-    // [data-approval-demo] scope, updating the label lines and status pill.
+    // Demo approvazione Easy Work: ogni .approval-toggle lavora nel proprio
+    // ambito [data-approval-demo], aggiornando etichette e pillola di stato.
     function approvalStrings(approved) {
         var lang = document.documentElement.getAttribute("lang");
         if (lang === "it") {
@@ -53,7 +53,7 @@
         syncApproval(approvalBtn);
     });
 
-    // SkyFly home card: editable document total stepper in the transport panel.
+    // Card SkyFly della home: stepper modificabile del totale documento nel pannello trasporto.
     document.querySelectorAll("[data-sky-doc-total]").forEach((box) => {
         const valueEl = box.querySelector(".sky-doc-total-value");
         if (!valueEl) return;
@@ -82,7 +82,7 @@
         });
     });
 
-    // Kairos home card: selectable service tiles update the note in the mock-up.
+    // Card Kairos della home: i riquadri servizio selezionabili aggiornano la nota del mock-up.
     document.querySelectorAll("[data-kairos-card]").forEach((card) => {
         const tiles = Array.from(card.querySelectorAll("[data-kairos-service]"));
         const notes = Array.from(card.querySelectorAll("[data-kairos-note]"));
@@ -105,9 +105,9 @@
 })();
 
 /* ============================================================
-   MANAGEMENT PLATFORM DEMO (#suite)
-   - Registry: status pill toggles Active <-> Lead
-   - Purchases & Sales: status pill cycles Draft -> Confirmed -> Shipped -> Invoiced
+   DEMO PIATTAFORMA GESTIONALE (#suite)
+   - Anagrafiche: la pillola di stato alterna Attivo <-> Lead
+   - Acquisti e vendite: la pillola cicla Bozza -> Confermato -> Spedito -> Fatturato
    ============================================================ */
 (function () {
     document.querySelectorAll("[data-suite-customer-status]").forEach((btn) => {
